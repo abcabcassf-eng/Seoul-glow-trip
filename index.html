@@ -114,6 +114,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .brand:hover{color:var(--rose-deep)}
 .nav{order:3;flex:1 0 100%;display:flex;align-items:stretch;gap:18px;height:44px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
+@media (max-width:879px){
+  .nav{padding-right:24px;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%)}
+}
 .nav-btn{position:relative;display:inline-flex;align-items:center;font-size:9.5px;font-weight:500;color:var(--muted);white-space:nowrap;letter-spacing:.16em;text-transform:uppercase;transition:color .25s}
 .nav-btn:hover{color:var(--ink)}
 .nav-btn.is-on{color:var(--ink)}
@@ -264,6 +267,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .cb-grid{grid-template-columns:repeat(3,1fr)}
   .cb-cell{aspect-ratio:4/3}
 }
+.cb.cb-page{margin-top:0;padding-top:clamp(8px,2vw,16px)}
 
 /* ---------- price band ---------- */
 .strip{display:grid;gap:20px;align-items:end;margin-top:clamp(48px,8vw,84px);padding:clamp(24px,4vw,34px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -753,6 +757,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
 <main id="main">
   <section class="view" id="view-home"></section>
+  <section class="view" id="view-partners" hidden></section>
   <section class="view" id="view-notice" hidden></section>
   <section class="view" id="view-gallery" hidden></section>
   <section class="view" id="view-locations" hidden></section>
@@ -841,6 +846,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         navNotice: 'Notice',
         navGallery: 'Gallery',
         navLocations: 'Locations',
+        navPartners: 'Partners',
         navBooking: 'Package',
         catAll: 'All',
         catColor: 'Personal Color',
@@ -934,6 +940,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
         gallery: { label: 'Gallery', title: 'Inside the studios', lede: 'Photographs from our studios in Seongsu, Hongdae and Myeongdong.' },
         locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. In each one, the studios sit within a short walk of each other.' },
+        partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind the Myeongdong route: the rooms, the artists and the colour tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
         booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within one business day.' }
       },
       home: {
@@ -1246,12 +1253,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: 'Quotes collected at the end of each visit, in the guest\'s own language and lightly edited for length.'
       },
-      partner: {
-        label: 'Partner studio · Myeongdong',
+      partners: [{
+        id: 'can-beauty',
+        label: 'Partner studio',
         name: 'CAN BEAUTY',
         place: 'Myeongdong',
         plate: 'Myeongdong 2-gil 57 · 6F',
-        lede: 'The sixty minutes of personal colour on our Myeongdong route happen here, on the sixth floor of a quiet building on Myeongdong 2-gil. CAN BEAUTY is the studio we work with in Myeongdong: the director runs the session in Japanese, and our guide stays with English and Chinese guests from the first drape to the printed card.',
+        lede: 'The sixty minutes of personal colour on our Myeongdong route happen here, on the sixth floor of a quiet building on Myeongdong 2-gil. CAN BEAUTY is the studio we work with in Myeongdong: the director runs the session in Japanese herself. English and Chinese guests get a short guide before the visit and live translation through the session, from the first drape to the printed card.',
         hero: {
           img: 'can-beauty-logo.jpg',
           t: 'The CAN BEAUTY wordmark wall',
@@ -1261,7 +1269,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: 'Studio', v: 'CAN BEAUTY (캔뷰티), Myeongdong' },
           { k: 'Where', v: '6th floor, 57 Myeongdong 2-gil, Jung-gu, Seoul' },
           { k: 'Session', v: 'Personal colour · 60 minutes, at the studio' },
-          { k: 'Languages', v: 'Japanese with the director; English and Chinese with our guide' }
+          { k: 'Languages', v: 'Japanese in-studio · Pre-visit guide & live translation support for EN/ZH' }
         ],
         grid: [
           { img: 'can-beauty-salon.jpg', t: 'Inside the Myeongdong salon', cap: 'The salon: four colour charts on the wall, a low table and a linen sofa.' },
@@ -1273,6 +1281,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: 'Photographs of the Myeongdong studio and its colour sessions, supplied by CAN BEAUTY for this introduction. Tap any photograph to see it larger.'
       }
+      ],
     },
     zh: {
       ui: {
@@ -1293,6 +1302,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         navNotice: '公告',
         navGallery: '图库',
         navLocations: '位置',
+        navPartners: '合作门店',
         navBooking: '套餐',
         catAll: '全部',
         catColor: '个人色彩',
@@ -1386,6 +1396,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
         gallery: { label: '图库', title: '工作室里的样子', lede: '来自圣水、弘大与明洞工作室的现场照片。' },
         locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。同一街区内，各工作室都在步行范围内。' },
+        partners: { label: '合作门店', title: '合作门店，走近一点', lede: '明洞路线背后的合作工作室：我们送你去的那间房、那位院长，和那张色卡桌。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
         booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在一个工作日内回复。' }
       },
       home: {
@@ -1698,12 +1709,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: '引述于每次体验结束时收集，保留客人原本的语言，只对长度做了删减。'
       },
-      partner: {
-        label: '合作工作室 · 明洞',
+      partners: [{
+        id: 'can-beauty',
+        label: '合作工作室',
         name: 'CAN BEAUTY',
         place: '明洞',
         plate: '明洞 2街 57 · 6F',
-        lede: '明洞路线上的六十分钟个人色彩诊断，就在这里进行——明洞2街57号六层的一间安静工作室。CAN BEAUTY 是我们在明洞合作的工作室：院长用日语进行诊断，英文与中文客人由我们的陪同人员从第一块色布一直协助到打印好的色卡。',
+        lede: '明洞路线上的六十分钟个人色彩诊断，就在这里进行——明洞2街57号六层的一间安静工作室。CAN BEAUTY 是我们在明洞合作的工作室：院长用日语直接沟通。英文与中文客人在到店前会收到一份简短的行前指南，体验过程中由我们提供实时翻译，从第一块色布一直到打印好的色卡。',
         hero: {
           img: 'can-beauty-logo.jpg',
           t: 'CAN BEAUTY 品牌墙',
@@ -1713,7 +1725,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: '工作室', v: 'CAN BEAUTY（캔뷰티）明洞店' },
           { k: '地址', v: '首尔 中区 明洞2街 57号 6层' },
           { k: '项目', v: '个人色彩诊断 · 60分钟' },
-          { k: '语言', v: '院长以日语进行；英文、中文由陪同人员协助' }
+          { k: '语言', v: '店内日语直接沟通 · 英/中文提供行前指引与实时翻译支持' }
         ],
         grid: [
           { img: 'can-beauty-salon.jpg', t: '明洞店的工作室', cap: '工作室内部：墙上的四季色卡、矮桌与亚麻沙发。' },
@@ -1725,6 +1737,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: '本页照片由 CAN BEAUTY 明洞店提供，仅用于本站介绍。点击照片可放大查看。'
       }
+      ],
     },
     ja: {
       ui: {
@@ -1745,6 +1758,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         navNotice: 'お知らせ',
         navGallery: 'ギャラリー',
         navLocations: '場所',
+        navPartners: 'パートナー',
         navBooking: 'パッケージ',
         catAll: 'すべて',
         catColor: 'パーソナルカラー',
@@ -1838,6 +1852,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
         gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '聖水・弘大・明洞のスタジオで撮影した写真です。' },
         locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。同じエリア内のスタジオは徒歩圏内にあります。' },
+        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '明洞コースの背景にある提携スタジオ。ご案内する部屋、院長、カラーのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
         booking: { label: 'パッケージと予約', title: '一日の過ごし方、三つ', lede: 'パッケージを選び、追加項目を足して、リクエストをお送りください。一営業日以内に返信します。' }
       },
       home: {
@@ -2150,12 +2165,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: '体験の終わりに伺った言葉を、その方の言語のまま、長さだけ整えて掲載しています。'
       },
-      partner: {
-        label: 'パートナースタジオ · 明洞',
+      partners: [{
+        id: 'can-beauty',
+        label: 'パートナースタジオ',
         name: 'CAN BEAUTY',
         place: '明洞',
         plate: '明洞 2キル 57 · 6F',
-        lede: '明洞コースのパーソナルカラー六十分は、ここで受けます。明洞2キル57、六階の静かなスタジオです。CAN BEAUTY は明洞で組んでいるスタジオで、院長が日本語で診断を進め、英語・中国語のお客様には私たちのガイドが最初のドレープから色カードの受け取りまで同行します。',
+        lede: '明洞コースのパーソナルカラー六十分は、ここで受けます。明洞2キル57、六階の静かなスタジオです。CAN BEAUTY は明洞で組んでいるスタジオで、院長が日本語で直接対応します。英語・中国語のお客様には事前に短いご案内をお送りし、当日は最初のドレープから色カードの受け取りまでリアルタイム翻訳でサポートします。',
         hero: {
           img: 'can-beauty-logo.jpg',
           t: 'CAN BEAUTY のロゴウォール',
@@ -2165,7 +2181,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: 'スタジオ', v: 'CAN BEAUTY（캔뷰티）明洞' },
           { k: '住所', v: 'ソウル市 中区 明洞2キル 57、6階' },
           { k: '内容', v: 'パーソナルカラー診断 · 60分' },
-          { k: '言語', v: '院長は日本語。英語・中国語はガイドが同行' }
+          { k: '言語', v: '日本語での直接対応（英語・中国語は事前案内とリアルタイム翻訳サポート）' }
         ],
         grid: [
           { img: 'can-beauty-salon.jpg', t: '明洞のスタジオ', cap: 'スタジオ内観。壁の四季のカラーチャート、ローテーブルとリネンのソファ。' },
@@ -2177,6 +2193,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         ],
         note: '写真は CAN BEAUTY 明洞店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
+      ]
     }
   };
 
@@ -2333,7 +2350,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   }
 
   function renderNav(){
-    var items = [['home', 'navHome'], ['notice', 'navNotice'], ['gallery', 'navGallery'], ['locations', 'navLocations'], ['booking', 'navBooking']];
+    var items = [['home', 'navHome'], ['notice', 'navNotice'], ['gallery', 'navGallery'], ['locations', 'navLocations'], ['partners', 'navPartners'], ['booking', 'navBooking']];
     var html = items.map(function(it){
       var on = state.view === it[0];
       return '<button type="button" class="nav-btn' + (on ? ' is-on' : '') + '" data-act="nav" data-view="' + it[0] + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(ui(it[1])) + '</button>';
@@ -2487,7 +2504,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function guestsHTML(){
     var g = L().guests;
     return '<section class="sec" id="homeGuests">' +
-      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VII</span>' + esc(g.label) + '</p><h2 class="sec-title">' + splitTitle(g.title) + '</h2></div></div>' +
+      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(g.label) + '</p><h2 class="sec-title">' + splitTitle(g.title) + '</h2></div></div>' +
       '<p class="lede" style="margin-top:14px">' + esc(g.lede) + '</p>' +
       '<div class="guests">' + g.items.map(function(it, i){
         return '<figure class="gq' + (i === 0 ? ' gq-lead' : '') + '">' +
@@ -2499,32 +2516,37 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     '</section>';
   }
 
-  function partnerPhotos(){
-    var p = L().partner;
-    if (!p) return [];
-    return [p.hero].concat(p.grid || []);
+  function partnerList(){
+    var list = L().partners;
+    return Array.isArray(list) ? list : [];
   }
 
-  function partnerHTML(){
-    var p = L().partner;
-    if (!p) return '';
-    var cells = (p.grid || []).map(function(ph, i){
+  function partnerPhotos(){
+    var out = [];
+    partnerList().forEach(function(p){
+      out = out.concat([p.hero], p.grid || []);
+    });
+    return out;
+  }
+
+  function partnerBlockHTML(p, i, offset){
+    var cells = (p.grid || []).map(function(ph, j){
       return '<figure class="cb-cell">' +
-        '<button type="button" data-act="pphoto" data-i="' + (i + 1) + '" aria-label="' + esc(ph.t) + '">' +
+        '<button type="button" data-act="pphoto" data-i="' + (offset + 1 + j) + '" aria-label="' + esc(ph.t) + '">' +
           '<img src="' + esc(ph.img) + '" alt="' + esc(ph.t) + '" loading="lazy">' +
-          '<span class="n" aria-hidden="true">' + ('0' + (i + 1)) + '</span>' +
+          '<span class="n" aria-hidden="true">' + ('0' + (j + 1)) + '</span>' +
         '</button>' +
       '</figure>';
     }).join('');
-    return '<section class="sec cb" id="homePartner">' +
+    return '<article class="cb' + (i === 0 ? ' cb-page' : '') + '" id="partner-' + esc(p.id || ('p' + i)) + '">' +
       '<div class="sec-head">' +
-        '<div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(p.label) + '</p>' +
+        '<div><p class="eyebrow"><span class="sec-num">' + ('0' + (i + 1)) + '</span>' + esc(p.label) + '</p>' +
         '<h2 class="sec-title cb-name">' + esc(p.name) + '<span class="cb-place">' + esc(p.place) + '</span></h2></div>' +
         '<p class="cb-plate" aria-hidden="true">' + esc(p.plate) + '</p>' +
       '</div>' +
       '<p class="lede" style="margin-top:14px">' + esc(p.lede) + '</p>' +
       '<figure class="cb-hero">' +
-        '<button type="button" data-act="pphoto" data-i="0" aria-label="' + esc(p.hero.t) + '">' +
+        '<button type="button" data-act="pphoto" data-i="' + offset + '" aria-label="' + esc(p.hero.t) + '">' +
           '<img src="' + esc(p.hero.img) + '" alt="' + esc(p.hero.t) + '">' +
         '</button>' +
         '<figcaption class="cb-cap">' + esc(p.hero.cap) + '</figcaption>' +
@@ -2534,7 +2556,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       }).join('') + '</dl>' +
       '<div class="cb-grid">' + cells + '</div>' +
       '<p class="hint">' + esc(p.note) + '</p>' +
-    '</section>';
+    '</article>';
+  }
+
+  function renderPartners(){
+    var pg = L().pages.partners;
+    var html = pageHead(pg.label, pg.title, pg.lede) + '<div class="wrap">';
+    var offset = 0;
+    partnerList().forEach(function(p, i){
+      html += partnerBlockHTML(p, i, offset);
+      offset += 1 + (p.grid || []).length;
+    });
+    html += '</div>';
+    $('#view-partners').innerHTML = html;
   }
 
   function leaveDetailHTML(p){
@@ -2549,7 +2583,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var u = L().ui;
     var items = L().faq || [];
     return '<section class="sec" id="homeFaq">' +
-      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VIII</span>FAQ</p><h2 class="sec-title">' + splitTitle(u.faqTitle) + '</h2></div></div>' +
+      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VII</span>FAQ</p><h2 class="sec-title">' + splitTitle(u.faqTitle) + '</h2></div></div>' +
       '<p class="lede" style="margin-top:14px">' + esc(u.faqLede) + '</p>' +
       '<div class="faq">' + items.map(function(it, i){
         var id = 'q' + i;
@@ -2606,7 +2640,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           '</div>' +
         '</section>' +
         dayHTML() +
-        partnerHTML() +
         guestsHTML() +
         faqHTML() +
         '<section class="strip">' +
@@ -2616,6 +2649,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<section class="home-links">' +
           '<button type="button" class="home-link" data-act="nav" data-view="notice"><span><span class="k">' + esc(h.noticeTitle) + '</span><span class="t">' + esc(nt ? nt.title : u.navNotice) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
           '<button type="button" class="home-link" data-act="nav" data-view="locations"><span><span class="k">' + esc(h.districtsTitle) + '</span><span class="t">' + esc(u.districtsLine) + ' — ' + esc(h.districtsNote) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
+          (partnerList().length ? '<button type="button" class="home-link" data-act="nav" data-view="partners"><span><span class="k">' + esc(L().pages.partners.label) + '</span><span class="t">' + esc(partnerList()[0].name) + ' · ' + esc(partnerList()[0].place) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' : '') +
         '</section>' +
         '<p class="hours-line">' + esc(u.hours) + '</p>' +
       '</div>';
@@ -3180,11 +3214,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
   /* ---------- view switching ---------- */
   function showView(){
-    ['home', 'notice', 'gallery', 'locations', 'booking'].forEach(function(v){
+    ['home', 'partners', 'notice', 'gallery', 'locations', 'booking'].forEach(function(v){
       var el = document.getElementById('view-' + v);
       if (el) el.hidden = (v !== state.view);
     });
     if (state.view === 'home') renderHome();
+    else if (state.view === 'partners') renderPartners();
     else if (state.view === 'notice') renderNotice();
     else if (state.view === 'gallery') renderGallery();
     else if (state.view === 'locations') renderLocations();
