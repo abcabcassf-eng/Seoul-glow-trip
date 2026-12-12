@@ -234,6 +234,37 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .s-card:nth-child(3) img{aspect-ratio:16/10}
 }
 
+/* ---------- home: partner studio (CAN BEAUTY, Myeongdong) ---------- */
+.cb{margin-top:clamp(56px,10vw,104px)}
+.cb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:clamp(29px,5.6vw,44px);letter-spacing:.14em;font-weight:400;max-width:none}
+.cb-name .cb-place{font-family:var(--serif);font-style:italic;font-size:clamp(15px,2.6vw,19px);letter-spacing:.02em;color:var(--rose-deep)}
+:lang(zh) .cb-name .cb-place,:lang(ja) .cb-name .cb-place,:lang(zh-Hans) .cb-name .cb-place{font-style:normal;letter-spacing:.06em}
+.cb-plate{display:none}
+@media (min-width:760px){.cb-plate{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right;padding-bottom:7px}}
+.cb-hero{margin:clamp(20px,3.4vw,32px) 0 0}
+.cb-hero button{display:block;width:100%;padding:0;border:0;background:var(--paper-3);line-height:0;cursor:zoom-in}
+.cb-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.96) contrast(1.02)}
+@media (min-width:760px){.cb-hero img{aspect-ratio:16/9}}
+.cb-cap{font-family:var(--serif);font-style:italic;font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:9px;letter-spacing:.01em;max-width:46ch}
+.cb-facts{display:grid;margin:clamp(20px,3vw,30px) 0 0;padding:0;border-top:1px solid var(--line)}
+.cb-fact{display:grid;grid-template-columns:88px 1fr;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.cb-fact dt{font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.cb-fact dd{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+@media (min-width:820px){
+  .cb-facts{grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
+  .cb-fact{grid-template-columns:106px 1fr}
+}
+.cb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,1.4vw,12px);margin-top:clamp(18px,2.8vw,26px)}
+.cb-cell{position:relative;margin:0;overflow:hidden;background:var(--paper-3);aspect-ratio:1/1}
+.cb-cell button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cb-cell img{width:100%;height:100%;object-fit:cover;filter:saturate(.96) contrast(1.02);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cb-cell:hover img{transform:scale(1.03)}
+.cb-cell .n{position:absolute;left:8px;top:8px;padding:2px 6px 1px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;line-height:1.5;color:#fff;background:rgba(24,19,17,.42);border-radius:1px}
+@media (min-width:760px){
+  .cb-grid{grid-template-columns:repeat(3,1fr)}
+  .cb-cell{aspect-ratio:4/3}
+}
+
 /* ---------- price band ---------- */
 .strip{display:grid;gap:20px;align-items:end;margin-top:clamp(48px,8vw,84px);padding:clamp(24px,4vw,34px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 @media (min-width:620px){.strip{grid-template-columns:1fr auto}}
@@ -1214,6 +1245,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           }
         ],
         note: 'Quotes collected at the end of each visit, in the guest\'s own language and lightly edited for length.'
+      },
+      partner: {
+        label: 'Partner studio · Myeongdong',
+        name: 'CAN BEAUTY',
+        place: 'Myeongdong',
+        plate: 'Myeongdong 2-gil 57 · 6F',
+        lede: 'The sixty minutes of personal colour on our Myeongdong route happen here, on the sixth floor of a quiet building on Myeongdong 2-gil. CAN BEAUTY is the studio we work with in Myeongdong: the director runs the session in Japanese, and our guide stays with English and Chinese guests from the first drape to the printed card.',
+        hero: {
+          img: 'can-beauty-logo.jpg',
+          t: 'The CAN BEAUTY wordmark wall',
+          cap: 'The wordmark wall at the entrance to the sixth floor, lit from above.'
+        },
+        facts: [
+          { k: 'Studio', v: 'CAN BEAUTY (캔뷰티), Myeongdong' },
+          { k: 'Where', v: '6th floor, 57 Myeongdong 2-gil, Jung-gu, Seoul' },
+          { k: 'Session', v: 'Personal colour · 60 minutes, at the studio' },
+          { k: 'Languages', v: 'Japanese with the director; English and Chinese with our guide' }
+        ],
+        grid: [
+          { img: 'can-beauty-salon.jpg', t: 'Inside the Myeongdong salon', cap: 'The salon: four colour charts on the wall, a low table and a linen sofa.' },
+          { img: 'can-beauty-mirror.jpg', t: 'The mirror corner', cap: 'The mirror corner where each drape is held up to the face.' },
+          { img: 'can-beauty-walls.jpg', t: 'Four seasons on the wall', cap: 'Spring, Autumn, Summer and Winter, with the drape books stacked below.' },
+          { img: 'can-beauty-seasons.jpg', t: 'The colour boards', cap: 'Four seasons of swatches above the drape books, in daylight.' },
+          { img: 'can-beauty-drape-coral.jpg', t: 'The drape test, coral', cap: 'A warm coral drape held under the chin in daylight.' },
+          { img: 'can-beauty-drape-teal.jpg', t: 'The drape test, teal', cap: 'The same face under a cool teal, put side by side for comparison.' }
+        ],
+        note: 'Photographs of the Myeongdong studio and its colour sessions, supplied by CAN BEAUTY for this introduction. Tap any photograph to see it larger.'
       }
     },
     zh: {
@@ -1639,6 +1697,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           }
         ],
         note: '引述于每次体验结束时收集，保留客人原本的语言，只对长度做了删减。'
+      },
+      partner: {
+        label: '合作工作室 · 明洞',
+        name: 'CAN BEAUTY',
+        place: '明洞',
+        plate: '明洞 2街 57 · 6F',
+        lede: '明洞路线上的六十分钟个人色彩诊断，就在这里进行——明洞2街57号六层的一间安静工作室。CAN BEAUTY 是我们在明洞合作的工作室：院长用日语进行诊断，英文与中文客人由我们的陪同人员从第一块色布一直协助到打印好的色卡。',
+        hero: {
+          img: 'can-beauty-logo.jpg',
+          t: 'CAN BEAUTY 品牌墙',
+          cap: '六层入口处的品牌墙，灯光从上方落下。'
+        },
+        facts: [
+          { k: '工作室', v: 'CAN BEAUTY（캔뷰티）明洞店' },
+          { k: '地址', v: '首尔 中区 明洞2街 57号 6层' },
+          { k: '项目', v: '个人色彩诊断 · 60分钟' },
+          { k: '语言', v: '院长以日语进行；英文、中文由陪同人员协助' }
+        ],
+        grid: [
+          { img: 'can-beauty-salon.jpg', t: '明洞店的工作室', cap: '工作室内部：墙上的四季色卡、矮桌与亚麻沙发。' },
+          { img: 'can-beauty-mirror.jpg', t: '镜子一角', cap: '做色布比对时用的镜子一角。' },
+          { img: 'can-beauty-walls.jpg', t: '墙上的四季', cap: '春、秋、夏、冬四季色卡，下方叠着色布册。' },
+          { img: 'can-beauty-seasons.jpg', t: '四季色板', cap: '日光下的四季色板与色布册。' },
+          { img: 'can-beauty-drape-coral.jpg', t: '色布比对 · 珊瑚色', cap: '把暖调珊瑚色色布放在下巴下方比对。' },
+          { img: 'can-beauty-drape-teal.jpg', t: '色布比对 · 蓝绿色', cap: '换成冷调蓝绿色，再把同一张脸放在旁边比较。' }
+        ],
+        note: '本页照片由 CAN BEAUTY 明洞店提供，仅用于本站介绍。点击照片可放大查看。'
       }
     },
     ja: {
@@ -2064,6 +2149,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           }
         ],
         note: '体験の終わりに伺った言葉を、その方の言語のまま、長さだけ整えて掲載しています。'
+      },
+      partner: {
+        label: 'パートナースタジオ · 明洞',
+        name: 'CAN BEAUTY',
+        place: '明洞',
+        plate: '明洞 2キル 57 · 6F',
+        lede: '明洞コースのパーソナルカラー六十分は、ここで受けます。明洞2キル57、六階の静かなスタジオです。CAN BEAUTY は明洞で組んでいるスタジオで、院長が日本語で診断を進め、英語・中国語のお客様には私たちのガイドが最初のドレープから色カードの受け取りまで同行します。',
+        hero: {
+          img: 'can-beauty-logo.jpg',
+          t: 'CAN BEAUTY のロゴウォール',
+          cap: '六階の入口にあるロゴウォール。光は上から落ちています。'
+        },
+        facts: [
+          { k: 'スタジオ', v: 'CAN BEAUTY（캔뷰티）明洞' },
+          { k: '住所', v: 'ソウル市 中区 明洞2キル 57、6階' },
+          { k: '内容', v: 'パーソナルカラー診断 · 60分' },
+          { k: '言語', v: '院長は日本語。英語・中国語はガイドが同行' }
+        ],
+        grid: [
+          { img: 'can-beauty-salon.jpg', t: '明洞のスタジオ', cap: 'スタジオ内観。壁の四季のカラーチャート、ローテーブルとリネンのソファ。' },
+          { img: 'can-beauty-mirror.jpg', t: '鏡の一角', cap: 'ドレープを顔に当てる、鏡の一角。' },
+          { img: 'can-beauty-walls.jpg', t: '壁の四季', cap: '壁の春・秋・夏・冬のチャートと、下に重ねたドレープブック。' },
+          { img: 'can-beauty-seasons.jpg', t: '四季のカラーボード', cap: '自然光の下の四季のカラーボードとドレープブック。' },
+          { img: 'can-beauty-drape-coral.jpg', t: 'ドレープ · コーラル', cap: 'コーラルのドレープを顎の下に当てて。' },
+          { img: 'can-beauty-drape-teal.jpg', t: 'ドレープ · ティール', cap: '同じ顔をクールなティールで、並べて比べます。' }
+        ],
+        note: '写真は CAN BEAUTY 明洞店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
     }
   };
@@ -2077,6 +2189,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     pkg: 'signature',
     addons: [],
     lb: -1,
+    lbPartner: false,
     confirm: null,
     dayTab: 'Seongsu',
     sheet: false
@@ -2374,7 +2487,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function guestsHTML(){
     var g = L().guests;
     return '<section class="sec" id="homeGuests">' +
-      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(g.label) + '</p><h2 class="sec-title">' + splitTitle(g.title) + '</h2></div></div>' +
+      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VII</span>' + esc(g.label) + '</p><h2 class="sec-title">' + splitTitle(g.title) + '</h2></div></div>' +
       '<p class="lede" style="margin-top:14px">' + esc(g.lede) + '</p>' +
       '<div class="guests">' + g.items.map(function(it, i){
         return '<figure class="gq' + (i === 0 ? ' gq-lead' : '') + '">' +
@@ -2383,6 +2496,44 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '</figure>';
       }).join('') + '</div>' +
       '<p class="hint">' + esc(g.note) + '</p>' +
+    '</section>';
+  }
+
+  function partnerPhotos(){
+    var p = L().partner;
+    if (!p) return [];
+    return [p.hero].concat(p.grid || []);
+  }
+
+  function partnerHTML(){
+    var p = L().partner;
+    if (!p) return '';
+    var cells = (p.grid || []).map(function(ph, i){
+      return '<figure class="cb-cell">' +
+        '<button type="button" data-act="pphoto" data-i="' + (i + 1) + '" aria-label="' + esc(ph.t) + '">' +
+          '<img src="' + esc(ph.img) + '" alt="' + esc(ph.t) + '" loading="lazy">' +
+          '<span class="n" aria-hidden="true">' + ('0' + (i + 1)) + '</span>' +
+        '</button>' +
+      '</figure>';
+    }).join('');
+    return '<section class="sec cb" id="homePartner">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(p.label) + '</p>' +
+        '<h2 class="sec-title cb-name">' + esc(p.name) + '<span class="cb-place">' + esc(p.place) + '</span></h2></div>' +
+        '<p class="cb-plate" aria-hidden="true">' + esc(p.plate) + '</p>' +
+      '</div>' +
+      '<p class="lede" style="margin-top:14px">' + esc(p.lede) + '</p>' +
+      '<figure class="cb-hero">' +
+        '<button type="button" data-act="pphoto" data-i="0" aria-label="' + esc(p.hero.t) + '">' +
+          '<img src="' + esc(p.hero.img) + '" alt="' + esc(p.hero.t) + '">' +
+        '</button>' +
+        '<figcaption class="cb-cap">' + esc(p.hero.cap) + '</figcaption>' +
+      '</figure>' +
+      '<dl class="cb-facts">' + (p.facts || []).map(function(f){
+        return '<div class="cb-fact"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>';
+      }).join('') + '</dl>' +
+      '<div class="cb-grid">' + cells + '</div>' +
+      '<p class="hint">' + esc(p.note) + '</p>' +
     '</section>';
   }
 
@@ -2398,7 +2549,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var u = L().ui;
     var items = L().faq || [];
     return '<section class="sec" id="homeFaq">' +
-      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VII</span>FAQ</p><h2 class="sec-title">' + splitTitle(u.faqTitle) + '</h2></div></div>' +
+      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VIII</span>FAQ</p><h2 class="sec-title">' + splitTitle(u.faqTitle) + '</h2></div></div>' +
       '<p class="lede" style="margin-top:14px">' + esc(u.faqLede) + '</p>' +
       '<div class="faq">' + items.map(function(it, i){
         var id = 'q' + i;
@@ -2455,6 +2606,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           '</div>' +
         '</section>' +
         dayHTML() +
+        partnerHTML() +
         guestsHTML() +
         faqHTML() +
         '<section class="strip">' +
@@ -3060,14 +3212,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     article.classList.toggle('is-open', open);
   }
 
+  function lbList(){
+    return state.lbPartner ? partnerPhotos() : filteredGallery();
+  }
+
   function openLb(i){
+    state.lbPartner = false;
+    state.lb = i;
+    paintLb();
+    $('#lb').hidden = false;
+    document.documentElement.classList.add('lb-open');
+  }
+  function openPartnerLb(i){
+    state.lbPartner = true;
     state.lb = i;
     paintLb();
     $('#lb').hidden = false;
     document.documentElement.classList.add('lb-open');
   }
   function paintLb(){
-    var list = filteredGallery();
+    var list = lbList();
     if (!list.length) return;
     if (state.lb < 0) state.lb = list.length - 1;
     if (state.lb >= list.length) state.lb = 0;
@@ -3080,11 +3244,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   }
   function closeLb(){
     state.lb = -1;
+    state.lbPartner = false;
     $('#lb').hidden = true;
     document.documentElement.classList.remove('lb-open');
   }
   function stepLb(d){
-    var list = filteredGallery();
+    var list = lbList();
     if (!list.length) return;
     state.lb = (state.lb + d + list.length) % list.length;
     paintLb();
@@ -3192,6 +3357,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     else if (act === 'acc') { toggleAcc(t.getAttribute('data-id')); }
     else if (act === 'filter') { state.filter = t.getAttribute('data-cat'); renderGallery(); }
     else if (act === 'photo') { openLb(parseInt(t.getAttribute('data-i'), 10)); }
+    else if (act === 'pphoto') { openPartnerLb(parseInt(t.getAttribute('data-i'), 10)); }
     else if (act === 'lb-close') { closeLb(); }
     else if (act === 'lb-prev') { stepLb(-1); }
     else if (act === 'lb-next') { stepLb(1); }
