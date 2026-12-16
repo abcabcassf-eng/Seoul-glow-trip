@@ -269,6 +269,18 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 }
 .cb.cb-page{margin-top:0;padding-top:clamp(8px,2vw,16px)}
 
+/* ---------- partner studio: two-frame room grid + portrait portfolio row ---------- */
+@media (min-width:760px){.cb-grid.duo{grid-template-columns:repeat(2,1fr)}}
+.cb-sub{margin-top:clamp(30px,4.6vw,48px);padding-top:16px;border-top:1px solid var(--line)}
+.cb-sub h3{font-family:var(--serif);font-weight:300;font-size:clamp(21px,3.4vw,27px);line-height:1.2;letter-spacing:-.005em;margin:7px 0 0}
+.cb-grid.work{grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,12px);margin-top:clamp(14px,2vw,20px)}
+.cb-grid.work .cb-cell{grid-column:span 2;aspect-ratio:3/4}
+.cb-grid.work .cb-cell:nth-child(4){grid-column:2 / span 2}
+@media (min-width:760px){
+  .cb-grid.work{grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.1vw,12px)}
+  .cb-grid.work .cb-cell,.cb-grid.work .cb-cell:nth-child(4){grid-column:auto;aspect-ratio:3/4}
+}
+
 /* ---------- price band ---------- */
 .strip{display:grid;gap:20px;align-items:end;margin-top:clamp(48px,8vw,84px);padding:clamp(24px,4vw,34px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 @media (min-width:620px){.strip{grid-template-columns:1fr auto}}
@@ -940,7 +952,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
         gallery: { label: 'Gallery', title: 'Inside the studios', lede: 'Photographs from our studios in Seongsu, Hongdae and Myeongdong.' },
         locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. In each one, the studios sit within a short walk of each other.' },
-        partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind the Myeongdong route: the rooms, the artists and the colour tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
+        partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind the Myeongdong route: the rooms, the artists and the tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
         booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within one business day.' }
       },
       home: {
@@ -1280,6 +1292,38 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'can-beauty-drape-teal.jpg', t: 'The drape test, teal', cap: 'The same face under a cool teal, put side by side for comparison.' }
         ],
         note: 'Photographs of the Myeongdong studio and its colour sessions, supplied by CAN BEAUTY for this introduction. Tap any photograph to see it larger.'
+      }, {
+        id: 'chung-studio',
+        label: 'Partner studio',
+        name: 'CHUNG STUDIO',
+        place: 'Myeongdong',
+        plate: 'Dongho-ro 20-gil 6 · Myeongdong',
+        lede: 'The hour of studio portraiture on our Myeongdong route takes place here, at Chung Studio on Dongho-ro 20-gil. The room is kept private for your session: a full sixty minutes, with two retouched portraits from the shoot. Daylight comes in through a wall of tall windows, and a lighting rig and backdrop stand at the other end of the floor. The team works in English, Chinese and Japanese.',
+        hero: {
+          img: 'chung-studio-hero.jpg',
+          t: 'The main room at Chung Studio',
+          cap: 'The main room: tall windows down one side, a corner of armchairs and the open floor.'
+        },
+        facts: [
+          { k: 'Studio', v: 'Chung Studio (청스튜디오), Myeongdong' },
+          { k: 'Where', v: '6 Dongho-ro 20-gil, Jung-gu, Seoul' },
+          { k: 'Session', v: 'Studio portrait · 60 minutes, private · 2 retouched portraits' },
+          { k: 'Languages', v: 'English, Chinese and Japanese, in the studio' }
+        ],
+        grid: [
+          { img: 'chung-studio-room-2.jpg', t: 'The lounge and shooting floor', cap: 'Looking across the room: windows and a sofa on one side, the lighting rig and backdrop on the other.' },
+          { img: 'chung-studio-room-3.jpg', t: 'The dressing corner', cap: 'Behind the blinds: a lit mirror corner, a bench and shelves to settle in before the first frame.' }
+        ],
+        workLabel: 'Portfolio',
+        workTitle: 'Portrait sessions',
+        work: [
+          { img: 'chung-studio-portrait-1.jpg', t: 'Portrait in a white suit, seated', cap: 'White tailoring on a pale grey backdrop, lit soft from the front.' },
+          { img: 'chung-studio-portrait-2.jpg', t: 'Portrait in a white suit, smiling', cap: 'A fuller frame on the same backdrop, with a broader smile.' },
+          { img: 'chung-studio-portrait-3.jpg', t: 'Portrait in an off-shoulder knit', cap: 'A darker look for contrast: black knit, denim and boots.' },
+          { img: 'chung-studio-portrait-4.jpg', t: 'Portrait in a white suit, laughing', cap: 'One of the last frames of the set, once the pose has dropped away.' },
+          { img: 'chung-studio-portrait-5.jpg', t: 'Close portrait in a white top', cap: 'A close crop in the sleeveless white top, eyes to the lens.' }
+        ],
+        note: 'Photographs of the studio and its portrait sessions, supplied by Chung Studio for this introduction. Tap any photograph to see it larger.'
       }
       ],
     },
@@ -1396,7 +1440,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
         gallery: { label: '图库', title: '工作室里的样子', lede: '来自圣水、弘大与明洞工作室的现场照片。' },
         locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。同一街区内，各工作室都在步行范围内。' },
-        partners: { label: '合作门店', title: '合作门店，走近一点', lede: '明洞路线背后的合作工作室：我们送你去的那间房、那位院长，和那张色卡桌。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
+        partners: { label: '合作门店', title: '合作门店，走近一点', lede: '明洞路线背后的合作工作室：我们送你去的那间房、那位老师，和那张桌子。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
         booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在一个工作日内回复。' }
       },
       home: {
@@ -1736,6 +1780,38 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'can-beauty-drape-teal.jpg', t: '色布比对 · 蓝绿色', cap: '换成冷调蓝绿色，再把同一张脸放在旁边比较。' }
         ],
         note: '本页照片由 CAN BEAUTY 明洞店提供，仅用于本站介绍。点击照片可放大查看。'
+      }, {
+        id: 'chung-studio',
+        label: '合作工作室',
+        name: 'CHUNG STUDIO',
+        place: '明洞',
+        plate: '东湖路20街 6 · 明洞',
+        lede: '明洞路线上的棚拍一小时，就在这里进行——位于东湖路20街的 CHUNG STUDIO。拍摄时段整个影棚只留给你：整整六十分钟，含两张精修成片。一侧是一整排高窗透进来的自然光，另一头是灯光设备和背景布。团队可以用英语、中文和日语沟通。',
+        hero: {
+          img: 'chung-studio-hero.jpg',
+          t: 'CHUNG STUDIO 的主影棚',
+          cap: '主影棚：一侧是整排高窗，窗边摆着扶手椅，中间是开阔的拍摄地面。'
+        },
+        facts: [
+          { k: '工作室', v: 'CHUNG STUDIO（청스튜디오）明洞店' },
+          { k: '地址', v: '首尔 中区 东湖路20街 6' },
+          { k: '内容', v: '棚拍肖像 · 60分钟，包场 · 含2张精修成片' },
+          { k: '语言', v: '店内提供英语、中文、日语沟通' }
+        ],
+        grid: [
+          { img: 'chung-studio-room-2.jpg', t: '休息区与拍摄区', cap: '从休息角望过去：一侧是窗户和沙发，另一头是灯光设备和背景布。' },
+          { img: 'chung-studio-room-3.jpg', t: '换装梳妆角', cap: '百叶窗后是带灯光的镜子和长凳，开拍前先在这里安顿好。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '肖像拍摄',
+        work: [
+          { img: 'chung-studio-portrait-1.jpg', t: '白色西装肖像 · 坐姿', cap: '浅灰背景前的白色西装，正面柔光。' },
+          { img: 'chung-studio-portrait-2.jpg', t: '白色西装肖像 · 微笑', cap: '同一块浅色背景，取景更完整，笑容更开。' },
+          { img: 'chung-studio-portrait-3.jpg', t: '露肩针织肖像', cap: '另一套深色造型：黑色针织衫、牛仔裤与短靴。' },
+          { img: 'chung-studio-portrait-4.jpg', t: '白色西装肖像 · 大笑', cap: '收尾的几张，姿势松下来之后的瞬间。' },
+          { img: 'chung-studio-portrait-5.jpg', t: '白色上衣特写', cap: '无袖白色上衣的近景，目光直视镜头。' }
+        ],
+        note: '影棚与肖像作品照片由 CHUNG STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
     },
@@ -1852,7 +1928,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
         gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '聖水・弘大・明洞のスタジオで撮影した写真です。' },
         locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。同じエリア内のスタジオは徒歩圏内にあります。' },
-        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '明洞コースの背景にある提携スタジオ。ご案内する部屋、院長、カラーのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
+        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '明洞コースの背景にある提携スタジオ。ご案内する部屋、担当者、そしてそのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
         booking: { label: 'パッケージと予約', title: '一日の過ごし方、三つ', lede: 'パッケージを選び、追加項目を足して、リクエストをお送りください。一営業日以内に返信します。' }
       },
       home: {
@@ -2192,6 +2268,38 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'can-beauty-drape-teal.jpg', t: 'ドレープ · ティール', cap: '同じ顔をクールなティールで、並べて比べます。' }
         ],
         note: '写真は CAN BEAUTY 明洞店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+      }, {
+        id: 'chung-studio',
+        label: 'パートナースタジオ',
+        name: 'CHUNG STUDIO',
+        place: '明洞',
+        plate: '東湖路20キル 6 · 明洞',
+        lede: '明洞コースのスタジオポートレート一時間は、ここで撮ります。東湖路20キルにある CHUNG STUDIO です。撮影の時間は貸し切りで、たっぷり六十分、レタッチ済みのカットが二枚つきます。片側には高い窓が並んで自然光が差し込み、反対側にはライティング機材と背景があります。英語・中国語・日本語で対応してくれます。',
+        hero: {
+          img: 'chung-studio-hero.jpg',
+          t: 'CHUNG STUDIO のメインスタジオ',
+          cap: 'メインスタジオ。片側に高い窓が並び、窓際にアームチェア、中央は広い撮影スペースです。'
+        },
+        facts: [
+          { k: 'スタジオ', v: 'CHUNG STUDIO（청스튜디오）明洞' },
+          { k: '住所', v: 'ソウル市 中区 東湖路20キル 6' },
+          { k: '内容', v: 'スタジオポートレート · 60分・貸し切り · レタッチ2カット' },
+          { k: '言語', v: '店内で英語・中国語・日本語に対応' }
+        ],
+        grid: [
+          { img: 'chung-studio-room-2.jpg', t: 'ラウンジと撮影スペース', cap: 'ラウンジ側から見た室内。窓とソファの向こうに、ライティング機材と背景が見えます。' },
+          { img: 'chung-studio-room-3.jpg', t: 'メイク・着替えコーナー', cap: 'ブラインドの奥に、鏡の照明とベンチ、棚。撮影前にここで落ち着けます。' }
+        ],
+        workLabel: 'ポートフォリオ',
+        workTitle: 'ポートレート撮影',
+        work: [
+          { img: 'chung-studio-portrait-1.jpg', t: 'ホワイトスーツのポートレート · 着席', cap: '淡いグレーの背景にホワイトのスーツ、正面からのやわらかな光。' },
+          { img: 'chung-studio-portrait-2.jpg', t: 'ホワイトスーツのポートレート · 笑顔', cap: '同じ背景で、少し引いた構図。肩の力が抜けた笑顔。' },
+          { img: 'chung-studio-portrait-3.jpg', t: 'オフショルダーニットのポートレート', cap: '黒のニット、デニム、ブーツのコーディネート。' },
+          { img: 'chung-studio-portrait-4.jpg', t: 'ホワイトスーツのポートレート · 笑った瞬間', cap: '最後のほうのカット、ポーズがほどけた瞬間。' },
+          { img: 'chung-studio-portrait-5.jpg', t: '白いノースリーブのアップ', cap: 'カメラをまっすぐ見つめた、白いノースリーブのアップ。' }
+        ],
+        note: 'スタジオとポートレート作品の写真は CHUNG STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
       ]
     }
@@ -2524,13 +2632,15 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function partnerPhotos(){
     var out = [];
     partnerList().forEach(function(p){
-      out = out.concat([p.hero], p.grid || []);
+      out = out.concat([p.hero], p.grid || [], p.work || []);
     });
     return out;
   }
 
   function partnerBlockHTML(p, i, offset){
-    var cells = (p.grid || []).map(function(ph, j){
+    var grid = p.grid || [];
+    var work = p.work || [];
+    var cells = grid.map(function(ph, j){
       return '<figure class="cb-cell">' +
         '<button type="button" data-act="pphoto" data-i="' + (offset + 1 + j) + '" aria-label="' + esc(ph.t) + '">' +
           '<img src="' + esc(ph.img) + '" alt="' + esc(ph.t) + '" loading="lazy">' +
@@ -2538,6 +2648,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '</button>' +
       '</figure>';
     }).join('');
+    var workCells = work.map(function(ph, j){
+      var n = grid.length + j + 1;
+      return '<figure class="cb-cell is-portrait">' +
+        '<button type="button" data-act="pphoto" data-i="' + (offset + 1 + grid.length + j) + '" aria-label="' + esc(ph.t) + '">' +
+          '<img src="' + esc(ph.img) + '" alt="' + esc(ph.t) + '" loading="lazy">' +
+          '<span class="n" aria-hidden="true">' + ('0' + n) + '</span>' +
+        '</button>' +
+      '</figure>';
+    }).join('');
+    var workBlock = work.length ?
+      '<div class="cb-sub"><p class="label">' + esc(p.workLabel || '') + '</p>' +
+        (p.workTitle ? '<h3>' + esc(p.workTitle) + '</h3>' : '') + '</div>' +
+      '<div class="cb-grid work">' + workCells + '</div>' : '';
     return '<article class="cb' + (i === 0 ? ' cb-page' : '') + '" id="partner-' + esc(p.id || ('p' + i)) + '">' +
       '<div class="sec-head">' +
         '<div><p class="eyebrow"><span class="sec-num">' + ('0' + (i + 1)) + '</span>' + esc(p.label) + '</p>' +
@@ -2554,7 +2677,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<dl class="cb-facts">' + (p.facts || []).map(function(f){
         return '<div class="cb-fact"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>';
       }).join('') + '</dl>' +
-      '<div class="cb-grid">' + cells + '</div>' +
+      '<div class="cb-grid' + (grid.length === 2 ? ' duo' : '') + '">' + cells + '</div>' +
+      workBlock +
       '<p class="hint">' + esc(p.note) + '</p>' +
     '</article>';
   }
@@ -2565,7 +2689,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var offset = 0;
     partnerList().forEach(function(p, i){
       html += partnerBlockHTML(p, i, offset);
-      offset += 1 + (p.grid || []).length;
+      offset += 1 + (p.grid || []).length + (p.work || []).length;
     });
     html += '</div>';
     $('#view-partners').innerHTML = html;
@@ -2649,7 +2773,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<section class="home-links">' +
           '<button type="button" class="home-link" data-act="nav" data-view="notice"><span><span class="k">' + esc(h.noticeTitle) + '</span><span class="t">' + esc(nt ? nt.title : u.navNotice) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
           '<button type="button" class="home-link" data-act="nav" data-view="locations"><span><span class="k">' + esc(h.districtsTitle) + '</span><span class="t">' + esc(u.districtsLine) + ' — ' + esc(h.districtsNote) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
-          (partnerList().length ? '<button type="button" class="home-link" data-act="nav" data-view="partners"><span><span class="k">' + esc(L().pages.partners.label) + '</span><span class="t">' + esc(partnerList()[0].name) + ' · ' + esc(partnerList()[0].place) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' : '') +
+          (partnerList().length ? '<button type="button" class="home-link" data-act="nav" data-view="partners"><span><span class="k">' + esc(L().pages.partners.label) + '</span><span class="t">' + esc(partnerList().map(function(p){ return p.name; }).join(' · ')) + ' — ' + esc(partnerList()[0].place) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' : '') +
         '</section>' +
         '<p class="hours-line">' + esc(u.hours) + '</p>' +
       '</div>';
