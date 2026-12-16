@@ -276,9 +276,12 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .cb-grid.work{grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,12px);margin-top:clamp(14px,2vw,20px)}
 .cb-grid.work .cb-cell{grid-column:span 2;aspect-ratio:3/4}
 .cb-grid.work .cb-cell:nth-child(4){grid-column:2 / span 2}
+.cb-grid.work.quad{grid-template-columns:repeat(4,1fr)}
+.cb-grid.work.quad .cb-cell,.cb-grid.work.quad .cb-cell:nth-child(4){grid-column:span 2}
 @media (min-width:760px){
   .cb-grid.work{grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.1vw,12px)}
   .cb-grid.work .cb-cell,.cb-grid.work .cb-cell:nth-child(4){grid-column:auto;aspect-ratio:3/4}
+  .cb-grid.work.quad .cb-cell,.cb-grid.work.quad .cb-cell:nth-child(4){grid-column:auto}
 }
 
 /* ---------- price band ---------- */
@@ -952,7 +955,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
         gallery: { label: 'Gallery', title: 'Inside the studios', lede: 'Photographs from our studios in Seongsu, Hongdae and Myeongdong.' },
         locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. In each one, the studios sit within a short walk of each other.' },
-        partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind the Myeongdong route: the rooms, the artists and the tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
+        partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind our routes in Seongsu and Myeongdong: the rooms, the artists and the tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
         booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within one business day.' }
       },
       home: {
@@ -1324,6 +1327,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'chung-studio-portrait-5.jpg', t: 'Close portrait in a white top', cap: 'A close crop in the sleeveless white top, eyes to the lens.' }
         ],
         note: 'Photographs of the studio and its portrait sessions, supplied by Chung Studio for this introduction. Tap any photograph to see it larger.'
+      }, {
+        id: 'parkjun-seongsu-perfume',
+        label: 'Partner studio',
+        name: 'PARKJUN BEAUTYLAB',
+        place: 'Seongsu Perfume',
+        plate: 'Dongil-ro 18-gil 11 · 3F',
+        lede: 'The ninety minutes of hair and makeup on our Seongsu route are done here, on the third floor of the Woori Building on Dongil-ro 18-gil, near Konkuk University Station. The room runs on steel and deep purple: a curved reception desk, a lit shelf of products, and a separate two-seat makeup room off the main floor. Hair is where the salon started — cut, colour and perm, from a face-framing balayage to a layered wave or a short S-curl bob — and a resident makeup artist takes the daily, wedding and photo-session looks. English, Chinese and Spanish are all spoken at the desk.',
+        hero: {
+          img: 'parkjun-seongsu-hero.jpg',
+          t: 'The reception at Parkjun BeautyLAB Seongsu Perfume',
+          cap: 'The third floor: a curved steel reception desk, a lit shelf of products and the purple wall beyond.'
+        },
+        facts: [
+          { k: 'Salon', v: 'PARKJUN BeautyLAB Seongsu Perfume (박준뷰티랩 성수퍼퓸점)' },
+          { k: 'Where', v: '3F, 11 Dongil-ro 18-gil, Gwangjin-gu, Seoul · near Konkuk University Stn.' },
+          { k: 'Session', v: 'Hair & makeup · 90 minutes · blow-dry and setting, full makeup' },
+          { k: 'Languages', v: 'English, Chinese and Spanish, at the salon' }
+        ],
+        workLabel: 'Portfolio',
+        workTitle: 'Hair & makeup',
+        work: [
+          { img: 'parkjun-balayage.jpg', t: 'Balayage with a face-framing fringe', cap: 'Long layers lifted with a soft balayage, face-framing pieces left out and a wavy blow-dry.' },
+          { img: 'parkjun-wedding-makeup.jpg', t: 'Wedding and photo-session makeup', cap: 'A low upstyle with wispy fringe, dewy skin and a soft lip, for a dress fitting or a shoot.' },
+          { img: 'parkjun-layered-perm.jpg', t: 'Layered perm, side part', cap: 'A long layered cut with a loose C-curl through the ends, parted to one side.' },
+          { img: 'parkjun-nana-perm.jpg', t: 'Short S-curl bob', cap: 'A chin-length bob permed into soft S-curls, with a full fringe.' }
+        ],
+        note: 'Photographs of the salon and its hair and makeup work, supplied by Parkjun BeautyLAB Seongsu Perfume for this introduction. Tap any photograph to see it larger.'
       }
       ],
     },
@@ -1440,7 +1470,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
         gallery: { label: '图库', title: '工作室里的样子', lede: '来自圣水、弘大与明洞工作室的现场照片。' },
         locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。同一街区内，各工作室都在步行范围内。' },
-        partners: { label: '合作门店', title: '合作门店，走近一点', lede: '明洞路线背后的合作工作室：我们送你去的那间房、那位老师，和那张桌子。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
+        partners: { label: '合作门店', title: '合作门店，走近一点', lede: '圣水与明洞路线背后的合作工作室：我们送你去的那间房、那位老师和那张工作台。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
         booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在一个工作日内回复。' }
       },
       home: {
@@ -1812,6 +1842,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'chung-studio-portrait-5.jpg', t: '白色上衣特写', cap: '无袖白色上衣的近景，目光直视镜头。' }
         ],
         note: '影棚与肖像作品照片由 CHUNG STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
+      }, {
+        id: 'parkjun-seongsu-perfume',
+        label: '合作工作室',
+        name: 'PARKJUN BEAUTYLAB',
+        place: '圣水香氛店',
+        plate: '东一路18街 11 · 3层',
+        lede: '圣水路线的九十分钟发型与妆容，就在这里完成——东一路18街友利大厦三层，近建大入口站。店内是不锈钢与深紫：弧形前台、灯带照着的产品陈列架，主厅旁另有一间独立的双人化妆室。头发是这家店的起点——剪、染、烫，从修饰脸型的挑染，到层次波浪、短款S卷——日常、婚礼与拍摄妆容由驻店化妆师负责。前台可以用英语、中文和西班牙语沟通。',
+        hero: {
+          img: 'parkjun-seongsu-hero.jpg',
+          t: 'PARKJUN BEAUTYLAB 圣水香氛店的前台',
+          cap: '三层前台：弧形不锈钢台面、灯带下的产品架，以及后方的紫色墙面。'
+        },
+        facts: [
+          { k: '门店', v: 'PARKJUN BEAUTYLAB 圣水香氛店（박준뷰티랩 성수퍼퓸점）' },
+          { k: '地址', v: '首尔 广津区 东一路18街 11 友利大厦3层 · 近建大入口站' },
+          { k: '内容', v: '发型＋妆容 · 90分钟 · 吹整造型与完整妆容' },
+          { k: '语言', v: '店内可用英语、中文、西班牙语沟通' }
+        ],
+        workLabel: '作品集',
+        workTitle: '发型与妆容',
+        work: [
+          { img: 'parkjun-balayage.jpg', t: '修饰脸型的挑染', cap: '长发层次配柔和的挑染，脸侧留出修饰的发片，再用吹风带出波浪。' },
+          { img: 'parkjun-wedding-makeup.jpg', t: '婚纱与拍摄妆容', cap: '低盘发配空气感刘海，水光底妆搭柔和唇色，适合试纱或拍摄。' },
+          { img: 'parkjun-layered-perm.jpg', t: '层次烫 · 旁分', cap: '长发层次在中段到发尾做松散的C卷，偏分造型。' },
+          { img: 'parkjun-nana-perm.jpg', t: '短款S卷波波头', cap: '齐下巴的波波头烫出柔和的S卷，配齐刘海。' }
+        ],
+        note: '店内与发型妆容照片由 PARKJUN BEAUTYLAB 圣水香氛店提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
     },
@@ -1928,7 +1985,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
         gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '聖水・弘大・明洞のスタジオで撮影した写真です。' },
         locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。同じエリア内のスタジオは徒歩圏内にあります。' },
-        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '明洞コースの背景にある提携スタジオ。ご案内する部屋、担当者、そしてそのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
+        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '聖水と明洞コースの背景にある提携スタジオ。ご案内する部屋、担当者、そしてそのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
         booking: { label: 'パッケージと予約', title: '一日の過ごし方、三つ', lede: 'パッケージを選び、追加項目を足して、リクエストをお送りください。一営業日以内に返信します。' }
       },
       home: {
@@ -2300,6 +2357,33 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'chung-studio-portrait-5.jpg', t: '白いノースリーブのアップ', cap: 'カメラをまっすぐ見つめた、白いノースリーブのアップ。' }
         ],
         note: 'スタジオとポートレート作品の写真は CHUNG STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+      }, {
+        id: 'parkjun-seongsu-perfume',
+        label: 'パートナースタジオ',
+        name: 'PARKJUN BEAUTYLAB',
+        place: '聖水パフューム店',
+        plate: '東一路18キル 11 · 3F',
+        lede: '聖水コースのヘアメイク九十分は、ここで。東一路18キルの友利（ウリ）ビル3階、建大入口駅の近くです。店内はスチールと深い紫。曲線の受付カウンター、ライトで照らした商品棚、そしてメインフロアから離れた二人掛けのメイク専用室があります。ヘアはこのサロンの出発点で、カット・カラー・パーマ、顔まわりを明るくするバレイヤージュからレイヤーの波、短いSカールのボブまで。デイリー・ウェディング・撮影のメイクは専属のメイクアップアーティストが担当します。受付では英語・中国語・スペイン語で対応してくれます。',
+        hero: {
+          img: 'parkjun-seongsu-hero.jpg',
+          t: 'PARKJUN BEAUTYLAB 聖水パフューム店の受付',
+          cap: '3階の受付。曲線のスチールカウンター、ライトに照らされた商品棚、奥に紫の壁。'
+        },
+        facts: [
+          { k: 'サロン', v: 'PARKJUN BEAUTYLAB 聖水パフューム店（박준뷰티랩 성수퍼퓸점）' },
+          { k: '住所', v: 'ソウル市 広津区 東一路18キル 11 友利ビル3階 · 建大入口駅から近く' },
+          { k: '内容', v: 'ヘア＆メイク · 90分 · ブロー・セットとフルメイク' },
+          { k: '言語', v: '店内で英語・中国語・スペイン語に対応' }
+        ],
+        workLabel: 'ポートフォリオ',
+        workTitle: 'ヘア＆メイク',
+        work: [
+          { img: 'parkjun-balayage.jpg', t: '顔まわりを明るくするバレイヤージュ', cap: 'ロングのレイヤーにやわらかなバレイヤージュ、顔まわりに毛束を残して波を作りました。' },
+          { img: 'parkjun-wedding-makeup.jpg', t: 'ウェディング・撮影メイク', cap: '低い位置のアップスタイルと薄い前髪、ツヤのある肌にやわらかなリップ。ドレス合わせや撮影に。' },
+          { img: 'parkjun-layered-perm.jpg', t: 'レイヤーパーマ · サイド分け', cap: 'ロングのレイヤーに、毛先に向けたゆるいCカール。サイドで分けたスタイル。' },
+          { img: 'parkjun-nana-perm.jpg', t: 'ショートのSカールボブ', cap: 'あご下のボブにやわらかなSカール、前髪はそろえて。' }
+        ],
+        note: '店内とヘアメイクの写真は PARKJUN BEAUTYLAB 聖水パフューム店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
       ]
     }
@@ -2660,7 +2744,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var workBlock = work.length ?
       '<div class="cb-sub"><p class="label">' + esc(p.workLabel || '') + '</p>' +
         (p.workTitle ? '<h3>' + esc(p.workTitle) + '</h3>' : '') + '</div>' +
-      '<div class="cb-grid work">' + workCells + '</div>' : '';
+      '<div class="cb-grid work' + (work.length === 4 ? ' quad' : '') + '">' + workCells + '</div>' : '';
     return '<article class="cb' + (i === 0 ? ' cb-page' : '') + '" id="partner-' + esc(p.id || ('p' + i)) + '">' +
       '<div class="sec-head">' +
         '<div><p class="eyebrow"><span class="sec-num">' + ('0' + (i + 1)) + '</span>' + esc(p.label) + '</p>' +
@@ -2677,7 +2761,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<dl class="cb-facts">' + (p.facts || []).map(function(f){
         return '<div class="cb-fact"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>';
       }).join('') + '</dl>' +
-      '<div class="cb-grid' + (grid.length === 2 ? ' duo' : '') + '">' + cells + '</div>' +
+      (cells ? '<div class="cb-grid' + (grid.length === 2 ? ' duo' : '') + '">' + cells + '</div>' : '') +
       workBlock +
       '<p class="hint">' + esc(p.note) + '</p>' +
     '</article>';
@@ -2773,7 +2857,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<section class="home-links">' +
           '<button type="button" class="home-link" data-act="nav" data-view="notice"><span><span class="k">' + esc(h.noticeTitle) + '</span><span class="t">' + esc(nt ? nt.title : u.navNotice) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
           '<button type="button" class="home-link" data-act="nav" data-view="locations"><span><span class="k">' + esc(h.districtsTitle) + '</span><span class="t">' + esc(u.districtsLine) + ' — ' + esc(h.districtsNote) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' +
-          (partnerList().length ? '<button type="button" class="home-link" data-act="nav" data-view="partners"><span><span class="k">' + esc(L().pages.partners.label) + '</span><span class="t">' + esc(partnerList().map(function(p){ return p.name; }).join(' · ')) + ' — ' + esc(partnerList()[0].place) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' : '') +
+          (partnerList().length ? '<button type="button" class="home-link" data-act="nav" data-view="partners"><span><span class="k">' + esc(L().pages.partners.label) + '</span><span class="t">' + esc(partnerList().map(function(p){ return p.name; }).join(' · ')) + '</span></span><span class="arrow" aria-hidden="true">→</span></button>' : '') +
         '</section>' +
         '<p class="hours-line">' + esc(u.hours) + '</p>' +
       '</div>';
