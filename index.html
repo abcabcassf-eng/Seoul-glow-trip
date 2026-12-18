@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#FAF7F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191513" media="(prefers-color-scheme: dark)">
 <title>SEOUL GLOW TRIP</title>
-<meta name="description" content="A one-day K-beauty experience in Seoul: personal colour, hair &amp; makeup and a studio portrait. Studios in Seongsu, Hongdae and Myeongdong from ₩239,000.">
+<meta name="description" content="A one-day K-beauty experience in Seoul: personal colour, hair &amp; makeup and a studio portrait. Partner studios in Myeongdong and Seongsu from ₩239,000.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SEOUL GLOW TRIP">
 <meta property="og:description" content="One day in Seoul, three ways to take it home. Personal colour, hair &amp; makeup and a studio portrait, from ₩239,000 per person.">
-<meta property="og:image" content="service-makeup.jpg">
+<meta property="og:image" content="parkjun-wedding-makeup.jpg">
 <style>
 /* ============================================================
    SEOUL GLOW TRIP — lookbook / editorial sheet
@@ -343,22 +343,19 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .spec td{font-size:11px;letter-spacing:0;word-break:keep-all}
 }
 
-/* ---------- home: guest stories ---------- */
-.guests{margin-top:clamp(22px,3.4vw,34px);border-top:1px solid var(--line)}
-.gq{margin:0;padding:26px 0 28px;border-bottom:1px solid var(--line)}
-.gq-q{font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.64;color:var(--ink);letter-spacing:0;max-width:36ch;text-wrap:pretty}
-.gq-q .qm{font-family:var(--serif);font-style:italic;font-size:1.5em;line-height:0;color:var(--rose);vertical-align:-.14em;margin-right:3px;display:inline-block}
-.gq-c{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:16px}
-.gq-n{font-family:var(--serif);font-size:15px;letter-spacing:.03em;color:var(--ink)}
-.gq-m{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.7}
-.gq-lead .gq-q{font-size:clamp(21px,4.3vw,28px);line-height:1.46;max-width:30ch}
-@media (min-width:820px){
-  .guests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.4vw,44px);border-top:0}
-  .gq{grid-column:span 1;border-bottom:0;border-top:1px solid var(--line);padding:20px 0 4px;display:flex;flex-direction:column}
-  .gq-lead{grid-column:1 / -1;padding:26px 0 34px}
-  .gq-c{margin-top:auto;padding-top:14px}
-  .gq-lead .gq-q{max-width:34ch}
-}
+/* ---------- home: partner studio highlight ---------- */
+.studio-grid{display:grid;gap:clamp(22px,3.4vw,30px) clamp(14px,2.4vw,24px);margin-top:clamp(22px,3.4vw,34px)}
+@media (min-width:640px){.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.studio-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.studio-card{display:flex;flex-direction:column;min-width:0}
+.studio-media{position:relative;display:block;width:100%;overflow:hidden;background:var(--paper-3);aspect-ratio:4/5;line-height:0}
+.studio-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);filter:saturate(.96) contrast(1.02)}
+.studio-media:hover img{transform:scale(1.03)}
+.studio-no{position:absolute;left:8px;top:8px;padding:2px 6px 1px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;line-height:1.5;color:#fff;background:rgba(24,19,17,.42);border-radius:1px}
+.studio-role{font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-deep);margin-top:14px;line-height:1.65}
+.studio-name{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,23px);line-height:1.2;letter-spacing:.08em;margin-top:4px}
+.studio-place{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--muted);margin-top:3px}
+:lang(zh) .studio-place,:lang(ja) .studio-place,:lang(zh-Hans) .studio-place{font-style:normal;letter-spacing:.05em}
 
 /* ---------- booking: what you take home ---------- */
 .pkg-leave{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
@@ -740,9 +737,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
 <div class="intro" id="intro">
   <div class="intro-slides" id="introSlides">
-    <div class="slide is-on" style="background-image:url('service-color.jpg');background-position:58% center"></div>
-    <div class="slide" style="background-image:url('service-makeup.jpg');background-position:56% center"></div>
-    <div class="slide" style="background-image:url('service-photo.jpg');background-position:52% center"></div>
+    <div class="slide is-on" style="background-image:url('can-beauty-drape-coral.jpg');background-position:58% 42%"></div>
+    <div class="slide" style="background-image:url('chung-studio-hero.jpg');background-position:50% 52%"></div>
+    <div class="slide" style="background-image:url('parkjun-wedding-makeup.jpg');background-position:50% 28%"></div>
+    <div class="slide" style="background-image:url('eyesu-studio-hero.jpg');background-position:50% 46%"></div>
   </div>
   <div class="intro-scrim" aria-hidden="true"></div>
   <div class="intro-frame" aria-hidden="true"></div>
@@ -763,6 +761,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       <button type="button" class="dot is-on" data-act="dot" data-i="0" aria-label="1"></button>
       <button type="button" class="dot" data-act="dot" data-i="1" aria-label="2"></button>
       <button type="button" class="dot" data-act="dot" data-i="2" aria-label="3"></button>
+      <button type="button" class="dot" data-act="dot" data-i="3" aria-label="4"></button>
     </div>
   </div>
 </div>
@@ -857,9 +856,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         coverFolio: 'Seoul, in one day',
         servicesLabel: 'The rituals',
         introLines: [
-          'Seongsu, ten in the morning. Linen drapes, a coffee, and a palette that starts to look like you.',
-          'Forty minutes later the mirror still shows you — warmer, clearer, more certain.',
-          'And by four, a white room, two soft lights, and a portrait you keep.'
+          'Myeongdong, ten in the morning. At CAN BEAUTY a coral drape comes up under your chin, and the colours come into focus.',
+          'Chung Studio, a few streets on. Tall windows, a soft light, and sixty minutes that are only yours.',
+          'In Seongsu, PARKJUN BEAUTYLAB sets your hair and makeup to match the palette you found that morning.',
+          "And at EYES'U STUDIO, a private room of lit mirrors, a rail of lace and pearls, and the concept you came for."
         ],
         enter: 'Step inside',
         navHome: 'Home',
@@ -897,7 +897,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         locMyeongdong: 'Myeongdong',
         hours: 'Studios 10:00–19:00, closed Mondays',
         hoursNote: 'Seoul time (KST) · bookings two weeks ahead',
-        districtsLine: 'Seongsu · Hongdae · Myeongdong',
+        districtsLine: 'Myeongdong · Seongsu',
+        locationsSoon: 'Hongdae is next: we are signing the first Hongdae studios this winter, and bookings there open once the line-up is confirmed.',
         footerDesc: 'One-day K-beauty experiences in Seoul: personal colour, hair & makeup and a studio portrait.',
         contactTitle: 'Contact',
         hoursTitle: 'Hours',
@@ -916,13 +917,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         pkgSelectNote: 'Switch any time — the total updates as you go.',
         pkSubEssential: 'Colour and makeup, no shoot',
         pkSubSignature: 'Colour, makeup and a shoot',
-        pkSubVip: 'The whole day with a guide',
+        pkSubVip: 'The full day, two concepts and a shopping route',
         bestBadge: 'Best',
         dayLabel: 'The standard day',
         dayTitle: 'Your day, hour by hour',
-        dayLede: 'Every package follows the same four stops inside one district. All of it is indoors, and the furthest two studios are twelve minutes apart on foot.',
-        dayWalk: '{n} min walk',
-        dayOnFoot: '{n} min on foot',
+        dayLede: 'Every package follows the same four stops in one district. Each route is built around the partners we have confirmed in Myeongdong and Seongsu, and the studios in each district are a short bus or taxi ride apart.',
         dayArriveT: 'Arrival & welcome',
         dayArriveD: 'Ten minutes early, a tea, and a look through the colour books before your session starts.',
         dayAfter: 'Free from {time}. Retouched images reach you within five days.',
@@ -958,8 +957,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       },
       pages: {
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
-        gallery: { label: 'Gallery', title: 'Inside the studios', lede: 'Photographs from our studios in Seongsu, Hongdae and Myeongdong.' },
-        locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. In each one, the studios sit within a short walk of each other.' },
+        gallery: { label: 'Gallery', title: 'Inside the studios', lede: 'Photographs from our partner studios in Myeongdong and Seongsu.' },
+        locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. Our confirmed partner studios are in Myeongdong and Seongsu, and the two studios in each district are a short bus or taxi ride apart.' },
         partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind our routes in Seongsu and Myeongdong: the rooms, the artists and the tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
         booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within one business day.' }
       },
@@ -979,7 +978,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         priceLabel: 'Packages from',
         noticeTitle: 'Latest notice',
         districtsTitle: 'Where we work',
-        districtsNote: 'Three districts open this winter.'
+        districtsNote: 'Hongdae is next.'
       },
       packages: [
         {
@@ -989,7 +988,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '1:1 personal colour analysis · 60 min, printed colour card to keep',
             'Palette shopping list for Olive Young & CHICOR · PDF',
             'K-beauty hair & makeup · 90 min',
-            'Private room, English · Chinese · Japanese at the desk',
+            'Private room, with English · Chinese · Japanese support',
             'Free time for your own phone snaps in the salon'
           ]
         },
@@ -1006,27 +1005,27 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           id: 'vip', name: 'Seoul Glow VIP Private', usd: 'approx. US$355', hours: '6–7 hours',
-          lede: 'The whole day with one person beside you — shopping, two studio concepts, and someone who handles the rest.',
+          lede: 'The full day, start to finish: personal colour, hair & makeup, two studio concepts and a two-hour K-beauty shopping route, with our team on message throughout.',
           includes: [
             'Everything in Seoul Glow Signature',
-            'Olive Young & K-beauty shopping with a personal guide · 2 h',
+            'Olive Young & K-beauty shopping route · 2 h, with a palette shopping list and map pins',
             'Premium studio upgrade · two concepts, 10 retouched, all originals',
-            'A dedicated interpreter and companion for the day',
-            'Priority booking and a pickup note for your hotel'
+            'Multilingual guidance by message all day — English, Chinese or Japanese',
+            'Priority booking and a studio card for your hotel — addresses, map pins and subway exits'
           ]
         }
       ],
       addons: [
-        { id: 'shopping', t: 'Shopping companion', m: '2 h', d: 'A guide through Olive Young and the K-beauty floors, with a short list of what suits your palette.' },
+        { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
         { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
-        { id: 'hanbok', t: 'Hanbok experience', m: '2 h', d: 'Hanbok rental and a walk through a palace or hanok alley, with the photographer along.' },
-        { id: 'saju', t: 'Saju reading', m: '60 min', d: 'A traditional Korean reading, explained in your language as it goes.' },
+        { id: 'hanbok', t: 'Hanbok experience', m: '2 h', d: 'Hanbok rental and a walk through a palace or hanok alley, with a route note and the best photo spots.' },
+        { id: 'saju', t: 'Saju reading', m: '60 min', d: 'A traditional Korean reading, with the key points translated into your language.' },
         { id: 'temple', t: 'Temple & craft class', m: '2 h', d: 'A quiet hour at a temple, or a one-day craft class with a Korean maker.' }
       ],
       faq: [
         {
           q: 'How much do I pay now, and how do I pay it?',
-          a: 'Nothing is charged here. When we confirm your date, a 30% deposit holds it, by card or bank transfer, and the balance is paid at the first studio on the day. Cards, mobile pay and Korean won in cash are all fine.'
+          a: 'Nothing is charged on this page. When we confirm your date, the full amount is paid in advance — by card or bank transfer — and your slot is confirmed from that moment. There is nothing to settle at the studio on the day.'
         },
         {
           q: 'How should I arrive, and where do I meet you?',
@@ -1034,7 +1033,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: 'Will someone speak my language?',
-          a: 'Every studio has English-speaking staff. Chinese and Japanese are arranged when you book, at no extra cost, and the colour consultation, aftercare notes and receipt all come in your language.'
+          a: 'Our partner studios work in English, Chinese and Japanese — and PARKJUN BEAUTYLAB in Seongsu also speaks Spanish. At CAN BEAUTY the director runs the personal colour session in Japanese, while English and Chinese guests get a short pre-visit guide and live translation support through the session. Aftercare notes and your receipt come in your language.'
         },
         {
           q: 'Can I come alone, with a partner, or as a man?',
@@ -1042,7 +1041,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: 'What if my flight changes, or I get sick?',
-          a: 'Move your booking once, free of charge, up to 72 hours before the visit. Inside 72 hours we move it once if a studio is free. If you cannot come at all, the deposit is kept; most travel insurance covers this, and we can write a confirmation for the claim.'
+          a: 'Move your booking once, free of charge, up to 72 hours before the visit. Inside 72 hours we move it once if a studio is free. If you cannot come at all, the prepayment is not refunded; most travel insurance covers this, and we can write a confirmation for the claim.'
         }
       ],
       notices: {
@@ -1050,21 +1049,21 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: 'Opening schedules, booking policy and what to bring to your visit.',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.01',
-            title: 'First studios open in Seongsu, Hongdae and Myeongdong',
+            id: 'n1', tag: 'notice', date: '2026.12.16',
+            title: 'First partner studios open in Myeongdong and Seongsu',
             body: [
-              'Seongsu opens on 1 December 2026, Hongdae on 20 December 2026, and Myeongdong on 10 January 2027.',
-              'Bookings for each district open three weeks ahead. Between 24 December and 3 January places are limited, so we recommend writing to us early.',
-              'All three studios have English-speaking staff. Chinese and Japanese can be arranged when you book.'
+              'In Myeongdong: CAN BEAUTY for personal colour and Chung Studio for portraits. In Seongsu: PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait.',
+              'Hongdae is next. We are signing the first Hongdae studios this winter and will open bookings there once the line-up is confirmed.',
+              'Every partner works in English, Japanese and Chinese; PARKJUN BEAUTYLAB also speaks Spanish.'
             ]
           },
           {
             id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: 'Deposit, rescheduling and no-show policy',
+            title: 'Prepayment, rescheduling and no-show policy',
             body: [
-              'A deposit of 30% is taken when we confirm your date. The balance is paid at the first studio on the day.',
+              'The full amount is paid in advance when we confirm your date. Your slot is held from that moment.',
               'You may move your booking once, free of charge, up to 72 hours before the visit. A change inside 72 hours is possible once, subject to studio availability.',
-              'If you do not arrive and do not tell us in advance, the deposit is not refunded. Arriving more than 15 minutes late shortens the session by the time lost.'
+              'If you do not arrive and do not tell us in advance, the prepayment is not refunded. Arriving more than 15 minutes late shortens the session by the time lost.'
             ]
           },
           {
@@ -1073,7 +1072,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             body: [
               'Glow Essential runs about 2.5 to 3 hours: 60 minutes of colour analysis and 90 minutes of hair and makeup, in one salon.',
               'Seoul Glow Signature runs 4 to 5 hours, with the studio shoot straight after makeup.',
-              'Seoul Glow VIP Private runs 6 to 7 hours: the Signature day plus two hours of shopping with your guide, and two studio concepts.'
+              'Seoul Glow VIP Private runs 6 to 7 hours: the Signature day plus a two-hour self-guided shopping route and two studio concepts.'
             ]
           },
           {
@@ -1088,69 +1087,60 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: 'Languages and interpretation',
             body: [
-              'Every studio has staff who speak English.',
-              'Chinese and Japanese are arranged when you book, at no extra cost.',
+              'Our partner studios work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish.',
+              'At CAN BEAUTY the director runs the personal colour session in Japanese; English and Chinese guests get a short pre-visit guide and live translation support through the session.',
               'The experience guide, aftercare notes and your receipt are provided in all three languages.'
             ]
           }
         ]
       },
       gallery: [
-        { img: 'service-color.jpg', cat: 'color', t: 'Choosing the drape, Seongsu', cap: 'Pastel drapes and a colour card on the consult desk at the Seongsu studio.' },
-        { img: 'gallery-color-2.jpg', cat: 'color', t: 'Drapes and swatch book', cap: 'A hand pulling one drape out of the fan.' },
-        { img: 'gallery-color-3.jpg', cat: 'color', t: 'Hand mirror and lipstick', cap: 'A hand mirror, a lipstick and a brush at the end of a session.' },
-        { img: 'service-makeup.jpg', cat: 'makeup', t: 'Brush work, Hongdae', cap: 'A makeup artist working at the mirror in the Hongdae salon.' },
-        { img: 'gallery-makeup-2.jpg', cat: 'makeup', t: 'The vanity', cap: 'Palettes, brushes and powder dust on the salon vanity.' },
-        { img: 'gallery-makeup-3.jpg', cat: 'makeup', t: 'Blow-dry finish', cap: 'A blow-dry before the shoot.' },
-        { img: 'service-photo.jpg', cat: 'studio', t: 'On set, Myeongdong', cap: 'A camera, a monitor and a woman turning on the white backdrop.' },
-        { img: 'gallery-photo-2.jpg', cat: 'studio', t: 'Between takes', cap: 'The set waiting: tripod, softboxes and a stool.' },
-        { img: 'gallery-photo-3.jpg', cat: 'seoul', t: 'Seongsu streets', cap: 'The street outside the Seongsu studio, late morning.' }
+        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: 'The drape test, coral', cap: 'A warm coral drape held under the chin in daylight at CAN BEAUTY, Myeongdong.' },
+        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: 'The drape test, teal', cap: 'The same face under a cool teal, put side by side for comparison.' },
+        { img: 'can-beauty-seasons.jpg', cat: 'color', t: 'The colour boards', cap: 'Four seasons of swatches above the drape books, in daylight.' },
+        { img: 'can-beauty-mirror.jpg', cat: 'color', t: 'The mirror corner', cap: 'The mirror corner where each drape is held up to the face.' },
+        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: 'Wedding and photo-session makeup', cap: 'A low upstyle with wispy fringe, dewy skin and a soft lip, at PARKJUN BEAUTYLAB Seongsu Perfume.' },
+        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: 'Balayage with a face-framing fringe', cap: 'Long layers lifted with a soft balayage, face-framing pieces left out and a wavy blow-dry.' },
+        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: 'Layered perm, side part', cap: 'A long layered cut with a loose C-curl through the ends, parted to one side.' },
+        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: 'Short S-curl bob', cap: 'A chin-length bob permed into soft S-curls, with a full fringe.' },
+        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'Portrait in a white suit, seated', cap: 'White tailoring on a pale grey backdrop, lit soft from the front, at Chung Studio.' },
+        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'Portrait in an off-shoulder knit', cap: 'A darker look for contrast: black knit, denim and boots.' },
+        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'Pearl headband, white lace', cap: 'A pearl-beaded headband over long dark waves, with a lace-trimmed bodice and a rose lip.' },
+        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: 'White fur hat, snow concept', cap: 'A white fur hat over tousled dark hair, flecks of glitter on the cheek and a single strand of pearls.' },
+        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: 'Stage concept, full look', cap: 'A crystal-trimmed stage outfit and headset mic against a dark stage — the K-idol concept.' }
       ],
       locations: [
         {
-          id: 'Seongsu', name: 'Seongsu', kr: '성수', img: 'gallery-photo-3.jpg',
+          id: 'Seongsu', name: 'Seongsu', kr: '성수', img: 'parkjun-layered-perm.jpg',
           mood: 'Old factories turned ateliers. Concrete, coffee and quiet streets.',
           good: 'A calm first day, with good coffee between studios.',
-          transit: 'Seongsu Station, Exit 3 — six minutes on foot.',
+          transit: 'PARKJUN BEAUTYLAB — Konkuk University Station, about 8 minutes on foot · EYES\'U Studio — Seongsu Station, about 5 minutes on foot.',
           course: [
-            { time: '10:00', t: 'Personal colour', d: '60 min · consultation and palette card' },
-            { time: '11:30', t: 'Hair & makeup', d: '90 min · look built from your palette' },
+            { time: '10:00', t: 'Personal colour', d: '60 min · consultation and palette card · studio confirmed in your booking reply' },
+            { time: '11:30', t: 'Hair & makeup', d: '90 min · at PARKJUN BEAUTYLAB, 3F Dongil-ro 18-gil 11' },
             { time: '13:15', t: 'Café & lunch break', d: '75 min · a local café and a light lunch, with a short list of places' },
-            { time: '14:30', t: 'Studio portrait', d: '60 min · Signature and VIP' }
+            { time: '14:30', t: 'Studio portrait', d: '60 min · VIP at EYES\'U STUDIO, 2F Yeonmujang 7-gil 10-1 · for Signature, the studio is confirmed in your booking reply' }
           ],
-          note: 'All studios are within a 12-minute walk.'
+          note: 'PARKJUN BEAUTYLAB and EYES\'U Studio are 1.3 km apart — about 20 minutes on foot, 13 by bus or 14 by taxi.'
         },
         {
-          id: 'Hongdae', name: 'Hongdae', kr: '홍대', img: 'gallery-makeup-3.jpg',
-          mood: 'Street music, small boutiques and the city at its most playful.',
-          good: 'Travellers who want to end the day with shopping and dinner.',
-          transit: 'Hongik University Station, Exit 9 — four minutes on foot.',
-          course: [
-            { time: '10:30', t: 'Personal colour', d: '60 min · consultation and palette card' },
-            { time: '12:00', t: 'Hair & makeup', d: '90 min · look built from your palette' },
-            { time: '13:45', t: 'Café & lunch break', d: '75 min · the side streets are full of small places' },
-            { time: '15:00', t: 'Studio portrait', d: '60 min · Signature and VIP' }
-          ],
-          note: 'Studios are five to ten minutes apart on foot.'
-        },
-        {
-          id: 'Myeongdong', name: 'Myeongdong', kr: '명동', img: 'service-makeup.jpg',
+          id: 'Myeongdong', name: 'Myeongdong', kr: '명동', img: 'can-beauty-salon.jpg',
           mood: 'Beauty counters and bright lights; the centre of K-beauty shopping.',
           good: 'Anyone staying nearby, or booking VIP to shop the same day.',
-          transit: 'Myeongdong Station, Exit 6 — three minutes on foot.',
+          transit: 'CAN BEAUTY — Myeongdong Station, about 4 minutes on foot · Chung Studio — Dongguk University Station, about 8 minutes on foot.',
           course: [
-            { time: '11:00', t: 'Personal colour', d: '60 min · consultation and palette card' },
-            { time: '12:30', t: 'Hair & makeup', d: '90 min · look built from your palette' },
+            { time: '11:00', t: 'Personal colour', d: '60 min · at CAN BEAUTY, 6F Myeongdong 2-gil 57 · consultation and palette card' },
+            { time: '12:30', t: 'Hair & makeup', d: '90 min · look built from your palette · studio confirmed in your booking reply' },
             { time: '14:15', t: 'Café & lunch break', d: '75 min · department store floors and Olive Young on the same street' },
-            { time: '15:30', t: 'Studio portrait', d: '60 min · Signature and VIP' }
+            { time: '15:30', t: 'Studio portrait', d: '60 min · at CHUNG STUDIO, Dongho-ro 20-gil 6 · Signature and VIP' }
           ],
-          note: 'Department stores and Olive Young are on the same street.'
+          note: 'CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.'
         }
       ],
       pay: [
-        '30% deposit when the date is confirmed, balance at the first studio',
+        '100% prepaid when your date is confirmed — nothing to settle at the studio',
         'Free rescheduling up to 72 hours before the visit',
-        'Add-ons are paid with the balance on the day'
+        'Add-ons are prepaid together with your package'
       ],
       form: {
         date: 'Preferred date',
@@ -1169,7 +1159,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         kakaoPh: 'Your KakaoTalk ID',
         note: 'Anything we should prepare?',
         notePh: 'Occasion, hair length, allergies, a look you have in mind…',
-        notice: 'We ask for a 30% deposit once your date is confirmed, to prevent no-shows. Your slot is held when payment is complete.',
+        notice: 'We ask for the full amount in advance once your date is confirmed, to prevent no-shows. Your slot is held when payment is complete.',
         errContact: 'Add the ID or number we should reply to.',
         submit: 'Send booking request',
         summaryTitle: 'Your request',
@@ -1203,13 +1193,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: 'Only studios we have sat in',
-            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. The ones that keep our timing and our standard stayed on the list — Seongsu, Hongdae and Myeongdong, three studios to a district.',
-            n: 'The furthest two studios in a district are twelve minutes apart on foot. No taxi, and no hour lost to traffic between appointments.'
+            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — and in Seongsu, PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait. Hongdae is next.',
+            n: 'The two studios in Seongsu are 1.3 km apart — about 20 minutes on foot or 14 minutes by taxi. In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. Your route note gives the exact move for the day.'
           },
           {
-            t: 'A person in your language, all day',
-            d: 'One concierge on WhatsApp, KakaoTalk or Instagram, in English, Chinese or Japanese. They hold your date, brief the artists before you arrive, keep the timetable on the day and send the aftercare notes in your language that night.',
-            n: 'Pay the 30% deposit before you arrive and the slot is yours: no queue behind walk-ins, no haggling at the desk, and no studio that has booked two guests into one chair.'
+            t: 'One person in your language, a message away',
+            d: 'One point of contact on WhatsApp, KakaoTalk or Instagram, in English, Chinese or Japanese: we confirm your date and studios before you fly, send a step-by-step route with a map pin and subway exit for every stop, brief the artists before you arrive, check in by message as the day moves, and send the aftercare notes in your language that night.',
+            n: 'Pay the full amount before you arrive and the slot is yours: no queue behind walk-ins, no haggling at the desk, and no studio that has booked two guests into one chair.'
           }
         ]
       },
@@ -1225,7 +1215,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: 'Studio portrait', v: ['', '1 concept', '2 concepts'] },
           { k: 'Retouched images', v: ['', '4–5', '10'] },
           { k: 'Every original frame', v: ['', 'all', 'all'] },
-          { k: 'Shopping with a guide', v: ['', '', '2 h'] },
+          { k: 'Shopping route, self-guided', v: ['', '', '2 h'] },
           { k: 'Private cloud link', v: ['', '5 days', '5 days'] }
         ],
         note: 'Files arrive unwatermarked, in full resolution. The colour card is printed at the desk and photographed for you, so it survives the flight home.',
@@ -1243,41 +1233,25 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             'Private cloud link within five days, full resolution, unwatermarked'
           ],
           vip: [
-            'Personal colour card, printed, and the shopping list worked through in the store',
+            'Personal colour card, printed, and a 2-hour self-guided shopping route through Olive Young & CHICOR with your list',
             'A K-idol, Cheongdam-salon finish, then two concepts in the premium studio — 10 retouched and every original',
             'Private cloud link within five days, full resolution, unwatermarked'
           ]
         }
       },
-      guests: {
-        label: 'Guest stories',
-        title: 'Four visits this winter, in their own words.',
-        lede: 'Collected on the way out, kept in the language the guest wrote in, and shortened rather than rewritten.',
-        items: [
-          {
-            q: 'I had been a warm tone my whole life, or so I thought. She put a summer-cool drape under my chin and my face went quiet. Three lipsticks on the card, and I bought one at Olive Young on the way to the station.',
-            n: 'Yumi', m: '28 · Tokyo · Signature · Seongsu'
-          },
-          {
-            q: 'The guide had the shopping list in one hand and my bags in the other. I never opened a map in Myeongdong. Ten photos arrived on day three — better than the set I paid double for in Tokyo.',
-            n: 'Claire', m: '31 · Singapore · VIP · Myeongdong'
-          },
-          {
-            q: 'Three to five minutes between the salon and the studio, so there was no time to get lost. I left with the colour card in my bag and still made dinner in Hongdae.',
-            n: 'Hannah', m: '26 · Los Angeles · Essential · Hongdae'
-          },
-          {
-            q: 'The confirmation, the colour notes and the receipt all came in Chinese, and the artist had read my brief before I sat down. I did not have to ask a friend to translate a single line.',
-            n: 'Mei', m: '29 · Taipei · Signature · Hongdae'
-          }
-        ],
-        note: 'Quotes collected at the end of each visit, in the guest\'s own language and lightly edited for length.'
+      studios: {
+        label: 'Partner studios',
+        title: 'The rooms your day happens in.',
+        lede: 'Four studios, two districts — the personal colour salon, the hair & makeup salon, and the private portrait studios our guests are sent to.',
+        cta: 'Meet the studios'
       },
       partners: [{
         id: 'can-beauty',
         label: 'Partner studio',
         name: 'CAN BEAUTY',
         place: 'Myeongdong',
+        role: 'Personal colour · Myeongdong',
+        card: 'can-beauty-drape-coral.jpg',
         plate: 'Myeongdong 2-gil 57 · 6F',
         lede: 'The sixty minutes of personal colour on our Myeongdong route happen here, on the sixth floor of a quiet building on Myeongdong 2-gil. CAN BEAUTY is the studio we work with in Myeongdong: the director runs the session in Japanese herself. English and Chinese guests get a short guide before the visit and live translation through the session, from the first drape to the printed card.',
         hero: {
@@ -1305,6 +1279,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'Partner studio',
         name: 'CHUNG STUDIO',
         place: 'Myeongdong',
+        role: 'Studio portrait · Myeongdong',
+        card: 'chung-studio-hero.jpg',
         plate: 'Dongho-ro 20-gil 6 · Myeongdong',
         lede: 'The hour of studio portraiture on our Myeongdong route takes place here, at Chung Studio on Dongho-ro 20-gil. The room is kept private for your session: a full sixty minutes, with two retouched portraits from the shoot. Daylight comes in through a wall of tall windows, and a lighting rig and backdrop stand at the other end of the floor. The team works in English, Chinese and Japanese.',
         hero: {
@@ -1337,6 +1313,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'Partner studio',
         name: 'PARKJUN BEAUTYLAB',
         place: 'Seongsu Perfume',
+        role: 'Hair & makeup · Seongsu',
+        card: 'parkjun-wedding-makeup.jpg',
         plate: 'Dongil-ro 18-gil 11 · 3F',
         lede: 'The ninety minutes of hair and makeup on our Seongsu route are done here, on the third floor of the Woori Building on Dongil-ro 18-gil, near Konkuk University Station. The room runs on steel and deep purple: a curved reception desk, a lit shelf of products, and a separate two-seat makeup room off the main floor. Hair is where the salon started — cut, colour and perm, from a face-framing balayage to a layered wave or a short S-curl bob — and a resident makeup artist takes the daily, wedding and photo-session looks. English, Chinese and Spanish are all spoken at the desk.',
         hero: {
@@ -1364,6 +1342,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'Partner studio',
         name: "EYES'U STUDIO",
         place: 'Seongsu',
+        role: 'VIP private portrait · Seongsu',
+        card: 'eyesu-portrait-pearl.jpg',
         plate: 'Yeonmujang 7-gil 10-1 · 2F',
         lede: "The private portrait session on our VIP course is taken here, on the second floor of a quiet building on Yeonmujang 7-gil, a few minutes' walk from Seongsu Station. EYES'U is a K-beauty makeover and portrait studio: hair and makeup artists who work on K-pop stages, editorials and campaigns, a wardrobe room of lace dresses, stage pieces, hats and pearl strands, and a makeup room lined with lit mirrors. One concept is shot at a time in a private slot, and the studio answers in English, Japanese, Chinese and Korean.",
         hero: {
@@ -1402,9 +1382,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         coverFolio: '首尔，一日之间',
         servicesLabel: '三段',
         introLines: [
-          '圣水，上午十点。亚麻布、一杯咖啡，还有一组慢慢像你的颜色。',
-          '四十分钟后，镜子里还是你，只是更暖、更清楚，也更笃定。',
-          '到了四点，一间白色的房间、两盏柔光，和一张你会留下的肖像。'
+          '明洞，上午十点。在 CAN BEAUTY，一块珊瑚色布料托在下巴下方，脸上的光慢慢变了。',
+          '再走几条街就是 CHUNG STUDIO。一整排高窗、一盏柔光，六十分钟只属于你。',
+          '圣水，PARKJUN BEAUTYLAB 依你上午找到的色板，把发型与妆容一点点定下来。',
+          "最后一站是 EYES'U STUDIO：带灯泡的梳妆镜、一衣架的蕾丝与珍珠，还有你想要的那组概念。"
         ],
         enter: '进入',
         navHome: '首页',
@@ -1442,7 +1423,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         locMyeongdong: '明洞',
         hours: '工作室 10:00–19:00，周一休息',
         hoursNote: '首尔时间（KST）· 可提前两周预约',
-        districtsLine: '圣水 · 弘大 · 明洞',
+        districtsLine: '明洞 · 圣水',
+        locationsSoon: '弘大是下一站：这个冬天我们正在签约首批弘大工作室，阵容确认后即开放预约。',
         footerDesc: '首尔一日 K-beauty 体验：个人色彩、发型与妆容、棚拍肖像。',
         contactTitle: '联系方式',
         hoursTitle: '营业时间',
@@ -1461,13 +1443,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         pkgSelectNote: '随时可以更换，合计数会同步更新。',
         pkSubEssential: '色彩与妆容，不含拍摄',
         pkSubSignature: '色彩、妆容与拍摄',
-        pkSubVip: '一整天，含专属陪同',
+        pkSubVip: '完整一天，两组拍摄＋购物路线',
         bestBadge: '推荐',
         dayLabel: '标准一天',
         dayTitle: '一天的安排，按时段看',
-        dayLede: '每种套餐都在同一街区走完同样四站。全程室内，最远两间工作室步行十二分钟。',
-        dayWalk: '步行 {n} 分钟',
-        dayOnFoot: '全程步行 {n} 分钟',
+        dayLede: '每种套餐都在同一街区走完同样四站。路线围绕我们在明洞和圣水已确认的合作工作室安排，同一街区内的两间工作室乘公交或打车一小段路即可到达。',
         dayArriveT: '到店与迎接',
         dayArriveD: '提前十分钟到，先喝杯茶，翻一翻色卡册再开始。',
         dayAfter: '{time} 起自由活动。精修照片五天内送到。',
@@ -1503,8 +1483,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       },
       pages: {
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
-        gallery: { label: '图库', title: '工作室里的样子', lede: '来自圣水、弘大与明洞工作室的现场照片。' },
-        locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。同一街区内，各工作室都在步行范围内。' },
+        gallery: { label: '图库', title: '工作室里的样子', lede: '来自明洞与圣水合作工作室的现场照片。' },
+        locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。目前已确认的合作工作室在明洞和圣水，同一街区内的两间工作室乘公交或打车一小段路即可到达。' },
         partners: { label: '合作门店', title: '合作门店，走近一点', lede: '圣水与明洞路线背后的合作工作室：我们送你去的那间房、那位老师和那张工作台。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
         booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在一个工作日内回复。' }
       },
@@ -1524,7 +1504,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         priceLabel: '套餐起价',
         noticeTitle: '最新公告',
         districtsTitle: '服务区域',
-        districtsNote: '三个街区于本冬季陆续开放。'
+        districtsNote: '下一站是弘大。'
       },
       packages: [
         {
@@ -1534,7 +1514,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '1:1 个人色彩诊断 · 60 分钟，色彩卡现场打印可带走',
             '按色板搭配的 Olive Young / CHICOR 购物清单 · PDF',
             'K-beauty 发型与妆容 · 90 分钟',
-            '独立房间，前台可中文 · 日语 · 英语沟通',
+            '独立房间，提供英语 · 中文 · 日语支持',
             '在沙龙里可以用自己的手机自由拍照'
           ]
         },
@@ -1551,27 +1531,27 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           id: 'vip', name: 'Seoul Glow VIP Private', usd: '约 US$355', hours: '6–7 小时',
-          lede: '一整天有人陪着：购物、两组棚拍，其余的事都交给对方。',
+          lede: '完整的一整天：个人色彩、发型与妆容、两组棚拍，再加两小时 K-beauty 购物路线，全程有我们在消息里照应。',
           includes: [
             'Seoul Glow Signature 全部内容',
-            'Olive Young 与 K-beauty 1:1 购物同行 · 2 小时',
+            'Olive Young 与 K-beauty 购物路线 · 2 小时，含配色购物清单与地图定位',
             '高级摄影棚升级 · 两组概念、10 张精修、全部原片，五天内云端交付',
-            '全天专属翻译与陪同',
-            '优先预约，并提供酒店接送说明'
+            '全天多语言消息指引 · 英语、中文或日语',
+            '优先预约，并提供酒店用的工作室信息卡（地址、地图定位与地铁出口）'
           ]
         }
       ],
       addons: [
-        { id: 'shopping', t: '购物同行', m: '2 小时', d: '带你逛 Olive Young 与 K-beauty 货架，并整理一份适合你色板的清单。' },
+        { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
         { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
-        { id: 'hanbok', t: '韩服体验', m: '2 小时', d: '租借韩服，走过宫殿或韩屋小巷，摄影师随行。' },
-        { id: 'saju', t: '四柱命理', m: '60 分钟', d: '一次传统韩国命理解读，全程用你的语言说明。' },
+        { id: 'hanbok', t: '韩服体验', m: '2 小时', d: '租借韩服，走过宫殿或韩屋小巷，附路线说明与最佳拍照点。' },
+        { id: 'saju', t: '四柱命理', m: '60 分钟', d: '一次传统韩国命理解读，要点会用你的语言写给你。' },
         { id: 'temple', t: '寺院与手作', m: '2 小时', d: '在寺院度过安静的一小时，或与韩国手艺人上一堂一日手作课。' }
       ],
       faq: [
         {
           q: '现在要付多少钱？怎么付？',
-          a: '这个页面不会产生任何费用。确认日期时支付 30% 定金即可保留名额，刷卡或银行转账都可以，余款于当日第一间工作室支付。刷卡、移动支付与韩元现金均接受。'
+          a: '这个页面不会产生任何费用。确认日期时需一次付清全额（刷卡或银行转账），名额自付款完成起为你保留，当日到店无需再付款。'
         },
         {
           q: '到店时怎么准备，在哪里碰面？',
@@ -1579,7 +1559,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: '有人会说我的语言吗？',
-          a: '每间工作室都有可用英语沟通的员工。中文与日语在预约时注明即可安排，不额外收费；色彩咨询、护理说明与收据都以你的语言提供。'
+          a: '我们的合作工作室可用英语、中文和日语沟通——圣水的 PARKJUN BEAUTYLAB 还可以用西班牙语。CAN BEAUTY 的院长用日语直接进行个人色彩诊断，英文与中文客人会在到店前收到一份简短的行前指南，体验过程中由我们提供实时翻译支持。护理说明与收据都会以你的语言提供。'
         },
         {
           q: '可以一个人来吗？可以带伴侣、男生也可以吗？',
@@ -1587,7 +1567,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: '航班改了，或者身体不适怎么办？',
-          a: '到访 72 小时前可免费变更一次。72 小时内若有空位，仍可变更一次。若完全无法前来，定金不予退还；多数旅行保险可以理赔，我们可以为你出具证明文件。'
+          a: '到访 72 小时前可免费变更一次。72 小时内若有空位，仍可变更一次。若完全无法前来，已付的全额不予退还；多数旅行保险可以理赔，我们可以为你出具证明文件。'
         }
       ],
       notices: {
@@ -1595,21 +1575,21 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: '开放日程、预约规定，以及到店前需要准备的事项。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.01',
-            title: '圣水、弘大、明洞首批工作室开放',
+            id: 'n1', tag: 'notice', date: '2026.12.16',
+            title: '明洞、圣水首批合作工作室开放',
             body: [
-              '圣水（Seongsu）自 2026 年 12 月 1 日开放，弘大（Hongdae）自 12 月 20 日开放，明洞（Myeongdong）自 2027 年 1 月 10 日开放。',
-              '各街区提前三周开始接受预约。12 月 24 日至 1 月 3 日名额有限，建议尽早咨询。',
-              '三间工作室均有可用英语沟通的员工。中文与日语在预约时注明即可安排。'
+              '明洞：个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。圣水：发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。',
+              '弘大是下一站。这个冬天我们正在签约首批弘大工作室，阵容确认后即开放预约。',
+              '每家合作工作室都可用英语、日语和中文沟通；PARKJUN BEAUTYLAB 还会说西班牙语。'
             ]
           },
           {
             id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: '预付定金、变更与爽约规定',
+            title: '预付款、变更与爽约规定',
             body: [
-              '确认日期时支付 30% 定金，余款于当日第一间工作室支付。',
+              '确认日期时需预先支付全额，名额自付款完成起为你保留。',
               '到访 72 小时前可免费变更一次。72 小时内仅可变更一次，并视工作室空位而定。',
-              '未提前告知而未到店，定金不予退还。迟到超过 15 分钟，体验时间将相应缩短。'
+              '未提前告知而未到店，预付款不予退还。迟到超过 15 分钟，体验时间将相应缩短。'
             ]
           },
           {
@@ -1618,7 +1598,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             body: [
               'Glow Essential 约 2.5 至 3 小时：60 分钟色彩诊断加 90 分钟妆发，都在同一间沙龙完成。',
               'Seoul Glow Signature 约 4 至 5 小时，妆发完成后直接进棚拍摄。',
-              'Seoul Glow VIP Private 约 6 至 7 小时：Signature 的全部内容，加上 2 小时购物同行与两组棚拍概念。'
+              'Seoul Glow VIP Private 约 6 至 7 小时：Signature 的全部内容，加上 2 小时自助购物路线与两组棚拍概念。'
             ]
           },
           {
@@ -1633,69 +1613,60 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: '语言与翻译',
             body: [
-              '每间工作室都有可用英语沟通的员工。',
-              '中文与日语在预约时注明即可安排，不额外收费。',
+              '我们的合作工作室可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还可以用西班牙语。',
+              'CAN BEAUTY 的院长用日语进行个人色彩诊断；英文与中文客人会收到一份简短的行前指南，体验过程中由我们提供实时翻译支持。',
               '体验说明、护理须知与收据均提供三种语言版本。'
             ]
           }
         ]
       },
       gallery: [
-        { img: 'service-color.jpg', cat: 'color', t: '挑选布料 · 圣水', cap: '圣水工作室咨询桌上铺开的粉彩色布料与色卡。' },
-        { img: 'gallery-color-2.jpg', cat: 'color', t: '布料与色卡', cap: '一只手从扇形排列的布料中抽出一块。' },
-        { img: 'gallery-color-3.jpg', cat: 'color', t: '手镜与口红', cap: '结束前放在桌上的手镜、口红与刷子。' },
-        { img: 'service-makeup.jpg', cat: 'makeup', t: '上妆 · 弘大', cap: '弘大沙龙里，化妆师在镜前上妆。' },
-        { img: 'gallery-makeup-2.jpg', cat: 'makeup', t: '化妆台', cap: '化妆台上的眼影盘、刷子与散落的粉。' },
-        { img: 'gallery-makeup-3.jpg', cat: 'makeup', t: '吹整完成', cap: '拍摄前的吹整。' },
-        { img: 'service-photo.jpg', cat: 'studio', t: '拍摄现场 · 明洞', cap: '相机、监视器，与白色背景前整理头发的她。' },
-        { img: 'gallery-photo-2.jpg', cat: 'studio', t: '拍摄间隙', cap: '等待中的现场：三脚架、柔光箱与一张椅子。' },
-        { img: 'gallery-photo-3.jpg', cat: 'seoul', t: '圣水的街道', cap: '圣水工作室外的街道，上午时分。' }
+        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: '色布比对 · 珊瑚色', cap: '在明洞 CAN BEAUTY，把暖调珊瑚色色布放在下巴下方比对。' },
+        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: '色布比对 · 蓝绿色', cap: '换成冷调蓝绿色，再把同一张脸放在旁边比较。' },
+        { img: 'can-beauty-seasons.jpg', cat: 'color', t: '四季色板', cap: '日光下的四季色板与色布册。' },
+        { img: 'can-beauty-mirror.jpg', cat: 'color', t: '镜子一角', cap: '做色布比对时用的镜子一角。' },
+        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: '婚纱与拍摄妆容', cap: 'PARKJUN BEAUTYLAB 圣水香氛店的妆容：低盘发配空气感刘海，水光底妆搭柔和唇色。' },
+        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: '修饰脸型的挑染', cap: '长发层次配柔和的挑染，脸侧留出修饰的发片，再用吹风带出波浪。' },
+        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: '层次烫 · 旁分', cap: '长发层次在中段到发尾做松散的C卷，偏分造型。' },
+        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: '短款S卷波波头', cap: '齐下巴的波波头烫出柔和的S卷，配齐刘海。' },
+        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: '白色西装肖像 · 坐姿', cap: 'CHUNG STUDIO 浅灰背景前的白色西装，正面柔光。' },
+        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: '露肩针织肖像', cap: '另一套深色造型：黑色针织衫、牛仔裤与短靴。' },
+        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: '珍珠发箍 · 白色蕾丝', cap: '珍珠发箍配深色长卷发，蕾丝滚边的白色上衣，玫瑰色唇妆。' },
+        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: '白色毛帽 · 初雪概念', cap: '白色毛帽压着蓬松的深色长发，脸颊点缀亮片，颈间一串珍珠。' },
+        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: '舞台概念 · 全身造型', cap: '深色舞台前的水钻舞台装与耳麦，K-idol 概念的一次完整呈现。' }
       ],
       locations: [
         {
-          id: 'Seongsu', name: 'Seongsu', kr: '圣水', img: 'gallery-photo-3.jpg',
+          id: 'Seongsu', name: 'Seongsu', kr: '圣水', img: 'parkjun-layered-perm.jpg',
           mood: '旧工厂改成的工作室。水泥、咖啡与安静的街道。',
           good: '适合想要安静的第一天、在工作室之间喝杯咖啡的人。',
-          transit: '圣水站 3 号出口，步行 6 分钟。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口站，步行约 8 分钟 · EYES\'U Studio — 圣水站，步行约 5 分钟。',
           course: [
-            { time: '10:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡' },
-            { time: '11:30', t: '发型与妆容', d: '90 分钟 · 依色板打造造型' },
+            { time: '10:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 具体工作室在预约回复中确认' },
+            { time: '11:30', t: '发型与妆容', d: '90 分钟 · PARKJUN BEAUTYLAB，东一路18街 11 3层' },
             { time: '13:15', t: '咖啡与午餐', d: '75 分钟 · 附近咖啡店与简单午餐，我们附一份清单' },
-            { time: '14:30', t: '棚拍肖像', d: '60 分钟 · Signature 与 VIP' }
+            { time: '14:30', t: '棚拍肖像', d: '60 分钟 · VIP 在 EYES\'U STUDIO，延武场7街 10-1 2层 · Signature 的摄影棚在预约回复中确认' }
           ],
-          note: '各工作室步行 12 分钟内。'
+          note: 'PARKJUN BEAUTYLAB 与 EYES\'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟。'
         },
         {
-          id: 'Hongdae', name: 'Hongdae', kr: '弘大', img: 'gallery-makeup-3.jpg',
-          mood: '街头音乐、小店，与这座城市最顽皮的一面。',
-          good: '想把一天以购物和晚餐收尾的旅行者。',
-          transit: '弘大入口站 9 号出口，步行 4 分钟。',
-          course: [
-            { time: '10:30', t: '个人色彩', d: '60 分钟 · 诊断与色卡' },
-            { time: '12:00', t: '发型与妆容', d: '90 分钟 · 依色板打造造型' },
-            { time: '13:45', t: '咖啡与午餐', d: '75 分钟 · 小巷里有很多小店' },
-            { time: '15:00', t: '棚拍肖像', d: '60 分钟 · Signature 与 VIP' }
-          ],
-          note: '各工作室相距 5 至 10 分钟。'
-        },
-        {
-          id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'service-makeup.jpg',
+          id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
           mood: '美妆柜台与明亮灯火，K-beauty 购物的中心。',
           good: '住在附近，或选 VIP 当天顺便购物的人。',
-          transit: '明洞站 6 号出口，步行 3 分钟。',
+          transit: 'CAN BEAUTY — 明洞站，步行约 4 分钟 · CHUNG STUDIO — 东国大学站，步行约 8 分钟。',
           course: [
-            { time: '11:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡' },
-            { time: '12:30', t: '发型与妆容', d: '90 分钟 · 依色板打造造型' },
+            { time: '11:00', t: '个人色彩', d: '60 分钟 · CAN BEAUTY，明洞2街 57 6层 · 诊断与色卡' },
+            { time: '12:30', t: '发型与妆容', d: '90 分钟 · 依色板打造造型 · 具体工作室在预约回复中确认' },
             { time: '14:15', t: '咖啡与午餐', d: '75 分钟 · 附近百货商场与 Olive Young 就在同一条街上' },
-            { time: '15:30', t: '棚拍肖像', d: '60 分钟 · Signature 与 VIP' }
+            { time: '15:30', t: '棚拍肖像', d: '60 分钟 · CHUNG STUDIO，东湖路20街 6 · Signature 与 VIP' }
           ],
-          note: '百货与 Olive Young 就在同一条街上。'
+          note: 'CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。'
         }
       ],
       pay: [
-        '确认日期时支付 30% 定金，余款于第一间工作室支付',
+        '确认日期时一次付清全额——到店无需再付款',
         '到访 72 小时前可免费变更',
-        '加选项目与余款于当日一并支付'
+        '加选项目与套餐一同预付'
       ],
       form: {
         date: '希望日期',
@@ -1714,7 +1685,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         kakaoPh: '你的 KakaoTalk ID',
         note: '有什么需要我们准备？',
         notePh: '场合、发长、过敏、想要的风格……',
-        notice: '确认日期后需支付 30% 定金，以避免爽约。付款完成后名额才会为你保留。',
+        notice: '确认日期后需预付全额，以避免爽约。付款完成后名额才会为你保留。',
         errContact: '请填写我们可以回复的账号或号码。',
         submit: '发送预约咨询',
         summaryTitle: '你的预约',
@@ -1748,13 +1719,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: '每一家工作室，我们亲自坐过',
-            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。留下来的只有守时、守标准的那几家：圣水、弘大、明洞，一个街区三家店。',
-            n: '同一街区内最远的两家步行十二分钟。不用打车，也不用把时间耗在路上。'
+            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。弘大是下一站。',
+            n: '圣水的两家合作工作室相距 1.3 公里，步行约 20 分钟，打车约 14 分钟；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟。当天每一段怎么走，都会写进你的路线说明。'
           },
           {
-            t: '用你的语言，陪你一整天',
-            d: '一位专属礼宾，在 WhatsApp、KakaoTalk 或 Instagram 上随时回应，英语、中文、日语都可以。对方替你锁定日期，在你到达前把需求交代给化妆师，当天按时间表带你走，晚上把护理说明用你的语言发来。',
-            n: '出发前先付 30% 订金，时段就是你的：不用排在散客后面，不用在前台讨价还价，也不会出现一个时段卖给两个人的情况。'
+            t: '用你的语言，从第一条消息到最后',
+            d: '在 WhatsApp、KakaoTalk 或 Instagram 上，一个联系人用英语、中文或日语随时回答：出发前替你确认日期和工作室，发一份每一站都带地图定位和地铁出口的路线说明，在你到达前把需求交代给化妆师，当天按进度发消息确认，晚上把护理说明用你的语言发来。',
+            n: '出发前先付全额，时段就是你的：不用排在散客后面，不用在前台讨价还价，也不会出现一个时段卖给两个人的情况。'
           }
         ]
       },
@@ -1770,7 +1741,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: '棚拍肖像', v: ['', '1 个概念', '2 个概念'] },
           { k: '精修照片', v: ['', '4–5 张', '10 张'] },
           { k: '全部原片', v: ['', '全部', '全部'] },
-          { k: '专属导购陪购', v: ['', '', '2 小时'] },
+          { k: '自助购物路线', v: ['', '', '2 小时'] },
           { k: '私人云端链接', v: ['', '5 天内', '5 天内'] }
         ],
         note: '文件以原尺寸、无水印的私人链接发送。色彩卡在店里打印，我们再拍一张给你，带回国也不会丢。',
@@ -1788,41 +1759,25 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '五天内发送私人云端链接，原尺寸、无水印'
           ],
           vip: [
-            '个人色彩诊断卡，以及在店里逐项勾完的购物清单',
+            '个人色彩诊断卡，以及带着清单逛的两小时 Olive Young / CHICOR 购物路线',
             'K-idol、清潭洞沙龙风格的妆发，高级摄影棚两组概念——10 张精修与全部原片',
             '五天内发送私人云端链接，原尺寸、无水印'
           ]
         }
       },
-      guests: {
-        label: '客人怎么说',
-        title: '这个冬天四位客人，用她们自己的话。',
-        lede: '离开时收集，用客人原本的语言写下，只做删减，不改写。',
-        items: [
-          {
-            q: '我一直以为自己是暖调，二十八年都是这么以为的。她把一块夏季冷调的布放到我下巴下面，整张脸忽然安静下来。卡片上写了三支口红，我在去地铁站的路上就在 Olive Young 买了一支。',
-            n: 'Yumi', m: '28 · 东京 · Signature · 圣水'
-          },
-          {
-            q: '导购一只手拿清单，一只手拎我的袋子。在明洞我一次地图都没打开。第三天照片就到了，十张，比我之前在东京花两倍价钱拍的还好。',
-            n: 'Claire', m: '31 · 新加坡 · VIP · 明洞'
-          },
-          {
-            q: '沙龙到摄影棚三到五分钟，根本没机会走丢。色彩卡放进包里，晚上还赶上了弘大的晚饭。',
-            n: 'Hannah', m: '26 · 洛杉矶 · Essential · 弘大'
-          },
-          {
-            q: '确认信息、色彩说明、收据全是中文，化妆师在我坐下之前已经读过我的需求。一句话都不用请朋友帮我翻译。',
-            n: 'Mei', m: '29 · 台北 · Signature · 弘大'
-          }
-        ],
-        note: '引述于每次体验结束时收集，保留客人原本的语言，只对长度做了删减。'
+      studios: {
+        label: '合作工作室',
+        title: '你的那一天，在这些房间里发生。',
+        lede: '四间工作室、两个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
+        cta: '认识合作工作室'
       },
       partners: [{
         id: 'can-beauty',
         label: '合作工作室',
         name: 'CAN BEAUTY',
         place: '明洞',
+        role: '个人色彩 · 明洞',
+        card: 'can-beauty-drape-coral.jpg',
         plate: '明洞 2街 57 · 6F',
         lede: '明洞路线上的六十分钟个人色彩诊断，就在这里进行——明洞2街57号六层的一间安静工作室。CAN BEAUTY 是我们在明洞合作的工作室：院长用日语直接沟通。英文与中文客人在到店前会收到一份简短的行前指南，体验过程中由我们提供实时翻译，从第一块色布一直到打印好的色卡。',
         hero: {
@@ -1850,6 +1805,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: '合作工作室',
         name: 'CHUNG STUDIO',
         place: '明洞',
+        role: '棚拍肖像 · 明洞',
+        card: 'chung-studio-hero.jpg',
         plate: '东湖路20街 6 · 明洞',
         lede: '明洞路线上的棚拍一小时，就在这里进行——位于东湖路20街的 CHUNG STUDIO。拍摄时段整个影棚只留给你：整整六十分钟，含两张精修成片。一侧是一整排高窗透进来的自然光，另一头是灯光设备和背景布。团队可以用英语、中文和日语沟通。',
         hero: {
@@ -1882,6 +1839,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: '合作工作室',
         name: 'PARKJUN BEAUTYLAB',
         place: '圣水香氛店',
+        role: '发型与妆容 · 圣水',
+        card: 'parkjun-wedding-makeup.jpg',
         plate: '东一路18街 11 · 3层',
         lede: '圣水路线的九十分钟发型与妆容，就在这里完成——东一路18街友利大厦三层，近建大入口站。店内是不锈钢与深紫：弧形前台、灯带照着的产品陈列架，主厅旁另有一间独立的双人化妆室。头发是这家店的起点——剪、染、烫，从修饰脸型的挑染，到层次波浪、短款S卷——日常、婚礼与拍摄妆容由驻店化妆师负责。前台可以用英语、中文和西班牙语沟通。',
         hero: {
@@ -1909,6 +1868,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: '合作工作室',
         name: "EYES'U STUDIO",
         place: '圣水',
+        role: 'VIP 专属棚拍 · 圣水',
+        card: 'eyesu-portrait-pearl.jpg',
         plate: '延武场7街 10-1 · 2层',
         lede: "我们 VIP 私享课程里的专属棚拍肖像，就在这里完成——延武场7街一栋安静小楼的二层，从圣水站步行几分钟即到。EYES'U 是一家韩式美妆造型与肖像工作室：发型与化妆师平时参与 K-POP 舞台、杂志大片与广告拍摄；衣帽间里挂满蕾丝裙、舞台演出服、帽子和珍珠配饰；化妆间里是一排带灯泡的梳妆镜。拍摄按专属时段单独进行，一次只拍一个概念，团队可以用英语、日语、中文和韩语沟通。",
         hero: {
@@ -1947,9 +1908,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         coverFolio: 'ソウル、一日のなかで',
         servicesLabel: '三つの所作',
         introLines: [
-          '聖水、午前十時。リネンのドレープに、コーヒー、そして少しずつ自分に似ていく色。',
-          '四十分後、鏡の中はやはりあなた自身。ただ、少し温かく、はっきりと、迷いなく。',
-          '四時には、白い部屋と二つの柔らかな光。長く手元に残る一枚を。'
+          '明洞、午前十時。CAN BEAUTY でコーラルのドレープを顎の下に当てると、顔の光がふっと変わります。',
+          '少し歩けば CHUNG STUDIO。高い窓と柔らかな光、たった六十分があなたのものです。',
+          '聖水では PARKJUN BEAUTYLAB が、午前中に見つけた色に合わせてヘアとメイクを整えます。',
+          "最後は EYES'U STUDIO。電球付きの鏡、レースとパールの衣装ラック、そして撮りたかったコンセプトへ。"
         ],
         enter: '中へ入る',
         navHome: 'ホーム',
@@ -1987,7 +1949,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         locMyeongdong: '明洞',
         hours: 'スタジオ 10:00–19:00／月曜定休',
         hoursNote: 'ソウル時間（KST）· 二週間前から予約可能',
-        districtsLine: '聖水 · 弘大 · 明洞',
+        districtsLine: '明洞 · 聖水',
+        locationsSoon: '次は弘大。この冬、最初の弘大スタジオと契約を進め、顔ぶれが整いしだい予約を開始します。',
         footerDesc: 'ソウルでの一日 K-ビューティー体験：パーソナルカラー、ヘア＆メイク、スタジオポートレート。',
         contactTitle: 'お問い合わせ',
         hoursTitle: '営業時間',
@@ -2006,13 +1969,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         pkgSelectNote: 'いつでも変更できます。合計はその場で更新されます。',
         pkSubEssential: 'カラーとメイクのみ',
         pkSubSignature: 'カラー、メイク、撮影',
-        pkSubVip: '一日中、同行者付き',
+        pkSubVip: '一日まるごと・2コンセプト＋買い物ルート',
         bestBadge: '人気No.1',
         dayLabel: '標準の一日',
         dayTitle: '一日の流れ、時間ごとに',
-        dayLede: 'どのパッケージも同じエリアで同じ四か所を巡ります。すべて屋内で、いちばん離れたスタジオまで徒歩十二分です。',
-        dayWalk: '徒歩{n}分',
-        dayOnFoot: '徒歩は合計{n}分',
+        dayLede: 'どのパッケージも同じエリアで同じ四か所を巡ります。ルートは明洞と聖水で確定しているパートナーを中心に組み、同じエリア内のスタジオ間はバスかタクシーで少しの移動です。',
         dayArriveT: '到着とご案内',
         dayArriveD: '10分前にお越しください。お茶を一杯、カラーブックを見ながら始めます。',
         dayAfter: '{time}以降は自由時間。レタッチ済みの写真は五日以内にお届けします。',
@@ -2048,8 +2009,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       },
       pages: {
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
-        gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '聖水・弘大・明洞のスタジオで撮影した写真です。' },
-        locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。同じエリア内のスタジオは徒歩圏内にあります。' },
+        gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '明洞と聖水のパートナースタジオで撮影した写真です。' },
+        locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。現在確定している提携スタジオは明洞と聖水にあり、同じエリア内の二つのスタジオはバスかタクシーで少しの移動です。' },
         partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '聖水と明洞コースの背景にある提携スタジオ。ご案内する部屋、担当者、そしてそのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
         booking: { label: 'パッケージと予約', title: '一日の過ごし方、三つ', lede: 'パッケージを選び、追加項目を足して、リクエストをお送りください。一営業日以内に返信します。' }
       },
@@ -2069,7 +2030,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         priceLabel: 'パッケージ料金',
         noticeTitle: '最新のお知らせ',
         districtsTitle: 'エリア',
-        districtsNote: '三つの街が今冬、順次オープンします。'
+        districtsNote: '次は弘大です。'
       },
       packages: [
         {
@@ -2079,7 +2040,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '1:1 パーソナルカラー診断 · 60分、カラーカードは店頭で印刷',
             '色に合わせた Olive Young / CHICOR 買い物リスト · PDF',
             'K-ビューティーのヘア＆メイク · 90分',
-            '個室、受付は英語・中国語・日本語対応',
+            '個室、英語・中国語・日本語サポート',
             'サロン内でご自分のスマホ撮影は自由'
           ]
         },
@@ -2096,27 +2057,27 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           id: 'vip', name: 'Seoul Glow VIP Private', usd: '約 US$355', hours: '6〜7時間',
-          lede: '一日中そばに一人。買い物、2コンセプトの撮影、それ以外はすべてお任せ。',
+          lede: '一日をまるごと。パーソナルカラー、ヘア＆メイク、2コンセプトの撮影、そして2時間のK-ビューティー買い物ルート。当日はメッセージで私たちがずっと支えます。',
           includes: [
             'Seoul Glow Signature のすべて',
-            'Olive Young と K-ビューティーの買い物同行 · 2時間',
+            'Olive Young と K-ビューティーの買い物ルート · 2時間（色に合う買い物リストと地図ピン付き）',
             'プレミアムスタジオへのアップグレード · 2コンセプト、レタッチ10カット、全データ、5日以内にリンクで',
-            '終日専属の通訳・同行者',
-            '優先予約とホテルまでの案内'
+            '終日メッセージで多言語サポート — 英語・中国語・日本語',
+            '優先予約と、ホテル用のスタジオ案内カード（住所・地図ピン・最寄り駅出口）'
           ]
         }
       ],
       addons: [
-        { id: 'shopping', t: 'ショッピング同行', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を案内し、色に合う商品のリストをお渡しします。' },
+        { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
         { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
-        { id: 'hanbok', t: '韓服体験', m: '2時間', d: '韓服をレンタルして宮殿や韓屋の路地へ。カメラマンが同行します。' },
-        { id: 'saju', t: '四柱（サジュ）占い', m: '60分', d: '伝統的な韓国の運勢鑑定を、あなたの言語で。' },
+        { id: 'hanbok', t: '韓服体験', m: '2時間', d: '韓服をレンタルして宮殿や韓屋の路地へ。ルートのご案内と写真映えのスポットもお渡しします。' },
+        { id: 'saju', t: '四柱（サジュ）占い', m: '60分', d: '伝統的な韓国の運勢鑑定。要点をあなたの言語に訳してお渡しします。' },
         { id: 'temple', t: '寺院と工芸', m: '2時間', d: '寺院で静かな時間を、または韓国の作り手と一日のワークショップを。' }
       ],
       faq: [
         {
           q: '今いくら払いますか？どう払いますか？',
-          a: 'このページでは料金は発生しません。日程確定時に30%の前払いでお席を確保し（カードまたは振込）、残りは当日最初のスタジオでお支払いください。カード、モバイル決済、ウォン現金のいずれも可能です。'
+          a: 'このページでは料金は発生しません。日程確定時に全額を前払い（カードまたは振込）いただき、お支払い完了と同時にお席を確保します。当日、スタジオでのお支払いはありません。'
         },
         {
           q: '当日の支度と待ち合わせは？',
@@ -2124,7 +2085,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: '自分の言語を話す人はいますか？',
-          a: 'すべてのスタジオに英語対応のスタッフがいます。中国語と日本語はご予約時に手配でき、追加料金はありません。カラーカウンセリング、アフターケアの説明、領収書もご希望の言語でご用意します。'
+          a: '提携スタジオは英語・中国語・日本語で対応します。聖水の PARKJUN BEAUTYLAB はスペイン語も可能です。CAN BEAUTY では院長が日本語でパーソナルカラー診断を行い、英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。アフターケアの説明と領収書もご希望の言語でご用意します。'
         },
         {
           q: '一人でも、パートナーと一緒でも、男性でも大丈夫ですか？',
@@ -2132,7 +2093,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: 'フライトが変わった、体調を崩した場合は？',
-          a: 'ご訪問の72時間前までは一度無料で変更できます。72時間以内でも空きがあれば一度変更できます。どうしてもお越しいただけない場合、前払い分は返金されません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
+          a: 'ご訪問の72時間前までは一度無料で変更できます。72時間以内でも空きがあれば一度変更できます。どうしてもお越しいただけない場合、前払いいただいた全額は返金されません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
         }
       ],
       notices: {
@@ -2140,19 +2101,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: 'オープン日程、予約規定、ご来店前のご準備について。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.01',
-            title: '聖水・弘大・明洞、最初のスタジオがオープン',
+            id: 'n1', tag: 'notice', date: '2026.12.16',
+            title: '明洞・聖水、最初のパートナースタジオがオープン',
             body: [
-              '聖水（ソンス）は2026年12月1日、弘大（ホンデ）は12月20日、明洞（ミョンドン）は2027年1月10日にオープンします。',
-              '各エリアのご予約は三週間前から承ります。12月24日から1月3日は枠が限られるため、早めのご相談をおすすめします。',
-              '三つのスタジオには英語対応のスタッフがいます。中国語と日本語はご予約時にお知らせいただければ手配します。'
+              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）です。',
+              '次は弘大。この冬、最初の弘大スタジオと契約を進め、顔ぶれが整いしだい予約を開始します。',
+              'どのパートナーも英語・日本語・中国語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能です。'
             ]
           },
           {
             id: 'n2', tag: 'policy', date: '2026.11.28',
             title: '前払い・変更・無断キャンセルについて',
             body: [
-              '日程確定時に30%の前払いをいただき、残りは当日最初のスタジオでお支払いください。',
+              '日程確定時に全額を前払いいただきます。お支払い完了と同時にお席を確保します。',
               'ご訪問の72時間前までは一度無料で変更できます。72時間以内の変更は一度のみ、スタジオの空き状況によります。',
               'ご連絡なしでお越しいただけない場合、前払い分は返金いたしません。15分以上遅れた場合、その分だけ体験時間が短くなります。'
             ]
@@ -2163,7 +2124,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             body: [
               'Glow Essential は約2.5〜3時間。60分のカラー診断と90分のヘア＆メイクを、同じサロンで行います。',
               'Seoul Glow Signature は4〜5時間。メイクのあと、そのままスタジオ撮影に入ります。',
-              'Seoul Glow VIP Private は6〜7時間。Signature の一日に、2時間の買い物同行と2コンセプトの撮影が加わります。'
+              'Seoul Glow VIP Private は6〜7時間。Signature の一日に、2時間の買い物ルートと2コンセプトの撮影が加わります。'
             ]
           },
           {
@@ -2178,69 +2139,60 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: '言語と通訳',
             body: [
-              'すべてのスタジオに英語対応のスタッフがいます。',
-              '中国語と日本語はご予約時に手配でき、追加料金はありません。',
+              'パートナースタジオは英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能です。',
+              'CAN BEAUTY では院長が日本語でパーソナルカラー診断を行います。英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。',
               '体験のご案内、アフターケアの説明、領収書は三言語でご用意します。'
             ]
           }
         ]
       },
       gallery: [
-        { img: 'service-color.jpg', cat: 'color', t: 'ドレープを選ぶ · 聖水', cap: '聖水スタジオのカウンセリングテーブルに並ぶパステルの布と色カード。' },
-        { img: 'gallery-color-2.jpg', cat: 'color', t: 'ドレープとスウォッチ', cap: '扇のように並んだ布から一枚を引き出す手。' },
-        { img: 'gallery-color-3.jpg', cat: 'color', t: '手鏡とリップ', cap: '終わり際のテーブルに置かれた手鏡、リップ、ブラシ。' },
-        { img: 'service-makeup.jpg', cat: 'makeup', t: 'メイク · 弘大', cap: '弘大サロンで、鏡の前でメイクするアーティスト。' },
-        { img: 'gallery-makeup-2.jpg', cat: 'makeup', t: 'ドレッサー', cap: 'ドレッサーの上のパレット、ブラシ、こぼれたパウダー。' },
-        { img: 'gallery-makeup-3.jpg', cat: 'makeup', t: 'ブロー仕上げ', cap: '撮影前のブロー仕上げ。' },
-        { img: 'service-photo.jpg', cat: 'studio', t: '撮影現場 · 明洞', cap: 'カメラ、モニター、白い背景の前で髪を整える女性。' },
-        { img: 'gallery-photo-2.jpg', cat: 'studio', t: '本番の合間', cap: '待っているセット：三脚、ソフトボックス、スツール。' },
-        { img: 'gallery-photo-3.jpg', cat: 'seoul', t: '聖水の通り', cap: '聖水スタジオの外の通り、午前の光。' }
+        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: 'ドレープ · コーラル', cap: '明洞の CAN BEAUTY で、コーラルのドレープを顎の下に当てて。' },
+        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: 'ドレープ · ティール', cap: '同じ顔をクールなティールで、並べて比べます。' },
+        { img: 'can-beauty-seasons.jpg', cat: 'color', t: '四季のカラーボード', cap: '自然光の下の四季のカラーボードとドレープブック。' },
+        { img: 'can-beauty-mirror.jpg', cat: 'color', t: '鏡の一角', cap: 'ドレープを顔に当てる、鏡の一角。' },
+        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: 'ウェディング・撮影メイク', cap: 'PARKJUN BEAUTYLAB 聖水パフューム店のメイク：低い位置のアップスタイルと薄い前髪、ツヤのある肌にやわらかなリップ。' },
+        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: '顔まわりを明るくするバレイヤージュ', cap: 'ロングのレイヤーにやわらかなバレイヤージュ、顔まわりに毛束を残して波を作りました。' },
+        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: 'レイヤーパーマ · サイド分け', cap: 'ロングのレイヤーに、毛先に向けたゆるいCカール。サイドで分けたスタイル。' },
+        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: 'ショートのSカールボブ', cap: 'あご下のボブにやわらかなSカール、前髪はそろえて。' },
+        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'ホワイトスーツのポートレート · 着席', cap: 'CHUNG STUDIO の淡いグレーの背景にホワイトのスーツ、正面からのやわらかな光。' },
+        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'オフショルダーニットのポートレート', cap: '黒のニット、デニム、ブーツのコーディネート。' },
+        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' },
+        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: '白いファーハット · 雪のコンセプト', cap: '白いファーハットをかぶり、ほつれ感のある長い黒髪に頬のラメ、首元にパールのネックレス。' },
+        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: 'ステージコンセプト · フルルック', cap: '暗いステージ前に、スパンコールのステージ衣装とヘッドセットマイク。K-POPアイドルのコンセプト。' }
       ],
       locations: [
         {
-          id: 'Seongsu', name: 'Seongsu', kr: '聖水', img: 'gallery-photo-3.jpg',
+          id: 'Seongsu', name: 'Seongsu', kr: '聖水', img: 'parkjun-layered-perm.jpg',
           mood: '古い工場を改装したアトリエ。コンクリート、コーヒー、静かな通り。',
           good: '静かな一日を過ごしたい方、スタジオの合間にコーヒーを楽しみたい方。',
-          transit: '聖水駅3番出口から徒歩6分。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口駅から徒歩約8分 · EYES\'U Studio — 聖水駅から徒歩約5分。',
           course: [
-            { time: '10:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード' },
-            { time: '11:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成' },
+            { time: '10:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード · スタジオは予約の返信で確定' },
+            { time: '11:30', t: 'ヘア＆メイク', d: '90分 · PARKJUN BEAUTYLAB、東一路18キル 11 3F' },
             { time: '13:15', t: 'カフェとランチ', d: '75分 · 近くのカフェと軽いランチ、お店のリストをお渡しします' },
-            { time: '14:30', t: 'スタジオポートレート', d: '60分 · Signature と VIP' }
+            { time: '14:30', t: 'スタジオポートレート', d: '60分 · VIP は EYES\'U STUDIO、延武場7キル 10-1 2F · Signature のスタジオは予約の返信で確定' }
           ],
-          note: 'スタジオはすべて徒歩12分以内です。'
+          note: 'PARKJUN BEAUTYLAB と EYES\'U Studio は 1.3km — 徒歩約20分、バス約13分、タクシー約14分です。'
         },
         {
-          id: 'Hongdae', name: 'Hongdae', kr: '弘大', img: 'gallery-makeup-3.jpg',
-          mood: 'ストリートミュージック、小さな店、街がいちばん遊び心を見せる場所。',
-          good: '一日の終わりに買い物と夕食を楽しみたい旅行者。',
-          transit: '弘大入口駅9番出口から徒歩4分。',
-          course: [
-            { time: '10:30', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード' },
-            { time: '12:00', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成' },
-            { time: '13:45', t: 'カフェとランチ', d: '75分 · 路地に小さなお店が並びます' },
-            { time: '15:00', t: 'スタジオポートレート', d: '60分 · Signature と VIP' }
-          ],
-          note: 'スタジオ同士は徒歩5〜10分です。'
-        },
-        {
-          id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'service-makeup.jpg',
+          id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
           mood: 'コスメカウンターと明るい灯り。K-ビューティーショッピングの中心。',
           good: '近くに宿泊している方、VIPで当日に買い物も済ませたい方。',
-          transit: '明洞駅6番出口から徒歩3分。',
+          transit: 'CAN BEAUTY — 明洞駅から徒歩約4分 · CHUNG STUDIO — 東国大学駅から徒歩約8分。',
           course: [
-            { time: '11:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード' },
-            { time: '12:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成' },
+            { time: '11:00', t: 'パーソナルカラー', d: '60分 · CAN BEAUTY、明洞2キル 57 6F · 診断とカラーカード' },
+            { time: '12:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成 · スタジオは予約の返信で確定' },
             { time: '14:15', t: 'カフェとランチ', d: '75分 · 近くの百貨店とOlive Youngは同じ通りにあります' },
-            { time: '15:30', t: 'スタジオポートレート', d: '60分 · Signature と VIP' }
+            { time: '15:30', t: 'スタジオポートレート', d: '60分 · CHUNG STUDIO、東湖路20キル 6 · Signature と VIP' }
           ],
-          note: '百貨店とOlive Youngは同じ通りにあります。'
+          note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バス約14分、タクシー約16分です。'
         }
       ],
       pay: [
-        '日程確定時に30%の前払い、残りは最初のスタジオで',
+        '日程確定時に全額前払い — 当日スタジオでのお支払いはありません',
         'ご訪問の72時間前までは無料で変更可能',
-        '追加項目は当日、残りと合わせてお支払い'
+        '追加項目もパッケージと合わせて前払い'
       ],
       form: {
         date: 'ご希望の日付',
@@ -2259,7 +2211,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         kakaoPh: 'KakaoTalk の ID',
         note: 'こちらで準備しておくこと',
         notePh: '記念日、髪の長さ、アレルギー、なりたいイメージなど…',
-        notice: '無断キャンセル防止のため、日程確定時に30%の前払いをお願いしています。お支払い完了後、お席を確保します。',
+        notice: '無断キャンセル防止のため、日程確定時に全額の前払いをお願いしています。お支払い完了後、お席を確保します。',
         errContact: '返信先の ID または番号を入力してください。',
         submit: '予約リクエストを送る',
         summaryTitle: 'リクエスト内容',
@@ -2293,13 +2245,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: 'すべてのスタジオに、実際に座ってきました',
-            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。時間と品質を守る店だけが残りました。聖水（ソンス）、弘大（ホンデ）、明洞（ミョンドン）、一つの街に三軒です。',
-            n: '同じ街でいちばん遠い二軒でも徒歩十二分。タクシーも、移動で失う一時間もありません。'
+            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）です。次は弘大。',
+            n: '聖水の二つのスタジオは 1.3km、徒歩約20分またはタクシー約14分。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。当日の移動は、ルートのご案内にすべて記載します。'
           },
           {
-            t: 'あなたの言葉がわかる人が、一日中そばに',
-            d: '専任コンシェルジュが WhatsApp、カカオトーク、Instagram で対応します。英語・中国語・日本語。日程を押さえ、ご到着前にアーティストへ希望を伝え、当日は時間表どおりにご案内し、夜にはアフターケアの説明をあなたの言葉でお送りします。',
-            n: '出発前に30%の前払いを済ませれば、その時間はあなたのものです。飛び込みのお客さまの後ろに並ぶことも、受付で値段を交わすことも、一つの椅子を二人に売ることもありません。'
+            t: 'あなたの言葉で、最初のメッセージから最後まで',
+            d: 'WhatsApp・カカオトーク・Instagram の窓口は一つ。英語・中国語・日本語で、行く前から帰るまでお答えします。日程とスタジオを確定し、各立ち寄り先の地図ピンと最寄り駅出口を載せたルートのご案内をお送りし、ご到着前にアーティストへ希望を伝え、当日はメッセージで進み具合を確認し、夜にはアフターケアの説明をあなたの言葉でお送りします。',
+            n: '出発前に全額お支払いいただければ、その時間はあなたのものです。飛び込みのお客さまの後ろに並ぶことも、受付で値段を交わすことも、一つの椅子を二人に売ることもありません。'
           }
         ]
       },
@@ -2315,7 +2267,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { k: 'スタジオ撮影', v: ['', '1案', '2案'] },
           { k: 'レタッチ済みカット', v: ['', '4−5', '10'] },
           { k: 'オリジナル全カット', v: ['', '全カット', '全カット'] },
-          { k: 'ガイド同行の買い物', v: ['', '', '2時間'] },
+          { k: '自分で回る買い物ルート', v: ['', '', '2時間'] },
           { k: 'プライベートリンク', v: ['', '5日以内', '5日以内'] }
         ],
         note: 'データはフルサイズ・透かしなしのリンクでお送りします。カラーカードは店頭で印刷し、写真にも残すので、帰りの飛行機で折れても大丈夫です。',
@@ -2333,41 +2285,25 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '5日以内にプライベートリンクで、フルサイズ・透かしなし'
           ],
           vip: [
-            'パーソナルカラーカードと、店頭で一緒に埋めた買い物リスト',
+            'パーソナルカラーカードと、リストを持って回る2時間の Olive Young / CHICOR 買い物ルート',
             'Kアイドル、清潭洞サロン仕上げのヘア＆メイク、プレミアムスタジオで2コンセプト — レタッチ10カットとオリジナル全カット',
             '5日以内にプライベートリンクで、フルサイズ・透かしなし'
           ]
         }
       },
-      guests: {
-        label: 'ゲストの声',
-        title: 'この冬の四組、本人の言葉で。',
-        lede: 'お帰りの際に伺い、その方の言葉のまま、長さだけ整えました。',
-        items: [
-          {
-            q: 'ずっとイエベだと思っていました。二十八年ずっと。夏クールのドレープを顎の下に当ててもらったら、顔がすっと静かになったんです。カードにリップを三本書いてもらって、駅までの道で Olive Young で一本買いました。',
-            n: 'Yumi', m: '28 · 東京 · Signature · 聖水'
-          },
-          {
-            q: 'ガイドは片手にリスト、もう片手に私の荷物。明洞で地図を開いたのは一度もありません。写真は三日目に十枚届きました。東京で倍の値段を払った撮影より良かったです。',
-            n: 'Claire', m: '31 · シンガポール · VIP · 明洞'
-          },
-          {
-            q: 'サロンからスタジオまで三〜五分。迷う暇がありませんでした。カラーカードを鞄に入れて、夜は弘大でごはんも間に合いました。',
-            n: 'Hannah', m: '26 · ロサンゼルス · Essential · 弘大'
-          },
-          {
-            q: '確認の連絡も、カラーの説明も、領収書も全部中国語で届きました。メイクさんは私が座る前に要望を読んでいてくれました。友だちに翻訳を頼む必要が一度もなかったです。',
-            n: 'Mei', m: '29 · 台北 · Signature · 弘大'
-          }
-        ],
-        note: '体験の終わりに伺った言葉を、その方の言語のまま、長さだけ整えて掲載しています。'
+      studios: {
+        label: 'パートナースタジオ',
+        title: 'その一日が、この部屋で始まります。',
+        lede: '四つのスタジオ、二つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
+        cta: 'パートナーを見る'
       },
       partners: [{
         id: 'can-beauty',
         label: 'パートナースタジオ',
         name: 'CAN BEAUTY',
         place: '明洞',
+        role: 'パーソナルカラー · 明洞',
+        card: 'can-beauty-drape-coral.jpg',
         plate: '明洞 2キル 57 · 6F',
         lede: '明洞コースのパーソナルカラー六十分は、ここで受けます。明洞2キル57、六階の静かなスタジオです。CAN BEAUTY は明洞で組んでいるスタジオで、院長が日本語で直接対応します。英語・中国語のお客様には事前に短いご案内をお送りし、当日は最初のドレープから色カードの受け取りまでリアルタイム翻訳でサポートします。',
         hero: {
@@ -2395,6 +2331,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'パートナースタジオ',
         name: 'CHUNG STUDIO',
         place: '明洞',
+        role: 'スタジオ撮影 · 明洞',
+        card: 'chung-studio-hero.jpg',
         plate: '東湖路20キル 6 · 明洞',
         lede: '明洞コースのスタジオポートレート一時間は、ここで撮ります。東湖路20キルにある CHUNG STUDIO です。撮影の時間は貸し切りで、たっぷり六十分、レタッチ済みのカットが二枚つきます。片側には高い窓が並んで自然光が差し込み、反対側にはライティング機材と背景があります。英語・中国語・日本語で対応してくれます。',
         hero: {
@@ -2427,6 +2365,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'パートナースタジオ',
         name: 'PARKJUN BEAUTYLAB',
         place: '聖水パフューム店',
+        role: 'ヘア＆メイク · 聖水',
+        card: 'parkjun-wedding-makeup.jpg',
         plate: '東一路18キル 11 · 3F',
         lede: '聖水コースのヘアメイク九十分は、ここで。東一路18キルの友利（ウリ）ビル3階、建大入口駅の近くです。店内はスチールと深い紫。曲線の受付カウンター、ライトで照らした商品棚、そしてメインフロアから離れた二人掛けのメイク専用室があります。ヘアはこのサロンの出発点で、カット・カラー・パーマ、顔まわりを明るくするバレイヤージュからレイヤーの波、短いSカールのボブまで。デイリー・ウェディング・撮影のメイクは専属のメイクアップアーティストが担当します。受付では英語・中国語・スペイン語で対応してくれます。',
         hero: {
@@ -2454,6 +2394,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         label: 'パートナースタジオ',
         name: "EYES'U STUDIO",
         place: '聖水',
+        role: 'VIP プライベート撮影 · 聖水',
+        card: 'eyesu-portrait-pearl.jpg',
         plate: '延武場7キル 10-1 · 2F',
         lede: "VIPプライベートコースの専属スタジオポートレートは、ここで撮ります。延武場（ヨンムジャン）7キルの静かなビルの2階、聖水駅から歩いて数分です。EYES'U はヘアメイクとポートレートのスタジオ。K-POPのステージや雑誌のグラビア、広告の現場で活躍するヘアメイクアーティストが担当し、レースのドレスやステージ衣装、ハット、パールの小物が並ぶクローゼットルームと、電球付きの鏡が並ぶメイクルームを備えています。撮影は貸し切りの時間枠で、一度にひとつのコンセプトだけを撮影。英語・日本語・中国語・韓国語で対応してくれます。",
         hero: {
@@ -2559,7 +2501,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var m = total % 60;
     return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
   }
-  var WALKS = { Seongsu: [0, 3, 4, 5], Hongdae: [0, 5, 3, 4], Myeongdong: [0, 2, 3, 3] };
   function districtLabel(v){
     if (v === 'Seongsu') return ui('locSeongsu');
     if (v === 'Hongdae') return ui('locHongdae');
@@ -2715,8 +2656,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var u = L().ui;
     var loc = dayLoc();
     var course = loc.course || [];
-    var walks = WALKS[loc.id] || [0];
-    var totalWalk = walks.reduce(function (a, b) { return a + (b || 0); }, 0);
     var first = course.length ? course[0].time : '10:00';
     var last = course.length ? course[course.length - 1].time : '14:30';
     var n = 1;
@@ -2726,16 +2665,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<h3 class="ch-t">' + esc(u.dayArriveT) + '</h3>' +
         '<p class="ch-d">' + esc(u.dayArriveD) + '</p>' +
       '</li>';
-    course.forEach(function(c, i){
+    course.forEach(function(c){
       rows += '<li class="chapter">' +
         '<div class="ch-num">' + roman(n++) + '</div>' +
         '<div class="ch-time"><time>' + esc(c.time) + '</time></div>' +
         '<h3 class="ch-t">' + esc(c.t) + '</h3>' +
         '<p class="ch-d">' + esc(c.d) + '</p>' +
       '</li>';
-      if (walks[i + 1]) {
-        rows += '<li class="chapter is-walk"><span class="ch-walk">' + esc(fill(u.dayWalk, { n: walks[i + 1] })) + '</span></li>';
-      }
     });
     return '<section class="sec day" id="homeDay">' +
       '<div class="sec-head">' +
@@ -2745,7 +2681,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<p class="lede" style="margin-top:14px">' + esc(u.dayLede) + '</p>' +
       '<ol class="chapters">' + rows + '</ol>' +
       '<div class="day-foot">' +
-        '<span>' + esc(fill(u.dayOnFoot, { n: totalWalk })) + '</span>' +
         '<span>' + esc(fill(u.dayAfter, { time: clockAdd(last, 60) })) + '</span>' +
       '</div>' +
       '<p class="hint">' + esc(loc.note) + '</p>' +
@@ -2788,18 +2723,28 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     '</section>';
   }
 
-  function guestsHTML(){
-    var g = L().guests;
-    return '<section class="sec" id="homeGuests">' +
-      '<div class="sec-head"><div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(g.label) + '</p><h2 class="sec-title">' + splitTitle(g.title) + '</h2></div></div>' +
-      '<p class="lede" style="margin-top:14px">' + esc(g.lede) + '</p>' +
-      '<div class="guests">' + g.items.map(function(it, i){
-        return '<figure class="gq' + (i === 0 ? ' gq-lead' : '') + '">' +
-          '<blockquote class="gq-q"><span class="qm" aria-hidden="true">“</span>' + esc(it.q) + '</blockquote>' +
-          '<figcaption class="gq-c"><span class="gq-n">' + esc(it.n) + '</span><span class="gq-m">' + esc(it.m) + '</span></figcaption>' +
-        '</figure>';
+  function studiosHTML(){
+    var s = L().studios;
+    var list = partnerList();
+    if (!s || !list.length) return '';
+    return '<section class="sec" id="homeStudios">' +
+      '<div class="sec-head">' +
+        '<div><p class="eyebrow"><span class="sec-num">VI</span>' + esc(s.label) + '</p><h2 class="sec-title">' + splitTitle(s.title) + '</h2></div>' +
+        '<button type="button" class="link-arrow" data-act="nav" data-view="partners">' + esc(s.cta) + '<span aria-hidden="true">→</span></button>' +
+      '</div>' +
+      '<p class="lede" style="margin-top:14px">' + esc(s.lede) + '</p>' +
+      '<div class="studio-grid">' + list.map(function(p, i){
+        var img = p.card || (p.hero && p.hero.img) || '';
+        return '<article class="studio-card">' +
+          '<button type="button" class="studio-media" data-act="nav" data-view="partners" aria-label="' + esc(p.name + ' · ' + (p.role || '') + ' · ' + (p.place || '')) + '">' +
+            '<img src="' + esc(img) + '" alt="" loading="lazy">' +
+            '<span class="studio-no" aria-hidden="true">' + ('0' + (i + 1)) + '</span>' +
+          '</button>' +
+          '<p class="studio-role">' + esc(p.role || '') + '</p>' +
+          '<h3 class="studio-name">' + esc(p.name) + '</h3>' +
+          '<p class="studio-place">' + esc(p.place || '') + '</p>' +
+        '</article>';
       }).join('') + '</div>' +
-      '<p class="hint">' + esc(g.note) + '</p>' +
     '</section>';
   }
 
@@ -2906,13 +2851,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function renderHome(){
     var h = L().home;
     var u = L().ui;
-    var imgs = ['service-color.jpg', 'service-makeup.jpg', 'service-photo.jpg'];
+    var imgs = ['can-beauty-drape-teal.jpg', 'parkjun-balayage.jpg', 'chung-studio-room-2.jpg'];
     var nt = latestNotice();
     var lowest = Math.min(PRICE.essential, PRICE.signature, PRICE.vip);
     var html =
       '<section class="cover">' +
         '<div class="cover-media">' +
-          '<img src="service-color.jpg" alt="">' +
+          '<img src="eyesu-portrait-pearl.jpg" alt="">' +
           '<span class="cover-issue">' + esc(u.issue) + '</span>' +
           '<span class="cover-folio">' + esc(u.coverFolio) + '</span>' +
         '</div>' +
@@ -2943,7 +2888,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           '</div>' +
         '</section>' +
         dayHTML() +
-        guestsHTML() +
+        studiosHTML() +
         faqHTML() +
         '<section class="strip">' +
           '<div><p class="eyebrow">' + esc(h.priceLabel) + '</p><p class="amt">' + esc(fmtMoney(lowest)) + '</p><p class="sub">' + esc(u.perPerson) + '</p></div>' +
@@ -2991,7 +2936,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function renderGallery(){
     var p = L().pages.gallery;
     var u = L().ui;
-    var cats = [['all', 'catAll'], ['color', 'catColor'], ['makeup', 'catMakeup'], ['studio', 'catStudio'], ['seoul', 'catSeoul']];
+    var cats = [['all', 'catAll'], ['color', 'catColor'], ['makeup', 'catMakeup'], ['studio', 'catStudio']];
     var list = filteredGallery();
     var html = pageHead(p.label, p.title, p.lede) +
       '<div class="wrap">' +
@@ -3043,6 +2988,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           '</div>' +
         '</article>';
       }).join('') +
+      '<p class="hint">' + esc(u.locationsSoon || '') + '</p>' +
       '<p class="hours-line">' + esc(u.hours) + '</p>' +
     '</div>';
     $('#view-locations').innerHTML = html;
@@ -3113,7 +3059,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var f = L().form;
     var cm = contactMeta(draft.channel);
     var channels = ['WhatsApp', 'Instagram', 'Email', 'KakaoTalk'];
-    var districts = [['Seongsu', u.locSeongsu], ['Hongdae', u.locHongdae], ['Myeongdong', u.locMyeongdong]];
+    var districts = [['Seongsu', u.locSeongsu], ['Myeongdong', u.locMyeongdong]];
     return '<div class="sheet-top">' +
         '<div class="sheet-head">' +
           '<p class="label">' + esc(u.barSel) + '</p>' +
@@ -3638,7 +3584,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     }, 420);
   }
   function nextSlide(){
-    slideIdx = (slideIdx + 1) % 3;
+    var count = $$('#introSlides .slide').length || 1;
+    slideIdx = (slideIdx + 1) % count;
     paintSlide();
   }
   function startSlides(){
