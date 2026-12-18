@@ -278,10 +278,15 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .cb-grid.work .cb-cell:nth-child(4){grid-column:2 / span 2}
 .cb-grid.work.quad{grid-template-columns:repeat(4,1fr)}
 .cb-grid.work.quad .cb-cell,.cb-grid.work.quad .cb-cell:nth-child(4){grid-column:span 2}
+.cb-grid.work.tri{grid-template-columns:repeat(4,1fr)}
+.cb-grid.work.tri .cb-cell,.cb-grid.work.tri .cb-cell:nth-child(4){grid-column:span 2}
+.cb-grid.work.tri .cb-cell:nth-child(3){grid-column:2 / span 2}
 @media (min-width:760px){
   .cb-grid.work{grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.1vw,12px)}
   .cb-grid.work .cb-cell,.cb-grid.work .cb-cell:nth-child(4){grid-column:auto;aspect-ratio:3/4}
   .cb-grid.work.quad .cb-cell,.cb-grid.work.quad .cb-cell:nth-child(4){grid-column:auto}
+  .cb-grid.work.tri{grid-template-columns:repeat(3,1fr)}
+  .cb-grid.work.tri .cb-cell,.cb-grid.work.tri .cb-cell:nth-child(3),.cb-grid.work.tri .cb-cell:nth-child(4){grid-column:auto}
 }
 
 /* ---------- price band ---------- */
@@ -1354,6 +1359,36 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'parkjun-nana-perm.jpg', t: 'Short S-curl bob', cap: 'A chin-length bob permed into soft S-curls, with a full fringe.' }
         ],
         note: 'Photographs of the salon and its hair and makeup work, supplied by Parkjun BeautyLAB Seongsu Perfume for this introduction. Tap any photograph to see it larger.'
+      }, {
+        id: 'eyesu-studio',
+        label: 'Partner studio',
+        name: "EYES'U STUDIO",
+        place: 'Seongsu',
+        plate: 'Yeonmujang 7-gil 10-1 · 2F',
+        lede: "The private portrait session on our VIP course is taken here, on the second floor of a quiet building on Yeonmujang 7-gil, a few minutes' walk from Seongsu Station. EYES'U is a K-beauty makeover and portrait studio: hair and makeup artists who work on K-pop stages, editorials and campaigns, a wardrobe room of lace dresses, stage pieces, hats and pearl strands, and a makeup room lined with lit mirrors. One concept is shot at a time in a private slot, and the studio answers in English, Japanese, Chinese and Korean.",
+        hero: {
+          img: 'eyesu-studio-hero.jpg',
+          t: "The makeup room at EYES'U Studio",
+          cap: 'The second floor: two bulb-lined vanity mirrors, white chairs and ivory curtains drawn across the studio.'
+        },
+        facts: [
+          { k: 'Studio', v: "EYES'U Studio (아이즈유 스튜디오), Seongsu" },
+          { k: 'Where', v: '2F, 10-1 Yeonmujang 7-gil, Seongdong-gu, Seoul · near Seongsu Stn.' },
+          { k: 'Session', v: 'Private studio portrait · one concept · 2 retouched portraits, all originals and a 4×6 acrylic frame, handed over the same day' },
+          { k: 'Languages', v: 'English, Japanese, Chinese and Korean, in the studio' }
+        ],
+        grid: [
+          { img: 'eyesu-costume-room.jpg', t: 'The wardrobe room', cap: 'Rails of lace dresses, stage pieces and black tailoring, hats along the top shelf and a white feather boa at the end.' },
+          { img: 'eyesu-accessories.jpg', t: 'Accessories for the look', cap: 'A drawer of earrings and rings, with strands of pearls and necklaces hanging beside the mirror.' }
+        ],
+        workLabel: 'Portfolio',
+        workTitle: 'Concept portraits',
+        work: [
+          { img: 'eyesu-portrait-pearl.jpg', t: 'Pearl headband, white lace', cap: 'A pearl-beaded headband over long dark waves, with a lace-trimmed bodice and a rose lip.' },
+          { img: 'eyesu-portrait-snow.jpg', t: 'White fur hat, snow concept', cap: 'A white fur hat over tousled dark hair, flecks of glitter on the cheek and a single strand of pearls.' },
+          { img: 'eyesu-portrait-stage.jpg', t: 'Stage concept, full look', cap: 'A crystal-trimmed stage outfit and headset mic against a dark stage — the K-idol concept.' }
+        ],
+        note: "Photographs of the studio and its concept portraits, supplied by EYES'U Studio for this introduction. Tap any photograph to see it larger."
       }
       ],
     },
@@ -1869,6 +1904,36 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'parkjun-nana-perm.jpg', t: '短款S卷波波头', cap: '齐下巴的波波头烫出柔和的S卷，配齐刘海。' }
         ],
         note: '店内与发型妆容照片由 PARKJUN BEAUTYLAB 圣水香氛店提供，仅用于本站介绍。点击照片可放大查看。'
+      }, {
+        id: 'eyesu-studio',
+        label: '合作工作室',
+        name: "EYES'U STUDIO",
+        place: '圣水',
+        plate: '延武场7街 10-1 · 2层',
+        lede: "我们 VIP 私享课程里的专属棚拍肖像，就在这里完成——延武场7街一栋安静小楼的二层，从圣水站步行几分钟即到。EYES'U 是一家韩式美妆造型与肖像工作室：发型与化妆师平时参与 K-POP 舞台、杂志大片与广告拍摄；衣帽间里挂满蕾丝裙、舞台演出服、帽子和珍珠配饰；化妆间里是一排带灯泡的梳妆镜。拍摄按专属时段单独进行，一次只拍一个概念，团队可以用英语、日语、中文和韩语沟通。",
+        hero: {
+          img: 'eyesu-studio-hero.jpg',
+          t: "EYES'U STUDIO 的化妆间",
+          cap: '二层化妆间：两面带灯泡的梳妆镜、白色座椅，象牙色纱帘垂在影棚一侧。'
+        },
+        facts: [
+          { k: '工作室', v: "EYES'U Studio（아이즈유 스튜디오）圣水" },
+          { k: '地址', v: '首尔 城东区 延武场7街 10-1 2层 · 近圣水站' },
+          { k: '内容', v: '专属棚拍肖像 · 1个概念 · 2张精修、全部原片及4×6亚克力相框，当日交付' },
+          { k: '语言', v: '店内提供英语、日语、中文、韩语沟通' }
+        ],
+        grid: [
+          { img: 'eyesu-costume-room.jpg', t: '衣帽间', cap: '一排排蕾丝裙、舞台服装和黑色礼服，顶架上放着帽子，尽头是一袭白色羽毛披肩。' },
+          { img: 'eyesu-accessories.jpg', t: '造型配饰', cap: '抽屉里是耳环和戒指，镜旁垂着一串串珍珠与项链。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '概念肖像',
+        work: [
+          { img: 'eyesu-portrait-pearl.jpg', t: '珍珠发箍 · 白色蕾丝', cap: '珍珠发箍配深色长卷发，蕾丝滚边的白色上衣，玫瑰色唇妆。' },
+          { img: 'eyesu-portrait-snow.jpg', t: '白色毛帽 · 初雪概念', cap: '白色毛帽压着蓬松的深色长发，脸颊点缀亮片，颈间一串珍珠。' },
+          { img: 'eyesu-portrait-stage.jpg', t: '舞台概念 · 全身造型', cap: '深色舞台前的水钻舞台装与耳麦，K-idol 概念的一次完整呈现。' }
+        ],
+        note: "店内与概念肖像照片由 EYES'U Studio 提供，仅用于本站介绍。点击照片可放大查看。"
       }
       ],
     },
@@ -2384,6 +2449,36 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'parkjun-nana-perm.jpg', t: 'ショートのSカールボブ', cap: 'あご下のボブにやわらかなSカール、前髪はそろえて。' }
         ],
         note: '店内とヘアメイクの写真は PARKJUN BEAUTYLAB 聖水パフューム店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+      }, {
+        id: 'eyesu-studio',
+        label: 'パートナースタジオ',
+        name: "EYES'U STUDIO",
+        place: '聖水',
+        plate: '延武場7キル 10-1 · 2F',
+        lede: "VIPプライベートコースの専属スタジオポートレートは、ここで撮ります。延武場（ヨンムジャン）7キルの静かなビルの2階、聖水駅から歩いて数分です。EYES'U はヘアメイクとポートレートのスタジオ。K-POPのステージや雑誌のグラビア、広告の現場で活躍するヘアメイクアーティストが担当し、レースのドレスやステージ衣装、ハット、パールの小物が並ぶクローゼットルームと、電球付きの鏡が並ぶメイクルームを備えています。撮影は貸し切りの時間枠で、一度にひとつのコンセプトだけを撮影。英語・日本語・中国語・韓国語で対応してくれます。",
+        hero: {
+          img: 'eyesu-studio-hero.jpg',
+          t: "EYES'U STUDIO のメイクルーム",
+          cap: '2階のメイクルーム。電球付きの鏡が二面、白いチェア、アイボリーのカーテンがスタジオ側に掛かっています。'
+        },
+        facts: [
+          { k: 'スタジオ', v: "EYES'U Studio（아이즈유 스튜디오）聖水" },
+          { k: '住所', v: 'ソウル市 城東区 延武場7キル 10-1 2階 · 聖水駅から近く' },
+          { k: '内容', v: '貸し切りスタジオポートレート · 1コンセプト · レタッチ2カット・全オリジナル・4×6アクリルフレーム、当日お渡し' },
+          { k: '言語', v: '店内で英語・日本語・中国語・韓国語に対応' }
+        ],
+        grid: [
+          { img: 'eyesu-costume-room.jpg', t: 'クローゼットルーム', cap: 'レースのドレスやステージ衣装、黒いドレスが並ぶラック。上段にはハット、端には白い羽根のボア。' },
+          { img: 'eyesu-accessories.jpg', t: '小物とアクセサリー', cap: '引き出しにはイヤリングとリング、鏡の脇にはパールやネックレスが掛かっています。' }
+        ],
+        workLabel: 'ポートフォリオ',
+        workTitle: 'コンセプトポートレート',
+        work: [
+          { img: 'eyesu-portrait-pearl.jpg', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' },
+          { img: 'eyesu-portrait-snow.jpg', t: '白いファーハット · 雪のコンセプト', cap: '白いファーハットをかぶり、ほつれ感のある長い黒髪に頬のラメ、首元にパールのネックレス。' },
+          { img: 'eyesu-portrait-stage.jpg', t: 'ステージコンセプト · フルルック', cap: '暗いステージ前に、スパンコールのステージ衣装とヘッドセットマイク。K-POPアイドルのコンセプト。' }
+        ],
+        note: 'スタジオとコンセプトポートレートの写真は EYES\'U Studio が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
       ]
     }
@@ -2744,7 +2839,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var workBlock = work.length ?
       '<div class="cb-sub"><p class="label">' + esc(p.workLabel || '') + '</p>' +
         (p.workTitle ? '<h3>' + esc(p.workTitle) + '</h3>' : '') + '</div>' +
-      '<div class="cb-grid work' + (work.length === 4 ? ' quad' : '') + '">' + workCells + '</div>' : '';
+      '<div class="cb-grid work' + (work.length === 4 ? ' quad' : work.length === 3 ? ' tri' : '') + '">' + workCells + '</div>' : '';
     return '<article class="cb' + (i === 0 ? ' cb-page' : '') + '" id="partner-' + esc(p.id || ('p' + i)) + '">' +
       '<div class="sec-head">' +
         '<div><p class="eyebrow"><span class="sec-num">' + ('0' + (i + 1)) + '</span>' + esc(p.label) + '</p>' +
