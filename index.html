@@ -234,8 +234,9 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .s-card:nth-child(2){margin-top:56px}
   .s-card:nth-child(2) img{aspect-ratio:1/1}
   .s-card:nth-child(3){margin-top:20px}
-  .s-card:nth-child(3) img{aspect-ratio:16/10}
+  .s-card:nth-child(3) img{aspect-ratio:16/10;object-position:50% 18%}
 }
+.s-card:nth-child(3) img{object-position:50% 18%}
 
 /* ---------- home: partner studio (CAN BEAUTY, Myeongdong) ---------- */
 .cb{margin-top:clamp(56px,10vw,104px)}
@@ -738,9 +739,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 <div class="intro" id="intro">
   <div class="intro-slides" id="introSlides">
     <div class="slide is-on" style="background-image:url('can-beauty-drape-coral.jpg');background-position:58% 42%"></div>
-    <div class="slide" style="background-image:url('chung-studio-hero.jpg');background-position:50% 52%"></div>
+    <div class="slide" style="background-image:url('chung-studio-portrait-3.jpg');background-position:50% 20%"></div>
     <div class="slide" style="background-image:url('parkjun-wedding-makeup.jpg');background-position:50% 28%"></div>
-    <div class="slide" style="background-image:url('eyesu-studio-hero.jpg');background-position:50% 46%"></div>
+    <div class="slide" style="background-image:url('eyesu-portrait-pearl.jpg');background-position:50% 20%"></div>
   </div>
   <div class="intro-scrim" aria-hidden="true"></div>
   <div class="intro-frame" aria-hidden="true"></div>
@@ -857,9 +858,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         servicesLabel: 'The rituals',
         introLines: [
           'Myeongdong, ten in the morning. At CAN BEAUTY a coral drape comes up under your chin, and the colours come into focus.',
-          'Chung Studio, a few streets on. Tall windows, a soft light, and sixty minutes that are only yours.',
+          'Chung Studio, a few streets on. A clean backdrop, soft light on your face, and sixty minutes that are only yours.',
           'In Seongsu, PARKJUN BEAUTYLAB sets your hair and makeup to match the palette you found that morning.',
-          "And at EYES'U STUDIO, a private room of lit mirrors, a rail of lace and pearls, and the concept you came for."
+          "And at EYES'U STUDIO, a pearl headband and white lace, and the concept you came for."
         ],
         enter: 'Step inside',
         navHome: 'Home',
@@ -1280,7 +1281,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         name: 'CHUNG STUDIO',
         place: 'Myeongdong',
         role: 'Studio portrait · Myeongdong',
-        card: 'chung-studio-hero.jpg',
+        card: 'chung-studio-portrait-1.jpg',
         plate: 'Dongho-ro 20-gil 6 · Myeongdong',
         lede: 'The hour of studio portraiture on our Myeongdong route takes place here, at Chung Studio on Dongho-ro 20-gil. The room is kept private for your session: a full sixty minutes, with two retouched portraits from the shoot. Daylight comes in through a wall of tall windows, and a lighting rig and backdrop stand at the other end of the floor. The team works in English, Chinese and Japanese.',
         hero: {
@@ -1383,9 +1384,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         servicesLabel: '三段',
         introLines: [
           '明洞，上午十点。在 CAN BEAUTY，一块珊瑚色布料托在下巴下方，脸上的光慢慢变了。',
-          '再走几条街就是 CHUNG STUDIO。一整排高窗、一盏柔光，六十分钟只属于你。',
+          '再走几条街就是 CHUNG STUDIO。素净的背景、打在脸上的柔光，六十分钟只属于你。',
           '圣水，PARKJUN BEAUTYLAB 依你上午找到的色板，把发型与妆容一点点定下来。',
-          "最后一站是 EYES'U STUDIO：带灯泡的梳妆镜、一衣架的蕾丝与珍珠，还有你想要的那组概念。"
+          "最后一站是 EYES'U STUDIO：珍珠发箍、白色蕾丝，还有你想要的那组概念。"
         ],
         enter: '进入',
         navHome: '首页',
@@ -1806,7 +1807,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         name: 'CHUNG STUDIO',
         place: '明洞',
         role: '棚拍肖像 · 明洞',
-        card: 'chung-studio-hero.jpg',
+        card: 'chung-studio-portrait-1.jpg',
         plate: '东湖路20街 6 · 明洞',
         lede: '明洞路线上的棚拍一小时，就在这里进行——位于东湖路20街的 CHUNG STUDIO。拍摄时段整个影棚只留给你：整整六十分钟，含两张精修成片。一侧是一整排高窗透进来的自然光，另一头是灯光设备和背景布。团队可以用英语、中文和日语沟通。',
         hero: {
@@ -1909,9 +1910,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         servicesLabel: '三つの所作',
         introLines: [
           '明洞、午前十時。CAN BEAUTY でコーラルのドレープを顎の下に当てると、顔の光がふっと変わります。',
-          '少し歩けば CHUNG STUDIO。高い窓と柔らかな光、たった六十分があなたのものです。',
+          '少し歩けば CHUNG STUDIO。素朴な背景に柔らかな光が顔を照らし、たった六十分があなたのものです。',
           '聖水では PARKJUN BEAUTYLAB が、午前中に見つけた色に合わせてヘアとメイクを整えます。',
-          "最後は EYES'U STUDIO。電球付きの鏡、レースとパールの衣装ラック、そして撮りたかったコンセプトへ。"
+          "最後は EYES'U STUDIO。パールのヘッドバンドに白いレース、そして撮りたかったコンセプトへ。"
         ],
         enter: '中へ入る',
         navHome: 'ホーム',
@@ -2332,7 +2333,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         name: 'CHUNG STUDIO',
         place: '明洞',
         role: 'スタジオ撮影 · 明洞',
-        card: 'chung-studio-hero.jpg',
+        card: 'chung-studio-portrait-1.jpg',
         plate: '東湖路20キル 6 · 明洞',
         lede: '明洞コースのスタジオポートレート一時間は、ここで撮ります。東湖路20キルにある CHUNG STUDIO です。撮影の時間は貸し切りで、たっぷり六十分、レタッチ済みのカットが二枚つきます。片側には高い窓が並んで自然光が差し込み、反対側にはライティング機材と背景があります。英語・中国語・日本語で対応してくれます。',
         hero: {
@@ -2851,7 +2852,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function renderHome(){
     var h = L().home;
     var u = L().ui;
-    var imgs = ['can-beauty-drape-teal.jpg', 'parkjun-balayage.jpg', 'chung-studio-room-2.jpg'];
+    var imgs = ['can-beauty-drape-teal.jpg', 'parkjun-balayage.jpg', 'chung-studio-portrait-5.jpg'];
     var nt = latestNotice();
     var lowest = Math.min(PRICE.essential, PRICE.signature, PRICE.vip);
     var html =
