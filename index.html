@@ -653,6 +653,9 @@ html.bar-open .qbar{transform:none}
 .qp-contact{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 .qp-contact p{font-size:12px;color:var(--ink-2);line-height:1.9;word-break:break-word}
 .qp-contact .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+.qp-wa{display:flex;justify-content:space-between;width:100%;margin:0 0 14px;padding:0 18px;text-transform:none;letter-spacing:.06em;font-size:12px}
+.qp-link{color:var(--ink-2);border-bottom:1px solid var(--silver);transition:border-color .25s,color .25s}
+.qp-link:hover{color:var(--ink);border-color:var(--ink)}
 @media (min-width:900px){.qp{position:sticky;top:calc(var(--hdr) + 22px)}}
 
 /* ---------- booking sheet ---------- */
@@ -716,7 +719,12 @@ html.bar-open .qbar{transform:none}
 /* ---------- footer ---------- */
 .ftr-link{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;word-break:break-word;transition:color .25s}
 .ftr-link:hover{color:var(--ink)}
+.ftr-wa{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:280px;min-height:46px;padding:0 16px;margin-bottom:12px;border:1px solid var(--silver);background:#fff;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,border-color .25s,color .25s}
+.ftr-wa:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.ftr-wa span[aria-hidden]{font-size:12px;transition:transform .25s}
+.ftr-wa:hover span[aria-hidden]{transform:translateX(3px)}
 .ftr-muted{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:4px;letter-spacing:.02em}
+.ftr-tel{white-space:nowrap}
 .ftr{position:relative;border-top:0;margin-top:clamp(60px,9vw,96px);padding:clamp(44px,5vw,64px) 0 calc(44px + env(safe-area-inset-bottom));background:var(--paper-2)}
 .ftr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--metal)}
 .ftr-grid{display:grid;gap:30px}
@@ -829,10 +837,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       </div>
       <div class="ftr-col">
         <h3 id="ftrContactTitle"></h3>
-        <a class="ftr-link" href="https://wa.me/821048510451">WhatsApp · +82 10-4851-0451</a>
+        <a class="ftr-wa" href="https://wa.me/821048510451" target="_blank" rel="noopener"><span id="ftrWaLabel">WhatsApp</span><span aria-hidden="true">→</span></a>
         <p class="ftr-text">abcabcassd@naver.com</p>
-        <a class="ftr-link" href="https://instagram.com/seoulglowtrip">Instagram · @seoulglowtrip</a>
-        <p class="ftr-muted">KakaoTalk · +82 10-4851-0451</p>
+        <a class="ftr-link" href="https://www.instagram.com/seoulglowtrip.official/" target="_blank" rel="noopener">Instagram · @seoulglowtrip.official</a>
+        <p class="ftr-muted">WhatsApp · KakaoTalk · <span class="ftr-tel">+82 10-4851-0451</span></p>
       </div>
       <div class="ftr-col"><h3 id="ftrHoursTitle"></h3><p id="ftrHours"></p><p id="ftrHoursNote"></p></div>
       <div class="ftr-col"><h3 id="ftrDistrictsTitle"></h3><p id="ftrDistricts"></p></div>
@@ -845,8 +853,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
 <div id="sendHome" hidden>
   <div class="req-send" id="reqSend" hidden>
-    <a class="send-link" data-ch="WhatsApp" href="https://wa.me/821048510451">WhatsApp</a>
-    <a class="send-link" data-ch="Instagram" href="https://instagram.com/seoulglowtrip">Instagram</a>
+    <a class="send-link" data-ch="WhatsApp" href="https://wa.me/821048510451" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="send-link" data-ch="Instagram" href="https://www.instagram.com/seoulglowtrip.official/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </div>
 
@@ -991,7 +999,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         reqEdit: 'Edit the request',
         reqClose: 'Close',
         reqReady: 'Your request card is ready.',
-        reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — abcabcassd@naver.com — Instagram @seoulglowtrip'
+        reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — abcabcassd@naver.com — Instagram @seoulglowtrip.official',
+        waCta: 'Chat on WhatsApp'
       },
       pages: {
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
@@ -1564,7 +1573,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         reqEdit: '修改请求',
         reqClose: '关闭',
         reqReady: '请求卡已生成。',
-        reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — 邮箱 abcabcassd@naver.com — Instagram @seoulglowtrip'
+        reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — 邮箱 abcabcassd@naver.com — Instagram @seoulglowtrip.official',
+        waCta: '通过 WhatsApp 咨询'
       },
       pages: {
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
@@ -2137,7 +2147,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         reqEdit: '内容を修正',
         reqClose: '閉じる',
         reqReady: 'リクエストカードができました。',
-        reqContactNote: 'WhatsApp・KakaoTalk +82 10-4851-0451 — メール abcabcassd@naver.com — Instagram @seoulglowtrip'
+        reqContactNote: 'WhatsApp・KakaoTalk +82 10-4851-0451 — メール abcabcassd@naver.com — Instagram @seoulglowtrip.official',
+        waCta: 'WhatsAppで相談'
       },
       pages: {
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
@@ -2769,6 +2780,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     function setText(sel, v){ var el = $(sel); if (el) el.textContent = v == null ? '' : v; }
     setText('#ftrDesc', u.footerDesc);
     setText('#ftrContactTitle', u.contactTitle);
+    setText('#ftrWaLabel', u.waCta);
     setText('#ftrHoursTitle', u.hoursTitle);
     setText('#ftrHours', u.hours);
     setText('#ftrHoursNote', u.hoursNote);
@@ -3220,9 +3232,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<p class="qp-note">' + esc(u.reqUsdNote) + '</p>' +
       '<div class="qp-contact">' +
         '<p class="label">' + esc(u.contactTitle) + '</p>' +
-        '<p>WhatsApp · <span class="mono">+82 10-4851-0451</span></p>' +
-        '<p>Email · abcabcassd@naver.com</p>' +
-        '<p>Instagram · @seoulglowtrip</p>' +
+        '<a class="btn-outline qp-wa" href="https://wa.me/821048510451" target="_blank" rel="noopener"><span>' + esc(u.waCta) + '</span><span aria-hidden="true">→</span></a>' +
+        '<p>WhatsApp · <a class="qp-link" href="https://wa.me/821048510451" target="_blank" rel="noopener"><span class="mono">+82 10-4851-0451</span></a></p>' +
+        '<p>Email · <a class="qp-link" href="mailto:abcabcassd@naver.com">abcabcassd@naver.com</a></p>' +
+        '<p>Instagram · <a class="qp-link" href="https://www.instagram.com/seoulglowtrip.official/" target="_blank" rel="noopener">@seoulglowtrip.official</a></p>' +
         '<p>KakaoTalk · <span class="mono">+82 10-4851-0451</span></p>' +
       '</div>' +
     '</aside>';
