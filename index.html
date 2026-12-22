@@ -704,7 +704,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   var LANG_LABEL = { en: 'EN', zh: '中文', ja: '日本語' };
 
   var PRICE = { essential: 239000, signature: 349000, vip: 499000 };
-  var ADDON_PRICE = { hanbok: 80000, saju: 50000, temple: 70000, shopping: 60000, premium: 90000 };
+  var ADDON_PRICE = { shopping: 60000, premium: 90000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
 
@@ -883,10 +883,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
-        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
-        { id: 'hanbok', t: 'Hanbok experience', m: '2 h', d: 'Hanbok rental and a walk through a palace or hanok alley, with a route note and the best photo spots.' },
-        { id: 'saju', t: 'Saju reading', m: '60 min', d: 'A traditional Korean reading, with the key points translated into your language.' },
-        { id: 'temple', t: 'Temple & craft class', m: '2 h', d: 'A quiet hour at a temple, or a one-day craft class with a Korean maker.' }
+        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' }
       ],
       faq: [
         {
@@ -972,8 +969,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'Portrait in a white suit, seated', cap: 'White tailoring on a pale grey backdrop, lit soft from the front, at Chung Studio.' },
         { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'Portrait in an off-shoulder knit', cap: 'A darker look for contrast: black knit, denim and boots.' },
         { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'Pearl headband, white lace', cap: 'A pearl-beaded headband over long dark waves, with a lace-trimmed bodice and a rose lip.' },
-        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: 'White fur hat, snow concept', cap: 'A white fur hat over tousled dark hair, flecks of glitter on the cheek and a single strand of pearls.' },
-        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: 'Stage concept, full look', cap: 'A crystal-trimmed stage outfit and headset mic against a dark stage — the K-idol concept.' },
         { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: 'Black-and-white portrait, patterned dress', cap: 'A patterned dress and ankle boots, seated on a wooden stool against a dark backdrop, in black and white, at SAM STUDIO.' },
         { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: 'Profile portrait, houndstooth blazer', cap: 'A brown houndstooth blazer over a black top on a white backdrop, arms folded.' },
         { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: 'Profile portrait, navy blazer', cap: 'A navy double-breasted blazer over a white top on a soft grey backdrop.' },
@@ -1247,9 +1242,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workLabel: 'Portfolio',
         workTitle: 'Concept portraits',
         work: [
-          { img: 'eyesu-portrait-pearl.jpg', t: 'Pearl headband, white lace', cap: 'A pearl-beaded headband over long dark waves, with a lace-trimmed bodice and a rose lip.' },
-          { img: 'eyesu-portrait-snow.jpg', t: 'White fur hat, snow concept', cap: 'A white fur hat over tousled dark hair, flecks of glitter on the cheek and a single strand of pearls.' },
-          { img: 'eyesu-portrait-stage.jpg', t: 'Stage concept, full look', cap: 'A crystal-trimmed stage outfit and headset mic against a dark stage — the K-idol concept.' }
+          { img: 'eyesu-portrait-pearl.jpg', t: 'Pearl headband, white lace', cap: 'A pearl-beaded headband over long dark waves, with a lace-trimmed bodice and a rose lip.' }
         ],
         note: "Photographs of the studio and its concept portraits, supplied by EYES'U Studio for this introduction. Tap any photograph to see it larger."
       }, {
@@ -1311,7 +1304,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workTitle: 'Editorial & profile portraits',
         work: [
           { img: 'daseebom-exclusive-hanbok.jpg', t: 'Editorial portrait in hanbok', cap: 'A hanbok editorial: a low bun, a hair pin and a white collar against deep green silk, eyes closed.' },
-          { img: 'daseebom-exclusive-street.jpg', t: 'Jongno street portrait', cap: 'A dark blazer and a tote bag on a Jongno lane, N Seoul Tower beyond the tiled roofs.' },
           { img: 'daseebom-exclusive-group.jpg', t: 'Monochrome group sitting', cap: 'Three friends in black and white, hands framing their faces in a monochrome studio sitting.' }
         ],
         note: 'Photographs of the studio and its sessions, supplied by DASEEBOM STUDIO for this introduction. Tap any photograph to see it larger.'
@@ -1492,10 +1484,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
-        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
-        { id: 'hanbok', t: '韩服体验', m: '2 小时', d: '租借韩服，走过宫殿或韩屋小巷，附路线说明与最佳拍照点。' },
-        { id: 'saju', t: '四柱命理', m: '60 分钟', d: '一次传统韩国命理解读，要点会用你的语言写给你。' },
-        { id: 'temple', t: '寺院与手作', m: '2 小时', d: '在寺院度过安静的一小时，或与韩国手艺人上一堂一日手作课。' }
+        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' }
       ],
       faq: [
         {
@@ -1581,8 +1570,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: '白色西装肖像 · 坐姿', cap: 'CHUNG STUDIO 浅灰背景前的白色西装，正面柔光。' },
         { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: '露肩针织肖像', cap: '另一套深色造型：黑色针织衫、牛仔裤与短靴。' },
         { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: '珍珠发箍 · 白色蕾丝', cap: '珍珠发箍配深色长卷发，蕾丝滚边的白色上衣，玫瑰色唇妆。' },
-        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: '白色毛帽 · 初雪概念', cap: '白色毛帽压着蓬松的深色长发，脸颊点缀亮片，颈间一串珍珠。' },
-        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: '舞台概念 · 全身造型', cap: '深色舞台前的水钻舞台装与耳麦，K-idol 概念的一次完整呈现。' },
         { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: '黑白肖像 · 图案连衣裙', cap: 'SAM STUDIO 的深色背景前，穿图案连衣裙和短靴坐在木凳上，黑白影调。' },
         { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: '形象照 · 千鸟格西装', cap: '白色背景前，棕色千鸟格西装搭配黑色内搭，双臂交叉。' },
         { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: '形象照 · 藏青双排扣西装', cap: '柔和的灰色背景前，藏青色双排扣西装搭配白色上衣。' },
@@ -1856,9 +1843,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workLabel: '作品集',
         workTitle: '概念肖像',
         work: [
-          { img: 'eyesu-portrait-pearl.jpg', t: '珍珠发箍 · 白色蕾丝', cap: '珍珠发箍配深色长卷发，蕾丝滚边的白色上衣，玫瑰色唇妆。' },
-          { img: 'eyesu-portrait-snow.jpg', t: '白色毛帽 · 初雪概念', cap: '白色毛帽压着蓬松的深色长发，脸颊点缀亮片，颈间一串珍珠。' },
-          { img: 'eyesu-portrait-stage.jpg', t: '舞台概念 · 全身造型', cap: '深色舞台前的水钻舞台装与耳麦，K-idol 概念的一次完整呈现。' }
+          { img: 'eyesu-portrait-pearl.jpg', t: '珍珠发箍 · 白色蕾丝', cap: '珍珠发箍配深色长卷发，蕾丝滚边的白色上衣，玫瑰色唇妆。' }
         ],
         note: "店内与概念肖像照片由 EYES'U Studio 提供，仅用于本站介绍。点击照片可放大查看。"
       }, {
@@ -1920,7 +1905,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workTitle: '编辑风肖像与形象照',
         work: [
           { img: 'daseebom-exclusive-hanbok.jpg', t: '韩服编辑风肖像', cap: '韩服创作肖像：低盘发、发簪与白色衣领，衬着墨绿丝绸，闭目。' },
-          { img: 'daseebom-exclusive-street.jpg', t: '钟路街拍肖像', cap: '钟路小巷里的深色西装外套与托特包，瓦屋顶后方是 N 首尔塔。' },
           { img: 'daseebom-exclusive-group.jpg', t: '黑白三人合影', cap: '三位好友的黑白棚拍：黑色与白色衣装，双手在脸旁比出相框。' }
         ],
         note: '工作室与其拍摄作品照片由 DASEEBOM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
@@ -2101,10 +2085,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
-        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
-        { id: 'hanbok', t: '韓服体験', m: '2時間', d: '韓服をレンタルして宮殿や韓屋の路地へ。ルートのご案内と写真映えのスポットもお渡しします。' },
-        { id: 'saju', t: '四柱（サジュ）占い', m: '60分', d: '伝統的な韓国の運勢鑑定。要点をあなたの言語に訳してお渡しします。' },
-        { id: 'temple', t: '寺院と工芸', m: '2時間', d: '寺院で静かな時間を、または韓国の作り手と一日のワークショップを。' }
+        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' }
       ],
       faq: [
         {
@@ -2190,8 +2171,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'ホワイトスーツのポートレート · 着席', cap: 'CHUNG STUDIO の淡いグレーの背景にホワイトのスーツ、正面からのやわらかな光。' },
         { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'オフショルダーニットのポートレート', cap: '黒のニット、デニム、ブーツのコーディネート。' },
         { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' },
-        { img: 'eyesu-portrait-snow.jpg', cat: 'studio', t: '白いファーハット · 雪のコンセプト', cap: '白いファーハットをかぶり、ほつれ感のある長い黒髪に頬のラメ、首元にパールのネックレス。' },
-        { img: 'eyesu-portrait-stage.jpg', cat: 'studio', t: 'ステージコンセプト · フルルック', cap: '暗いステージ前に、スパンコールのステージ衣装とヘッドセットマイク。K-POPアイドルのコンセプト。' },
         { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: 'モノクロポートレート · 柄のワンピース', cap: 'SAM STUDIO の暗い背景に、柄のワンピースとブーツで木のスツールに座るモノクロ写真。' },
         { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: 'プロフィール · チェック柄ジャケット', cap: '白い背景に、ブラウンのチェック柄ジャケットと黒のトップス、腕を組んで。' },
         { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: 'プロフィール · ネイビーのダブルジャケット', cap: 'やわらかなグレーの背景に、ネイビーのダブルブレストジャケットと白いトップス。' },
@@ -2465,9 +2444,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workLabel: 'ポートフォリオ',
         workTitle: 'コンセプトポートレート',
         work: [
-          { img: 'eyesu-portrait-pearl.jpg', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' },
-          { img: 'eyesu-portrait-snow.jpg', t: '白いファーハット · 雪のコンセプト', cap: '白いファーハットをかぶり、ほつれ感のある長い黒髪に頬のラメ、首元にパールのネックレス。' },
-          { img: 'eyesu-portrait-stage.jpg', t: 'ステージコンセプト · フルルック', cap: '暗いステージ前に、スパンコールのステージ衣装とヘッドセットマイク。K-POPアイドルのコンセプト。' }
+          { img: 'eyesu-portrait-pearl.jpg', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' }
         ],
         note: 'スタジオとコンセプトポートレートの写真は EYES\'U Studio が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }, {
@@ -2529,7 +2506,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         workTitle: 'エディトリアル＆プロフィール',
         work: [
           { img: 'daseebom-exclusive-hanbok.jpg', t: '韓服のエディトリアル', cap: '韓服の創作ポートレート：低いお団子ヘアに髪飾り、白い衿と深い緑のシルク、閉じた目。' },
-          { img: 'daseebom-exclusive-street.jpg', t: '鐘路のストリートポートレート', cap: '鐘路の路地で、ダークなジャケットとトートバッグ。瓦屋根の向こうに N ソウルタワー。' },
           { img: 'daseebom-exclusive-group.jpg', t: 'モノクロの三人写真', cap: '黒と白の衣装の三人が、顔の横で両手を枠にして笑うモノクロのスタジオ撮影。' }
         ],
         note: 'スタジオと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
