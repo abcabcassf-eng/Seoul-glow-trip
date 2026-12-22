@@ -275,6 +275,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .cb-hero button{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--paper-3);line-height:0;cursor:zoom-in;border-radius:0;overflow:hidden}
 .cb-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.96) contrast(1.01);border-radius:0}
 @media (min-width:760px){.cb-hero img{aspect-ratio:16/9}}
+.cb-hero.is-natural img{aspect-ratio:auto}
 .cb-cap{font-family:var(--serif);font-style:italic;font-size:13px;line-height:1.6;color:var(--muted);margin-top:10px;letter-spacing:.01em;max-width:48ch}
 .cb-facts{display:grid;margin:clamp(20px,3vw,30px) 0 0;padding:0;border-top:1px solid var(--line)}
 .cb-fact{display:grid;grid-template-columns:88px 1fr;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--line-2)}
@@ -294,6 +295,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .cb-grid{grid-template-columns:repeat(3,1fr)}
   .cb-cell{aspect-ratio:4/3}
 }
+.cb-grid.square .cb-cell{aspect-ratio:1/1}
 .cb.cb-page{margin-top:0}
 
 /* ---------- partner studio: two-frame room grid + portrait portfolio row ---------- */
@@ -380,7 +382,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 /* ---------- home: partner studio highlight ---------- */
 .studio-grid{display:grid;gap:16px;margin-top:clamp(24px,3.4vw,36px)}
 @media (min-width:640px){.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.studio-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1000px){.studio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .studio-card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:0;overflow:hidden;box-shadow:none;padding-bottom:18px;transition:border-color .3s,box-shadow .3s}
 .studio-card:hover{border-color:var(--silver);box-shadow:0 24px 50px -32px rgba(17,17,17,.28)}
 .studio-media{position:relative;display:block;width:100%;overflow:hidden;background:var(--paper-3);aspect-ratio:4/5;line-height:0}
@@ -1080,7 +1082,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: 'Will someone speak my language?',
-          a: 'Our partner studios work in English, Chinese and Japanese — and PARKJUN BEAUTYLAB in Seongsu also speaks Spanish. SAM STUDIO · Jongno answers in English. At CAN BEAUTY the director runs the personal colour session in Japanese, while English and Chinese guests get a short pre-visit guide and live translation support through the session. Aftercare notes and your receipt come in your language.'
+          a: 'Our partner studios work in English, Chinese and Japanese — and PARKJUN BEAUTYLAB in Seongsu also speaks Spanish. SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English, with our live translation support. At CAN BEAUTY the director runs the personal colour session in Japanese, while English and Chinese guests get a short pre-visit guide and live translation support through the session. Aftercare notes and your receipt come in your language.'
         },
         {
           q: 'Can I come alone, with a partner, or as a man?',
@@ -1096,12 +1098,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: 'Opening schedules, booking policy and what to bring to your visit.',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.21',
+            id: 'n1', tag: 'notice', date: '2026.12.22',
             title: 'Partner studios open in Myeongdong, Seongsu and Jongno',
             body: [
-              'In Myeongdong: CAN BEAUTY for personal colour and Chung Studio for portraits. In Seongsu: PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait. In Jongno: SAM STUDIO · Jongno for profile portraits, right at Jonggak Station Exit 11.',
-              'Jongno · Anguk is our third district — palaces, hanok alleys and Insadong within a short walk, with SAM STUDIO on the fourth floor of the Tongil Building at 12 Jongno 2-ga.',
-              'CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES\'U Studio work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish, and SAM STUDIO answers in English.'
+              'In Myeongdong: CAN BEAUTY for personal colour and Chung Studio for portraits. In Seongsu: PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait. In Jongno: SAM STUDIO · Jongno for profile portraits, right at Jonggak Station Exit 11, and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait, five minutes from Jonggak Station.',
+              'Jongno · Anguk is our third district — palaces, hanok alleys and Insadong within a short walk, with SAM STUDIO on the fourth floor of the Tongil Building at 12 Jongno 2-ga and DASEEBOM STUDIO in Gwancheol-dong, near Jonggak Station.',
+              'CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES\'U Studio work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.'
             ]
           },
           {
@@ -1134,7 +1136,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: 'Languages and interpretation',
             body: [
-              'Our partner studios work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish, and SAM STUDIO · Jongno answers in English.',
+              'Our partner studios work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.',
               'At CAN BEAUTY the director runs the personal colour session in Japanese; English and Chinese guests get a short pre-visit guide and live translation support through the session.',
               'The experience guide, aftercare notes and your receipt are provided in all three languages.'
             ]
@@ -1191,7 +1193,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           id: 'Jongno', name: 'Jongno · Anguk', kr: '종로·안국', img: 'sam-studio-portrait-6.jpg',
           mood: 'Palaces, hanok alleys and print shops: the old heart of Seoul, with Gyeongbokgung, Bukchon and Insadong a short walk away.',
           good: 'A heritage day around your portrait — the palace gates and hanok streets are on the same side of town.',
-          transit: 'SAM STUDIO — Jonggak Station Exit 11, right in front of the exit (4F, Tongil Building, 12 Jongno 2-ga, Jongno-gu).',
+          transit: 'SAM STUDIO — Jonggak Station Exit 11, right in front of the exit (4F, Tongil Building, 12 Jongno 2-ga, Jongno-gu) · DASEEBOM STUDIO — about 5 minutes on foot from Jonggak Station (4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong).',
           course: [
             { time: '11:00', t: 'Personal colour', d: '60 min · consultation and palette card · studio confirmed in your booking reply' },
             { time: '12:30', t: 'Hair & makeup', d: '90 min · look built from your palette · studio confirmed in your booking reply' },
@@ -1257,8 +1259,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: 'Only studios we have sat in',
-            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — in Seongsu, PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait, and in Jongno, SAM STUDIO · Jongno for profile portraits.',
-            n: 'The two studios in Seongsu are 1.3 km apart — about 20 minutes on foot or 14 minutes by taxi. In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11. Your route note gives the exact move for the day.'
+            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — in Seongsu, PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait, and in Jongno, SAM STUDIO · Jongno for profile portraits and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait.',
+            n: 'The two studios in Seongsu are 1.3 km apart — about 20 minutes on foot or 14 minutes by taxi. In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11 and DASEEBOM STUDIO is five minutes from Jonggak Station. Your route note gives the exact move for the day.'
           },
           {
             t: 'One person in your language, a message away',
@@ -1306,7 +1308,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       studios: {
         label: 'Partner studios',
         title: 'The rooms your day happens in.',
-        lede: 'Five studios, three districts — the personal colour salon, the hair & makeup salon, and the private portrait studios our guests are sent to.',
+        lede: 'Six studios, three districts — the personal colour salon, the hair & makeup salon, and the private portrait studios our guests are sent to.',
         cta: 'Meet the studios'
       },
       partners: [{
@@ -1462,6 +1464,40 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'sam-studio-portrait-4.jpg', t: 'Black-and-white studio portrait', cap: 'A black blazer and white neckline, seated on a wooden stool against a dark backdrop, in black and white.' }
         ],
         note: 'Photographs of the studio and its portrait sessions, supplied by SAM STUDIO for this introduction. Tap any photograph to see it larger.'
+      }, {
+        id: 'daseebom',
+        label: 'Partner studio',
+        name: 'DASEEBOM STUDIO',
+        place: 'Jongno · Jonggak',
+        role: 'VIP hair & makeup + profile portrait · Jongno · Jonggak',
+        card: 'daseebom-exclusive-street.jpg',
+        plate: 'Samil-daero 19-gil 6 · 4F',
+        lede: 'The VIP hair & makeup in Jongno happens at DASEEBOM STUDIO (다시봄사진관), on the fourth floor of the Hyemi Building in Gwancheol-dong, about five minutes on foot from Jonggak Station. A stylist stays with you through hair and makeup, and the portrait is taken in the same room by a photographer with more than 25 years in editorial and magazine work. The mood is editorial, not passport-photo: profile portraits and ID photos sit in the portfolio alongside hanbok and street sittings. Guests who fly home before the prints are ready can make their selection online.',
+        hero: {
+          img: 'daseebom-hero.jpg',
+          t: 'In the makeup chair at DASEEBOM STUDIO',
+          cap: 'A makeup artist at work in the chair, with a photographer, a softbox and a mirror ring of lights in the same room — frames from a DASEEBOM session.'
+        },
+        heroNatural: true,
+        facts: [
+          { k: 'Studio', v: 'DASEEBOM STUDIO (다시봄사진관), Jongno' },
+          { k: 'Where', v: '4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul · about 5 minutes from Jonggak Station' },
+          { k: 'Session', v: 'VIP hair & makeup and a profile portrait · 25+ years in editorial and magazine photography' },
+          { k: 'Languages', v: 'French and basic English at the studio · live translation support from our team' }
+        ],
+        gridSquare: true,
+        grid: [
+          { img: 'daseebom-portraits.jpg', t: 'Profile portrait portfolio', cap: 'Sitters from the DASEEBOM profile portfolio: soft light, a clean backdrop and a look that still reads as you.' },
+          { img: 'daseebom-idphotos.jpg', t: 'ID photo portfolio', cap: 'Headshots from the ID photo portfolio, in white, sky blue and soft pastel backdrops.' }
+        ],
+        workLabel: 'Portfolio',
+        workTitle: 'Editorial & profile portraits',
+        work: [
+          { img: 'daseebom-exclusive-hanbok.jpg', t: 'Editorial portrait in hanbok', cap: 'A hanbok editorial: a low bun, a hair pin and a white collar against deep green silk, eyes closed.' },
+          { img: 'daseebom-exclusive-street.jpg', t: 'Jongno street portrait', cap: 'A dark blazer and a tote bag on a Jongno lane, N Seoul Tower beyond the tiled roofs.' },
+          { img: 'daseebom-exclusive-group.jpg', t: 'Monochrome group sitting', cap: 'Three friends in black and white, hands framing their faces in a monochrome studio sitting.' }
+        ],
+        note: 'Photographs of the studio and its sessions, supplied by DASEEBOM STUDIO for this introduction. Tap any photograph to see it larger.'
       }
       ],
     },
@@ -1654,7 +1690,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: '有人会说我的语言吗？',
-          a: '我们的合作工作室可用英语、中文和日语沟通——圣水的 PARKJUN BEAUTYLAB 还可以用西班牙语，钟路的 SAM STUDIO 以英语接待。CAN BEAUTY 的院长用日语直接进行个人色彩诊断，英文与中文客人会在到店前收到一份简短的行前指南，体验过程中由我们提供实时翻译支持。护理说明与收据都会以你的语言提供。'
+          a: '我们的合作工作室可用英语、中文和日语沟通——圣水的 PARKJUN BEAUTYLAB 还可以用西班牙语，钟路的 SAM STUDIO 以英语接待，DASEEBOM STUDIO 可用法语和基础英语沟通并由我们提供实时翻译支持。CAN BEAUTY 的院长用日语直接进行个人色彩诊断，英文与中文客人会在到店前收到一份简短的行前指南，体验过程中由我们提供实时翻译支持。护理说明与收据都会以你的语言提供。'
         },
         {
           q: '可以一个人来吗？可以带伴侣、男生也可以吗？',
@@ -1670,12 +1706,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: '开放日程、预约规定，以及到店前需要准备的事项。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.21',
+            id: 'n1', tag: 'notice', date: '2026.12.22',
             title: '明洞、圣水、钟路合作工作室开放',
             body: [
-              '明洞：个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。圣水：发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。钟路：钟阁站 11 号出口旁的 SAM STUDIO · Jongno，负责形象照拍摄。',
-              '钟路·安国是我们的第三个街区——宫殿、韩屋小巷与仁寺洞都在步行范围内，SAM STUDIO 位于钟路2街 12 号统一大厦 4 层 401 号。',
-              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 与 EYES\'U STUDIO 可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO 以英语接待。'
+              '明洞：个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。圣水：发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。钟路：钟阁站 11 号出口旁的 SAM STUDIO · Jongno 负责形象照拍摄，距钟阁站步行约五分钟的 DASEEBOM STUDIO 负责 VIP 妆发与形象照。',
+              '钟路·安国是我们的第三个街区——宫殿、韩屋小巷与仁寺洞都在步行范围内，SAM STUDIO 位于钟路2街 12 号统一大厦 4 层 401 号，DASEEBOM STUDIO 在贯铁洞、钟阁站附近。',
+              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 与 EYES\'U STUDIO 可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO 以英语接待，DASEEBOM STUDIO 可用法语和基础英语沟通，由我们的团队提供实时翻译支持。'
             ]
           },
           {
@@ -1708,7 +1744,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: '语言与翻译',
             body: [
-              '我们的合作工作室可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还可以用西班牙语，钟路的 SAM STUDIO 以英语接待。',
+              '我们的合作工作室可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还可以用西班牙语，钟路的 SAM STUDIO 以英语接待，DASEEBOM STUDIO 可用法语和基础英语沟通并由我们提供实时翻译支持。',
               'CAN BEAUTY 的院长用日语进行个人色彩诊断；英文与中文客人会收到一份简短的行前指南，体验过程中由我们提供实时翻译支持。',
               '体验说明、护理须知与收据均提供三种语言版本。'
             ]
@@ -1765,7 +1801,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           id: 'Jongno', name: 'Jongno · Anguk', kr: '钟路·安国', img: 'sam-studio-portrait-6.jpg',
           mood: '宫殿、韩屋小巷与印刷街：首尔的老城中心，景福宫、北村与仁寺洞都在步行范围内。',
           good: '适合把形象照和古迹排在一天的客人——宫门与韩屋街都在同一个方向。',
-          transit: 'SAM STUDIO — 钟阁站 11 号出口，出站即到（首尔 钟路区 钟路2街 12 统一大厦 4层 401号）。',
+          transit: 'SAM STUDIO — 钟阁站 11 号出口，出站即到（首尔 钟路区 钟路2街 12 统一大厦 4层 401号）· DASEEBOM STUDIO — 钟阁站步行约 5 分钟（钟路区 三一大路19街 6 4层，贯铁洞）。',
           course: [
             { time: '11:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 具体工作室在预约回复中确认' },
             { time: '12:30', t: '发型与妆容', d: '90 分钟 · 依色板打造造型 · 具体工作室在预约回复中确认' },
@@ -1831,8 +1867,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: '每一家工作室，我们亲自坐过',
-            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO；在钟路——形象照在 SAM STUDIO · Jongno。',
-            n: '圣水的两家合作工作室相距 1.3 公里，步行约 20 分钟，打车约 14 分钟；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁。当天每一段怎么走，都会写进你的路线说明。'
+            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO；在钟路——形象照在 SAM STUDIO · Jongno，VIP 妆发与形象照在 DASEEBOM STUDIO。',
+            n: '圣水的两家合作工作室相距 1.3 公里，步行约 20 分钟，打车约 14 分钟；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 距钟阁站步行约五分钟。当天每一段怎么走，都会写进你的路线说明。'
           },
           {
             t: '用你的语言，从第一条消息到最后',
@@ -1880,7 +1916,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       studios: {
         label: '合作工作室',
         title: '你的那一天，在这些房间里发生。',
-        lede: '五间工作室、三个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
+        lede: '六间工作室、三个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
         cta: '认识合作工作室'
       },
       partners: [{
@@ -2036,6 +2072,40 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'sam-studio-portrait-4.jpg', t: '黑白工作室肖像', cap: '黑色西装与白色领口，坐在木凳上，深色背景，黑白影调。' }
         ],
         note: '本页照片由 SAM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
+      }, {
+        id: 'daseebom',
+        label: '合作工作室',
+        name: 'DASEEBOM STUDIO',
+        place: '钟路·钟阁',
+        role: 'VIP 妆发与形象照 · 钟路·钟阁',
+        card: 'daseebom-exclusive-street.jpg',
+        plate: '三一大路19街 6 · 4层',
+        lede: '钟路的 VIP 发型与妆容在 DASEEBOM STUDIO（다시봄사진관）完成——位于贯铁洞惠美大厦四层，从钟阁站步行约五分钟。造型师全程负责发型与妆容，拍摄在同一间工作室里进行，掌镜的摄影师有二十五年以上的杂志与编辑摄影经验。风格偏杂志感而非证件照：作品集里既有形象照、证件照，也有韩服与街拍主题的创作肖像。若你回程在冲印之前，也可以线上完成选片。',
+        hero: {
+          img: 'daseebom-hero.jpg',
+          t: 'DASEEBOM STUDIO 的化妆时刻',
+          cap: '化妆师在椅旁上妆，同一间房里还有摄影师、柔光箱和一圈镜前灯——DASEEBOM 拍摄现场的一组画面。'
+        },
+        heroNatural: true,
+        facts: [
+          { k: '工作室', v: 'DASEEBOM STUDIO（다시봄사진관）钟路' },
+          { k: '地址', v: '首尔 钟路区 三一大路19街 6 4层（贯铁洞）· 钟阁站步行约5分钟' },
+          { k: '内容', v: 'VIP 发型与妆容 + 形象照 · 二十五年以上杂志与编辑摄影经验' },
+          { k: '语言', v: '店内以法语和基础英语沟通 · 我们的团队提供实时翻译支持' }
+        ],
+        gridSquare: true,
+        grid: [
+          { img: 'daseebom-portraits.jpg', t: '形象照作品集', cap: '节选自 DASEEBOM 形象照作品集：柔光、干净背景，妆造好看，也仍然是你自己。' },
+          { img: 'daseebom-idphotos.jpg', t: '证件照作品集', cap: '节选自证件照作品集：白色、天蓝与柔和粉彩背景。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '编辑风肖像与形象照',
+        work: [
+          { img: 'daseebom-exclusive-hanbok.jpg', t: '韩服编辑风肖像', cap: '韩服创作肖像：低盘发、发簪与白色衣领，衬着墨绿丝绸，闭目。' },
+          { img: 'daseebom-exclusive-street.jpg', t: '钟路街拍肖像', cap: '钟路小巷里的深色西装外套与托特包，瓦屋顶后方是 N 首尔塔。' },
+          { img: 'daseebom-exclusive-group.jpg', t: '黑白三人合影', cap: '三位好友的黑白棚拍：黑色与白色衣装，双手在脸旁比出相框。' }
+        ],
+        note: '工作室与其拍摄作品照片由 DASEEBOM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
     },
@@ -2228,7 +2298,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         },
         {
           q: '自分の言語を話す人はいますか？',
-          a: '提携スタジオは英語・中国語・日本語で対応します。聖水の PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応します。CAN BEAUTY では院長が日本語でパーソナルカラー診断を行い、英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。アフターケアの説明と領収書もご希望の言語でご用意します。'
+          a: '提携スタジオは英語・中国語・日本語で対応します。聖水の PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフランス語と簡単な英語で対応、当チームがリアルタイム翻訳をサポートします。CAN BEAUTY では院長が日本語でパーソナルカラー診断を行い、英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。アフターケアの説明と領収書もご希望の言語でご用意します。'
         },
         {
           q: '一人でも、パートナーと一緒でも、男性でも大丈夫ですか？',
@@ -2244,12 +2314,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         lede: 'オープン日程、予約規定、ご来店前のご準備について。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.21',
+            id: 'n1', tag: 'notice', date: '2026.12.22',
             title: '明洞・聖水・鐘路、パートナースタジオがオープン',
             body: [
-              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プロフィール撮影）です。',
-              '鐘路・安国は三つ目のエリア——宮殿、韓屋の路地、仁寺洞が徒歩圏内に広がり、SAM STUDIO は鐘路2街12 統一ビル4階401号にあります。',
-              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能で、SAM STUDIO は英語で対応します。'
+              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プロフィール撮影）と、鐘閣駅から徒歩約5分の DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
+              '鐘路・安国は三つ目のエリア——宮殿、韓屋の路地、仁寺洞が徒歩圏内に広がり、SAM STUDIO は鐘路2街12 統一ビル4階401号、DASEEBOM STUDIO は貫鉄洞の鐘閣駅近くにあります。',
+              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO は英語で対応、DASEEBOM STUDIO はフランス語と簡単な英語で対応し、当チームがリアルタイム翻訳をサポートします。'
             ]
           },
           {
@@ -2282,7 +2352,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: '言語と通訳',
             body: [
-              'パートナースタジオは英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応します。',
+              'パートナースタジオは英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフランス語と簡単な英語で対応、当チームがリアルタイム翻訳をサポートします。',
               'CAN BEAUTY では院長が日本語でパーソナルカラー診断を行います。英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。',
               '体験のご案内、アフターケアの説明、領収書は三言語でご用意します。'
             ]
@@ -2339,7 +2409,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           id: 'Jongno', name: 'Jongno · Anguk', kr: '鐘路・安国', img: 'sam-studio-portrait-6.jpg',
           mood: '宮殿、韓屋の路地、印刷の街。景福宮・北村・仁寺洞が歩いてすぐの、ソウルの古い心臓部です。',
           good: 'プロフィール撮影と古宮を一日にまとめたい方に。宮殿の門も韓屋の街も同じ方向にあります。',
-          transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソウル市 鐘路区 鐘路2街12 統一ビル4階401号）。',
+          transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソウル市 鐘路区 鐘路2街12 統一ビル4階401号）· DASEEBOM STUDIO — 鐘閣駅から徒歩約5分（鐘路区 三一大路19キル6 4階、貫鉄洞）。',
           course: [
             { time: '11:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード · スタジオは予約の返信で確定' },
             { time: '12:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成 · スタジオは予約の返信で確定' },
@@ -2405,8 +2475,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           },
           {
             t: 'すべてのスタジオに、実際に座ってきました',
-            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プロフィール撮影）です。',
-            n: '聖水の二つのスタジオは 1.3km、徒歩約20分またはタクシー約14分。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ。当日の移動は、ルートのご案内にすべて記載します。'
+            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プロフィール撮影）と DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
+            n: '聖水の二つのスタジオは 1.3km、徒歩約20分またはタクシー約14分。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ルートのご案内にすべて記載します。'
           },
           {
             t: 'あなたの言葉で、最初のメッセージから最後まで',
@@ -2454,7 +2524,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       studios: {
         label: 'パートナースタジオ',
         title: 'その一日が、この部屋で始まります。',
-        lede: '五つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
+        lede: '六つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
         cta: 'パートナーを見る'
       },
       partners: [{
@@ -2610,6 +2680,40 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           { img: 'sam-studio-portrait-4.jpg', t: 'モノクロのスタジオポートレート', cap: '黒のジャケットと白いネックライン、木のスツールに座って、暗い背景でモノクロ。' }
         ],
         note: 'スタジオとプロフィール撮影の写真は SAM STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+      }, {
+        id: 'daseebom',
+        label: 'パートナースタジオ',
+        name: 'DASEEBOM STUDIO',
+        place: '鐘路・鐘閣',
+        role: 'VIP ヘア＆メイク＋プロフィール撮影 · 鐘路・鐘閣',
+        card: 'daseebom-exclusive-street.jpg',
+        plate: '三一大路19キル 6 · 4F',
+        lede: '鐘路の VIP ヘア＆メイクは、DASEEBOM STUDIO（다시봄사진관）で。貫鉄洞のヘミビル4階、鐘閣駅から徒歩約5分の場所にあります。ヘアメイクはスタイリストが最初から最後まで担当し、撮影は同じ部屋で、雑誌やエディトリアルを25年以上撮ってきたフォトグラファーが行います。パスポート写真ではなくマガジンの空気感で——ポートフォリオにはプロフィール写真や証明写真のほか、韓服やストリートの創作ポートレートも並びます。帰国がプリントの仕上がりより早い場合も、オンラインでセレクトできます。',
+        hero: {
+          img: 'daseebom-hero.jpg',
+          t: 'DASEEBOM STUDIO のメイクチェア',
+          cap: 'メイクアーティストが椅子の横で手を動かし、同じ部屋にはフォトグラファー、ソフトボックス、鏡の電飾——DASEEBOM の撮影風景。'
+        },
+        heroNatural: true,
+        facts: [
+          { k: 'スタジオ', v: 'DASEEBOM STUDIO（다시봄사진관）鐘路' },
+          { k: '住所', v: 'ソウル市 鐘路区 三一大路19キル 6 4階（貫鉄洞）· 鐘閣駅から徒歩約5分' },
+          { k: '内容', v: 'VIP ヘア＆メイク＋プロフィール撮影 · 雑誌・エディトリアル撮影25年以上' },
+          { k: '言語', v: '店内はフランス語と簡単な英語で対応 · 当チームがリアルタイム翻訳をサポート' }
+        ],
+        gridSquare: true,
+        grid: [
+          { img: 'daseebom-portraits.jpg', t: 'プロフィール写真ポートフォリオ', cap: 'DASEEBOM のプロフィール写真から：やわらかな光、すっきりした背景、そして「らしさ」が残る仕上がり。' },
+          { img: 'daseebom-idphotos.jpg', t: '証明写真ポートフォリオ', cap: '証明写真ポートフォリオから：白、スカイブルー、やわらかなパステルの背景。' }
+        ],
+        workLabel: 'ポートフォリオ',
+        workTitle: 'エディトリアル＆プロフィール',
+        work: [
+          { img: 'daseebom-exclusive-hanbok.jpg', t: '韓服のエディトリアル', cap: '韓服の創作ポートレート：低いお団子ヘアに髪飾り、白い衿と深い緑のシルク、閉じた目。' },
+          { img: 'daseebom-exclusive-street.jpg', t: '鐘路のストリートポートレート', cap: '鐘路の路地で、ダークなジャケットとトートバッグ。瓦屋根の向こうに N ソウルタワー。' },
+          { img: 'daseebom-exclusive-group.jpg', t: 'モノクロの三人写真', cap: '黒と白の衣装の三人が、顔の横で両手を枠にして笑うモノクロのスタジオ撮影。' }
+        ],
+        note: 'スタジオと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }
       ]
     }
@@ -2982,7 +3086,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<p class="cb-plate" aria-hidden="true">' + esc(p.plate) + '</p>' +
       '</div>' +
       '<p class="lede" style="margin-top:14px">' + esc(p.lede) + '</p>' +
-      '<figure class="cb-hero">' +
+      '<figure class="cb-hero' + (p.heroNatural ? ' is-natural' : '') + '">' +
         '<button type="button" data-act="pphoto" data-i="' + offset + '" aria-label="' + esc(p.hero.t) + '">' +
           '<img src="' + esc(p.hero.img) + '" alt="' + esc(p.hero.t) + '">' +
         '</button>' +
@@ -2991,7 +3095,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<dl class="cb-facts">' + (p.facts || []).map(function(f){
         return '<div class="cb-fact"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>';
       }).join('') + '</dl>' +
-      (cells ? '<div class="cb-grid' + (grid.length === 2 ? ' duo' : '') + '">' + cells + '</div>' : '') +
+      (cells ? '<div class="cb-grid' + (grid.length === 2 ? ' duo' : '') + (p.gridSquare ? ' square' : '') + '">' + cells + '</div>' : '') +
       workBlock +
       '<p class="hint">' + esc(p.note) + '</p>' +
     '</article>';
