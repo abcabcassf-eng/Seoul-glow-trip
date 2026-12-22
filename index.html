@@ -68,6 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .s-lede{font-family:var(--serif);font-size:clamp(17px,1.32vw,19.5px);line-height:1.85;color:var(--muted);margin-top:18px;max-width:46ch}
 :lang(zh) .s-title,:lang(ja) .s-title{font-size:clamp(26px,2.7vw,40px);line-height:1.3;letter-spacing:.04em}
 :lang(zh) .s-lede,:lang(ja) .s-lede{line-height:1.95;letter-spacing:.02em}
+:lang(zh-Hant){--serif:"Cormorant","Playfair Display","Songti TC","Noto Serif CJK TC","Noto Serif TC","Songti SC","Noto Serif CJK SC","Hiragino Mincho ProN","Yu Mincho","Nanum Myeongjo",Georgia,"Times New Roman",serif;--sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif}
 .tag{display:inline-block;margin-left:8px;padding:2px 8px 1px;border:1px solid var(--ink);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.7;vertical-align:1px}
 
 /* ---------- header ---------- */
@@ -90,6 +91,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:20px;min-height:44px;padding:0 1px;font-family:var(--sans);font-size:10.5px;letter-spacing:.03em;color:var(--muted);white-space:nowrap;transition:color .2s}
 .lang-btn.is-on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--ink)}
 .lang-sep{font-family:var(--sans);font-size:9.5px;color:#B8B3AB;pointer-events:none}
+.lang-short{display:none}
 main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 :lang(zh) .hero-title em,:lang(ja) .hero-title em,:lang(zh) .page-title em,:lang(ja) .page-title em,:lang(zh) .s-title em,:lang(ja) .s-title em,:lang(zh) .opener-title em,:lang(ja) .opener-title em{display:block;font-style:normal}
 @media (max-width:479.98px){
@@ -97,6 +99,8 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
   .brand-l2{font-size:8px}
   .lang-btn{min-width:18px}
   .lang-sep{font-size:9px}
+  .lang-long{display:none}
+  .lang-short{display:inline}
 }
 @media (max-width:389.98px){
   .brand{justify-self:start}
@@ -700,8 +704,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   var K_LANG = 'sgt.lang';
   var K_ADD = 'sgt.addons';
   var K_PKG = 'sgt.pkg';
-  var LANGS = ['en', 'zh', 'ja'];
-  var LANG_LABEL = { en: 'EN', zh: '中文', ja: '日本語' };
+  var LANGS = ['en', 'zh', 'zhtw', 'ja'];
+  var LANG_LABEL = { en: ['EN', 'EN'], zh: ['简中', '簡'], zhtw: ['繁中', '繁'], ja: ['日本語', '日'] };
+  var LANG_NAME = { en: 'English', zh: '简体中文', zhtw: '繁體中文', ja: '日本語' };
+  var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 239000, signature: 349000, vip: 499000 };
   var ADDON_PRICE = { shopping: 60000, premium: 90000 };
@@ -1911,6 +1917,607 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       }
       ],
     },
+    zhtw: {
+      ui: {
+        brand: 'SEOUL GLOW TRIP',
+        slogan: '在首爾，遇見你的光。',
+        introKicker: '首爾 · K-beauty 工作室',
+        introSub: '個人色彩診斷、妝髮造型、棚拍形象照，都在首爾的一天裡完成。三種方案，同一個團隊。',
+        issue: '第 01 期 · 2026 冬',
+        coverFolio: '首爾，一日之間',
+        servicesLabel: '三段',
+        introLines: [
+          '明洞，上午十點。在 CAN BEAUTY，一塊珊瑚色布料托在下巴下方，臉上的光慢慢變了。',
+          '再走幾條街就是 CHUNG STUDIO。素淨的背景、打在臉上的柔光，六十分鐘只屬於你。',
+          '聖水洞，PARKJUN BEAUTYLAB 依你上午找到的色板，把妝髮造型一點點定下來。',
+          "最後一站是 EYES'U STUDIO：珍珠髮箍、白色蕾絲，還有你想要的那組概念。",
+          '鍾路，從鍾閣站出口走出來幾步。SAM STUDIO 裡備著白襯衫、黑色西裝和領帶，三十分鐘一對一形象照。'
+        ],
+        enter: '進入',
+        navHome: '首頁',
+        navNotice: '公告',
+        navGallery: '相簿',
+        navLocations: '地區',
+        navPartners: '合作工作室',
+        navBooking: '方案',
+        catAll: '全部',
+        catColor: '個人色彩',
+        catMakeup: '妝髮造型',
+        catStudio: '棚拍寫真',
+        catSeoul: '首爾',
+        tagNotice: '公告',
+        tagGuide: '須知',
+        tagPolicy: '規定',
+        goodFor: '適合',
+        route: '當日動線',
+        getting: '交通',
+        bookDistrict: '預約此區域',
+        galleryHint: '點一下照片即可放大查看。',
+        formTitle: '預約諮詢',
+        packageLabel: '方案',
+        priceFrom: '起',
+        perPerson: '每人',
+        includesTitle: '包含',
+        addonsTitle: '加選體驗',
+        addonsNote: '加選項目按每人計價，勾選後立即計入合計。在你確認最終報價前，不會產生任何費用。',
+        paymentTitle: '付款方式',
+        totalLabel: '合計',
+        noneSelected: '未選擇',
+        includedPill: '已包含',
+        locSeongsu: '聖水洞',
+        locJongno: '鍾路·安國',
+        locMyeongdong: '明洞',
+        hours: '工作室 10:00–19:00，週一休息',
+        hoursNote: '首爾時間（KST）· 可提前兩週預約',
+        districtsLine: '明洞 · 聖水洞 · 鍾路 · 安國',
+        locationsSoon: '鍾路·安國是我們的第三個街區——位於鍾閣站 11 號出口旁的 SAM STUDIO · Jongno 負責這裡的形象照拍攝。',
+        footerDesc: '首爾一日 K-beauty 體驗：個人色彩、妝髮造型、棚拍形象照。',
+        contactTitle: '聯絡方式',
+        hoursTitle: '營業時間',
+        districtsTitle: '區域',
+        rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
+        mainMenu: '主選單',
+        language: '語言',
+        slideshow: '照片',
+        close: '關閉',
+        prev: '上一張',
+        next: '下一張',
+        pkTitle: '三種方案，一天',
+        pkLede: '同樣的工作室、同樣的化妝師。不同的是一天裡留給自己多少時間。',
+        bookPkg: '選擇此方案',
+        pkgSelect: '選擇方案',
+        pkgSelectNote: '隨時可以更換，合計數會同步更新。',
+        pkSubEssential: '色彩與妝容，不含拍攝',
+        pkSubSignature: '色彩、妝容與拍攝',
+        pkSubVip: '完整一天，兩組拍攝＋購物路線',
+        bestBadge: '推薦',
+        dayLabel: '標準一天',
+        dayTitle: '一天的安排，按時段看',
+        dayLede: '每種方案都在同一街區走完同樣四站。路線圍繞我們在明洞、聖水洞和鍾路已確認的合作工作室安排，同一街區內的工作室乘公車或計程車一小段路即可到達。',
+        dayArriveT: '到店與迎接',
+        dayArriveD: '提前十分鐘到，先喝杯茶，翻一翻色卡冊再開始。',
+        dayAfter: '{time} 起自由活動。精修照片五天內送到。',
+        faqTitle: '預約前的常見問題',
+        faqLede: '客人問得最多的五件事，直接回答。',
+        barSel: '已選',
+        barBook: '立即預約',
+        barAddons: '加選 {n} 項',
+        barAddon1: '加選 1 項',
+        reqTitle: '預約請求',
+        reqSub: '日期、人數和聯絡方式就夠了。按下之後馬上得到一張請求卡。',
+        reqPkg: '方案',
+        reqAddons: '加選項目',
+        reqAddonsHint: '可選，按每人計價',
+        reqDate: '希望日期',
+        reqGuests: '人數',
+        reqDistrict: '街區',
+        reqChannel: '回覆管道',
+        reqNote: '需要準備的事',
+        reqTotal: '預估合計',
+        reqUsdNote: '美元為約數，按 ₩1,400 = US$1 折算。這裡不產生任何費用。',
+        reqSubmit: '生成預約請求',
+        reqSummaryTitle: '請求卡已生成',
+        reqSummarySub: '請透過 {channel} 發給我們。名額保留 24 小時，我們在一個工作日內回覆確認報價。',
+        reqRef: '編號',
+        reqCopy: '複製請求內容',
+        reqCopied: '已複製到剪貼簿。',
+        reqCopyHint: '長按上面的文字即可複製。',
+        reqEdit: '修改請求',
+        reqClose: '關閉',
+        reqReady: '請求卡已生成。',
+        reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — 電子郵件 abcabcassd@naver.com — Instagram @seoulglowtrip.official',
+        waCta: '透過 WhatsApp 諮詢',
+        bookOnWa: '可透過 WhatsApp 預約'
+      },
+      pages: {
+        notice: { label: '公告', title: '來店之前', lede: '開放日程、預約規定，以及到店前需要準備的事項。' },
+        gallery: { label: '相簿', title: '工作室裡的樣子', lede: '來自明洞、聖水洞與鍾路合作工作室的現場照片。' },
+        locations: { label: '地區', title: '在哪裡體驗', lede: '預約時選擇一個街區。目前已確認的合作工作室在明洞、聖水洞和鍾路，同一街區內的工作室乘公車或計程車一小段路即可到達。' },
+        partners: { label: '合作工作室', title: '合作工作室，走近一點', lede: '聖水洞、明洞與鍾路路線背後的合作工作室：我們送你去的那間房、那位老師和那張工作檯。每一家都由我們親自造訪，以統一價格簽約，守時守標準才會留在名單上。' },
+        booking: { label: '方案與預約', title: '一天，三種過法', lede: '選一個方案，加上想要的項目，然後傳送諮詢。我們在一個工作日內回覆。' }
+      },
+      home: {
+        label: '韓國 · 首爾',
+        title: '在首爾的一天，有三種帶回家的方式。',
+        lede: '個人色彩診斷、妝髮造型、棚拍形象照，組合成三種方案。一天裡留多少時間給自己，由你決定。',
+        cta: '查看方案',
+        cta2: '查看地區',
+        cta3: '比較三種方案',
+        servicesTitle: '一天的安排',
+        services: [
+          { t: '個人色彩', m: '60 分鐘 · 1:1', d: '顧問為你找出貼合膚色的色板，色卡可以帶走。' },
+          { t: '妝髮造型', m: '90 分鐘', d: 'K-beauty 化妝師依色板打造造型，讓妝髮撐過一整天。' },
+          { t: '棚拍形象照', m: '60 分鐘', d: '在明亮的攝影棚拍攝，五天內精修後交付。' }
+        ],
+        priceLabel: '方案起價',
+        noticeTitle: '最新公告',
+        districtsTitle: '服務區域',
+        districtsNote: '首爾三大街區。'
+      },
+      packages: [
+        {
+          id: 'essential', name: 'Glow Essential', usd: '約 US$170', hours: '2.5–3 小時',
+          lede: '只做診斷與造型，不多留一分鐘。適合想自己拍照、晚上還有安排的人。',
+          includes: [
+            '1:1 個人色彩診斷 · 60 分鐘，色彩卡現場列印可帶走',
+            '按色板搭配的 Olive Young / CHICOR 購物清單 · PDF',
+            'K-beauty 妝髮造型 · 90 分鐘',
+            '獨立房間，提供英語 · 中文 · 日語服務',
+            '在沙龍裡可以用自己的手機自由拍照'
+          ]
+        },
+        {
+          id: 'signature', name: 'Seoul Glow Signature', usd: '約 US$250', hours: '4–5 小時',
+          lede: '大多數人選的一天：色彩、妝髮，趁造型還新鮮時進棚拍攝。',
+          includes: [
+            'Glow Essential 全部內容',
+            '棚拍形象照 · 60 分鐘，一個造型概念',
+            '4–5 張精修，另含全部原檔，五天內雲端連結交付',
+            '工作室衣架上的服裝與道具',
+            '沙龍到攝影棚的行程銜接'
+          ]
+        },
+        {
+          id: 'vip', name: 'Seoul Glow VIP Private', usd: '約 US$355', hours: '6–7 小時',
+          lede: '完整的一整天：個人色彩、妝髮造型、兩組棚拍，再加兩小時 K-beauty 購物路線，全程有我們在訊息裡照應。',
+          includes: [
+            'Seoul Glow Signature 全部內容',
+            'Olive Young 與 K-beauty 購物路線 · 2 小時，含配色購物清單與地圖定位',
+            '精緻攝影棚升級 · 兩組概念、10 張精修、全部原檔，五天內雲端交付',
+            '全天多語言訊息指引 · 英語、中文或日語',
+            '優先預約，並提供飯店用的工作室資訊卡（地址、地圖定位與地鐵出口）'
+          ]
+        }
+      ],
+      addons: [
+        { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
+        { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' }
+      ],
+      faq: [
+        {
+          q: '現在要付多少錢？怎麼付？',
+          a: '這個頁面不會產生任何費用。確認日期時需一次付清全額（刷卡或銀行轉帳），名額自付款完成起為你保留，當日到店無需再付款。'
+        },
+        {
+          q: '到店時怎麼準備，在哪裡碰面？',
+          a: '素顏、頭髮洗淨吹乾，穿你希望入鏡的衣服來；浴袍、工具、道具和衣架上的服裝工作室都有。拍攝時戴隱形眼鏡比戴眼鏡更方便。確認資訊裡會附工作室地址、地圖定位和最近的地鐵出口。'
+        },
+        {
+          q: '有人會說我的語言嗎？',
+          a: '我們的合作工作室可用英語、中文和日語溝通——聖水洞的 PARKJUN BEAUTYLAB 還可以用西班牙語，鍾路的 SAM STUDIO 以英語接待，DASEEBOM STUDIO 可用法語和基礎英語溝通並由我們提供即時翻譯支援。CAN BEAUTY 的院長用日語直接進行個人色彩診斷，英文與中文客人會在到店前收到一份簡短的行前指南，體驗過程中由我們提供即時翻譯支援。護理說明與收據都會以你的語言提供。'
+        },
+        {
+          q: '可以一個人來嗎？可以帶伴侶、男生也可以嗎？',
+          a: '三種都很常見。工作室是獨立包廂，一個人預約很普遍，同一時段最多四人同行。男生同樣歡迎，在備註裡說明，我們會另外準備妝容與造型。'
+        },
+        {
+          q: '航班改了，或者身體不適怎麼辦？',
+          a: '造訪 72 小時前可免費變更一次。72 小時內若有空位，仍可變更一次。若完全無法前來，已付的全額不予退還；多數旅行保險可以理賠，我們可以為你開立證明文件。'
+        }
+      ],
+      notices: {
+        title: '公告',
+        lede: '開放日程、預約規定，以及到店前需要準備的事項。',
+        items: [
+          {
+            id: 'n1', tag: 'notice', date: '2026.12.22',
+            title: '明洞、聖水洞、鍾路合作工作室開放',
+            body: [
+              '明洞：個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。聖水洞：妝髮造型在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。鍾路：鍾閣站 11 號出口旁的 SAM STUDIO · Jongno 負責形象照拍攝，距鍾閣站步行約五分鐘的 DASEEBOM STUDIO 負責 VIP 妝髮與形象照。',
+              '鍾路·安國是我們的第三個街區——宮殿、韓屋小巷與仁寺洞都在步行範圍內，SAM STUDIO 位於鍾路2街 12 號統一大廈 4樓 401 號，DASEEBOM STUDIO 在貫鐵洞、鍾閣站附近。',
+              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 與 EYES\'U STUDIO 可用英語、中文和日語溝通；PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO 以英語接待，DASEEBOM STUDIO 可用法語和基礎英語溝通，由我們的團隊提供即時翻譯支援。'
+            ]
+          },
+          {
+            id: 'n2', tag: 'policy', date: '2026.11.28',
+            title: '預付款、變更與爽約規定',
+            body: [
+              '確認日期時需預先支付全額，名額自付款完成起為你保留。',
+              '造訪 72 小時前可免費變更一次。72 小時內僅可變更一次，並視工作室空位而定。',
+              '未提前告知而未到店，預付款不予退還。遲到超過 15 分鐘，體驗時間將相應縮短。'
+            ]
+          },
+          {
+            id: 'n3', tag: 'guide', date: '2026.11.25',
+            title: '每種方案需要多長時間',
+            body: [
+              'Glow Essential 約 2.5 至 3 小時：60 分鐘色彩診斷加 90 分鐘妝髮，都在同一間沙龍完成。',
+              'Seoul Glow Signature 約 4 至 5 小時，妝髮完成後直接進棚拍攝。',
+              'Seoul Glow VIP Private 約 6 至 7 小時：Signature 的全部內容，加上 2 小時自助購物路線與兩組棚拍概念。'
+            ]
+          },
+          {
+            id: 'n4', tag: 'notice', date: '2026.12.08',
+            title: '年末營業時間',
+            body: [
+              '12 月 24 日與 25 日休息。12 月 31 日營業至 17:00，1 月 1 日 12:00 開始營業。',
+              '12 月 24 日至 1 月 2 日之間的預約，請在 12 月 20 日前完成確認，以便為每間工作室留出位置。'
+            ]
+          },
+          {
+            id: 'n5', tag: 'guide', date: '2026.11.20',
+            title: '語言與翻譯',
+            body: [
+              '我們的合作工作室可用英語、中文和日語溝通；PARKJUN BEAUTYLAB 還可以用西班牙語，鍾路的 SAM STUDIO 以英語接待，DASEEBOM STUDIO 可用法語和基礎英語溝通並由我們提供即時翻譯支援。',
+              'CAN BEAUTY 的院長用日語進行個人色彩診斷；英文與中文客人會收到一份簡短的行前指南，體驗過程中由我們提供即時翻譯支援。',
+              '體驗說明、護理須知與收據均提供三種語言版本。'
+            ]
+          }
+        ]
+      },
+      gallery: [
+        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: '色布比對 · 珊瑚色', cap: '在明洞 CAN BEAUTY，把暖調珊瑚色色布放在下巴下方比對。' },
+        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: '色布比對 · 藍綠色', cap: '換成冷調藍綠色，再把同一張臉放在旁邊比較。' },
+        { img: 'can-beauty-seasons.jpg', cat: 'color', t: '四季色板', cap: '日光下的四季色板與色布冊。' },
+        { img: 'can-beauty-mirror.jpg', cat: 'color', t: '鏡子一角', cap: '做色布比對時用的鏡子一角。' },
+        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: '婚紗與拍攝妝容', cap: 'PARKJUN BEAUTYLAB 聖水香氛店的妝容：低盤髮配空氣感瀏海，水光底妝搭柔和唇色。' },
+        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: '修飾臉型的挑染', cap: '長髮層次配柔和的挑染，臉側留出修飾的發片，再用吹風帶出波浪。' },
+        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: '層次燙 · 旁分', cap: '長髮層次在中段到髮尾做鬆散的 C 捲，偏分造型。' },
+        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: '短款 S 捲鮑伯頭', cap: '齊下巴的鮑伯頭燙出柔和的 S 捲，配齊瀏海。' },
+        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: '白色西裝肖像 · 坐姿', cap: 'CHUNG STUDIO 淺灰背景前的白色西裝，正面柔光。' },
+        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: '露肩針織肖像', cap: '另一套深色造型：黑色針織衫、牛仔褲與短靴。' },
+        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: '珍珠髮箍 · 白色蕾絲', cap: '珍珠髮箍配深色長捲髮，蕾絲滾邊的白色上衣，玫瑰色唇妝。' },
+        { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: '黑白肖像 · 圖案連衣裙', cap: 'SAM STUDIO 的深色背景前，穿圖案連衣裙和短靴坐在木凳上，黑白影調。' },
+        { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: '形象照 · 千鳥格西裝', cap: '白色背景前，棕色千鳥格西裝搭配黑色內搭，雙臂交叉。' },
+        { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: '形象照 · 藏青雙排扣西裝', cap: '柔和的灰色背景前，藏青色雙排扣西裝搭配白色上衣。' },
+        { img: 'sam-studio-portrait-8.jpg', cat: 'studio', t: '形象照 · 深色西裝', cap: '炭灰背景前的墨綠色西裝，戴著手錶，長捲髮披肩。' }
+      ],
+      locations: [
+        {
+          id: 'Seongsu', name: 'Seongsu', kr: '聖水洞', img: 'parkjun-layered-perm.jpg',
+          mood: '舊工廠改成的工作室。水泥、咖啡與安靜的街道。',
+          good: '適合想要安靜的第一天、在工作室之間喝杯咖啡的人。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口站，步行約 8 分鐘 · EYES\'U Studio — 聖水站，步行約 5 分鐘。',
+          course: [
+            { time: '10:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 具體工作室在預約回覆中確認' },
+            { time: '11:30', t: '妝髮造型', d: '90 分鐘 · PARKJUN BEAUTYLAB，東一路18街 11 3樓' },
+            { time: '13:15', t: '咖啡與午餐', d: '75 分鐘 · 附近咖啡店與簡單午餐，我們附一份清單' },
+            { time: '14:30', t: '棚拍形象照', d: '60 分鐘 · VIP 在 EYES\'U STUDIO，延武場7街 10-1 2樓 · Signature 的攝影棚在預約回覆中確認' }
+          ],
+          note: 'PARKJUN BEAUTYLAB 與 EYES\'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘。'
+        },
+        {
+          id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
+          mood: '美妝櫃檯與明亮燈火，K-beauty 購物的中心。',
+          good: '住在附近，或選 VIP 當天順便購物的人。',
+          transit: 'CAN BEAUTY — 明洞站，步行約 4 分鐘 · CHUNG STUDIO — 東國大學站，步行約 8 分鐘。',
+          course: [
+            { time: '11:00', t: '個人色彩', d: '60 分鐘 · CAN BEAUTY，明洞2街 57 6樓 · 診斷與色卡' },
+            { time: '12:30', t: '妝髮造型', d: '90 分鐘 · 依色板打造造型 · 具體工作室在預約回覆中確認' },
+            { time: '14:15', t: '咖啡與午餐', d: '75 分鐘 · 附近百貨商場與 Olive Young 就在同一條街上' },
+            { time: '15:30', t: '棚拍形象照', d: '60 分鐘 · CHUNG STUDIO，東湖路20街 6 · Signature 與 VIP' }
+          ],
+          note: 'CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。'
+        },
+        {
+          id: 'Jongno', name: 'Jongno · Anguk', kr: '鍾路·安國', img: 'sam-studio-portrait-6.jpg',
+          mood: '宮殿、韓屋小巷與印刷街：首爾的老城中心，景福宮、北村與仁寺洞都在步行範圍內。',
+          good: '適合把形象照和古蹟排在一天的客人——宮門與韓屋街都在同一個方向。',
+          transit: 'SAM STUDIO — 鍾閣站 11 號出口，出站即到（首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號）· DASEEBOM STUDIO — 鍾閣站步行約 5 分鐘（鍾路區 三一大路19街 6 4樓，貫鐵洞）。',
+          course: [
+            { time: '11:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 具體工作室在預約回覆中確認' },
+            { time: '12:30', t: '妝髮造型', d: '90 分鐘 · 依色板打造造型 · 具體工作室在預約回覆中確認' },
+            { time: '14:15', t: '咖啡與午餐', d: '75 分鐘 · 仁寺洞的茶館與益善洞的小巷，步行可達' },
+            { time: '15:30', t: '形象照拍攝', d: '30 分鐘 · SAM STUDIO，鍾路2街 12 統一大廈 4樓 · 一對一形象照，3 張精修 3 天內線上交付' }
+          ],
+          note: 'SAM STUDIO 就在鍾閣站 11 號出口旁。景福宮、北村韓屋村與仁寺洞步行二十分鐘內即到。'
+        }
+      ],
+      pay: [
+        '確認日期時一次付清全額——到店無需再付款',
+        '造訪 72 小時前可免費變更',
+        '加選項目與方案一同預付'
+      ],
+      form: {
+        date: '希望日期',
+        errDate: '請選擇希望的日期。',
+        errDatePast: '請選擇今天或之後的日期。',
+        district: '街區',
+        guests: '人數',
+        channel: '希望我們在哪裡回覆？',
+        instagram: 'Instagram 帳號',
+        instagramPh: '@yourhandle',
+        whatsapp: 'WhatsApp 號碼',
+        whatsappPh: '+82 10 0000 0000',
+        email: '電子郵件',
+        emailPh: 'you@example.com',
+        kakao: 'KakaoTalk 帳號',
+        kakaoPh: '你的 KakaoTalk ID',
+        note: '有什麼需要我們準備？',
+        notePh: '場合、髮長、過敏、想要的風格……',
+        notice: '確認日期後需預付全額，以避免爽約。付款完成後名額才會為你保留。',
+        errContact: '請填寫我們可以回覆的帳號或號碼。',
+        submit: '傳送預約諮詢',
+        summaryTitle: '你的預約',
+        pkgRow: '方案',
+        addonRow: '加選項目',
+        perPersonLine: '每人'
+      },
+      confirm: {
+        label: '預約諮詢',
+        title: '已收到你的預約，謝謝。',
+        body: '我們會透過 {channel} 在一個工作日內回覆可預約的工作室、確認報價與付款連結。',
+        ref: '編號',
+        package: '方案',
+        date: '日期',
+        addons: '加選項目',
+        total: '合計',
+        reply: '回覆管道',
+        note: '備註',
+        again: '再預約一次',
+        toast: '諮詢已儲存在此裝置。'
+      },
+      why: {
+        label: '為什麼是我們',
+        title: '三個承諾，在你付款之前。',
+        lede: '一個人來首爾做 K-beauty，意味著三家工作室、三張看不懂的韓文價目表，還有一個不知道週末前會不會回訊息的聊天視窗。這些麻煩，我們替你處理。',
+        items: [
+          {
+            t: '韓國人的價格，不是遊客價',
+            d: '每個方案都按工作室給韓國客人的原價計算，到店不再加一分錢：不收外國人附加費，不收“英語服務費”，也不要求當天付現金。你確認的報價，就是你支付的金額。',
+            n: '報價在付款前就列明方案、每項加購與合計，韓元、美元並列。'
+          },
+          {
+            t: '每一家工作室，我們親自坐過',
+            d: '每一家合作店我們都去過、做過諮詢，再以統一時段、統一價格簽約。目前確認的工作室在明洞——個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在聖水洞——妝髮造型在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO；在鍾路——形象照在 SAM STUDIO · Jongno，VIP 妝髮與形象照在 DASEEBOM STUDIO。',
+            n: '聖水洞的兩家合作工作室相距 1.3 公里，步行約 20 分鐘，計程車約 14 分鐘；明洞的 CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里，公車約 14 分鐘，計程車約 16 分鐘；鍾路的 SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 距鍾閣站步行約五分鐘。當天每一段怎麼走，都會寫進你的路線說明。'
+          },
+          {
+            t: '用你的語言，從第一條訊息到最後',
+            d: '在 WhatsApp、KakaoTalk 或 Instagram 上，一個聯絡人用英語、中文或日語隨時回答：出發前替你確認日期和工作室，發一份每一站都帶地圖定位和地鐵出口的路線說明，在你到達前把需求交代給化妝師，當天按進度發訊息確認，晚上把護理說明用你的語言發來。',
+            n: '出發前先付全額，時段就是你的：不用排在散客後面，不用在櫃檯討價還價，也不會出現一個時段賣給兩個人的情況。'
+          }
+        ]
+      },
+      leave: {
+        label: '你會帶走什麼',
+        title: '帶走的是實物，不只是感覺很好。',
+        lede: '每個方案結束時，包裡有一件東西，信箱裡也有一份。下面寫清楚是什麼，以及三個方案的差別。',
+        firstCol: '你會帶走',
+        rows: [
+          { k: '個人色彩診斷卡 · 列印版', v: ['✓', '✓', '✓'] },
+          { k: 'Olive Young / CHICOR 配色購物清單 · PDF', v: ['✓', '✓', '✓'] },
+          { k: 'K-idol 風妝髮造型', v: ['✓', '✓', '✓'] },
+          { k: '棚拍形象照', v: ['', '1 個概念', '2 個概念'] },
+          { k: '精修照片', v: ['', '4–5 張', '10 張'] },
+          { k: '全部原檔', v: ['', '全部', '全部'] },
+          { k: '自助購物路線', v: ['', '', '2 小時'] },
+          { k: '私人雲端連結', v: ['', '5 天內', '5 天內'] }
+        ],
+        note: '檔案以原尺寸、無水印的私人連結傳送。色彩卡在店裡列印，我們再拍一張給你，帶回國也不會丟。',
+        detailTitle: '這個方案你會帶走',
+        noteShort: '精修檔案與色彩卡會在五天內透過私人連結送達，不需要你留一個記得住的收件地址。',
+        detail: {
+          essential: [
+            '個人色彩診斷卡，現場列印——色板、最適合你的三塊布料，背面寫下的口紅顏色',
+            'Olive Young 與 CHICOR 的配色購物清單（PDF）',
+            'K-idol、清潭洞沙龍風格的妝髮，撐到晚上；此方案不含棚拍'
+          ],
+          signature: [
+            '個人色彩診斷卡（列印）與配色購物清單（PDF）',
+            'K-idol、清潭洞沙龍風格的妝髮，接著棚拍 60 分鐘——4–5 張精修與全部原檔',
+            '五天內傳送私人雲端連結，原尺寸、無水印'
+          ],
+          vip: [
+            '個人色彩診斷卡，以及帶著清單逛的兩小時 Olive Young / CHICOR 購物路線',
+            'K-idol、清潭洞沙龍風格的妝髮，精緻攝影棚兩組概念——10 張精修與全部原檔',
+            '五天內傳送私人雲端連結，原尺寸、無水印'
+          ]
+        }
+      },
+      studios: {
+        label: '合作工作室',
+        title: '你的那一天，在這些房間裡發生。',
+        lede: '六間工作室、三個街區——個人色彩沙龍、妝髮造型沙龍，以及客人專屬的棚拍形象照工作室。',
+        cta: '認識合作工作室'
+      },
+      partners: [{
+        id: 'can-beauty',
+        label: '合作工作室',
+        name: 'CAN BEAUTY',
+        place: '明洞',
+        role: '個人色彩 · 明洞',
+        card: 'can-beauty-drape-teal.jpg',
+        plate: '明洞 2街 57 · 6F',
+        lede: '明洞路線上的六十分鐘個人色彩診斷，就在這裡進行——明洞2街57號六樓的一間安靜工作室。CAN BEAUTY 是我們在明洞合作的工作室：院長用日語直接溝通。英文與中文客人在到店前會收到一份簡短的行前指南，體驗過程中由我們提供即時翻譯，從第一塊色布一直到列印好的色卡。',
+        hero: {
+          img: 'can-beauty-logo.jpg',
+          t: 'CAN BEAUTY 品牌牆',
+          cap: '六樓入口處的品牌牆，燈光從上方落下。'
+        },
+        facts: [
+          { k: '工作室', v: 'CAN BEAUTY（캔뷰티）明洞店' },
+          { k: '地址', v: '首爾 中區 明洞2街 57號 6樓' },
+          { k: '項目', v: '個人色彩診斷 · 60分鐘' },
+          { k: '語言', v: '店內日語直接溝通 · 英／中文提供行前指引與即時翻譯支援' }
+        ],
+        grid: [
+          { img: 'can-beauty-salon.jpg', t: '明洞店的工作室', cap: '工作室內部：牆上的四季色卡、矮桌與亞麻沙發。' },
+          { img: 'can-beauty-mirror.jpg', t: '鏡子一角', cap: '做色布比對時用的鏡子一角。' },
+          { img: 'can-beauty-walls.jpg', t: '牆上的四季', cap: '春、秋、夏、冬四季色卡，下方疊著色布冊。' },
+          { img: 'can-beauty-seasons.jpg', t: '四季色板', cap: '日光下的四季色板與色布冊。' },
+          { img: 'can-beauty-drape-coral.jpg', t: '色布比對 · 珊瑚色', cap: '把暖調珊瑚色色布放在下巴下方比對。' },
+          { img: 'can-beauty-drape-teal.jpg', t: '色布比對 · 藍綠色', cap: '換成冷調藍綠色，再把同一張臉放在旁邊比較。' }
+        ],
+        note: '本頁照片由 CAN BEAUTY 明洞店提供，僅用於本站介紹。點一下照片即可放大查看。'
+      }, {
+        id: 'chung-studio',
+        label: '合作工作室',
+        name: 'CHUNG STUDIO',
+        place: '明洞',
+        role: '棚拍形象照 · 明洞',
+        card: 'chung-studio-portrait-3.jpg',
+        plate: '東湖路20街 6 · 明洞',
+        lede: '明洞路線上的棚拍一小時，就在這裡進行——位於東湖路20街的 CHUNG STUDIO。拍攝時段整個影棚只留給你：整整六十分鐘，含兩張精修成片。一側是一整排高窗透進來的自然光，另一頭是燈光裝置和背景布。團隊可以用英語、中文和日語溝通。',
+        hero: {
+          img: 'chung-studio-hero.jpg',
+          t: 'CHUNG STUDIO 的主影棚',
+          cap: '主影棚：一側是整排高窗，窗邊擺著扶手椅，中間是開闊的拍攝地面。'
+        },
+        facts: [
+          { k: '工作室', v: 'CHUNG STUDIO（청스튜디오）明洞店' },
+          { k: '地址', v: '首爾 中區 東湖路20街 6' },
+          { k: '內容', v: '棚拍形象照 · 60分鐘，包場 · 含2張精修成片' },
+          { k: '語言', v: '店內提供英語、中文、日語溝通' }
+        ],
+        grid: [
+          { img: 'chung-studio-room-2.jpg', t: '休息區與拍攝區', cap: '從休息角望過去：一側是窗戶和沙發，另一頭是燈光裝置和背景布。' },
+          { img: 'chung-studio-room-3.jpg', t: '換裝梳妝角', cap: '百葉窗後是帶燈光的鏡子和長凳，開拍前先在這裡安頓好。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '肖像拍攝',
+        work: [
+          { img: 'chung-studio-portrait-1.jpg', t: '白色西裝肖像 · 坐姿', cap: '淺灰背景前的白色西裝，正面柔光。' },
+          { img: 'chung-studio-portrait-2.jpg', t: '白色西裝肖像 · 微笑', cap: '同一塊淺色背景，取景更完整，笑容更開。' },
+          { img: 'chung-studio-portrait-3.jpg', t: '露肩針織肖像', cap: '另一套深色造型：黑色針織衫、牛仔褲與短靴。' },
+          { img: 'chung-studio-portrait-4.jpg', t: '白色西裝肖像 · 大笑', cap: '收尾的幾張，姿勢鬆下來之後的瞬間。' },
+          { img: 'chung-studio-portrait-5.jpg', t: '白色上衣特寫', cap: '無袖白色上衣的近景，目光直視鏡頭。' }
+        ],
+        note: '影棚與肖像作品照片由 CHUNG STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
+      }, {
+        id: 'parkjun-seongsu-perfume',
+        label: '合作工作室',
+        name: 'PARKJUN BEAUTYLAB',
+        place: '聖水香氛店',
+        role: '妝髮造型 · 聖水洞',
+        card: 'parkjun-layered-perm.jpg',
+        plate: '東一路18街 11 · 3樓',
+        lede: '聖水洞路線的九十分鐘妝髮造型，就在這裡完成——東一路18街友利大廈三樓，近建大入口站。店內是不鏽鋼與深紫：弧形櫃檯、燈帶照著的產品陳列架，主廳旁另有一間獨立的雙人化妝室。頭髮是這家店的起點——剪、染、燙，從修飾臉型的挑染，到層次波浪、短款 S 捲——日常、婚禮與拍攝妝容由駐店化妝師負責。櫃檯可以用英語、中文和西班牙語溝通。',
+        hero: {
+          img: 'parkjun-seongsu-hero.jpg',
+          t: 'PARKJUN BEAUTYLAB 聖水香氛店的櫃檯',
+          cap: '三樓櫃檯：弧形不鏽鋼檯面、燈帶下的產品架，以及後方的紫色牆面。'
+        },
+        facts: [
+          { k: '工作室', v: 'PARKJUN BEAUTYLAB 聖水香氛店（박준뷰티랩 성수퍼퓸점）' },
+          { k: '地址', v: '首爾 廣津區 東一路18街 11 友利大廈3樓 · 近建大入口站' },
+          { k: '內容', v: '妝髮造型 · 90分鐘 · 吹整造型與完整妝容' },
+          { k: '語言', v: '店內可用英語、中文、西班牙語溝通' }
+        ],
+        workLabel: '作品集',
+        workTitle: '妝髮造型',
+        work: [
+          { img: 'parkjun-balayage.jpg', t: '修飾臉型的挑染', cap: '長髮層次配柔和的挑染，臉側留出修飾的發片，再用吹風帶出波浪。' },
+          { img: 'parkjun-wedding-makeup.jpg', t: '婚紗與拍攝妝容', cap: '低盤髮配空氣感瀏海，水光底妝搭柔和唇色，適合試紗或拍攝。' },
+          { img: 'parkjun-layered-perm.jpg', t: '層次燙 · 旁分', cap: '長髮層次在中段到髮尾做鬆散的 C 捲，偏分造型。' },
+          { img: 'parkjun-nana-perm.jpg', t: '短款 S 捲鮑伯頭', cap: '齊下巴的鮑伯頭燙出柔和的 S 捲，配齊瀏海。' }
+        ],
+        note: '店內與髮型妝容照片由 PARKJUN BEAUTYLAB 聖水香氛店提供，僅用於本站介紹。點一下照片即可放大查看。'
+      }, {
+        id: 'eyesu-studio',
+        label: '合作工作室',
+        name: "EYES'U STUDIO",
+        place: '聖水洞',
+        role: 'VIP 專屬棚拍 · 聖水洞',
+        card: 'eyesu-portrait-pearl.jpg',
+        plate: '延武場7街 10-1 · 2樓',
+        lede: "我們 VIP 私人方案裡的專屬棚拍形象照，就在這裡完成——延武場7街一棟安靜小樓的二樓，從聖水站步行幾分鐘即到。EYES'U 是一家韓式美妝造型與肖像工作室：髮型與化妝師平時參與 K-POP 舞台、雜誌大片與廣告拍攝；衣帽間裡掛滿蕾絲裙、舞台演出服、帽子和珍珠配飾；化妝間裡是一排帶燈泡的梳妝鏡。拍攝按專屬時段單獨進行，一次只拍一個概念，團隊可以用英語、日語、中文和韓語溝通。",
+        hero: {
+          img: 'eyesu-studio-hero.jpg',
+          t: "EYES'U STUDIO 的化妝間",
+          cap: '二樓化妝間：兩面帶燈泡的梳妝鏡、白色座椅，象牙色紗簾垂在影棚一側。'
+        },
+        facts: [
+          { k: '工作室', v: "EYES'U Studio（아이즈유 스튜디오）聖水洞" },
+          { k: '地址', v: '首爾 城東區 延武場7街 10-1 2樓 · 近聖水站' },
+          { k: '內容', v: '專屬棚拍形象照 · 1個概念 · 2張精修、全部原檔及4×6壓克力相框，當日交付' },
+          { k: '語言', v: '店內提供英語、日語、中文、韓語溝通' }
+        ],
+        grid: [
+          { img: 'eyesu-costume-room.jpg', t: '衣帽間', cap: '一排排蕾絲裙、舞台服裝和黑色禮服，頂架上放著帽子，盡頭是一襲白色羽毛披肩。' },
+          { img: 'eyesu-accessories.jpg', t: '造型配飾', cap: '抽屜裡是耳環和戒指，鏡旁垂著一串串珍珠與項鍊。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '概念肖像',
+        work: [
+          { img: 'eyesu-portrait-pearl.jpg', t: '珍珠髮箍 · 白色蕾絲', cap: '珍珠髮箍配深色長捲髮，蕾絲滾邊的白色上衣，玫瑰色唇妝。' }
+        ],
+        note: "店內與概念肖像照片由 EYES'U Studio 提供，僅用於本站介紹。點一下照片即可放大查看。"
+      }, {
+        id: 'sam-studio',
+        label: '合作工作室',
+        name: 'SAM STUDIO',
+        place: '鍾路·安國',
+        role: '形象照 · 鍾路·安國',
+        card: 'sam-studio-portrait-2.jpg',
+        plate: '鍾路2街 12 · 4樓 401',
+        lede: '鍾路路線上的形象照，就在鍾路2街 12 號統一大廈四樓——鍾閣站 11 號出口正前方。SAM STUDIO 是一間一對一的肖像工作室，已經接待過不少外國客人：三十分鐘拍攝，店裡備有白色襯衫、黑色西裝與領帶，三張精修照片三天內線上交付，全程英語溝通。',
+        hero: {
+          img: 'sam-studio-hero.jpg',
+          t: 'SAM STUDIO 的拍攝區',
+          cap: '柔光箱、透光傘與背景布，盡頭牆上是 SAM STUDIO 的標誌。'
+        },
+        facts: [
+          { k: '工作室', v: 'SAM STUDIO（샘스튜디오）鍾路' },
+          { k: '地址', v: '首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號 · 鍾閣站 11 號出口' },
+          { k: '內容', v: '1:1 形象照 · 30 分鐘 · 3 張精修，3 天內線上交付' },
+          { k: '語言', v: '店內英語溝通 · 已有豐富的外國客人預約經驗' }
+        ],
+        workLabel: '作品集',
+        workTitle: '形象照',
+        work: [
+          { img: 'sam-studio-portrait-1.jpg', t: '深色西裝形象照', cap: '白色背景前的炭灰色三件式西裝與領帶，雙臂交叉。' },
+          { img: 'sam-studio-portrait-2.jpg', t: '藏青西裝形象照', cap: '淺天藍背景前，藏青西裝搭配白色上衣，長髮放下。' },
+          { img: 'sam-studio-portrait-3.jpg', t: '白色連衣裙肖像', cap: '淺灰背景前的白色無袖連衣裙，長捲髮披在一側。' },
+          { img: 'sam-studio-portrait-4.jpg', t: '黑白工作室肖像', cap: '黑色西裝與白色領口，坐在木凳上，深色背景，黑白影調。' }
+        ],
+        note: '本頁照片由 SAM STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
+      }, {
+        id: 'daseebom',
+        label: '合作工作室',
+        name: 'DASEEBOM STUDIO',
+        place: '鍾路·鍾閣',
+        role: 'VIP 妝髮與形象照 · 鍾路·鍾閣',
+        card: 'daseebom-exclusive-group.jpg',
+        plate: '三一大路19街 6 · 4樓',
+        lede: '鍾路的 VIP 妝髮造型在 DASEEBOM STUDIO（다시봄사진관）完成——位於貫鐵洞惠美大廈四樓，從鍾閣站步行約五分鐘。造型師全程負責妝髮造型，拍攝在同一間工作室裡進行，掌鏡的攝影師有二十五年以上的雜誌與編輯攝影經驗。風格偏雜誌感而非證件照：作品集裡既有形象照、證件照，也有韓服與街拍主題的創作肖像。若你回程在沖印之前，也可以線上完成選片。',
+        hero: {
+          img: 'daseebom-hero.jpg',
+          t: 'DASEEBOM STUDIO 的化妝時刻',
+          cap: '化妝師在椅旁上妝，同一間房裡還有攝影師、柔光箱和一圈鏡前燈——DASEEBOM 拍攝現場的一組畫面。'
+        },
+        heroNatural: true,
+        facts: [
+          { k: '工作室', v: 'DASEEBOM STUDIO（다시봄사진관）鍾路' },
+          { k: '地址', v: '首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）· 鍾閣站步行約5分鐘' },
+          { k: '內容', v: 'VIP 妝髮造型 + 形象照 · 二十五年以上雜誌與編輯攝影經驗' },
+          { k: '語言', v: '店內以法語和基礎英語溝通 · 我們的團隊提供即時翻譯支援' }
+        ],
+        gridSquare: true,
+        grid: [
+          { img: 'daseebom-portraits.jpg', t: '形象照作品集', cap: '節選自 DASEEBOM 形象照作品集：柔光、乾淨背景，妝造好看，也仍然是你自己。' },
+          { img: 'daseebom-idphotos.jpg', t: '證件照作品集', cap: '節選自證件照作品集：白色、天藍與柔和粉彩背景。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '編輯風肖像與形象照',
+        work: [
+          { img: 'daseebom-exclusive-hanbok.jpg', t: '韓服編輯風肖像', cap: '韓服創作肖像：低盤髮、髮簪與白色衣領，襯著墨綠絲綢，閉目。' },
+          { img: 'daseebom-exclusive-group.jpg', t: '黑白三人合影', cap: '三位好友的黑白棚拍：黑色與白色衣裝，雙手在臉旁比出相框。' }
+        ],
+        note: '工作室與其拍攝作品照片由 DASEEBOM STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
+      }
+      ],
+    },
     ja: {
       ui: {
         brand: 'SEOUL GLOW TRIP',
@@ -2597,13 +3204,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   }
   function guestLabel(n){
     var s = String(n);
-    if (state.lang === 'zh') return s + ' 位';
+    if (state.lang === 'zh' || state.lang === 'zhtw') return s + ' 位';
     if (state.lang === 'ja') return s + ' 名';
     return s + (s === '1' ? ' guest' : ' guests');
   }
   function fmtDate(v){
     if (!v) return '—';
-    var locale = state.lang === 'zh' ? 'zh-CN' : (state.lang === 'ja' ? 'ja-JP' : 'en-GB');
+    var locale = state.lang === 'zh' ? 'zh-CN' : (state.lang === 'zhtw' ? 'zh-TW' : (state.lang === 'ja' ? 'ja-JP' : 'en-GB'));
     var d = new Date(v + 'T00:00:00');
     if (isNaN(d.getTime())) return v;
     try {
@@ -2634,7 +3241,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function renderChrome(){
     var u = L().ui;
     document.title = u.brand;
-    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
+    document.documentElement.lang = LANG_TAG[state.lang] || 'en';
     $('#hdrLang').setAttribute('aria-label', u.language);
     $('#nav').setAttribute('aria-label', u.mainMenu);
     $('#lbClose').setAttribute('aria-label', u.close);
@@ -2649,7 +3256,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function renderLang(){
     var html = LANGS.map(function(code){
       var on = code === state.lang;
-      return '<button type="button" class="lang-btn' + (on ? ' is-on' : '') + '" data-act="lang" data-lang="' + code + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + LANG_LABEL[code] + '</button>';
+      return '<button type="button" class="lang-btn' + (on ? ' is-on' : '') + '" data-act="lang" data-lang="' + code + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + LANG_NAME[code] + '"><span class="lang-long">' + LANG_LABEL[code][0] + '</span><span class="lang-short">' + LANG_LABEL[code][1] + '</span></button>';
     }).join('<span class="lang-sep" aria-hidden="true">/</span>');
     $$('.lang-set').forEach(function(box){ box.innerHTML = html; });
   }
