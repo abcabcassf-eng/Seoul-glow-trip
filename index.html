@@ -616,6 +616,19 @@ html.bar-open .qbar{transform:none}
 .ftr-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:.2s}
 .ftr-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .ftr-bottom{grid-column:1 / -1;padding-top:18px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.ftr-legal{margin-top:26px}
+.ftr-legal h3{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ftr-biz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ftr-biz .biz-item{min-width:0}
+.ftr-biz dt{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+.ftr-biz dd{font-family:var(--serif);font-size:15px;line-height:1.6;letter-spacing:.005em;color:var(--ink-2);overflow-wrap:break-word}
+.ftr-biz .biz-name dd{word-break:keep-all}
+@media (min-width:760px){
+  .ftr-biz{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px clamp(16px,2.2vw,40px)}
+  .ftr-biz .biz-name,.ftr-biz .biz-rep,.ftr-biz .biz-reg{grid-column:span 4}
+  .ftr-biz .biz-addr{grid-column:span 6}
+  .ftr-biz .biz-email,.ftr-biz .biz-tel{grid-column:span 3}
+}
 @media (min-width:820px){
   .ftr-inner{grid-template-columns:1.6fr 1.1fr 1fr 1fr;gap:clamp(28px,4vw,64px)}
 }
@@ -667,7 +680,20 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     </div>
     <div class="ftr-col"><h3 id="ftrHoursTitle"></h3><p id="ftrHours"></p><p id="ftrHoursNote"></p></div>
     <div class="ftr-col"><h3 id="ftrDistrictsTitle"></h3><p id="ftrDistricts"></p></div>
-    <div class="ftr-bottom" id="ftrBottom"></div>
+    <div class="ftr-bottom">
+      <p id="ftrBottom"></p>
+      <div class="ftr-legal" id="ftrLegal">
+        <h3 id="ftrBizTitle"></h3>
+        <dl class="ftr-biz">
+          <div class="biz-item biz-name"><dt id="ftrBizNameL"></dt><dd id="ftrBizName"></dd></div>
+          <div class="biz-item biz-rep"><dt id="ftrBizRepL"></dt><dd id="ftrBizRep"></dd></div>
+          <div class="biz-item biz-reg"><dt id="ftrBizRegL"></dt><dd id="ftrBizReg"></dd></div>
+          <div class="biz-item biz-addr"><dt id="ftrBizAddrL"></dt><dd id="ftrBizAddr"></dd></div>
+          <div class="biz-item biz-email"><dt id="ftrBizEmailL"></dt><dd id="ftrBizEmail"></dd></div>
+          <div class="biz-item biz-tel"><dt id="ftrBizTelL"></dt><dd id="ftrBizTel"></dd></div>
+        </dl>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -774,6 +800,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         hoursTitle: 'Hours',
         districtsTitle: 'Districts',
         rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
+        bizTitle: 'Business information',
+        bizNameL: 'Business name',
+        bizName: 'SEOUL GLOW TRIP (서울글로우트립)',
+        bizRepL: 'Representative',
+        bizRep: 'Hyeongdo Park',
+        bizRegL: 'Business registration no.',
+        bizReg: '208-26-13604',
+        bizAddrL: 'Address',
+        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizEmailL: 'Email',
+        bizEmail: 'abcabcassd@naver.com',
+        bizTelL: 'WhatsApp',
+        bizTel: '+82-10-4851-0451',
         mainMenu: 'Main menu',
         language: 'Language',
         slideshow: 'Photos',
@@ -1375,6 +1414,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         hoursTitle: '营业时间',
         districtsTitle: '区域',
         rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
+        bizTitle: '商家信息',
+        bizNameL: '商号',
+        bizName: 'SEOUL GLOW TRIP (서울글로우트립)',
+        bizRepL: '代表',
+        bizRep: '박형도 (Hyeongdo Park)',
+        bizRegL: '商业登记号',
+        bizReg: '208-26-13604',
+        bizAddrL: '营业地址',
+        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizEmailL: '邮箱',
+        bizEmail: 'abcabcassd@naver.com',
+        bizTelL: 'WhatsApp',
+        bizTel: '+82-10-4851-0451',
         mainMenu: '主菜单',
         language: '语言',
         slideshow: '照片',
@@ -1976,6 +2028,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         hoursTitle: '營業時間',
         districtsTitle: '區域',
         rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
+        bizTitle: '商家資訊',
+        bizNameL: '商號',
+        bizName: 'SEOUL GLOW TRIP (서울글로우트립)',
+        bizRepL: '代表人',
+        bizRep: '박형도 (Hyeongdo Park)',
+        bizRegL: '商業登記號',
+        bizReg: '208-26-13604',
+        bizAddrL: '營業地址',
+        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizEmailL: '電子郵件',
+        bizEmail: 'abcabcassd@naver.com',
+        bizTelL: 'WhatsApp',
+        bizTel: '+82-10-4851-0451',
         mainMenu: '主選單',
         language: '語言',
         slideshow: '照片',
@@ -2577,6 +2642,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         hoursTitle: '営業時間',
         districtsTitle: 'エリア',
         rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
+        bizTitle: '事業者情報',
+        bizNameL: '商号',
+        bizName: 'SEOUL GLOW TRIP (서울글로우트립)',
+        bizRepL: '代表者',
+        bizRep: '박형도 (Hyeongdo Park)',
+        bizRegL: '事業者登録番号',
+        bizReg: '208-26-13604',
+        bizAddrL: '事業所所在地',
+        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizEmailL: 'メール',
+        bizEmail: 'abcabcassd@naver.com',
+        bizTelL: 'WhatsApp',
+        bizTel: '+82-10-4851-0451',
         mainMenu: 'メインメニュー',
         language: '言語',
         slideshow: '写真',
@@ -3281,6 +3359,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     setText('#ftrDistrictsTitle', u.districtsTitle);
     setText('#ftrDistricts', u.districtsLine);
     setText('#ftrBottom', u.rights);
+    setText('#ftrBizTitle', u.bizTitle);
+    setText('#ftrBizNameL', u.bizNameL);
+    setText('#ftrBizName', u.bizName);
+    setText('#ftrBizRepL', u.bizRepL);
+    setText('#ftrBizRep', u.bizRep);
+    setText('#ftrBizRegL', u.bizRegL);
+    setText('#ftrBizReg', u.bizReg);
+    setText('#ftrBizAddrL', u.bizAddrL);
+    setText('#ftrBizAddr', u.bizAddr);
+    setText('#ftrBizEmailL', u.bizEmailL);
+    setText('#ftrBizEmail', u.bizEmail);
+    setText('#ftrBizTelL', u.bizTelL);
+    setText('#ftrBizTel', u.bizTel);
   }
 
   /* ---------- views ---------- */
