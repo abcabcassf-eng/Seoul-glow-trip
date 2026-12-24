@@ -812,6 +812,66 @@ html.intro-play .sgi{display:block}
 @keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .sgi.is-leaving{animation:sgiOut .32s ease forwards;pointer-events:none}
 
+/* ---------- verified partner ratings & guest reviews (Google Maps) ---------- */
+.rv-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) 0 clamp(60px,7.6vw,110px)}
+.rv-wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.rv-head{display:grid;gap:24px}
+.rv-head .s-title{margin-top:12px;max-width:21ch}
+.rv-stat{display:flex;flex-direction:column;gap:5px;padding-top:14px;border-top:1px solid var(--line)}
+.rv-stat-num{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.6vw,68px);line-height:1;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.rv-stat-lab{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.8;max-width:30ch}
+@media (min-width:900px){
+  .rv-head{grid-template-columns:1.3fr .7fr;gap:clamp(30px,4vw,64px);align-items:end}
+  .rv-stat{border-top:0;padding-top:0;align-items:flex-end;text-align:right}
+  .rv-stat-lab{margin-left:auto}
+}
+.rv-list{margin-top:clamp(28px,3.6vw,44px);border-top:1px solid var(--line)}
+.rv-cols{display:none}
+.rv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who rating" "count src";align-items:start;gap:8px 16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.rv-who{grid-area:who;min-width:0}
+.rv-role{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.rv-name{font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.7vw,24px);line-height:1.22;letter-spacing:.02em;text-transform:uppercase;margin-top:3px;color:var(--ink);overflow-wrap:anywhere}
+.rv-rating{grid-area:rating;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rv-score{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.rv-stars{display:inline-flex;align-items:center;gap:2px;font-family:Arial,"Helvetica Neue",sans-serif;font-size:11px;line-height:1;color:#D8D3CB}
+.rv-star{display:inline-block}
+.rv-star.is-full{color:var(--ink)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .rv-star.is-part{color:transparent;background:linear-gradient(90deg,var(--ink) var(--f,#50%),#D8D3CB var(--f,#50%));-webkit-background-clip:text;background-clip:text}
+}
+.rv-count{grid-area:count;font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:var(--muted);line-height:1.7;padding-top:4px}
+.rv-count b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.005em;color:var(--ink);margin-right:5px;font-variant-numeric:tabular-nums}
+.rv-src{grid-area:src;justify-self:end;display:inline-flex;align-items:center;gap:6px;min-height:40px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);line-height:1;padding:0 0 3px}
+.rv-src:hover{color:var(--muted);border-bottom-color:var(--muted)}
+@media (min-width:860px){
+  .rv-cols{display:grid;grid-template-columns:minmax(0,1fr) 150px 160px 124px;gap:0 18px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .rv-row{grid-template-columns:minmax(0,1fr) 150px 160px 124px;grid-template-areas:"who rating count src";align-items:center;gap:0 18px;padding:15px 0}
+  .rv-rating{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+  .rv-count{padding-top:0;white-space:nowrap}
+  .rv-count .rv-unit{display:none}
+  .rv-src{min-height:44px}
+}
+.rv-source{font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:16px;max-width:66ch}
+.rv-soon{display:grid;margin-top:clamp(34px,4.6vw,54px);border:1px solid var(--line);background:#FFFFFF}
+.rv-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(28px,4vw,54px) var(--pad);background:var(--wash);border-bottom:1px solid var(--line);text-align:center;min-height:170px}
+.rv-slot-mark{font-family:var(--serif);font-weight:300;font-size:clamp(54px,6vw,76px);line-height:.7;letter-spacing:0;color:var(--ink)}
+.rv-slot-rule{width:34px;height:1px;background:var(--ink)}
+.rv-slot p{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.65;color:var(--muted);max-width:24ch}
+.rv-soon-copy{padding:clamp(28px,3.4vw,48px) clamp(20px,3.4vw,52px) clamp(32px,3.8vw,54px)}
+.rv-soon-title{font-family:var(--serif);font-weight:400;font-size:clamp(27px,2.6vw,36px);line-height:1.16;letter-spacing:.005em;color:var(--ink);margin-top:10px}
+.rv-soon-title em{font-style:italic;font-weight:300}
+:lang(zh) .rv-soon-title,:lang(ja) .rv-soon-title{font-size:clamp(23px,2.1vw,30px);line-height:1.32;letter-spacing:.04em}
+:lang(zh) .rv-soon-title em,:lang(ja) .rv-soon-title em{display:block;font-style:normal}
+.rv-soon-text{font-family:var(--serif);font-size:16.5px;line-height:1.85;color:var(--muted);margin-top:14px;max-width:56ch}
+.rv-perk{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);max-width:56ch}
+.rv-perk-t{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);line-height:1.7}
+.rv-perk-d{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.75;color:var(--ink-2);margin-top:6px}
+.rv-soon .u-link{margin-top:24px}
+@media (min-width:860px){
+  .rv-soon{grid-template-columns:.72fr 1.28fr}
+  .rv-slot{border-bottom:0;border-right:1px solid var(--line);min-height:340px}
+}
+
 /* ---------- phone polish (390px iPhone) ---------- */
 @media (max-width:639.98px){
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
@@ -1015,11 +1075,11 @@ html.intro-play .sgi{display:block}
     <figure class="sgi-frame sgi-f1 is-on"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
     <figure class="sgi-frame sgi-f2"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async" data-lum="8888736888988854688888883468888882235888883134488886324547887662443788876544388888466646788756666678"></figure>
     <figure class="sgi-frame sgi-f3"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 25%" decoding="async" data-lum="8888877888888876688888862213688886542158888676647888876775888887777788877777777888777777777788888888"></figure>
-    <figure class="sgi-frame sgi-f4"><img data-src="can-beauty-seasons.jpg" alt="" style="object-position:50% 50%" decoding="async" data-lum="7777777777767667776776666666667676666666667666666676766666567777777777777777777776556665776544333457"></figure>
+    <figure class="sgi-frame sgi-f4"><img data-src="chung-studio-portrait-5.jpg" alt="" style="object-position:50% 15%" decoding="async" data-lum="7888767887888524488788845758888887777888888877788888888788877789988987777999898777788988777777888877"></figure>
     <figure class="sgi-frame sgi-f5"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 20%" decoding="async" data-lum="9999879999999964599999996459999996455899997555499998656449999995324999999544499999943349999996118999"></figure>
-    <figure class="sgi-frame sgi-f6"><img data-src="leesle-insadong.jpg" alt="" style="object-position:64% 50%" decoding="async" data-lum="8778888767853456536788434444668743645445776777666664456777776445651567644366656765556777765566665566"></figure>
+    <figure class="sgi-frame sgi-f6"><img data-src="parkjun-nana-perm.jpg" alt="" style="object-position:60% 24%" decoding="async" data-lum="8856533576877312323788621365157831246414762166651488635653476764565467675256636777311231367621111116"></figure>
     <figure class="sgi-frame sgi-f7"><img data-src="parkjun-balayage.jpg" alt="" style="object-position:47% 8%" decoding="async" data-lum="8877667777887523467788722334778863456577886236667787643635777843374368783247746877535886577653577667"></figure>
-    <figure class="sgi-frame sgi-f8"><img data-src="eyesu-studio-hero.jpg" alt="" style="object-position:50% 50%" decoding="async" data-lum="6668776666666766776667777777765674677776667478777666667677666665666666676656666655565455565556544555"></figure>
+    <figure class="sgi-frame sgi-f8"><img data-src="eyesu-portrait-pearl.jpg" alt="" style="object-position:50% 12%" decoding="async" data-lum="9853247999952010269983013311796102675048620155301651001651144000056532420005777544001479987720169987"></figure>
     <figure class="sgi-frame sgi-f9"><img data-src="chung-studio-portrait-1.jpg" alt="" style="object-position:50% 18%" decoding="async" data-lum="7888878877888853688888887788888888879888888898988888889998888888899888888999988888788788888878888788"></figure>
     <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 13%" decoding="async" data-lum="9999879999999955799999998589999985533699995233249997332218999961111999998221189999711116999993110899"></figure>
   </div>
@@ -1700,6 +1760,30 @@ html.intro-play .sgi{display:block}
         title: 'The rooms your day happens in.',
         lede: 'Six studios, three districts — the personal colour salon, the hair & makeup salon, and the private portrait studios our guests are sent to.',
         cta: 'Meet the studios'
+      },
+      reviews: {
+        kicker: 'Verified on Google Maps · December 2026',
+        title: 'Verified partner ratings, and our first guest reviews',
+        lede: 'Every figure below is read from Google Maps for the studio or atelier we actually send you to. We write none of them, and we do not round them up.',
+        statLabel: 'Google reviews across {n} confirmed partners',
+        colWho: 'Partner',
+        colRating: 'Google rating',
+        colCount: 'Google reviews',
+        reviewUnit: 'Google reviews',
+        reviewOne: 'Google review',
+        mapsLink: 'Google Maps',
+        source: 'Ratings sourced from Google Maps (verified 24 December 2026). Google figures change as new reviews are posted.',
+        slotNote: 'This space is held for the first verified review from a SEOUL GLOW TRIP guest.',
+        soonKicker: 'Guest reviews',
+        soonTitle: 'First guest reviews, coming soon',
+        soonText: 'We have not yet finished our first cohort, so there are no SEOUL GLOW TRIP guest reviews to show here — and we would not invent any. Verified quotes and photos from our own guests will fill this space once our first sessions are complete.',
+        perkTitle: 'Be one of our first guests',
+        kinds: {
+          color: 'Personal colour', studio: 'Studio portrait', hair: 'Hair & makeup', vip: 'VIP private portrait',
+          profile: 'Profile portrait', vipHair: 'VIP hair & makeup + portrait', spa: 'Facial & lifting care',
+          knot: 'Maedeup & norigae class', seal: 'Seal engraving class'
+        },
+        places: { Myeongdong: 'Myeongdong', Seongsu: 'Seongsu', Jongno: 'Jongno', Insadong: 'Jongno · Insadong' }
       },
       partners: [{
         id: 'can-beauty',
@@ -2453,6 +2537,30 @@ html.intro-play .sgi{display:block}
         lede: '六间工作室、三个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
         cta: '认识合作工作室'
       },
+      reviews: {
+        kicker: 'Google 地图核实 · 2026 年 12 月',
+        title: '合作方真实评分，和第一批客人的评价',
+        lede: '以下数字全部取自 Google 地图上我们实际安排前往的工作室与工坊。没有一条由我们撰写，也没有做任何取整。',
+        statLabel: '{n} 家已确认合作方的 Google 评价合计',
+        colWho: '合作方',
+        colRating: 'Google 评分',
+        colCount: 'Google 评价',
+        reviewUnit: '条 Google 评价',
+        reviewOne: '条 Google 评价',
+        mapsLink: 'Google 地图',
+        source: '评分来源 Google 地图（2026 年 12 月 24 日核实）。Google 上的数字会随新评价发布而变化。',
+        slotNote: '这个位置留给 SEOUL GLOW TRIP 第一位客人的真实评价。',
+        soonKicker: '客人评价',
+        soonTitle: '第一批客人评价，即将上线',
+        soonText: '第一批客人还没有完成一整天的体验，所以这里暂时没有 SEOUL GLOW TRIP 客人的评价——我们也不会编造。首批客人完成体验后，经核实的评价与照片会补到这里。',
+        perkTitle: '成为我们的第一批客人',
+        kinds: {
+          color: '个人色彩', studio: '棚拍肖像', hair: '发型与妆容', vip: 'VIP 专属棚拍',
+          profile: '形象照', vipHair: 'VIP 妆发与形象照', spa: '面部护理与提拉',
+          knot: '传统结艺·佩饰体验', seal: '手工篆刻体验'
+        },
+        places: { Myeongdong: '明洞', Seongsu: '圣水', Jongno: '钟路', Insadong: '钟路·仁寺洞' }
+      },
       partners: [{
         id: 'can-beauty',
         label: '合作工作室',
@@ -3205,6 +3313,30 @@ html.intro-play .sgi{display:block}
         lede: '六間工作室、三個街區——個人色彩沙龍、妝髮造型沙龍，以及客人專屬的棚拍形象照工作室。',
         cta: '認識合作工作室'
       },
+      reviews: {
+        kicker: 'Google 地圖核實 · 2026 年 12 月',
+        title: '合作夥伴真實評分，與第一批客人的評價',
+        lede: '以下數字全部取自 Google 地圖上我們實際安排前往的工作室與工坊。沒有一則由我們撰寫，也沒有做任何取整。',
+        statLabel: '{n} 家已確認合作夥伴的 Google 評價合計',
+        colWho: '合作夥伴',
+        colRating: 'Google 評分',
+        colCount: 'Google 評價',
+        reviewUnit: '則 Google 評價',
+        reviewOne: '則 Google 評價',
+        mapsLink: 'Google 地圖',
+        source: '評分來源 Google 地圖（2026 年 12 月 24 日核實）。Google 上的數字會隨新評價發布而變動。',
+        slotNote: '這個位置留給 SEOUL GLOW TRIP 第一位旅客的真實評價。',
+        soonKicker: '旅客評價',
+        soonTitle: '第一批旅客評價，即將上線',
+        soonText: '第一批旅客還沒有完成一整天的體驗，所以這裡暫時沒有 SEOUL GLOW TRIP 旅客的評價——我們也不會編造。首批旅客完成體驗後，經核實的評價與照片會補到這裡。',
+        perkTitle: '成為我們的第一批旅客',
+        kinds: {
+          color: '個人色彩', studio: '棚拍形象照', hair: '妝髮造型', vip: 'VIP 專屬棚拍',
+          profile: '形象照', vipHair: 'VIP 妝髮與形象照', spa: '臉部護理與拉提',
+          knot: '傳統結藝·佩飾體驗', seal: '手工篆刻體驗'
+        },
+        places: { Myeongdong: '明洞', Seongsu: '聖水洞', Jongno: '鍾路', Insadong: '鍾路·仁寺洞' }
+      },
       partners: [{
         id: 'can-beauty',
         label: '合作工作室',
@@ -3956,6 +4088,30 @@ html.intro-play .sgi{display:block}
         title: 'その一日が、この部屋で始まります。',
         lede: '六つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
         cta: 'パートナーを見る'
+      },
+      reviews: {
+        kicker: 'Google マップで確認 · 2026年12月',
+        title: '提携パートナーの実際の評価、そして最初のゲストの声',
+        lede: '下の数字はすべて、実際にご案内しているスタジオ・工房の Google マップ上の評価をそのまま載せたものです。私たちが書いた口コミはなく、四捨五入もしていません。',
+        statLabel: '確定パートナー{n}店の Google クチコミ合計',
+        colWho: 'パートナー',
+        colRating: 'Google 評価',
+        colCount: 'Google クチコミ',
+        reviewUnit: '件の Google クチコミ',
+        reviewOne: '件の Google クチコミ',
+        mapsLink: 'Google マップ',
+        source: '評価の出典は Google マップ（2026年12月24日確認）。数字は新しいクチコミで変わります。',
+        slotNote: 'この場所は、SEOUL GLOW TRIP の最初のゲストの本物の声をお届けするために空けています。',
+        soonKicker: 'ゲストの声',
+        soonTitle: '最初のゲストの声、まもなく',
+        soonText: '最初のゲストの皆さまが1日を終えるまでは、SEOUL GLOW TRIP のゲストの声はまだありません——つくり話は載せません。最初の数組が体験を終え次第、確認できた声と写真をここに追加します。',
+        perkTitle: '最初のゲストになる',
+        kinds: {
+          color: 'パーソナルカラー', studio: 'スタジオ撮影', hair: 'ヘア＆メイク', vip: 'VIP プライベート撮影',
+          profile: 'プロフィール撮影', vipHair: 'VIP ヘア＆メイク＋プロフィール撮影', spa: 'フェイシャル＆リフティング',
+          knot: 'ノリゲ・結び体験', seal: '手彫り印鑑づくり'
+        },
+        places: { Myeongdong: '明洞', Seongsu: '聖水', Jongno: '鐘路', Insadong: '鐘路・仁寺洞' }
       },
       partners: [{
         id: 'can-beauty',
@@ -4747,6 +4903,91 @@ html.intro-play .sgi{display:block}
     '</section>';
   }
 
+  /* ---------- verified partner ratings & guest reviews ----------
+     Each row is a Google Maps rating pulled for the exact partner studio / atelier on 2026-12-24.
+     Do not add a row without a live, matching Google Maps listing (same name and address). */
+  var REVIEW_ROWS = [
+    { id: 'can-beauty', name: 'CAN BEAUTY', kind: 'color', place: 'Myeongdong', rating: 5.0, count: 14, url: 'https://maps.google.com/?cid=3688616342974746090' },
+    { id: 'chung-studio', name: 'CHUNG STUDIO', kind: 'studio', place: 'Myeongdong', rating: 5.0, count: 1, url: 'https://maps.google.com/?cid=1791274627320178491' },
+    { id: 'parkjun-seongsu-perfume', name: 'PARKJUN BEAUTYLAB', kind: 'hair', place: 'Seongsu', rating: 5.0, count: 339, url: 'https://maps.google.com/?cid=9064706031473903940' },
+    { id: 'eyesu-studio', name: "EYES'U STUDIO", kind: 'vip', place: 'Seongsu', rating: 5.0, count: 126, url: 'https://maps.google.com/?cid=16206331130730822168' },
+    { id: 'sam-studio', name: 'SAM STUDIO', kind: 'profile', place: 'Jongno', rating: 4.6, count: 74, url: 'https://maps.google.com/?cid=6860326294434908903' },
+    { id: 'daseebom', name: 'DASEEBOM STUDIO', kind: 'vipHair', place: 'Jongno', rating: 5.0, count: 7, url: 'https://maps.google.com/?cid=11602505469021259500' },
+    { id: 'skinspa', name: 'Skin Spa Myeongdong', kind: 'spa', place: 'Myeongdong', rating: 4.9, count: 231, url: 'https://maps.google.com/?cid=8135706688561355489' },
+    { id: 'leesle', name: 'LEESLE Insadong', kind: 'knot', place: 'Insadong', rating: 5.0, count: 463, url: 'https://maps.google.com/?cid=14247564368818980594' },
+    { id: 'eorayeon', name: 'Eorayeon Seal Engraving Studio', kind: 'seal', place: 'Insadong', rating: 4.8, count: 36, url: 'https://maps.google.com/?cid=16871618608433199717' }
+  ];
+  function fmtInt(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function reviewsHTML(){
+    var rv = L().reviews;
+    if (!rv) return '';
+    var u = L().ui;
+    var total = 0;
+    var rows = REVIEW_ROWS.map(function(r){
+      total += r.count;
+      var stars = '';
+      for (var si = 1; si <= 5; si++) {
+        var frac = Math.max(0, Math.min(1, r.rating - (si - 1)));
+        var pct = Math.round(frac * 100);
+        stars += pct >= 100 ? '<span class="rv-star is-full">★</span>' :
+          pct <= 0 ? '<span class="rv-star">★</span>' :
+          '<span class="rv-star is-part" style="--f:' + pct + '%">★</span>';
+      }
+      var unit = r.count === 1 ? (rv.reviewOne || rv.reviewUnit) : rv.reviewUnit;
+      return '<article class="rv-row" role="listitem" data-partner="' + esc(r.id) + '">' +
+        '<div class="rv-who">' +
+          '<p class="rv-role">' + esc(rv.kinds[r.kind] || '') + ' · ' + esc(rv.places[r.place] || '') + '</p>' +
+          '<h3 class="rv-name">' + esc(r.name) + '</h3>' +
+        '</div>' +
+        '<div class="rv-rating">' +
+          '<span class="rv-score">' + r.rating.toFixed(1) + '</span>' +
+          '<span class="rv-stars" aria-hidden="true">' + stars + '</span>' +
+        '</div>' +
+        '<p class="rv-count"><b>' + esc(fmtInt(r.count)) + '</b><span class="rv-unit">' + esc(unit) + '</span></p>' +
+        '<a class="rv-src" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(rv.mapsLink) + ' <span aria-hidden="true">↗</span></a>' +
+      '</article>';
+    }).join('');
+    return '<section class="rv-sec" id="homeReviews">' +
+      '<div class="rv-wrap">' +
+        '<header class="rv-head">' +
+          '<div>' +
+            '<p class="kicker">' + esc(rv.kicker) + '</p>' +
+            '<h2 class="s-title">' + splitTitle(rv.title) + '</h2>' +
+            '<p class="s-lede">' + esc(rv.lede) + '</p>' +
+          '</div>' +
+          '<div class="rv-stat">' +
+            '<span class="rv-stat-num">' + esc(fmtInt(total)) + '</span>' +
+            '<span class="rv-stat-lab">' + esc(fill(rv.statLabel, { n: REVIEW_ROWS.length })) + '</span>' +
+          '</div>' +
+        '</header>' +
+        '<div class="rv-list" role="list">' +
+          '<div class="rv-cols" aria-hidden="true"><span>' + esc(rv.colWho) + '</span><span>' + esc(rv.colRating) + '</span><span>' + esc(rv.colCount) + '</span><span></span></div>' +
+          rows +
+        '</div>' +
+        '<p class="rv-source">' + esc(rv.source) + '</p>' +
+        '<div class="rv-soon" id="homeGuestReviews">' +
+          '<div class="rv-slot">' +
+            '<span class="rv-slot-mark" aria-hidden="true">“</span>' +
+            '<span class="rv-slot-rule" aria-hidden="true"></span>' +
+            '<p>' + esc(rv.slotNote) + '</p>' +
+          '</div>' +
+          '<div class="rv-soon-copy">' +
+            '<p class="kicker">' + esc(rv.soonKicker) + '</p>' +
+            '<h3 class="rv-soon-title">' + splitTitle(rv.soonTitle) + '</h3>' +
+            '<p class="rv-soon-text">' + esc(rv.soonText) + '</p>' +
+            '<div class="rv-perk">' +
+              '<p class="rv-perk-t">' + esc(rv.perkTitle) + '</p>' +
+              '<p class="rv-perk-d">' + esc(u.directPerk) + '</p>' +
+            '</div>' +
+            '<button type="button" class="u-link" data-act="nav" data-view="booking">' + esc(L().home.cta3) + ' <span aria-hidden="true">→</span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
   function renderHome(){
     var h = L().home;
     var u = L().ui;
@@ -4866,6 +5107,9 @@ html.intro-play .sgi{display:block}
         splitMedia(img, altFor(img, p.name)) +
       '</section>';
     });
+
+    /* 6b. Verified partner ratings & guest reviews (Google Maps) */
+    html += reviewsHTML();
 
     /* 7. FAQ */
     html += faqHTML();
