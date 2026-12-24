@@ -92,6 +92,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lang-btn.is-on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--ink)}
 .lang-sep{font-family:var(--sans);font-size:9.5px;color:#B8B3AB;pointer-events:none}
 .lang-short{display:none}
+.hdr-snd{position:absolute;left:var(--pad);top:3px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line-soft);background:#FFFFFF;color:var(--ink);line-height:1;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,border-color .2s}
+.hdr-snd .hdr-ico{position:relative;display:block;font-family:var(--sans);font-size:15px;line-height:1}
+.hdr-snd .hdr-ico::after{content:"";position:absolute;left:-4px;right:-3px;top:50%;height:1px;background:currentColor;transform:rotate(-42deg);opacity:0}
+.hdr-snd[aria-pressed="false"]{color:#9C968E}
+.hdr-snd[aria-pressed="false"] .hdr-ico::after{opacity:1}
+.hdr-snd[aria-pressed="true"]{border-color:var(--ink)}
+.hdr-snd:hover{border-color:var(--ink);color:var(--ink)}
+.hdr-snd:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (max-width:639.98px){.hdr-snd{top:0}}
+@media (max-width:389.98px){.brand{margin-left:46px}}
+@media (min-width:1260px){.hdr-snd{left:auto;right:calc(var(--pad) + 178px);top:50%;transform:translateY(-50%)}}
 main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 :lang(zh) .hero-title em,:lang(ja) .hero-title em,:lang(zh) .page-title em,:lang(ja) .page-title em,:lang(zh) .s-title em,:lang(ja) .s-title em,:lang(zh) .opener-title em,:lang(ja) .opener-title em{display:block;font-style:normal}
 @media (max-width:479.98px){
@@ -803,10 +814,14 @@ html.intro-play .sgi{display:block}
 .sgi-mark{display:flex;flex-direction:column;align-items:center;color:#FFFFFF}
 .sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
 .sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
-.sgi-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:1002;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.65);color:#FFFFFF;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.sgi-tools{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:1002;display:flex;align-items:center;gap:8px}
+.sgi-skip,.sgi-snd{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.65);color:#FFFFFF;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.sgi-snd{min-width:118px;padding:0 12px;gap:7px}
+.sgi-snd .sgi-ico{font-size:13px;letter-spacing:0;line-height:1}
+.sgi-snd[aria-pressed="false"] .sgi-ico{opacity:.55}
 .sgi-skip span{display:inline-flex;align-items:center;gap:8px;line-height:1.2}
-.sgi-skip:hover,.sgi-skip:focus-visible{background:rgba(0,0,0,.55);border-color:#FFFFFF}
-.sgi-skip:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
+.sgi-skip:hover,.sgi-skip:focus-visible,.sgi-snd:hover,.sgi-snd:focus-visible{background:rgba(0,0,0,.55);border-color:#FFFFFF}
+.sgi-skip:focus-visible,.sgi-snd:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
 .sgi-center[data-ink="dark"] .sgi-mark,.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{color:#171410}
 .sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{text-shadow:0 0 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.8),0 1px 14px rgba(255,255,255,.5)}
 @keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
@@ -1070,6 +1085,8 @@ html.intro-play .sgi{display:block}
 </head>
 <body>
 
+<audio id="sgtBgm" src="intro-bgm.mp3" loop preload="metadata" playsinline></audio>
+
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgi-stage" aria-hidden="true">
     <figure class="sgi-frame sgi-f1 is-on"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
@@ -1090,7 +1107,10 @@ html.intro-play .sgi{display:block}
       <span class="sgi-l2">TRIP</span>
     </div>
   </div>
-  <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
+  <div class="sgi-tools">
+    <button type="button" class="sgi-snd" id="sgiSnd" aria-label="Play background music" aria-pressed="false"><span class="sgi-ico" aria-hidden="true">♪&#xFE0E;</span><span class="snd-txt">Sound Off</span></button>
+    <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
+  </div>
 </div>
 <script>
 (function(){
@@ -1104,6 +1124,7 @@ html.intro-play .sgi{display:block}
   <div class="hdr-inner">
     <nav class="nav" id="nav" aria-label="Main menu"></nav>
     <a class="brand" href="#" data-act="home-logo" aria-label="SEOUL GLOW TRIP"><span class="brand-l1">SEOUL GLOW</span><span class="brand-l2">TRIP</span></a>
+    <button type="button" class="hdr-snd" id="hdrSnd" aria-label="Play background music" aria-pressed="false"><span class="hdr-ico" aria-hidden="true">♪&#xFE0E;</span></button>
     <div class="lang lang-set" id="hdrLang"></div>
   </div>
 </header>
@@ -4302,6 +4323,130 @@ html.intro-play .sgi{display:block}
     }
   };
 
+  /* ---------- intro BGM (calm ambient loop · autoplay-safe · explicit mute remembered for the session) ---------- */
+  var bgmCtl = (function(){
+    var bgm = document.getElementById('sgtBgm');
+    if (!bgm) return { setStage: function(){} };
+    var sgi = document.getElementById('sgi');
+    var btns = [document.getElementById('sgiSnd'), document.getElementById('hdrSnd')].filter(Boolean);
+    var VOL_INTRO = 0.32, VOL_SITE = 0.22;
+    var stage = 'intro';
+    var wantSound = true;
+    var fadeTimer = null, gestureArmed = false;
+    var GESTURE_EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    try { if (sessionStorage.getItem('sgt.bgm') === 'off') wantSound = false; } catch (e) {}
+
+    function targetVol(){ return stage === 'intro' ? VOL_INTRO : VOL_SITE; }
+    function isPlaying(){ return !bgm.paused && !bgm.ended; }
+    function clearFade(){ if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = null; } }
+    function fadeTo(v, ms, done){
+      clearFade();
+      v = Math.max(0, Math.min(1, v));
+      var from = bgm.volume, steps = Math.max(1, Math.round(ms / 40)), i = 0;
+      if (Math.abs(from - v) < 0.004) { bgm.volume = v; if (done) done(); return; }
+      fadeTimer = window.setInterval(function(){
+        i++;
+        var t = Math.min(1, i / steps);
+        bgm.volume = Math.max(0, Math.min(1, from + (v - from) * t));
+        if (t >= 1) { clearFade(); if (done) done(); }
+      }, 40);
+    }
+    function persist(){
+      try {
+        if (wantSound) sessionStorage.removeItem('sgt.bgm');
+        else sessionStorage.setItem('sgt.bgm', 'off');
+      } catch (e) {}
+    }
+    function sync(){
+      var on = wantSound && isPlaying();
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', on ? 'Mute background music' : 'Play background music');
+        var t = b.querySelector('.snd-txt');
+        if (t) t.textContent = on ? 'Sound On' : 'Sound Off';
+      }
+    }
+    function start(){
+      if (!wantSound) { sync(); return Promise.resolve(false); }
+      if (isPlaying()) { clearFade(); fadeTo(targetVol(), 500); sync(); return Promise.resolve(true); }
+      bgm.volume = 0;
+      var p = null;
+      try { p = bgm.play(); } catch (e) {}
+      if (p && typeof p.then === 'function') {
+        return p.then(function(){
+          fadeTo(targetVol(), 1400);
+          sync();
+          return true;
+        }).catch(function(){
+          /* Autoplay blocked before any gesture: stay silent (SOUND OFF) until the user taps. */
+          bgm.volume = 0;
+          sync();
+          return false;
+        });
+      }
+      fadeTo(targetVol(), 1400);
+      sync();
+      return Promise.resolve(true);
+    }
+    function stop(){
+      wantSound = false;
+      persist();
+      sync();
+      if (!isPlaying()) return;
+      fadeTo(0, 320, function(){ try { bgm.pause(); } catch (e) {} bgm.volume = 0; sync(); });
+    }
+    function toggle(){
+      if (isPlaying()) stop();
+      else { wantSound = true; persist(); start(); }
+    }
+    function onGesture(ev){
+      var t = ev.target;
+      if (t && t.closest && t.closest('.sgi-snd')) return;
+      disarmGesture();
+      if (wantSound && !isPlaying()) start();
+    }
+    function armGesture(){
+      if (gestureArmed || !sgi || stage !== 'intro') return;
+      gestureArmed = true;
+      GESTURE_EVENTS.forEach(function(n){ sgi.addEventListener(n, onGesture, { capture: true, passive: true }); });
+    }
+    function disarmGesture(){
+      if (!gestureArmed) return;
+      gestureArmed = false;
+      GESTURE_EVENTS.forEach(function(n){ sgi.removeEventListener(n, onGesture, { capture: true }); });
+    }
+    function setStage(s){
+      stage = s;
+      if (s !== 'intro') {
+        disarmGesture();
+        if (isPlaying() && wantSound) { clearFade(); fadeTo(VOL_SITE, 900); }
+      }
+      sync();
+    }
+
+    btns.forEach(function(b){
+      b.addEventListener('click', function(e){
+        if (e && e.stopPropagation) e.stopPropagation();
+        toggle();
+      });
+    });
+    ['play', 'playing', 'pause', 'ended', 'loadedmetadata'].forEach(function(n){
+      bgm.addEventListener(n, sync);
+    });
+
+    var sgiShown = false;
+    try { sgiShown = !!(sgi && document.documentElement.classList.contains('intro-play') && window.getComputedStyle(sgi).display !== 'none'); } catch (e) {}
+    if (!sgiShown) stage = 'site';
+    bgm.volume = 0;
+    sync();
+    if (sgiShown) {
+      armGesture();
+      start();
+    }
+    return { setStage: setStage, toggle: toggle };
+  })();
+
   /* ---------- opening film (infinite 10-cut loop · 500ms per cut · top-right fixed SKIP) ---------- */
   var sgiEl = document.getElementById('sgi');
   if (sgiEl && document.documentElement.classList.contains('intro-play')) {
@@ -4377,6 +4522,7 @@ html.intro-play .sgi{display:block}
       function sgiFinish(){
         if (sgiDone) return;
         sgiDone = true;
+        bgmCtl.setStage('site');
         if (loopTimer) window.clearInterval(loopTimer);
         window.removeEventListener('wheel', blockScroll);
         window.removeEventListener('touchmove', blockScroll);
