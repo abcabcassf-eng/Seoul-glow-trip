@@ -473,6 +473,13 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .addon-desc{display:block;font-family:var(--serif);font-size:15.5px;color:var(--muted);line-height:1.7;margin-top:3px;font-weight:400}
 .addon-meta{flex:0 0 auto;font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);white-space:nowrap;padding-top:1px;text-align:right;letter-spacing:.005em;font-variant-numeric:tabular-nums}
 .addon-meta small{display:block;font-family:var(--sans);font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+.addon-zone{color:var(--ink-2)}
+.addon-spot{margin-top:clamp(40px,5vw,64px)}
+.addon-spot-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.addon-spot-strip figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--wash)}
+.addon-spot-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.addon-spot-note{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);line-height:1.75;margin-top:18px}
+.loc-addon .v strong{font-weight:600;color:var(--ink)}
 .pay{margin-top:clamp(30px,4.4vw,46px);padding:clamp(20px,3vw,28px);border:1px solid var(--line);background:var(--wash)}
 .pay ul{list-style:none;padding:0;margin:12px 0 0}
 .pay li{font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.75;padding:8px 0 8px 16px;position:relative;border-top:1px solid var(--line-soft)}
@@ -732,13 +739,14 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   var K_LANG = 'sgt.lang';
   var K_ADD = 'sgt.addons';
   var K_PKG = 'sgt.pkg';
+  var K_DIST = 'sgt.district';
   var LANGS = ['en', 'zh', 'zhtw', 'ja'];
   var LANG_LABEL = { en: ['EN', 'EN'], zh: ['简中', '簡'], zhtw: ['繁中', '繁'], ja: ['日本語', '日'] };
   var LANG_NAME = { en: 'English', zh: '简体中文', zhtw: '繁體中文', ja: '日本語' };
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
-  var ADDON_PRICE = { shopping: 60000, premium: 90000 };
+  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
 
@@ -931,8 +939,29 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
-        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' }
+        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
+        { id: 'leesle', zone: 'Jongno', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', d: 'A traditional knot and norigae class in Insadong. Choose tassel, beads and charms within ₩30,000, make one norigae in 30–40 minutes and take it home the same day. Up to 5 per time slot · 10:30–19:30 · closed 25 Dec & 1 Jan · extra materials paid at the shop.' }
       ],
+      addonSpot: {
+        id: 'leesle',
+        kicker: 'Add-on · Jongno · Anguk',
+        title: 'LEESLE Insadong',
+        lede: 'A modern hanbok shop on the Insadong side of Jongno, with a wall of tassels, beads and knots for the class. In 30–40 minutes you choose your own colours and make one norigae to carry out the same day.',
+        rows: [
+          { k: 'Class', v: 'Traditional maedeup knot & norigae · one piece' },
+          { k: 'Price', v: '₩30,000 per person · 30–40 min' },
+          { k: 'Hours', v: '10:30–19:30 · closed 25 Dec & 1 Jan' },
+          { k: 'Group', v: 'Up to 5 people per time slot' },
+          { k: 'On the day', v: 'Extra materials paid at the shop · the finished piece goes home with you' }
+        ],
+        note: 'Add it to your request on a Jongno day.',
+        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+        alts: [
+          'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.',
+          'Tassels on a pegboard and drawers of beads at the LEESLE Insadong class table.',
+          'The LEESLE Insadong storefront, a white modern hanbok shop under a tiled roof.'
+        ]
+      },
       faq: [
         {
           q: 'How much do I pay now, and how do I pay it?',
@@ -1546,8 +1575,29 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
-        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' }
+        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
+        { id: 'leesle', zone: 'Jongno', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件佩饰，当天带走。每个时段最多 5 人 · 10:30–19:30 · 12/25、1/1 休息 · 追加材料现场补差价。' }
       ],
+      addonSpot: {
+        id: 'leesle',
+        kicker: '加选体验 · 钟路·安国',
+        title: '利瑟 仁寺店',
+        lede: '钟路仁寺洞一带的现代韩服店，店里整面墙摆着流苏、珠子和结饰。30–40 分钟里，自己挑颜色、动手做一件佩饰，当天就能带走。',
+        rows: [
+          { k: '体验', v: '传统结艺·佩饰挂件 · 一件' },
+          { k: '费用', v: '每人 ₩30,000 · 30–40 分钟' },
+          { k: '时间', v: '10:30–19:30 · 12/25、1/1 休息' },
+          { k: '人数', v: '每个时段最多 5 人' },
+          { k: '当天', v: '追加材料现场补差价 · 成品当天带走' }
+        ],
+        note: '预订钟路行程时，在加选里勾上即可。',
+        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+        alts: [
+          '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。',
+          '利瑟仁寺店体验台上的流苏挂板与珠子抽屉。',
+          '利瑟仁寺店外观，瓦屋檐下的白色现代韩服店。'
+        ]
+      },
       faq: [
         {
           q: '现在要付多少钱？怎么付？',
@@ -2161,8 +2211,29 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
-        { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' }
+        { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' },
+        { id: 'leesle', zone: 'Jongno', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件佩飾，當天帶走。每個時段最多 5 人 · 10:30–19:30 · 12/25、1/1 休息 · 追加材料現場補差價。' }
       ],
+      addonSpot: {
+        id: 'leesle',
+        kicker: '加選體驗 · 鍾路·安國',
+        title: '利瑟 仁寺店',
+        lede: '鍾路仁寺洞一帶的現代韓服店，店裡整面牆擺著流蘇、珠子與結飾。30–40 分鐘裡，自己挑顏色、動手做一件佩飾，當天就能帶走。',
+        rows: [
+          { k: '體驗', v: '傳統結藝·佩飾掛件 · 一件' },
+          { k: '費用', v: '每人 ₩30,000 · 30–40 分鐘' },
+          { k: '時間', v: '10:30–19:30 · 12/25、1/1 休息' },
+          { k: '人數', v: '每個時段最多 5 人' },
+          { k: '當天', v: '追加材料現場補差價 · 成品當天帶走' }
+        ],
+        note: '預訂鍾路行程時，在加選裡勾上即可。',
+        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+        alts: [
+          '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。',
+          '利瑟仁寺店體驗台上的流蘇掛板與珠子抽屜。',
+          '利瑟仁寺店外觀，瓦屋簷下的白色現代韓服店。'
+        ]
+      },
       faq: [
         {
           q: '現在要付多少錢？怎麼付？',
@@ -2776,8 +2847,29 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       ],
       addons: [
         { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
-        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' }
+        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
+        { id: 'leesle', zone: 'Jongno', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分でノリゲを1点仕上げて当日お持ち帰り。各回最大5名 · 10:30–19:30 · 12/25・1/1 休み · 追加の材料は現地で差額精算。' }
       ],
+      addonSpot: {
+        id: 'leesle',
+        kicker: '追加体験 · 鐘路・安国',
+        title: 'リースル 仁寺店',
+        lede: '鐘路・仁寺洞の一角にあるモダンハンボクの店。店内にはタッセル、ビーズ、結びの飾りが壁一面に並びます。30〜40分で好きな色を選び、ノリゲを1点作って当日お持ち帰りいただけます。',
+        rows: [
+          { k: '体験', v: '伝統結び・ノリゲ作り · 1点' },
+          { k: '料金', v: 'お一人 ₩30,000 · 30–40分' },
+          { k: '営業時間', v: '10:30–19:30 · 12/25・1/1 休み' },
+          { k: '定員', v: '各回最大5名' },
+          { k: '当日', v: '追加の材料は現地で差額精算 · 完成品は当日お渡し' }
+        ],
+        note: '鐘路のご予約の際に、追加項目からお選びください。',
+        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+        alts: [
+          '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。',
+          'リースル仁寺店の体験台。タッセルの掛かったボードとビーズの引き出し。',
+          '瓦屋根の下に白いファサードが映える、リースル仁寺店の外観。'
+        ]
+      },
       faq: [
         {
           q: '今いくら払いますか？どう払いますか？',
@@ -3309,9 +3401,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var items = L().notices.items;
     return items.length ? items[0] : null;
   }
+  function addonAllowed(a){
+    return !!a && (!a.zone || a.zone === draft.district);
+  }
   function checkedAddons(){
     return state.addons.filter(function(id){
-      return !!addonById(id) && !isIncluded(id);
+      var a = addonById(id);
+      return !!a && !isIncluded(id) && addonAllowed(a);
     });
   }
   function totalFor(guests){
@@ -3843,6 +3939,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '<p class="loc-mood">' + esc(loc.mood) + '</p>' +
             '<div class="meta-row"><span class="k">' + esc(u.goodFor) + '</span><span class="v">' + esc(loc.good) + '</span></div>' +
             '<div class="meta-row"><span class="k">' + esc(u.getting) + '</span><span class="v">' + esc(transitOf(loc)) + '</span></div>' +
+            zoneAddonsHTML(loc.id) +
             '<button type="button" class="btn-outline" data-act="book-district" data-district="' + esc(loc.id) + '">' + esc(u.bookDistrict) + '</button>' +
           '</div>' +
         '</article>';
@@ -3853,6 +3950,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     $('#view-locations').innerHTML = html;
   }
   function transitOf(loc){ return loc.transit || ''; }
+  function zoneAddonsHTML(zone){
+    var u = L().ui;
+    return addonList().filter(function(a){ return a.zone === zone; }).map(function(a){
+      return '<div class="meta-row loc-addon"><span class="k">+ ' + esc(u.reqAddons) + '</span><span class="v"><strong>' + esc(a.t) + '</strong><br>' + esc(a.d) + '</span></div>';
+    }).join('');
+  }
 
   function cRow(k, v, mono){
     return '<div class="c-row"><span class="k">' + esc(k) + '</span><span class="v' + (mono ? ' mono' : '') + '">' + esc(v) + '</span></div>';
@@ -4233,15 +4336,40 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   }
 
   function addonsHTML(compact){
-    return addonList().map(function(a){
+    var list = compact ? addonList().filter(addonAllowed) : addonList();
+    return list.map(function(a){
       var inc = isIncluded(a.id);
       var on = inc || state.addons.indexOf(a.id) !== -1;
       return '<button type="button" class="addon' + (inc ? ' is-included' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
         '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
-        '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
+        '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + (a.zone ? '<span class="addon-pill addon-zone">' + esc(ui('loc' + a.zone)) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
         '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : esc(fmtMoney(ADDON_PRICE[a.id]) || '')) + '<small>' + esc(a.m) + '</small></span>' +
       '</button>';
     }).join('');
+  }
+
+  function addonSpotHTML(){
+    var sp = L().addonSpot;
+    if (!sp || !addonById(sp.id)) return '';
+    var media = sp.media || [];
+    var alts = sp.alts || [];
+    if (!media.length) return '';
+    var strip = media.slice(1).map(function(m, i){
+      return '<figure><img src="' + esc(m) + '" alt="' + esc(alts[i + 1] || '') + '" loading="lazy"></figure>';
+    }).join('');
+    return '<section class="split is-photo-left addon-spot" id="addon-' + esc(sp.id) + '">' +
+      '<figure class="split-media"><img src="' + esc(media[0]) + '" alt="' + esc(alts[0] || '') + '" loading="lazy" style="object-position:50% 42%"></figure>' +
+      '<div class="split-copy">' +
+        '<p class="kicker">' + esc(sp.kicker) + '</p>' +
+        '<h2 class="s-title">' + esc(sp.title) + '</h2>' +
+        '<p class="s-lede">' + esc(sp.lede) + '</p>' +
+        '<dl class="s-meta">' + sp.rows.map(function(r){
+          return '<div><dt>' + esc(r.k) + '</dt><dd>' + esc(r.v) + '</dd></div>';
+        }).join('') + '</dl>' +
+        (strip ? '<div class="addon-spot-strip">' + strip + '</div>' : '') +
+        (sp.note ? '<p class="addon-spot-note">' + esc(sp.note) + '</p>' : '') +
+      '</div>' +
+    '</section>';
   }
 
   function renderBooking(){
@@ -4276,6 +4404,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '</div>' +
         '<div class="bk-side">' + quotePanelHTML() + '</div>' +
       '</div>' +
+      addonSpotHTML() +
       leaveHTML() +
     '</div>';
     $('#view-booking').innerHTML = html;
@@ -4290,12 +4419,24 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     syncQuoteAll();
   }
 
-  function toggleAddon(id){
-    if (!addonById(id) || isIncluded(id)) return;
-    var i = state.addons.indexOf(id);
-    if (i === -1) state.addons.push(id);
-    else state.addons.splice(i, 1);
+  function saveAddons(){
     try { sessionStorage.setItem(K_ADD, JSON.stringify(state.addons)); } catch (e) {}
+  }
+
+  function toggleAddon(id){
+    var a = addonById(id);
+    if (!a || isIncluded(id)) return;
+    var i = state.addons.indexOf(id);
+    if (i === -1) {
+      state.addons.push(id);
+      if (a.zone && draft.district !== a.zone) {
+        draft.district = a.zone;
+        try { sessionStorage.setItem(K_DIST, draft.district); } catch (e) {}
+      }
+    } else {
+      state.addons.splice(i, 1);
+    }
+    saveAddons();
     refreshAddonUI();
   }
 
@@ -4477,7 +4618,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var name = el && el.name;
     if (!name || state.confirm) return;
     if (name === 'guests') { draft.guests = el.value; updateSheetQuote(); renderBar(); }
-    else if (name === 'district') { draft.district = el.value; }
+    else if (name === 'district') {
+      draft.district = el.value;
+      try { sessionStorage.setItem(K_DIST, draft.district); } catch (err) {}
+      state.addons = state.addons.filter(function(id){ return addonAllowed(addonById(id)); });
+      saveAddons();
+      refreshAddonUI();
+    }
     else if (name === 'channel') { draft.channel = el.value; applyContactField(); }
     else if (name === 'date') { draft.date = el.value; }
   });
@@ -4508,6 +4655,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   try {
     var savedPkg = sessionStorage.getItem(K_PKG);
     if (savedPkg && PRICE[savedPkg]) state.pkg = savedPkg;
+  } catch (e) {}
+  try {
+    var savedDist = sessionStorage.getItem(K_DIST);
+    if (savedDist === 'Seongsu' || savedDist === 'Myeongdong' || savedDist === 'Jongno') draft.district = savedDist;
   } catch (e) {}
   try {
     var savedAddons = JSON.parse(sessionStorage.getItem(K_ADD) || '[]');
