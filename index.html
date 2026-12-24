@@ -1335,7 +1335,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
-  var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, eorayeon: 30000 };
+  var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, airport: 110000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, eorayeon: 30000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
   var MARQUEE_TEXT = 'MYEONGDONG · SEONGSU · JONGNO · PERSONAL COLOR · HAIR &amp; MAKEUP · STUDIO PORTRAIT · 10 VERIFIED PARTNERS ·&nbsp;';
@@ -1576,6 +1576,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
         { id: 'lookbook', t: 'Personal Glow Lookbook PDF', m: 'Digital · 24h', d: 'A six-page magazine PDF made from your personal colour result and studio day — palette HEX swatches, hair & makeup direction, an Olive Young shopping checklist and Korean counter phrases. Delivered within 24 hours.' },
         { id: 'reel15', t: '15-Second Seoul Glow Reel', m: 'Digital · 48h', d: 'A clean 9:16 vertical Reel or TikTok edit cut from your own Seoul day photos and clips, with calm background music — no AI filters. Delivered within 48 hours.' },
+        { id: 'airport', t: 'Private Airport Pickup (ICN → Seoul)', m: 'One-way · 1–3 guests', d: 'One-way private car from Incheon Airport (ICN) to your Seoul hotel (up to 3 guests). Final timing & any late-night surcharge confirmed after flight details.' },
         { id: 'premium', hidden: true, t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images.' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
         { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
@@ -2431,6 +2432,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
         { id: 'lookbook', t: '专属 Glow 手账 PDF', m: '数字版 · 24 小时', d: '用你的个人色彩诊断结果与拍摄日记录做成的六页杂志式 PDF——色板 HEX 色值、发型与妆容方向、Olive Young 购物清单和韩语柜台用语，24 小时内交付。' },
         { id: 'reel15', t: '15 秒首尔 Glow 短视频', m: '数字版 · 48 小时', d: '用你当天的首尔照片和片段剪成的 9:16 竖版 Instagram Reel / TikTok 短片，配舒缓的背景音乐——不用 AI 滤镜，48 小时内交付。' },
+        { id: 'airport', t: '仁川机场专车接机（ICN → 首尔）', m: '单程 · 1–3 位', d: '从仁川机场（ICN）到首尔酒店的专车单程接机（最多 3 位）。具体时间与深夜附加费将在确认航班信息后告知。' },
         { id: 'premium', hidden: true, t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修增至 10 张。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
@@ -3286,6 +3288,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
         { id: 'lookbook', t: '專屬 Glow 手帳 PDF', m: '數位版 · 24 小時', d: '用你的個人色彩診斷結果與拍攝日紀錄做成的六頁雜誌式 PDF——色板 HEX 色值、髮型與妝容方向、Olive Young 購物清單與韓語櫃檯用語，24 小時內交付。' },
         { id: 'reel15', t: '15 秒首爾 Glow 短影音', m: '數位版 · 48 小時', d: '用你當天的首爾照片與片段剪成的 9:16 直式 Instagram Reel / TikTok 短片，搭配舒緩的背景音樂——不用 AI 濾鏡，48 小時內交付。' },
+        { id: 'airport', t: '仁川機場專車接機（ICN → 首爾）', m: '單程 · 1–3 位', d: '從仁川機場（ICN）到首爾飯店的專車單程接機（最多 3 位）。確切時間與深夜附加費將於確認航班資訊後告知。' },
         { id: 'premium', hidden: true, t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修增至 10 張。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
@@ -4141,6 +4144,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
         { id: 'lookbook', t: 'パーソナル Glow ルックブック PDF', m: 'デジタル · 24時間', d: 'パーソナルカラー診断の結果と撮影日の記録をもとに作る6ページのマガジン風PDF。パレットのHEXカラー、ヘア＆メイクの方向性、Olive Youngの買い物チェックリスト、韓国のカウンターで使えるフレーズを収め、24時間以内にお届けします。' },
         { id: 'reel15', t: '15秒 ソウル Glow リール', m: 'デジタル · 48時間', d: 'その日のソウルの写真やクリップから切り出す、9:16の縦型Instagramリール／TikTok動画。落ち着いたBGMを添えた、AIフィルターなしの仕上がりで、48時間以内にお届けします。' },
+        { id: 'airport', t: '仁川空港プライベート送迎（ICN → ソウル）', m: '片道 · 1〜3名', d: '仁川空港（ICN）からソウルのホテルまでのプライベート車の片道送迎（最大3名）。送迎時間と深夜割増の有無は、フライト情報確認後にご案内します。' },
         { id: 'premium', hidden: true, t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは10カットに。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
