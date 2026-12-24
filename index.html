@@ -534,6 +534,9 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .ad-shot img{display:block;width:100%;height:100%;object-fit:cover}
 .ad-gallery.is-portrait{grid-template-columns:repeat(3,1fr)}
 .ad-gallery.is-portrait .ad-shot,.ad-gallery.is-portrait .ad-shot.is-main{grid-column:auto;aspect-ratio:3/4}
+.ad-gallery.is-lead{grid-template-columns:repeat(3,1fr)}
+.ad-gallery.is-lead .ad-shot.is-main{grid-column:1/-1;aspect-ratio:16/9}
+.ad-gallery.is-lead .ad-shot{aspect-ratio:3/4}
 .ad-lede{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink-2);margin-top:20px}
 .ad-items-label{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:22px}
 .ad-items{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line-soft)}
@@ -786,12 +789,12 @@ html.bar-open .qbar{transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening film · infinite 10-cut bright partner-photo flipbook (360ms per cut, static, no zoom) + centre SKIP ---------- */
+/* ---------- opening film · infinite 10-cut bright partner-photo flipbook (500ms per cut, static, no zoom) + top-right fixed SKIP ---------- */
 .sgi{display:none}
 html.intro-play .sgi{display:block}
 .sgi{position:fixed;inset:0;z-index:200;overflow:hidden;background:#FBF8F3;color:#171410}
 .sgi-stage{position:absolute;inset:0}
-.sgi-frame{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;z-index:1;transition:opacity .09s linear}
+.sgi-frame{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;z-index:1;transition:opacity .11s linear}
 .sgi-frame img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
 .sgi-frame.is-on{opacity:1}
 .sgi-scrim{position:absolute;inset:0;z-index:1000;background:linear-gradient(180deg,rgba(255,253,248,.45) 0%,rgba(255,253,248,0) 14%,rgba(255,253,248,0) 88%,rgba(255,253,248,.42) 100%);pointer-events:none}
@@ -800,17 +803,12 @@ html.intro-play .sgi{display:block}
 .sgi-mark{display:flex;flex-direction:column;align-items:center;color:#FFFFFF}
 .sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
 .sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
-.sgi-rule{display:block;width:34px;height:1px;margin-top:clamp(12px,1.8vw,18px);background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(0,0,0,.35);transition:background .18s ease,box-shadow .18s ease}
-.sgi-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:176px;margin-top:clamp(16px,2.2vw,22px);padding:0 26px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.85);color:#FFFFFF;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:background .2s,color .2s,border-color .2s,text-shadow .2s}
-.sgi-skip span{display:inline-flex;align-items:center;gap:10px;line-height:1.2}
-.sgi-skip:hover,.sgi-skip:focus-visible{background:#FFFFFF;border-color:#FFFFFF;color:#171410;text-shadow:none}
+.sgi-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:1002;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.65);color:#FFFFFF;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.sgi-skip span{display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.sgi-skip:hover,.sgi-skip:focus-visible{background:rgba(0,0,0,.55);border-color:#FFFFFF}
 .sgi-skip:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
 .sgi-center[data-ink="dark"] .sgi-mark,.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{color:#171410}
 .sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{text-shadow:0 0 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.8),0 1px 14px rgba(255,255,255,.5)}
-.sgi-center[data-ink="dark"] .sgi-rule{background:rgba(23,20,16,.82);box-shadow:0 0 6px rgba(255,255,255,.55)}
-.sgi-center[data-ink="dark"] .sgi-skip{background:rgba(255,253,248,.5);border-color:rgba(23,20,16,.6);color:#171410;text-shadow:0 0 6px rgba(255,253,248,.9)}
-.sgi-center[data-ink="dark"] .sgi-skip:hover,.sgi-center[data-ink="dark"] .sgi-skip:focus-visible{background:#171410;border-color:#171410;color:#FFFDF8}
-.sgi-center[data-ink="dark"] .sgi-skip:focus-visible{outline-color:#171410}
 @keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .sgi.is-leaving{animation:sgiOut .32s ease forwards;pointer-events:none}
 
@@ -1030,10 +1028,9 @@ html.intro-play .sgi{display:block}
     <div class="sgi-mark" aria-hidden="true">
       <span class="sgi-l1">SEOUL GLOW</span>
       <span class="sgi-l2">TRIP</span>
-      <span class="sgi-rule"></span>
     </div>
-    <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
   </div>
+  <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
 </div>
 <script>
 (function(){
@@ -1134,7 +1131,7 @@ html.intro-play .sgi{display:block}
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
-  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 120000, eorayeon: 30000 };
+  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, eorayeon: 30000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
 
@@ -1363,7 +1360,7 @@ html.intro-play .sgi{display:block}
         { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
         { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: 'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩120,000, with a four-language skin analyzer and interpreter support.' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: 'The white reception counter at Skin Spa Myeongdong under a lit “SkinsPa” sign, with sheer curtains and a glass cabinet of products behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩132,000 (2027 menu, VAT included), with a four-language skin analyzer and interpreter support.' },
         { id: 'eorayeon', zone: 'Jongno', z: 'Jongno · Insadong', img: 'eorayeon-experience.jpg', alt: 'Two guests at a wooden engraving clamp, carving a seal by hand at the Insadong atelier.', t: 'Eorayeon Seal Engraving — hand-carved seal class', m: '30 min', w: '8 min walk from SAM STUDIO', x: '10:00–18:00 · lunch 12:00–13:00 · starts on the hour 10:00–17:00 · closed Sundays & public holidays', d: 'A hand-carved seal class in Insadong: choose your stone and design at the atelier, make one seal in about 30 minutes and take it home the same day. ₩30,000, VAT included; English-speaking staff and an English guide.' }
       ],
       addonDetails: [
@@ -1422,22 +1419,24 @@ html.intro-play .sgi{display:block}
           title: 'Skin Spa Myeongdong',
           lede: 'A quiet fourth-floor skin spa on Namdaemun-ro, six minutes on foot from CAN BEAUTY. Each session runs 70 to 80 minutes in a private room, with a skin analyzer that speaks four languages and staff who work through a translator.',
           rows: [
-            { k: 'Price', v: '₩120,000–₩250,000 per person · 70–80 min · VAT included' },
+            { k: 'Price', v: '₩132,000–₩275,000 per person · 70–80 min · VAT included · 2027 menu' },
             { k: 'Hours', v: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays' },
             { k: 'Group', v: '1–4 people per session · private 1-, 2- and 3-person rooms' },
             { k: 'Language', v: 'Four-language skin analyzer (KR·EN·CN·JP) · interpreter support for every language' },
             { k: 'Getting there', v: '6 min on foot from CAN BEAUTY · 6 min from Euljiro 1-ga Station Exit 6' }
           ],
           items: [
-            'Cryo AC Care — ₩120,000 · 70 min',
-            'Aqua Hydro Facial — ₩150,000 · 70 min',
-            'LDM Lifting — ₩180,000 · 80 min',
-            '24K Gold LDM Signature — ₩250,000 · 80 min'
+            'Cryo AC Care — ₩132,000 · 70 min',
+            'Aqua Hydro Facial — ₩165,000 · 70 min',
+            'LDM Water-Drop Lifting — ₩198,000 · 80 min',
+            '24K Gold LDM Signature — ₩275,000 · 80 min'
           ],
-          note: 'Add it on a Myeongdong day — last bookings 20:00 on weekdays and 16:00 on weekends.',
-          portrait: true,
-          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          note: 'Add it on a Myeongdong day — last bookings 20:00 on weekdays and 16:00 on weekends. 2027 menu prices, VAT included, effective 1 January 2027.',
+          lead: true,
+          pos: '100% 50%',
+          media: ['skinspa-reception-wide.jpg', 'skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
           alts: [
+            'The white reception counter at Skin Spa Myeongdong under a lit “SkinsPa” sign, with sheer curtains and a glass cabinet of products behind.',
             'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.',
             'A treatment room with two beds, grey linen and a blue light along the ceiling.',
             'A tablet skin analyzer on the counter beside a potted plant, showing its menu screen.'
@@ -2113,7 +2112,7 @@ html.intro-play .sgi{display:block}
         { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩120,000 起，配备四国语言皮肤分析仪与翻译沟通。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞 Skin Spa 前台：亮着 “SkinsPa” 招牌的白色接待台，背后是白色纱帘与玻璃产品柜。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩132,000 起（2027 年价目，含税），配备四国语言皮肤分析仪与翻译沟通。' },
         { id: 'eorayeon', zone: 'Jongno', z: '钟路·仁寺洞', img: 'eorayeon-experience.jpg', alt: '两位客人在仁寺洞工坊的木制雕刻台前，亲手刻制印章。', t: 'EORAYEON 篆刻体验馆 — 手工印章制作', m: '30 分钟', w: '从 SAM STUDIO 步行 8 分钟', x: '10:00–18:00 · 午餐 12:00–13:00 · 每整点 10:00–17:00 开始 · 周日及法定节假日休息', d: '仁寺洞的手工篆刻体验：在工坊挑选石料与样式，约 30 分钟刻好一枚属于自己的印章，当天带走。每人 ₩30,000（含税），英语接待并提供英文说明。' }
       ],
       addonDetails: [
@@ -2172,22 +2171,24 @@ html.intro-play .sgi{display:block}
           title: 'Skin Spa Myeongdong',
           lede: '南大门路四楼的一间安静皮肤管理中心，距 CAN BEAUTY 步行 6 分钟。每次 70–80 分钟，独立包间；皮肤分析仪支持四国语言，店员通过翻译器沟通。',
           rows: [
-            { k: '费用', v: '每人 ₩120,000–₩250,000 · 70–80 分钟 · 含税' },
+            { k: '费用', v: '每人 ₩132,000–₩275,000 · 70–80 分钟 · 含税 · 2027 年价目' },
             { k: '时间', v: '周一至周五 11:00–22:00 · 周六及法定节假日 12:00–18:00 · 周日休息' },
             { k: '人数', v: '每个时段 1–4 人 · 独立 1/2/3 人房' },
             { k: '语言', v: '四国语言皮肤分析仪（韩·英·中·日）· 全语言翻译沟通' },
             { k: '怎么去', v: '距 CAN BEAUTY 步行 6 分钟 · 距乙支路入口站 6 号出口步行 6 分钟' }
           ],
           items: [
-            'Cryo AC Care — ₩120,000 · 70 分钟',
-            'Aqua Hydro Facial — ₩150,000 · 70 分钟',
-            'LDM Lifting — ₩180,000 · 80 分钟',
-            '24K Gold LDM Signature — ₩250,000 · 80 分钟'
+            'Cryo AC Care — ₩132,000 · 70 分钟',
+            'Aqua Hydro Facial — ₩165,000 · 70 分钟',
+            'LDM 水滴提拉 — ₩198,000 · 80 分钟',
+            '24K Gold LDM Signature — ₩275,000 · 80 分钟'
           ],
-          note: '预订明洞行程时加选即可——平日最后接待 20:00，周末最后接待 16:00。',
-          portrait: true,
-          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          note: '预订明洞行程时加选即可——平日最后接待 20:00，周末最后接待 16:00。2027 年 1 月 1 日起适用新价目，均为含税价。',
+          lead: true,
+          pos: '100% 50%',
+          media: ['skinspa-reception-wide.jpg', 'skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
           alts: [
+            '明洞 Skin Spa 前台：亮着 “SkinsPa” 招牌的白色接待台，背后是白色纱帘与玻璃产品柜。',
             '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。',
             '两张护理床的治疗室，铺着灰色布巾，天花板沿边亮着一圈蓝光。',
             '柜台上的一台皮肤分析平板，旁边摆着盆栽，屏幕显示菜单。'
@@ -2863,7 +2864,7 @@ html.intro-play .sgi{display:block}
         { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩120,000 起，配備四國語言肌膚分析儀與翻譯溝通。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞 Skin Spa 櫃台：亮著 “SkinsPa” 招牌的白色接待檯，後方是白色紗簾與玻璃產品櫃。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩132,000 起（2027 年價目，含稅），配備四國語言肌膚分析儀與翻譯溝通。' },
         { id: 'eorayeon', zone: 'Jongno', z: '鍾路·仁寺洞', img: 'eorayeon-experience.jpg', alt: '兩位客人在仁寺洞工坊的木製雕刻台前，親手刻製印章。', t: 'EORAYEON 篆刻體驗館 — 手工印章製作', m: '30 分鐘', w: '從 SAM STUDIO 步行 8 分鐘', x: '10:00–18:00 · 午餐 12:00–13:00 · 每整點 10:00–17:00 開始 · 週日及國定假日休息', d: '仁寺洞的手工篆刻體驗：在工坊挑選石材與樣式，約 30 分鐘刻好一枚屬於自己的印章，當天帶走。每人 ₩30,000（含稅），英語接待並提供英文說明。' }
       ],
       addonDetails: [
@@ -2922,22 +2923,24 @@ html.intro-play .sgi{display:block}
           title: 'Skin Spa Myeongdong',
           lede: '南大門路四樓的一間安靜肌膚管理中心，距 CAN BEAUTY 步行 6 分鐘。每次 70–80 分鐘，獨立包廂；肌膚分析儀支援四國語言，店員透過翻譯器溝通。',
           rows: [
-            { k: '費用', v: '每人 ₩120,000–₩250,000 · 70–80 分鐘 · 含稅' },
+            { k: '費用', v: '每人 ₩132,000–₩275,000 · 70–80 分鐘 · 含稅 · 2027 年價目' },
             { k: '時間', v: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息' },
             { k: '人數', v: '每個時段 1–4 人 · 獨立 1/2/3 人房' },
             { k: '語言', v: '四國語言肌膚分析儀（韓·英·中·日）· 全語言翻譯溝通' },
             { k: '怎麼去', v: '距 CAN BEAUTY 步行 6 分鐘 · 距乙支路入口站 6 號出口步行 6 分鐘' }
           ],
           items: [
-            'Cryo AC Care — ₩120,000 · 70 分鐘',
-            'Aqua Hydro Facial — ₩150,000 · 70 分鐘',
-            'LDM Lifting — ₩180,000 · 80 分鐘',
-            '24K Gold LDM Signature — ₩250,000 · 80 分鐘'
+            'Cryo AC Care — ₩132,000 · 70 分鐘',
+            'Aqua Hydro Facial — ₩165,000 · 70 分鐘',
+            'LDM 水滴拉提 — ₩198,000 · 80 分鐘',
+            '24K Gold LDM Signature — ₩275,000 · 80 分鐘'
           ],
-          note: '預訂明洞行程時加選即可——平日最後接待 20:00，週末最後接待 16:00。',
-          portrait: true,
-          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          note: '預訂明洞行程時加選即可——平日最後接待 20:00，週末最後接待 16:00。2027 年 1 月 1 日起適用新價目，均為含稅價。',
+          lead: true,
+          pos: '100% 50%',
+          media: ['skinspa-reception-wide.jpg', 'skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
           alts: [
+            '明洞 Skin Spa 櫃台：亮著 “SkinsPa” 招牌的白色接待檯，後方是白色紗簾與玻璃產品櫃。',
             '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。',
             '兩張護理床的治療室，鋪著灰色布巾，天花板沿邊亮著一圈藍光。',
             '櫃台上的一台肌膚分析平板，旁邊擺著盆栽，螢幕顯示菜單。'
@@ -3613,7 +3616,7 @@ html.intro-play .sgi{display:block}
         { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩120,000〜、4言語対応の肌分析機と通訳サポート付き。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞スキンスパの受付カウンター。“SkinsPa” のサインが灯る白いカウンターの奥に、白いカーテンとガラスの商品棚。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩132,000〜（2027年料金・税込）、4言語対応の肌分析機と通訳サポート付き。' },
         { id: 'eorayeon', zone: 'Jongno', z: '鐘路・仁寺洞', img: 'eorayeon-experience.jpg', alt: '仁寺洞のアトリエで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲスト。', t: 'EORAYEON 篆刻体験館 — 手彫り印鑑づくり', m: '30分', w: 'SAM STUDIO から徒歩8分', x: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休', d: '仁寺洞の手彫り印鑑づくり体験。アトリエで石とデザインを選び、約30分で印鑑を1本仕上げて当日お持ち帰りいただけます。お一人 ₩30,000（税込）、英語での応対と英語の案内書をご用意しています。' }
       ],
       addonDetails: [
@@ -3672,22 +3675,24 @@ html.intro-play .sgi{display:block}
           title: 'Skin Spa Myeongdong',
           lede: '南大門路の4階にある静かなスキンスパ。CAN BEAUTYから徒歩6分です。1回70〜80分の個室ケアで、4言語対応の肌分析機があり、スタッフは翻訳機で対応します。',
           rows: [
-            { k: '料金', v: 'お一人 ₩120,000〜₩250,000 · 70–80分 · 税込' },
+            { k: '料金', v: 'お一人 ₩132,000〜₩275,000 · 70–80分 · 税込 · 2027年メニュー' },
             { k: '営業時間', v: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休' },
             { k: '定員', v: '各回1〜4名 · 1人・2人・3人用の個室' },
             { k: '言語', v: '4言語対応の肌分析機（韓・英・中・日）· 全言語を翻訳機で対応' },
             { k: 'アクセス', v: 'CAN BEAUTY から徒歩6分 · 乙支路入口駅6番出口から徒歩6分' }
           ],
           items: [
-            'Cryo AC Care — ₩120,000 · 70分',
-            'Aqua Hydro Facial — ₩150,000 · 70分',
-            'LDM Lifting — ₩180,000 · 80分',
-            '24K Gold LDM Signature — ₩250,000 · 80分'
+            'Cryo AC Care — ₩132,000 · 70分',
+            'Aqua Hydro Facial — ₩165,000 · 70分',
+            'LDM ウォータードロップリフト — ₩198,000 · 80分',
+            '24K Gold LDM Signature — ₩275,000 · 80分'
           ],
-          note: '明洞のご予約の際に追加できます——平日の最終受付は20:00、週末は16:00。',
-          portrait: true,
-          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          note: '明洞のご予約の際に追加できます——平日の最終受付は20:00、週末は16:00。表示は2027年1月1日から適用の税込料金です。',
+          lead: true,
+          pos: '100% 50%',
+          media: ['skinspa-reception-wide.jpg', 'skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
           alts: [
+            '明洞スキンスパの受付カウンター。“SkinsPa” のサインが灯る白いカウンターの奥に、白いカーテンとガラスの商品棚。',
             '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。',
             'ベッドが二台並ぶ施術室。グレーのリネンと、天井に沿って光る青い間接照明。',
             'カウンターの上の肌分析タブレット。隣に観葉植物が置かれ、画面にメニューが映っている。'
@@ -4141,19 +4146,19 @@ html.intro-play .sgi{display:block}
     }
   };
 
-  /* ---------- opening film (infinite 10-cut loop · 360ms per cut · centre SKIP) ---------- */
+  /* ---------- opening film (infinite 10-cut loop · 500ms per cut · top-right fixed SKIP) ---------- */
   var sgiEl = document.getElementById('sgi');
   if (sgiEl && document.documentElement.classList.contains('intro-play')) {
     (function(){
       var frames = Array.prototype.slice.call(sgiEl.querySelectorAll('.sgi-frame'));
-      var CUT = 360, FADE = 90;
+      var CUT = 500, FADE = 110;
       var sgiDone = false, cur = 0, z = 1, loopTimer = null;
       /* Transparent centre: no plate behind the type, so the ink follows each photo's brightness under the wordmark.
          Each frame carries a 10x10 luminance grid (deciles) of its source photo; frameInk() maps the visible crop
          (object-fit:cover + object-position) to the wordmark rects and picks white ink or deep ink, whichever has
          the higher contrast against that crop. */
       var centerEl = sgiEl.querySelector('.sgi-center');
-      var inkParts = centerEl ? Array.prototype.slice.call(centerEl.querySelectorAll('.sgi-l1,.sgi-l2,.sgi-rule')) : [];
+      var inkParts = centerEl ? Array.prototype.slice.call(centerEl.querySelectorAll('.sgi-l1,.sgi-l2')) : [];
       function frameInk(fr){
         var img = fr.querySelector('img');
         var grid = img ? img.getAttribute('data-lum') : null;
@@ -5370,7 +5375,7 @@ html.intro-play .sgi{display:block}
       ? '<span class="arow-add is-included">' + esc(u.includedPill) + '</span>'
       : '<button type="button" class="arow-add' + (on ? ' is-on' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + esc(on ? u.addedBtn : u.addBtn) + '</button>';
     var thumb = a.img
-      ? '<img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '" loading="lazy">'
+      ? '<img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '"' + (a.pos ? ' style="object-position:' + esc(a.pos) + '"' : '') + ' loading="lazy">'
       : addonPlaceholderHTML('mini');
     return '<article class="arow' + (on ? ' is-on' : '') + (inc ? ' is-included' : '') + '" data-addon="' + esc(a.id) + '">' +
       '<button type="button" class="arow-img' + (a.img ? '' : ' is-ph') + '" data-act="addon-open" data-id="' + esc(a.id) + '" aria-label="' + esc(a.t) + '">' + thumb + '</button>' +
@@ -5429,7 +5434,7 @@ html.intro-play .sgi{display:block}
       return '<figure class="ad-shot' + (i === 0 ? ' is-main' : '') + '"><img src="' + esc(m) + '" alt="' + esc(alts[i] || '') + '" loading="lazy"></figure>';
     }).join('');
     var gallery = media.length
-      ? '<div class="ad-gallery' + (sp.quad ? ' is-quad' : (sp.portrait ? ' is-portrait' : '')) + '">' + gal + '</div>'
+      ? '<div class="ad-gallery' + (sp.lead ? ' is-lead' : (sp.quad ? ' is-quad' : (sp.portrait ? ' is-portrait' : ''))) + '">' + gal + '</div>'
       : (sp.placeholder ? '<div class="ad-ph">' + addonPlaceholderHTML('card') + '</div>' : '');
     var items = (sp.items && sp.items.length)
       ? '<p class="ad-items-label">' + esc(u.chooseOne) + '</p><ul class="ad-items">' + sp.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
@@ -5516,7 +5521,7 @@ html.intro-play .sgi{display:block}
     var ph = !media.length;
     var hero = ph
       ? '<button type="button" class="apx-img is-ph" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '">' + addonPlaceholderHTML('card') + '</button>'
-      : '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '" loading="lazy"></button>';
+      : '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '"' + (sp.pos ? ' style="object-position:' + esc(sp.pos) + '"' : '') + ' loading="lazy"></button>';
     return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
       hero +
       '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
