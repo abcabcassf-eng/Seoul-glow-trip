@@ -782,18 +782,20 @@ html.bar-open .qbar{transform:none}
 .ftr-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:.2s}
 .ftr-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .ftr-bottom{grid-column:1 / -1;padding-top:18px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.ftr-legal{margin-top:26px}
-.ftr-legal h3{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.ftr-biz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.ftr-biz .biz-item{min-width:0}
-.ftr-biz dt{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
-.ftr-biz dd{font-family:var(--serif);font-size:15px;line-height:1.6;letter-spacing:.005em;color:var(--ink-2);overflow-wrap:break-word}
+.ftr-legal{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.ftr-legal h3{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ftr-biz{display:flex;flex-direction:column;min-width:0}
+.ftr-biz .biz-item{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:9px;row-gap:1px;min-width:0;padding:8px 0;border-top:1px solid var(--line-soft)}
+.ftr-biz dt{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.9;white-space:nowrap;flex:0 0 auto}
+.ftr-biz dd{font-family:var(--serif);font-size:14px;line-height:1.65;letter-spacing:.005em;color:var(--ink-2);overflow-wrap:break-word;min-width:0;flex:1 1 auto}
 .ftr-biz .biz-name dd{word-break:keep-all}
-@media (min-width:760px){
-  .ftr-biz{grid-template-columns:repeat(12,minmax(0,1fr));gap:14px clamp(16px,2.2vw,40px)}
-  .ftr-biz .biz-name,.ftr-biz .biz-rep,.ftr-biz .biz-reg{grid-column:span 4}
-  .ftr-biz .biz-addr{grid-column:span 6}
-  .ftr-biz .biz-email,.ftr-biz .biz-tel{grid-column:span 3}
+@media (min-width:1200px){
+  .ftr-biz{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr);column-gap:0;row-gap:0}
+  .ftr-biz .biz-item{padding:10px 18px 3px;border-top:0}
+  .ftr-biz .biz-item:nth-child(3n+1){padding-left:0}
+  .ftr-biz .biz-item:nth-child(3n+2),.ftr-biz .biz-item:nth-child(3n){border-left:1px solid var(--line-soft)}
+  .ftr-biz .biz-item:nth-child(n+4){border-top:1px solid var(--line-soft);padding-top:11px}
+  .ftr-biz dd{flex:0 1 auto}
 }
 @media (min-width:820px){
   .ftr-inner{grid-template-columns:1.6fr 1.1fr 1fr 1fr;gap:clamp(28px,4vw,64px)}
@@ -1242,8 +1244,8 @@ html.intro-play .sgi{display:block}
           <div class="biz-item biz-rep"><dt id="ftrBizRepL"></dt><dd id="ftrBizRep"></dd></div>
           <div class="biz-item biz-reg"><dt id="ftrBizRegL"></dt><dd id="ftrBizReg"></dd></div>
           <div class="biz-item biz-addr"><dt id="ftrBizAddrL"></dt><dd id="ftrBizAddr"></dd></div>
-          <div class="biz-item biz-email"><dt id="ftrBizEmailL"></dt><dd id="ftrBizEmail"></dd></div>
           <div class="biz-item biz-tel"><dt id="ftrBizTelL"></dt><dd id="ftrBizTel"></dd></div>
+          <div class="biz-item biz-email"><dt id="ftrBizEmailL"></dt><dd id="ftrBizEmail"></dd></div>
         </dl>
       </div>
     </div>
@@ -1404,15 +1406,15 @@ html.intro-play .sgi{display:block}
         bizNameL: 'Business name',
         bizName: 'SEOUL GLOW TRIP (서울글로우트립)',
         bizRepL: 'Representative',
-        bizRep: 'Hyeongdo Park',
+        bizRep: 'Hyeongdo Park (박형도)',
         bizRegL: 'Business registration no.',
         bizReg: '208-26-13604',
         bizAddrL: 'Address',
-        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizAddr: '603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Korea',
         bizEmailL: 'Email',
         bizEmail: 'abcabcassd@naver.com',
-        bizTelL: 'WhatsApp',
-        bizTel: '+82-10-4851-0451',
+        bizTelL: 'Phone / WhatsApp',
+        bizTel: '+82 10-4851-0451',
         mainMenu: 'Main menu',
         language: 'Language',
         slideshow: 'Photos',
@@ -1655,7 +1657,7 @@ html.intro-play .sgi{display:block}
         },
         {
           q: 'What if my flight changes, or I get sick?',
-          a: 'Move your booking once, free of charge, up to 72 hours before the visit. Inside 72 hours we move it once if a studio is free. If you cannot come at all, the prepayment is not refunded; most travel insurance covers this, and we can write a confirmation for the claim.'
+          a: 'Free cancellation up to 24 hours before your appointment; there is no refund within 24 hours, for same-day cancellations, or for no-shows. Most travel insurance covers this, and we can write a confirmation for the claim.'
         }
       ],
       notices: {
@@ -1672,12 +1674,12 @@ html.intro-play .sgi{display:block}
             ]
           },
           {
-            id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: 'Prepayment, rescheduling and no-show policy',
+            id: 'n2', tag: 'policy', date: '2026.12.24',
+            title: 'Prepayment, cancellation and no-show policy',
             body: [
               'The full amount is paid in advance when we confirm your date. Your slot is held from that moment.',
-              'You may move your booking once, free of charge, up to 72 hours before the visit. A change inside 72 hours is possible once, subject to studio availability.',
-              'If you do not arrive and do not tell us in advance, the prepayment is not refunded. Arriving more than 15 minutes late shortens the session by the time lost.'
+              'Free cancellation up to 24 hours before your appointment.',
+              'There is no refund within 24 hours, for same-day cancellations, or for no-shows. Arriving more than 15 minutes late shortens the session by the time lost.'
             ]
           },
           {
@@ -1768,7 +1770,7 @@ html.intro-play .sgi{display:block}
       ],
       pay: [
         '100% prepaid when your date is confirmed — nothing to settle at the studio',
-        'Free rescheduling up to 72 hours before the visit',
+        'Free cancellation up to 24 hours before your appointment; no refund within 24 hours, same-day cancellations, or no-shows',
         'Add-ons are prepaid together with your package'
       ],
       form: {
@@ -1788,7 +1790,7 @@ html.intro-play .sgi{display:block}
         kakaoPh: 'Your KakaoTalk ID',
         note: 'Anything we should prepare?',
         notePh: 'Occasion, hair length, allergies, a look you have in mind…',
-        notice: 'We ask for the full amount in advance once your date is confirmed, to prevent no-shows. Your slot is held when payment is complete.',
+        notice: 'We ask for the full amount in advance once your date is confirmed. Your slot is held when payment is complete. Free cancellation up to 24 hours before your appointment; no refund within 24 hours, same-day cancellations, or no-shows.',
         errContact: 'Add the ID or number we should reply to.',
         submit: 'Send booking request',
         summaryTitle: 'Your request',
@@ -1908,9 +1910,9 @@ html.intro-play .sgi{display:block}
       reassure: {
         title: 'Before you book',
         timeK: 'Total time',
-        cancelK: 'Changes & refunds',
+        cancelK: 'Cancellation & refunds',
         meetK: 'First meeting point',
-        cancel: 'Full prepayment when we confirm your date · free date change once up to 72 h before · inside 72 h, one move if a studio is free · prepayment is not refunded if you cannot come',
+        cancel: 'Full prepayment when we confirm your date · free cancellation up to 24 hours before your appointment · no refund within 24 hours, same-day cancellations, or no-shows',
         dur: {
           Seongsu: { essential: 'About 3 h · 10:00–13:00 — colour → hair & makeup, transit included', signature: 'About 5 h · 10:00–15:00 — incl. the 26-min walk to STICKAROUND and the café break', vip: 'About 6–7 h — the Signature day plus a second concept and a 2-hour shopping route, transit included' },
           Myeongdong: { essential: 'About 3 h · 11:00–14:00 — colour → hair & makeup, transit included', signature: 'About 5 h 30 min · 11:00–16:30 — incl. transit and the café break', vip: 'About 6–7 h — the Signature day plus a second concept and a 2-hour shopping route, transit included' },
@@ -2260,11 +2262,11 @@ html.intro-play .sgi{display:block}
         bizRegL: '商业登记号',
         bizReg: '208-26-13604',
         bizAddrL: '营业地址',
-        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizAddr: '603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Korea',
         bizEmailL: '邮箱',
         bizEmail: 'abcabcassd@naver.com',
-        bizTelL: 'WhatsApp',
-        bizTel: '+82-10-4851-0451',
+        bizTelL: '电话 / WhatsApp',
+        bizTel: '+82 10-4851-0451',
         mainMenu: '主菜单',
         language: '语言',
         slideshow: '照片',
@@ -2507,7 +2509,7 @@ html.intro-play .sgi{display:block}
         },
         {
           q: '航班改了，或者身体不适怎么办？',
-          a: '到访 72 小时前可免费变更一次。72 小时内若有空位，仍可变更一次。若完全无法前来，已付的全额不予退还；多数旅行保险可以理赔，我们可以为你出具证明文件。'
+          a: '预约时间前 24 小时可免费取消；24 小时内取消、当日取消或未到店（爽约）不予退款。多数旅行保险可以理赔，我们可以为你出具证明文件。'
         }
       ],
       notices: {
@@ -2524,12 +2526,12 @@ html.intro-play .sgi{display:block}
             ]
           },
           {
-            id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: '预付款、变更与爽约规定',
+            id: 'n2', tag: 'policy', date: '2026.12.24',
+            title: '预付款、取消与爽约规定',
             body: [
               '确认日期时需预先支付全额，名额自付款完成起为你保留。',
-              '到访 72 小时前可免费变更一次。72 小时内仅可变更一次，并视工作室空位而定。',
-              '未提前告知而未到店，预付款不予退还。迟到超过 15 分钟，体验时间将相应缩短。'
+              '预约时间前 24 小时可免费取消。',
+              '24 小时内取消、当日取消或未到店（爽约）不予退款。迟到超过 15 分钟，体验时间将相应缩短。'
             ]
           },
           {
@@ -2620,7 +2622,7 @@ html.intro-play .sgi{display:block}
       ],
       pay: [
         '确认日期时一次付清全额——到店无需再付款',
-        '到访 72 小时前可免费变更',
+        '预约时间前 24 小时可免费取消；24 小时内取消、当日取消或未到店不予退款',
         '加选项目与套餐一同预付'
       ],
       form: {
@@ -2640,7 +2642,7 @@ html.intro-play .sgi{display:block}
         kakaoPh: '你的 KakaoTalk ID',
         note: '有什么需要我们准备？',
         notePh: '场合、发长、过敏、想要的风格……',
-        notice: '确认日期后需预付全额，以避免爽约。付款完成后名额才会为你保留。',
+        notice: '确认日期后需预付全额。付款完成后名额才会为你保留。预约时间前 24 小时可免费取消；24 小时内取消、当日取消或未到店不予退款。',
         errContact: '请填写我们可以回复的账号或号码。',
         submit: '发送预约咨询',
         summaryTitle: '你的预约',
@@ -2760,9 +2762,9 @@ html.intro-play .sgi{display:block}
       reassure: {
         title: '预约前请放心',
         timeK: '总时长',
-        cancelK: '变更与退款',
+        cancelK: '取消与退款',
         meetK: '首次集合地点',
-        cancel: '确认日期时付清全款 · 到访 72 小时前可免费变更一次 · 72 小时内若有空位可再变更一次 · 无法前来则已付金额不予退还',
+        cancel: '确认日期时付清全款 · 预约时间前 24 小时可免费取消 · 24 小时内取消、当日取消或未到店不予退款',
         dur: {
           Seongsu: { essential: '约 3 小时 · 10:00–13:00 — 色彩 → 妆发，含区间移动', signature: '约 5 小时 · 10:00–15:00 — 含步行 26 分钟到 STICKAROUND 与咖啡休息', vip: '约 6–7 小时 — Signature 全天 + 第二组概念 + 2 小时购物路线，含区间移动' },
           Myeongdong: { essential: '约 3 小时 · 11:00–14:00 — 色彩 → 妆发，含区间移动', signature: '约 5 小时 30 分 · 11:00–16:30 — 含区间移动与咖啡休息', vip: '约 6–7 小时 — Signature 全天 + 第二组概念 + 2 小时购物路线，含区间移动' },
@@ -3112,11 +3114,11 @@ html.intro-play .sgi{display:block}
         bizRegL: '商業登記號',
         bizReg: '208-26-13604',
         bizAddrL: '營業地址',
-        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizAddr: '603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Korea',
         bizEmailL: '電子郵件',
         bizEmail: 'abcabcassd@naver.com',
-        bizTelL: 'WhatsApp',
-        bizTel: '+82-10-4851-0451',
+        bizTelL: '電話 / WhatsApp',
+        bizTel: '+82 10-4851-0451',
         mainMenu: '主選單',
         language: '語言',
         slideshow: '照片',
@@ -3359,7 +3361,7 @@ html.intro-play .sgi{display:block}
         },
         {
           q: '航班改了，或者身體不適怎麼辦？',
-          a: '造訪 72 小時前可免費變更一次。72 小時內若有空位，仍可變更一次。若完全無法前來，已付的全額不予退還；多數旅行保險可以理賠，我們可以為你開立證明文件。'
+          a: '預約時間前 24 小時可免費取消；24 小時內取消、當日取消或未到店（爽約）不予退款。多數旅行保險可以理賠，我們可以為你開立證明文件。'
         }
       ],
       notices: {
@@ -3376,12 +3378,12 @@ html.intro-play .sgi{display:block}
             ]
           },
           {
-            id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: '預付款、變更與爽約規定',
+            id: 'n2', tag: 'policy', date: '2026.12.24',
+            title: '預付款、取消與爽約規定',
             body: [
               '確認日期時需預先支付全額，名額自付款完成起為你保留。',
-              '造訪 72 小時前可免費變更一次。72 小時內僅可變更一次，並視工作室空位而定。',
-              '未提前告知而未到店，預付款不予退還。遲到超過 15 分鐘，體驗時間將相應縮短。'
+              '預約時間前 24 小時可免費取消。',
+              '24 小時內取消、當日取消或未到店（爽約）不予退款。遲到超過 15 分鐘，體驗時間將相應縮短。'
             ]
           },
           {
@@ -3472,7 +3474,7 @@ html.intro-play .sgi{display:block}
       ],
       pay: [
         '確認日期時一次付清全額——到店無需再付款',
-        '造訪 72 小時前可免費變更',
+        '預約時間前 24 小時可免費取消；24 小時內取消、當日取消或未到店不予退款',
         '加選項目與方案一同預付'
       ],
       form: {
@@ -3492,7 +3494,7 @@ html.intro-play .sgi{display:block}
         kakaoPh: '你的 KakaoTalk ID',
         note: '有什麼需要我們準備？',
         notePh: '場合、髮長、過敏、想要的風格……',
-        notice: '確認日期後需預付全額，以避免爽約。付款完成後名額才會為你保留。',
+        notice: '確認日期後需預付全額。付款完成後名額才會為你保留。預約時間前 24 小時可免費取消；24 小時內取消、當日取消或未到店不予退款。',
         errContact: '請填寫我們可以回覆的帳號或號碼。',
         submit: '傳送預約諮詢',
         summaryTitle: '你的預約',
@@ -3612,9 +3614,9 @@ html.intro-play .sgi{display:block}
       reassure: {
         title: '預約前請放心',
         timeK: '總時長',
-        cancelK: '變更與退款',
+        cancelK: '取消與退款',
         meetK: '首次集合地點',
-        cancel: '確認日期時付清全款 · 造訪 72 小時前可免費變更一次 · 72 小時內若有空位可再變更一次 · 無法前來則已付金額不予退還',
+        cancel: '確認日期時付清全款 · 預約時間前 24 小時可免費取消 · 24 小時內取消、當日取消或未到店不予退款',
         dur: {
           Seongsu: { essential: '約 3 小時 · 10:00–13:00 — 色彩 → 妝髮，含區間移動', signature: '約 5 小時 · 10:00–15:00 — 含步行 26 分鐘到 STICKAROUND 與咖啡休息', vip: '約 6–7 小時 — Signature 全天 + 第二組概念 + 2 小時購物路線，含區間移動' },
           Myeongdong: { essential: '約 3 小時 · 11:00–14:00 — 色彩 → 妝髮，含區間移動', signature: '約 5 小時 30 分 · 11:00–16:30 — 含區間移動與咖啡休息', vip: '約 6–7 小時 — Signature 全天 + 第二組概念 + 2 小時購物路線，含區間移動' },
@@ -3964,11 +3966,11 @@ html.intro-play .sgi{display:block}
         bizRegL: '事業者登録番号',
         bizReg: '208-26-13604',
         bizAddrL: '事業所所在地',
-        bizAddr: 'Unit 603, 6F, 2-11, Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Republic of Korea',
+        bizAddr: '603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Korea',
         bizEmailL: 'メール',
         bizEmail: 'abcabcassd@naver.com',
-        bizTelL: 'WhatsApp',
-        bizTel: '+82-10-4851-0451',
+        bizTelL: '電話 / WhatsApp',
+        bizTel: '+82 10-4851-0451',
         mainMenu: 'メインメニュー',
         language: '言語',
         slideshow: '写真',
@@ -4211,7 +4213,7 @@ html.intro-play .sgi{display:block}
         },
         {
           q: 'フライトが変わった、体調を崩した場合は？',
-          a: 'ご訪問の72時間前までは一度無料で変更できます。72時間以内でも空きがあれば一度変更できます。どうしてもお越しいただけない場合、前払いいただいた全額は返金されません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
+          a: 'ご予約の24時間前までは無料でキャンセルできます。24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
         }
       ],
       notices: {
@@ -4228,12 +4230,12 @@ html.intro-play .sgi{display:block}
             ]
           },
           {
-            id: 'n2', tag: 'policy', date: '2026.11.28',
-            title: '前払い・変更・無断キャンセルについて',
+            id: 'n2', tag: 'policy', date: '2026.12.24',
+            title: '前払い・キャンセル・無断キャンセルについて',
             body: [
               '日程確定時に全額を前払いいただきます。お支払い完了と同時にお席を確保します。',
-              'ご訪問の72時間前までは一度無料で変更できます。72時間以内の変更は一度のみ、スタジオの空き状況によります。',
-              'ご連絡なしでお越しいただけない場合、前払い分は返金いたしません。15分以上遅れた場合、その分だけ体験時間が短くなります。'
+              'ご予約の24時間前までは無料でキャンセルできます。',
+              '24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。15分以上遅れた場合、その分だけ体験時間が短くなります。'
             ]
           },
           {
@@ -4324,7 +4326,7 @@ html.intro-play .sgi{display:block}
       ],
       pay: [
         '日程確定時に全額前払い — 当日スタジオでのお支払いはありません',
-        'ご訪問の72時間前までは無料で変更可能',
+        'ご予約の24時間前までは無料でキャンセル可能（24時間以内・当日・無断キャンセルは返金なし）',
         '追加項目もパッケージと合わせて前払い'
       ],
       form: {
@@ -4344,7 +4346,7 @@ html.intro-play .sgi{display:block}
         kakaoPh: 'KakaoTalk の ID',
         note: 'こちらで準備しておくこと',
         notePh: '記念日、髪の長さ、アレルギー、なりたいイメージなど…',
-        notice: '無断キャンセル防止のため、日程確定時に全額の前払いをお願いしています。お支払い完了後、お席を確保します。',
+        notice: '無断キャンセル防止のため、日程確定時に全額の前払いをお願いしています。お支払い完了後、お席を確保します。ご予約の24時間前までは無料でキャンセルできます。24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。',
         errContact: '返信先の ID または番号を入力してください。',
         submit: '予約リクエストを送る',
         summaryTitle: 'リクエスト内容',
@@ -4464,9 +4466,9 @@ html.intro-play .sgi{display:block}
       reassure: {
         title: 'ご予約の前に',
         timeK: '所要時間',
-        cancelK: '変更・返金',
+        cancelK: 'キャンセル・返金',
         meetK: '最初の待ち合わせ',
-        cancel: '日程確定時に全額前払い · ご訪問の72時間前までは一度無料で変更 · 72時間以内でも空きがあれば一度変更可 · お越しいただけない場合、前払い金は返金されません',
+        cancel: '日程確定時に全額前払い · ご予約の24時間前までは無料でキャンセル可 · 24時間以内のキャンセル・当日キャンセル・無断キャンセルは返金なし',
         dur: {
           Seongsu: { essential: '約3時間 · 10:00–13:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間 · 10:00–15:00 — STICKAROUND までの徒歩26分とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
           Myeongdong: { essential: '約3時間 · 11:00–14:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間30分 · 11:00–16:30 — 移動とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
