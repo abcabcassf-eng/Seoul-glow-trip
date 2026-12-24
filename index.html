@@ -556,7 +556,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 :lang(zh) .apx-title em,:lang(ja) .apx-title em{display:block;font-style:normal}
 :lang(zh) .apx-title,:lang(ja) .apx-title{text-wrap:wrap;max-width:none}
 .apx-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,3vw,36px);margin-top:clamp(24px,3vw,34px)}
-@media (min-width:820px){.apx-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:820px){.apx-grid{grid-template-columns:repeat(2,1fr);column-gap:clamp(22px,3vw,40px);row-gap:clamp(32px,4vw,52px)}}
 .apx-card{display:flex;flex-direction:column;min-width:0}
 .apx-img{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--wash);overflow:hidden;cursor:pointer}
 .apx-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -568,6 +568,57 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .apx-meta{font-family:var(--sans);font-size:10.5px;letter-spacing:.05em;color:var(--ink-2);line-height:1.6}
 .apx-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);min-height:36px;cursor:pointer}
 .apx-link:hover{color:var(--muted);border-bottom-color:var(--muted)}
+/* partner chapters (Partners view) */
+.pch-bar{display:flex;gap:24px;overflow-x:auto;margin:0;padding-bottom:0;scrollbar-width:none;border-bottom:1px solid var(--line);min-width:0}
+.pch-bar::-webkit-scrollbar{display:none}
+.pch-chip{min-height:46px;padding:0 2px;border-bottom:1px solid transparent;margin-bottom:-1px;background:transparent;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .2s,border-color .2s}
+.pch-chip:hover{color:var(--ink)}
+.pch-chip.is-on{color:var(--ink);border-bottom-color:var(--ink)}
+.pch{margin-top:clamp(34px,4.4vw,60px)}
+.pch-head{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"no title count" "desc desc desc";align-items:baseline;gap:6px 14px;padding:20px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pch-no{grid-area:no;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,2vw,30px);line-height:1;letter-spacing:.02em;color:var(--muted)}
+.pch-title{grid-area:title;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:.005em}
+.pch-count{grid-area:count;justify-self:end;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:2px}
+.pch-desc{grid-area:desc;font-family:var(--serif);font-size:clamp(15.5px,1.2vw,17px);line-height:1.8;color:var(--muted);max-width:66ch;margin-top:6px}
+:lang(zh) .pch-title,:lang(ja) .pch-title{font-size:clamp(24px,2.5vw,36px);letter-spacing:.04em}
+.pch .cb{border-top:0;padding:clamp(28px,3.4vw,50px) 0}
+.pch .cb + .cb{border-top:1px solid var(--line)}
+.pch-addons .apx-grid{margin-top:clamp(24px,3vw,36px)}
+@media (min-width:760px){.pch-head{padding:24px 0 26px}}
+/* editorial placeholder — official photos on the way */
+.ph-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;padding:16px;text-align:center}
+.ph-seal{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border:1px solid var(--ink);font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;color:var(--ink);letter-spacing:0}
+.ph-sc{font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ph-t{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.apx-img.is-ph{display:flex;padding:10px;background:#FFFFFF;border:1px solid var(--line-soft)}
+.apx-img.is-ph .ph-in{flex:1 1 auto;height:auto;background:var(--wash);border:1px solid var(--line)}
+.apx-img.is-ph .ph-seal{font-size:clamp(38px,3.6vw,52px)}
+.arow-img.is-ph{display:flex;align-items:center;justify-content:center;background:var(--wash);border:1px solid var(--line-soft)}
+.arow-img.is-ph .ph-seal{font-size:26px;width:1.5em;height:1.5em}
+.ad-ph{display:flex;align-items:center;justify-content:center;min-height:240px;background:var(--wash);border:1px solid var(--line-soft)}
+.ad-ph .ph-in{padding:34px 20px}
+.ad-ph .ph-seal{font-size:46px}
+/* package: step 1 district */
+.step-dist{margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
+.step-dist .sec-title,.bk .step-pkg .sec-title,.bk .addons .sec-title{margin-top:6px}
+.dist-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+@media (min-width:760px){.dist-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.dist-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:86px;padding:15px 16px;border:1px solid var(--line-soft);background:#FFFFFF;text-align:left;transition:border-color .2s,background .2s}
+.dist-opt:hover{border-color:var(--ink)}
+.dist-opt.is-on{border-color:var(--ink);background:var(--wash)}
+.dist-no{font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.3;color:var(--muted)}
+.dist-name{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,27px);line-height:1.2;letter-spacing:.005em}
+.dist-sub{font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.6;margin-top:2px}
+.dist-check{position:absolute;right:14px;top:14px;width:14px;height:14px;opacity:0;transition:opacity .2s}
+.dist-opt.is-on .dist-check{opacity:1}
+.dist-check::before{content:"";position:absolute;left:2px;top:2px;width:10px;height:6px;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(-45deg)}
+.dist-opt.is-on .dist-no{color:var(--ink)}
+.bk .step-pkg{margin-top:clamp(30px,4vw,46px);padding-top:20px;border-top:1px solid var(--line)}
+.bk .addons{margin-top:clamp(30px,4vw,46px);padding-top:20px;border-top:1px solid var(--line)}
+#addonList .addon-empty{border-top:0;margin-top:0}
+.addon-for{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.addon-for:empty{display:none}
+.ad-gallery.is-quad{grid-template-columns:repeat(3,1fr)}
 .pay{margin-top:clamp(30px,4.4vw,46px);padding:clamp(20px,3vw,28px);border:1px solid var(--line);background:var(--wash)}
 .pay ul{list-style:none;padding:0;margin:12px 0 0}
 .pay li{font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.75;padding:8px 0 8px 16px;position:relative;border-top:1px solid var(--line-soft)}
@@ -836,7 +887,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
-  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 120000 };
+  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 120000, eorayeon: 30000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
 
@@ -893,6 +944,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         apxKicker: 'Add-on partners',
         apxTitle: 'Add-on partners, up close',
         apxLede: 'Three more studios we send you to for one piece of the day — a norigae class in Insadong, a leather wallet in Chungmuro and a facial in Myeongdong. Tap any of them for the photos, the timings and the walk from your main studio.',
+        photosOnTheWay: 'Photos on the way',
+        pnBarLabel: 'Partner chapters',
+        pnBarAll: 'All',
+        pnCatColor: 'Personal Color',
+        pnCatHair: 'Hair & Makeup',
+        pnCatPhoto: 'Photography',
+        pnCatAddons: 'Add-ons',
+        pnColorDesc: 'The 60-minute personal colour session that opens the day — a one-to-one draping at the studio, with a printed colour card to keep.',
+        pnHairDesc: 'Hair and makeup by the artists we work with — the 90-minute styling on our Seongsu route, and the VIP hair & makeup with a profile portrait in the same room in Jongno.',
+        pnPhotoDesc: 'Studio portrait sessions — a private hour in Myeongdong, the VIP concept portrait in Seongsu, and profile portraits at Jonggak Station in Jongno.',
+        pnAddonsDesc: 'Confirmed add-on experiences in each district — a norigae class and a hand-carved seal in Insadong, a leather wallet in Chungmuro, and a facial in Myeongdong. Tap any of them for the photos, the timings and the walk from your main studio.',
+        pnStudio1: '{n} studio',
+        pnStudioN: '{n} studios',
+        pnAddonN: '{n} add-ons',
+        stepDistrictKicker: 'Step 1 · District',
+        stepDistrictTitle: 'Pick your district first',
+        stepDistrictNote: 'Your day runs in one district. Choose it here and the add-ons available there appear under Step 3 — the same district carries into your booking request.',
+        stepPkgKicker: 'Step 2 · Package',
+        stepAddonsKicker: 'Step 3 · Add-ons',
+        addonsFor: 'Available in {d}',
         perPerson: 'per person',
         includesTitle: 'Included',
         addonsTitle: 'Add-on experiences',
@@ -1045,7 +1116,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
         { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: 'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩120,000, with a four-language skin analyzer and interpreter support.' }
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: 'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩120,000, with a four-language skin analyzer and interpreter support.' },
+        { id: 'eorayeon', zone: 'Jongno', z: 'Jongno · Insadong', img: 'eorayeon-experience.jpg', alt: 'Two guests at a wooden engraving clamp, carving a seal by hand at the Insadong atelier.', t: 'Eorayeon Seal Engraving — hand-carved seal class', m: '30 min', w: '8 min walk from SAM STUDIO', x: '10:00–18:00 · lunch 12:00–13:00 · starts on the hour 10:00–17:00 · closed Sundays & public holidays', d: 'A hand-carved seal class in Insadong: choose your stone and design at the atelier, make one seal in about 30 minutes and take it home the same day. ₩30,000, VAT included; English-speaking staff and an English guide.' }
       ],
       addonDetails: [
         {
@@ -1088,11 +1160,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             'Bifold wallet — Black · Brown · Olive'
           ],
           note: 'Choose your item when you request a Jongno day — colour is chosen at the atelier.',
-          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          quad: true,
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg', 'manolab-class.jpg'],
           alts: [
             'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.',
             'Spools of leather thread on a white wall while two pairs of hands pick a brown leather card holder.',
-            'A student in a white top hammering the leather at the workbench in the Mano Lab atelier.'
+            'A student in a white top hammering the leather at the workbench in the Mano Lab atelier.',
+            'Two guests burnishing the edge of a brown leather piece with wooden tools at the atelier table.'
           ]
         },
         {
@@ -1120,6 +1194,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.',
             'A treatment room with two beds, grey linen and a blue light along the ceiling.',
             'A tablet skin analyzer on the counter beside a potted plant, showing its menu screen.'
+          ]
+        },
+        {
+          id: 'eorayeon',
+          kicker: 'Add-on · Jongno · Insadong',
+          title: 'Eorayeon Seal Engraving Studio',
+          lede: 'A seal-engraving studio on Insadong-gil, on the second floor — a half-hour class where you carve one seal by hand and take it home the same day. Guests are welcomed in English, with an English guide.',
+          rows: [
+            { k: 'Class', v: 'Hand-carved seal making class · one seal · about 30 min' },
+            { k: 'Price', v: '₩30,000 per person · VAT included' },
+            { k: 'Hours', v: '10:00–18:00 · lunch 12:00–13:00 · starts on the hour 10:00–17:00 · closed Sundays & public holidays' },
+            { k: 'Language', v: 'English-speaking staff · English guide provided' },
+            { k: 'Getting there', v: '8 min on foot from SAM STUDIO (Kakao Map) · 8 min from Anguk Station · 2F 202, 34 Insadong-gil, Jongno-gu, Seoul' }
+          ],
+          note: 'Add it to your request on a Jongno day.',
+          media: ['eorayeon-experience.jpg', 'eorayeon-studio.jpg', 'eorayeon-seal.jpg'],
+          alts: [
+            'Two guests at a wooden engraving clamp, carving a seal by hand at the Insadong atelier.',
+            'Inside the Eorayeon studio: white walls hung with framed seal works, long wooden tables and a wood-framed window onto Insadong.',
+            'A finished hand-carved seal stamped in red on a name card, beside a blue silk seal pouch.'
           ]
         }
       ],
@@ -1600,6 +1694,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         apxKicker: '加选合作伙伴',
         apxTitle: '加选伙伴，走近一点',
         apxLede: '另外三家合作工作室，为你的行程加上一段体验——仁寺洞的佩饰结艺、忠武路的皮革钱包、明洞的皮肤护理。点开任意一家，看照片、时间，以及从主工作室步行过去的时间。',
+        photosOnTheWay: '照片即将上线',
+        pnBarLabel: '合作门店分类',
+        pnBarAll: '全部',
+        pnCatColor: '个人色彩',
+        pnCatHair: '发型与妆容',
+        pnCatPhoto: '摄影',
+        pnCatAddons: '加选体验',
+        pnColorDesc: '开启一天行程的 60 分钟个人色彩诊断——在工作室一对一试色，并带走一张纸质色卡。',
+        pnHairDesc: '由合作老师完成发型与妆容——圣水路线的 90 分钟造型，以及钟路的 VIP 妆发与同室形象照。',
+        pnPhotoDesc: '棚拍肖像体验——明洞的私密一小时、圣水的 VIP 概念写真，以及钟路钟阁站的职业形象照。',
+        pnAddonsDesc: '各街区的确认加选体验——仁寺洞的佩饰结艺与手工篆刻印章、忠武路的皮革钱包、明洞的皮肤护理。点开任意一项，看照片、时间，以及从主工作室步行过去的时间。',
+        pnStudio1: '{n} 家工作室',
+        pnStudioN: '{n} 家工作室',
+        pnAddonN: '{n} 项加选体验',
+        stepDistrictKicker: '第 1 步 · 选择街区',
+        stepDistrictTitle: '先选好街区',
+        stepDistrictNote: '一天的行程在同一街区进行。先在这里选好，第 3 步只会显示该街区可用的加选体验——预约时也会沿用这个街区。',
+        stepPkgKicker: '第 2 步 · 套餐',
+        stepAddonsKicker: '第 3 步 · 加选体验',
+        addonsFor: '适用于{d}',
         perPerson: '每人',
         includesTitle: '包含',
         addonsTitle: '加选体验',
@@ -1752,7 +1866,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩120,000 起，配备四国语言皮肤分析仪与翻译沟通。' }
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩120,000 起，配备四国语言皮肤分析仪与翻译沟通。' },
+        { id: 'eorayeon', zone: 'Jongno', z: '钟路·仁寺洞', img: 'eorayeon-experience.jpg', alt: '两位客人在仁寺洞工坊的木制雕刻台前，亲手刻制印章。', t: 'EORAYEON 篆刻体验馆 — 手工印章制作', m: '30 分钟', w: '从 SAM STUDIO 步行 8 分钟', x: '10:00–18:00 · 午餐 12:00–13:00 · 每整点 10:00–17:00 开始 · 周日及法定节假日休息', d: '仁寺洞的手工篆刻体验：在工坊挑选石料与样式，约 30 分钟刻好一枚属于自己的印章，当天带走。每人 ₩30,000（含税），英语接待并提供英文说明。' }
       ],
       addonDetails: [
         {
@@ -1795,11 +1910,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '对折钱包 — 黑 · 棕 · 橄榄绿'
           ],
           note: '预订钟路行程时选好要做的一件即可，颜色当天在工坊挑选。',
-          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          quad: true,
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg', 'manolab-class.jpg'],
           alts: [
             '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。',
             '白墙上挂着的一卷卷皮革线，两双手正在挑选一只棕色皮革卡包。',
-            'Mano Lab 工坊里，穿白色上衣的学员在工作台前敲打皮革。'
+            'Mano Lab 工坊里，穿白色上衣的学员在工作台前敲打皮革。',
+            '两位客人在工坊桌前用木制工具打磨棕色皮革的边缘。'
           ]
         },
         {
@@ -1827,6 +1944,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。',
             '两张护理床的治疗室，铺着灰色布巾，天花板沿边亮着一圈蓝光。',
             '柜台上的一台皮肤分析平板，旁边摆着盆栽，屏幕显示菜单。'
+          ]
+        },
+        {
+          id: 'eorayeon',
+          kicker: '加选体验 · 钟路·仁寺洞',
+          title: 'EORAYEON 篆刻体验馆',
+          lede: '位于仁寺洞街二层的篆刻体验馆，用半小时亲手刻一枚印章带回家。店内可用英语接待，并提供英文说明。',
+          rows: [
+            { k: '体验', v: '手工印章制作体验 · 一枚 · 约 30 分钟' },
+            { k: '费用', v: '每人 ₩30,000 · 含税' },
+            { k: '时间', v: '10:00–18:00 · 午餐 12:00–13:00 · 每整点 10:00–17:00 开始 · 周日及法定节假日休息' },
+            { k: '语言', v: '英语接待 · 提供英文说明' },
+            { k: '怎么去', v: '从 SAM STUDIO 步行 8 分钟（Kakao Map）· 安国站步行 8 分钟 · 首尔市钟路区仁寺洞街 34 2层 202号' }
+          ],
+          note: '预订钟路行程时，在加选里勾上即可。',
+          media: ['eorayeon-experience.jpg', 'eorayeon-studio.jpg', 'eorayeon-seal.jpg'],
+          alts: [
+            '两位客人在仁寺洞工坊的木制雕刻台前，亲手刻制印章。',
+            'EORAYEON 体验馆内部：白墙上挂着装裱的篆刻作品，长桌与木格窗面向仁寺洞。',
+            '刻好的手工印章在名片上盖出红色印迹，旁边是一只蓝色丝绸印章袋。'
           ]
         }
       ],
@@ -2307,6 +2444,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         apxKicker: '加選合作夥伴',
         apxTitle: '加選夥伴，走近一點',
         apxLede: '另外三家合作工作室，為你的行程加上一段體驗——仁寺洞的佩飾結藝、忠武路的皮革錢包、明洞的肌膚護理。點開任意一家，看照片、時間，以及從主工作室步行過去的時間。',
+        photosOnTheWay: '照片即將上線',
+        pnBarLabel: '合作工作室分類',
+        pnBarAll: '全部',
+        pnCatColor: '個人色彩',
+        pnCatHair: '妝髮造型',
+        pnCatPhoto: '攝影',
+        pnCatAddons: '加選體驗',
+        pnColorDesc: '開啟一天行程的 60 分鐘個人色彩診斷——在工作室一對一試色，並帶走一張紙本色卡。',
+        pnHairDesc: '由合作老師完成妝髮——聖水路線的 90 分鐘造型，以及鍾路的 VIP 妝髮與同室形象照。',
+        pnPhotoDesc: '棚拍肖像體驗——明洞的私密一小時、聖水的 VIP 概念寫真，以及鍾路鍾閣站的職業形象照。',
+        pnAddonsDesc: '各街區的確認加選體驗——仁寺洞的佩飾結藝與手工篆刻印章、忠武路的皮革錢包、明洞的肌膚護理。點開任意一項，看照片、時間，以及從主工作室步行過去的時間。',
+        pnStudio1: '{n} 家工作室',
+        pnStudioN: '{n} 家工作室',
+        pnAddonN: '{n} 項加選體驗',
+        stepDistrictKicker: '第 1 步 · 選擇街區',
+        stepDistrictTitle: '先選好街區',
+        stepDistrictNote: '一天的行程在同一個街區進行。先在這裡選好，第 3 步只會顯示該街區可用的加選體驗——預約時也會沿用這個街區。',
+        stepPkgKicker: '第 2 步 · 套餐',
+        stepAddonsKicker: '第 3 步 · 加選體驗',
+        addonsFor: '適用於{d}',
         perPerson: '每人',
         includesTitle: '包含',
         addonsTitle: '加選體驗',
@@ -2459,7 +2616,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩120,000 起，配備四國語言肌膚分析儀與翻譯溝通。' }
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩120,000 起，配備四國語言肌膚分析儀與翻譯溝通。' },
+        { id: 'eorayeon', zone: 'Jongno', z: '鍾路·仁寺洞', img: 'eorayeon-experience.jpg', alt: '兩位客人在仁寺洞工坊的木製雕刻台前，親手刻製印章。', t: 'EORAYEON 篆刻體驗館 — 手工印章製作', m: '30 分鐘', w: '從 SAM STUDIO 步行 8 分鐘', x: '10:00–18:00 · 午餐 12:00–13:00 · 每整點 10:00–17:00 開始 · 週日及國定假日休息', d: '仁寺洞的手工篆刻體驗：在工坊挑選石材與樣式，約 30 分鐘刻好一枚屬於自己的印章，當天帶走。每人 ₩30,000（含稅），英語接待並提供英文說明。' }
       ],
       addonDetails: [
         {
@@ -2502,11 +2660,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '對折錢包 — 黑 · 棕 · 橄欖綠'
           ],
           note: '預訂鍾路行程時選好要做的一件即可，顏色當天在工坊挑選。',
-          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          quad: true,
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg', 'manolab-class.jpg'],
           alts: [
             '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。',
             '白牆上掛著的一捲捲皮革線，兩雙手正在挑選一隻棕色皮革卡夾。',
-            'Mano Lab 工坊裡，穿白色上衣的學員在工作台前敲打皮革。'
+            'Mano Lab 工坊裡，穿白色上衣的學員在工作台前敲打皮革。',
+            '兩位客人在工坊桌前用木製工具打磨棕色皮革的邊緣。'
           ]
         },
         {
@@ -2534,6 +2694,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。',
             '兩張護理床的治療室，鋪著灰色布巾，天花板沿邊亮著一圈藍光。',
             '櫃台上的一台肌膚分析平板，旁邊擺著盆栽，螢幕顯示菜單。'
+          ]
+        },
+        {
+          id: 'eorayeon',
+          kicker: '加選體驗 · 鍾路·仁寺洞',
+          title: 'EORAYEON 篆刻體驗館',
+          lede: '位於仁寺洞街二樓的篆刻體驗館，用半小時親手刻一枚印章帶回家。店內可用英語接待，並提供英文說明。',
+          rows: [
+            { k: '體驗', v: '手工印章製作體驗 · 一枚 · 約 30 分鐘' },
+            { k: '費用', v: '每人 ₩30,000 · 含稅' },
+            { k: '時間', v: '10:00–18:00 · 午餐 12:00–13:00 · 每整點 10:00–17:00 開始 · 週日及國定假日休息' },
+            { k: '語言', v: '英語接待 · 提供英文說明' },
+            { k: '怎麼去', v: '從 SAM STUDIO 步行 8 分鐘（Kakao Map）· 安國站步行 8 分鐘 · 首爾市鍾路區仁寺洞街 34 2樓 202號' }
+          ],
+          note: '預訂鍾路行程時，在加選裡勾上即可。',
+          media: ['eorayeon-experience.jpg', 'eorayeon-studio.jpg', 'eorayeon-seal.jpg'],
+          alts: [
+            '兩位客人在仁寺洞工坊的木製雕刻台前，親手刻製印章。',
+            'EORAYEON 體驗館內部：白牆上掛著裝裱的篆刻作品，長桌與木格窗面向仁寺洞。',
+            '刻好的手工印章在名片上蓋出紅色印跡，旁邊是一隻藍色絲綢印章袋。'
           ]
         }
       ],
@@ -3014,6 +3194,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         apxKicker: '追加体験パートナー',
         apxTitle: '追加体験パートナー、その内側',
         apxLede: '一日にひとつの体験を足せる、3つの提携先——仁寺洞のノリゲ作り、忠武路のレザーウォレット、明洞のフェイシャル。写真・所要時間・メインスタジオからの徒歩時間は、タップしてご覧いただけます。',
+        photosOnTheWay: '写真は近日公開',
+        pnBarLabel: 'パートナー分類',
+        pnBarAll: 'すべて',
+        pnCatColor: 'パーソナルカラー',
+        pnCatHair: 'ヘア＆メイク',
+        pnCatPhoto: 'フォトグラフィー',
+        pnCatAddons: '追加体験',
+        pnColorDesc: '一日の始まりとなる60分のパーソナルカラー診断——スタジオでの1対1のドレープで、持ち帰れるカラーカード付き。',
+        pnHairDesc: '提携アーティストによるヘア＆メイク——聖水コースの90分セッティングと、鐘路のVIPヘア＆メイク＋同室でのプロフィール撮影。',
+        pnPhotoDesc: 'スタジオポートレート——明洞での貸切の1時間、聖水のVIPコンセプトポートレート、鐘路・鐘閣駅のプロフィール写真。',
+        pnAddonsDesc: '各エリアで確認済みの追加体験——仁寺洞のノリゲ結びと手彫り印鑑づくり、忠武路のレザーウォレット、明洞のフェイシャル。タップして写真・所要時間・メインスタジオからの徒歩時間をご覧ください。',
+        pnStudio1: '{n} スタジオ',
+        pnStudioN: '{n} スタジオ',
+        pnAddonN: '{n} 件の追加体験',
+        stepDistrictKicker: 'ステップ 1 · エリア',
+        stepDistrictTitle: 'まずエリアを選ぶ',
+        stepDistrictNote: '一日のコースは1つのエリアで進みます。ここで選ぶと、ステップ 3 にはそのエリアで追加できる体験だけが表示されます——ご予約リクエストにも同じエリアが引き継がれます。',
+        stepPkgKicker: 'ステップ 2 · パッケージ',
+        stepAddonsKicker: 'ステップ 3 · 追加体験',
+        addonsFor: '{d} で選べる追加体験',
         perPerson: '1名',
         includesTitle: '含まれるもの',
         addonsTitle: '追加エクスペリエンス',
@@ -3166,7 +3366,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩120,000〜、4言語対応の肌分析機と通訳サポート付き。' }
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩120,000〜、4言語対応の肌分析機と通訳サポート付き。' },
+        { id: 'eorayeon', zone: 'Jongno', z: '鐘路・仁寺洞', img: 'eorayeon-experience.jpg', alt: '仁寺洞のアトリエで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲスト。', t: 'EORAYEON 篆刻体験館 — 手彫り印鑑づくり', m: '30分', w: 'SAM STUDIO から徒歩8分', x: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休', d: '仁寺洞の手彫り印鑑づくり体験。アトリエで石とデザインを選び、約30分で印鑑を1本仕上げて当日お持ち帰りいただけます。お一人 ₩30,000（税込）、英語での応対と英語の案内書をご用意しています。' }
       ],
       addonDetails: [
         {
@@ -3209,11 +3410,13 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '二つ折り財布 — ブラック・ブラウン・オリーブ'
           ],
           note: '鐘路のご予約の際に作るものをお選びください。色は当日アトリエで決めます。',
-          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          quad: true,
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg', 'manolab-class.jpg'],
           alts: [
             '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。',
             '白い壁に並ぶレザー糸のスプール。二人の手がブラウンのカードケースを選んでいる。',
-            'Mano Lab のアトリエで、白いトップスの受講生が作業台でレザーを叩いている。'
+            'Mano Lab のアトリエで、白いトップスの受講生が作業台でレザーを叩いている。',
+            'アトリエのテーブルで、木製の道具を使ってブラウンのレザーの縁を磨く二人のゲスト。'
           ]
         },
         {
@@ -3241,6 +3444,26 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。',
             'ベッドが二台並ぶ施術室。グレーのリネンと、天井に沿って光る青い間接照明。',
             'カウンターの上の肌分析タブレット。隣に観葉植物が置かれ、画面にメニューが映っている。'
+          ]
+        },
+        {
+          id: 'eorayeon',
+          kicker: '追加体験 · 鐘路・仁寺洞',
+          title: 'EORAYEON 篆刻体験館',
+          lede: '仁寺洞通りの2階にある篆刻の体験館。30分で手彫りの印鑑を1本仕上げてお持ち帰りいただけます。英語での応対と英語の案内書をご用意しています。',
+          rows: [
+            { k: '体験', v: '手彫り印鑑づくり体験 · 1本 · 約30分' },
+            { k: '料金', v: 'お一人 ₩30,000 · 税込' },
+            { k: '営業時間', v: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休' },
+            { k: '言語', v: '英語での応対 · 英語の案内書あり' },
+            { k: 'アクセス', v: 'SAM STUDIO から徒歩8分（Kakao Map）· 安国駅から徒歩8分 · ソウル市 鐘路区 仁寺洞キル 34 2階 202号' }
+          ],
+          note: '鐘路のご予約の際に、追加項目からお選びください。',
+          media: ['eorayeon-experience.jpg', 'eorayeon-studio.jpg', 'eorayeon-seal.jpg'],
+          alts: [
+            '仁寺洞のアトリエで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲスト。',
+            'EORAYEON 体験館の館内：白い壁に並ぶ額装された篆刻作品、長いテーブルと仁寺洞に面した木格子の窓。',
+            '仕上がった手彫りの印鑑を名刺に赤く押したところ。隣に青いシルクの印鑑袋。'
           ]
         }
       ],
@@ -3676,6 +3899,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     lang: 'en',
     view: 'home',
     filter: 'all',
+    pfilter: 'all',
     open: {},
     pkg: 'signature',
     addons: [],
@@ -4027,7 +4251,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     return out;
   }
 
-  function partnerBlockHTML(p, i, offset){
+  function partnerBlockHTML(p, offset, n){
     var grid = p.grid || [];
     var work = p.work || [];
     var cells = grid.map(function(ph, j){
@@ -4039,11 +4263,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '</figure>';
     }).join('');
     var workCells = work.map(function(ph, j){
-      var n = grid.length + j + 1;
+      var wn = grid.length + j + 1;
       return '<figure class="cb-cell is-portrait">' +
         '<button type="button" data-act="pphoto" data-i="' + (offset + 1 + grid.length + j) + '" aria-label="' + esc(ph.t) + '">' +
           '<img src="' + esc(ph.img) + '" alt="' + esc(ph.t) + '" loading="lazy">' +
-          '<span class="n" aria-hidden="true">' + ('0' + n) + '</span>' +
+          '<span class="n" aria-hidden="true">' + ('0' + wn) + '</span>' +
         '</button>' +
       '</figure>';
     }).join('');
@@ -4051,9 +4275,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<div class="cb-sub"><p class="label">' + esc(p.workLabel || '') + '</p>' +
         (p.workTitle ? '<h3>' + esc(p.workTitle) + '</h3>' : '') + '</div>' +
       '<div class="cb-grid work' + (work.length === 4 ? ' quad' : work.length === 3 ? ' tri' : '') + '">' + workCells + '</div>' : '';
-    return '<article class="cb' + (i === 0 ? ' cb-page' : '') + '" id="partner-' + esc(p.id || ('p' + i)) + '">' +
+    return '<article class="cb" id="partner-' + esc(p.id || ('p' + n)) + '">' +
       '<div class="sec-head">' +
-        '<div><p class="eyebrow">' + esc(p.label) + ' · ' + ('0' + (i + 1)) + '</p>' +
+        '<div><p class="eyebrow">' + esc(p.label) + ' · ' + ('0' + ((n || 0) + 1)) + '</p>' +
         '<h2 class="sec-title cb-name">' + esc(p.name) + '<span class="cb-place">' + esc(p.place) + '</span></h2></div>' +
         '<p class="cb-plate" aria-hidden="true">' + esc(p.plate) + '</p>' +
       '</div>' +
@@ -4073,15 +4297,72 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     '</article>';
   }
 
+  var PARTNER_CHAPTER = { 'can-beauty': 'color', 'chung-studio': 'photo', 'parkjun-seongsu-perfume': 'hair', 'eyesu-studio': 'photo', 'sam-studio': 'photo', 'daseebom': 'hair' };
+  var PARTNER_CHAPTERS = [
+    { id: 'color', cat: 'pnCatColor', desc: 'pnColorDesc' },
+    { id: 'hair', cat: 'pnCatHair', desc: 'pnHairDesc' },
+    { id: 'photo', cat: 'pnCatPhoto', desc: 'pnPhotoDesc' },
+    { id: 'addons', cat: 'pnCatAddons', desc: 'pnAddonsDesc' }
+  ];
+
+  function partnerPhotoOffsets(){
+    var map = {}, off = 0;
+    partnerList().forEach(function(p){
+      map[p.id] = off;
+      off += 1 + (p.grid || []).length + (p.work || []).length;
+    });
+    return map;
+  }
+
+  function partnerChapterOf(p){
+    return PARTNER_CHAPTER[p.id] || 'photo';
+  }
+
+  function partnerCountText(n, isAddon){
+    var u = L().ui;
+    if (isAddon) return fill(u.pnAddonN || '{n}', { n: n });
+    return fill(n === 1 ? (u.pnStudio1 || '{n}') : (u.pnStudioN || '{n}'), { n: n });
+  }
+
+  function chapterHeadHTML(no, title, desc, count){
+    return '<header class="pch-head">' +
+      '<p class="pch-no" aria-hidden="true">' + esc(no) + '</p>' +
+      '<h2 class="pch-title">' + esc(title) + '</h2>' +
+      '<p class="pch-count">' + esc(count) + '</p>' +
+      '<p class="pch-desc">' + esc(desc) + '</p>' +
+    '</header>';
+  }
+
   function renderPartners(){
     var pg = L().pages.partners;
+    var u = L().ui;
+    var cur = state.pfilter || 'all';
+    var offsets = partnerPhotoOffsets();
+    var details = L().addonDetails || [];
     var html = pageHead(pg.label, pg.title, pg.lede) + '<div class="wrap">';
-    var offset = 0;
-    partnerList().forEach(function(p, i){
-      html += partnerBlockHTML(p, i, offset);
-      offset += 1 + (p.grid || []).length + (p.work || []).length;
+    html += '<div class="pch-bar" role="group" aria-label="' + esc(u.pnBarLabel || '') + '">' +
+      [['all', u.pnBarAll], ['color', u.pnCatColor], ['hair', u.pnCatHair], ['photo', u.pnCatPhoto], ['addons', u.pnCatAddons]].map(function(c){
+        var on = cur === c[0];
+        return '<button type="button" class="pch-chip' + (on ? ' is-on' : '') + '" data-act="pfilter" data-cat="' + c[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
+      }).join('') +
+    '</div>';
+    PARTNER_CHAPTERS.forEach(function(ch, ci){
+      var no = '0' + (ci + 1);
+      var hidden = cur !== 'all' && cur !== ch.id;
+      var body = '';
+      var countLabel = '';
+      if (ch.id === 'addons') {
+        countLabel = partnerCountText(details.length, true);
+        body = '<div class="apx-grid">' + details.map(addonCardHTML).join('') + '</div>';
+      } else {
+        var list = partnerList().filter(function(p){ return partnerChapterOf(p) === ch.id; });
+        countLabel = partnerCountText(list.length, false);
+        body = list.map(function(p, i){ return partnerBlockHTML(p, offsets[p.id] || 0, i); }).join('');
+      }
+      html += '<section class="pch pch-' + ch.id + '" id="chapter-' + ch.id + '" data-chapter="' + ch.id + '"' + (hidden ? ' hidden' : '') + '>' +
+        chapterHeadHTML(no, ui(ch.cat), ui(ch.desc), countLabel) + body +
+      '</section>';
     });
-    html += addonPartnerSectionHTML();
     html += '</div>';
     $('#view-partners').innerHTML = html;
   }
@@ -4747,8 +5028,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var addBtn = inc
       ? '<span class="arow-add is-included">' + esc(u.includedPill) + '</span>'
       : '<button type="button" class="arow-add' + (on ? ' is-on' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + esc(on ? u.addedBtn : u.addBtn) + '</button>';
+    var thumb = a.img
+      ? '<img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '" loading="lazy">'
+      : addonPlaceholderHTML('mini');
     return '<article class="arow' + (on ? ' is-on' : '') + (inc ? ' is-included' : '') + '" data-addon="' + esc(a.id) + '">' +
-      '<button type="button" class="arow-img" data-act="addon-open" data-id="' + esc(a.id) + '" aria-label="' + esc(a.t) + '"><img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '" loading="lazy"></button>' +
+      '<button type="button" class="arow-img' + (a.img ? '' : ' is-ph') + '" data-act="addon-open" data-id="' + esc(a.id) + '" aria-label="' + esc(a.t) + '">' + thumb + '</button>' +
       '<div class="arow-body">' +
         (kick ? '<p class="arow-kicker">' + esc(kick) + '</p>' : '') +
         '<h3 class="arow-name"><button type="button" class="arow-title" data-act="addon-open" data-id="' + esc(a.id) + '">' + esc(a.t) + '</button></h3>' +
@@ -4765,9 +5049,12 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
   function pkgAddonsHTML(){
     var u = L().ui;
-    var zoneList = addonList().filter(function(a){ return !!a.zone; });
+    var zoneList = zoneAddons(draft.district);
     var globals = addonList().filter(function(a){ return !a.zone; });
-    return zoneList.map(function(a){ return arowHTML(a, false); }).join('') +
+    var zoneHTML = zoneList.length
+      ? zoneList.map(function(a){ return arowHTML(a, false); }).join('')
+      : '<p class="addon-empty">' + esc(u.noZoneAddons) + '</p>';
+    return zoneHTML +
       '<p class="label addons-always">' + esc(u.addonsAlways) + '</p>' +
       globals.map(function(a){ return addonHTML(a, false); }).join('');
   }
@@ -4800,6 +5087,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var gal = media.map(function(m, i){
       return '<figure class="ad-shot' + (i === 0 ? ' is-main' : '') + '"><img src="' + esc(m) + '" alt="' + esc(alts[i] || '') + '" loading="lazy"></figure>';
     }).join('');
+    var gallery = media.length
+      ? '<div class="ad-gallery' + (sp.quad ? ' is-quad' : (sp.portrait ? ' is-portrait' : '')) + '">' + gal + '</div>'
+      : (sp.placeholder ? '<div class="ad-ph">' + addonPlaceholderHTML('card') + '</div>' : '');
     var items = (sp.items && sp.items.length)
       ? '<p class="ad-items-label">' + esc(u.chooseOne) + '</p><ul class="ad-items">' + sp.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
       : '';
@@ -4819,7 +5109,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '<button type="button" class="sheet-x" data-act="ad-close" aria-label="' + esc(u.close) + '">✕</button>' +
       '</div>' +
       '<div class="ad-body">' +
-        (media.length ? '<div class="ad-gallery' + (sp.portrait ? ' is-portrait' : '') + '">' + gal + '</div>' : '') +
+        gallery +
         '<p class="ad-lede">' + esc(sp.lede) + '</p>' +
         items +
         (rows ? '<dl class="ad-meta">' + rows + '</dl>' : '') +
@@ -4868,29 +5158,58 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     return '<p class="walk-badge' + (cls ? ' ' + cls : '') + '"><span class="wb-k">' + esc(u.walkK) + '</span><span class="wb-t">' + esc(u.walkBadge) + '</span></p>';
   }
 
-  function addonPartnerSectionHTML(){
+  function addonPlaceholderHTML(mode){
     var u = L().ui;
-    var list = L().addonDetails || [];
-    if (!list.length) return '';
-    return '<section class="apx" id="addonPartners">' +
-      '<div class="sec-head"><div><p class="eyebrow">' + esc(u.apxKicker) + '</p>' +
-        '<h2 class="sec-title apx-title">' + splitTitle(u.apxTitle) + '</h2></div></div>' +
-      '<p class="lede" style="margin-top:14px">' + esc(u.apxLede) + '</p>' +
-      '<div class="apx-grid">' + list.map(function(sp){
-        var a = addonById(sp.id) || {};
-        var media = sp.media || [];
-        var alts = sp.alts || [];
-        return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
-          '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '" loading="lazy"></button>' +
-          '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
-          '<h3 class="apx-name">' + esc(sp.title) + '</h3>' +
-          '<p class="apx-lede">' + esc(sp.lede) + '</p>' +
-          '<div class="apx-foot">' +
-            '<p class="apx-meta">' + esc([a.m, a.w].filter(Boolean).join(' · ') + ' · ' + addonPriceText(a)) + '</p>' +
-            '<button type="button" class="apx-link" data-act="addon-open" data-id="' + esc(sp.id) + '">' + esc(u.detailsBtn) + ' <span aria-hidden="true">→</span></button>' +
-          '</div>' +
-        '</article>';
-      }).join('') + '</div>' +
+    return '<span class="ph-in">' +
+      '<span class="ph-seal" aria-hidden="true">印</span>' +
+      '<span class="ph-sc" aria-hidden="true">EORAYEON · INSA-DONG</span>' +
+      (mode === 'mini' ? '' : '<span class="ph-t">' + esc(u.photosOnTheWay || '') + '</span>') +
+    '</span>';
+  }
+
+  function addonCardHTML(sp){
+    var u = L().ui;
+    var a = addonById(sp.id) || {};
+    var media = sp.media || [];
+    var alts = sp.alts || [];
+    var ph = !media.length;
+    var hero = ph
+      ? '<button type="button" class="apx-img is-ph" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '">' + addonPlaceholderHTML('card') + '</button>'
+      : '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '" loading="lazy"></button>';
+    return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
+      hero +
+      '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
+      '<h3 class="apx-name">' + esc(sp.title) + '</h3>' +
+      '<p class="apx-lede">' + esc(sp.lede) + '</p>' +
+      '<div class="apx-foot">' +
+        '<p class="apx-meta">' + esc([a.m, a.w].filter(Boolean).join(' · ') + ' · ' + addonPriceText(a)) + '</p>' +
+        '<button type="button" class="apx-link" data-act="addon-open" data-id="' + esc(sp.id) + '">' + esc(u.detailsBtn) + ' <span aria-hidden="true">→</span></button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function districtStepHTML(){
+    var u = L().ui;
+    var opts = [
+      ['Seongsu', "PARKJUN BEAUTYLAB · EYES'U STUDIO"],
+      ['Myeongdong', 'CAN BEAUTY · CHUNG STUDIO'],
+      ['Jongno', 'SAM STUDIO · DASEEBOM STUDIO']
+    ];
+    return '<section class="step-dist" id="pkgDistrictStep">' +
+      '<p class="eyebrow">' + esc(u.stepDistrictKicker) + '</p>' +
+      '<h2 class="sec-title">' + esc(u.stepDistrictTitle) + '</h2>' +
+      '<p class="bk-note">' + esc(u.stepDistrictNote) + '</p>' +
+      '<div class="dist-grid" role="group" aria-label="' + esc(u.reqDistrict) + '">' +
+        opts.map(function(o, i){
+          var on = draft.district === o[0];
+          return '<button type="button" class="dist-opt' + (on ? ' is-on' : '') + '" data-act="pick-district" data-district="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+            '<span class="dist-no" aria-hidden="true">0' + (i + 1) + '</span>' +
+            '<span class="dist-name">' + esc(districtLabel(o[0])) + '</span>' +
+            '<span class="dist-sub">' + esc(o[1]) + '</span>' +
+            '<span class="dist-check" aria-hidden="true"></span>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
     '</section>';
   }
 
@@ -4902,7 +5221,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       '<div class="wrap">' +
       '<div class="bk">' +
         '<div class="bk-main">' +
-          '<section>' +
+          districtStepHTML() +
+          '<section class="step-pkg">' +
+            '<p class="eyebrow">' + esc(u.stepPkgKicker) + '</p>' +
             '<h2 class="sec-title">' + esc(u.pkgSelect) + '</h2>' +
             '<p class="bk-note">' + esc(u.pkgSelectNote) + '</p>' +
             '<p class="bk-note bk-perk">' + esc(u.directPerk) + '</p>' +
@@ -4917,8 +5238,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '<div class="pkg-leave" id="pkgLeave">' + leaveDetailHTML(pk) + '</div>' +
           '</article>' +
           '<section class="addons">' +
+            '<p class="eyebrow">' + esc(u.stepAddonsKicker) + '</p>' +
             '<h2 class="sec-title">' + esc(u.addonsTitle) + '</h2>' +
             '<p class="note">' + esc(u.addonsNote) + '</p>' +
+            '<p class="addon-for" id="addonFor">' + esc(fill(u.addonsFor, { d: districtLabel(draft.district) })) + '</p>' +
             '<div class="addon-list" id="addonList">' + pkgAddonsHTML() + '</div>' +
           '</section>' +
           '<section class="pay"><p class="label">' + esc(u.paymentTitle) + '</p><ul>' +
@@ -4936,6 +5259,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function refreshAddonUI(){
     var box = document.getElementById('addonList');
     if (box) box.innerHTML = pkgAddonsHTML();
+    var af = document.getElementById('addonFor');
+    if (af) af.textContent = fill(ui('addonsFor') || '{d}', { d: districtLabel(draft.district) });
     var mbox = document.getElementById('reqAddons');
     if (mbox) mbox.innerHTML = sheetAddonsHTML();
     if (state.addonDetail) renderAddonDetail();
@@ -4946,14 +5271,24 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     try { sessionStorage.setItem(K_ADD, JSON.stringify(state.addons)); } catch (e) {}
   }
 
+  function syncDistrictUI(){
+    var radios = document.querySelectorAll('input[name="district"]');
+    for (var i = 0; i < radios.length; i++) { radios[i].checked = (radios[i].value === draft.district); }
+    var btns = document.querySelectorAll('[data-act="pick-district"]');
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute('data-district') === draft.district;
+      btns[j].classList.toggle('is-on', on);
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
   function setDistrict(value){
     if (value !== 'Seongsu' && value !== 'Myeongdong' && value !== 'Jongno') return;
     draft.district = value;
     try { sessionStorage.setItem(K_DIST, draft.district); } catch (e) {}
     state.addons = state.addons.filter(function(id){ return addonAllowed(addonById(id)); });
     saveAddons();
-    var radios = document.querySelectorAll('input[name="district"]');
-    for (var i = 0; i < radios.length; i++) { radios[i].checked = (radios[i].value === value); }
+    syncDistrictUI();
     refreshAddonUI();
   }
 
@@ -4966,8 +5301,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         draft.district = a.zone;
         try { sessionStorage.setItem(K_DIST, draft.district); } catch (e) {}
         state.addons = state.addons.filter(function(x){ var b = addonById(x); return b && (!b.zone || b.zone === draft.district); });
-        var radios = document.querySelectorAll('input[name="district"]');
-        for (var j = 0; j < radios.length; j++) { radios[j].checked = (radios[j].value === draft.district); }
+        syncDistrictUI();
       }
       state.addons.push(id);
     } else {
@@ -5118,6 +5452,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     else if (act === 'home-logo') { e.preventDefault(); go('home'); }
     else if (act === 'acc') { toggleAcc(t.getAttribute('data-id')); }
     else if (act === 'filter') { state.filter = t.getAttribute('data-cat'); renderGallery(); }
+    else if (act === 'pfilter') { state.pfilter = t.getAttribute('data-cat'); renderPartners(); }
+    else if (act === 'pick-district') { setDistrict(t.getAttribute('data-district')); }
     else if (act === 'photo') { openLb(parseInt(t.getAttribute('data-i'), 10)); }
     else if (act === 'pphoto') { openPartnerLb(parseInt(t.getAttribute('data-i'), 10)); }
     else if (act === 'lb-close') { closeLb(); }
