@@ -795,16 +795,22 @@ html.intro-play .sgi{display:block}
 .sgi-frame img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
 .sgi-frame.is-on{opacity:1}
 .sgi-scrim{position:absolute;inset:0;z-index:1000;background:linear-gradient(180deg,rgba(255,253,248,.45) 0%,rgba(255,253,248,0) 14%,rgba(255,253,248,0) 88%,rgba(255,253,248,.42) 100%);pointer-events:none}
-.sgi-center{position:absolute;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:calc(100vw - 40px);padding:clamp(20px,3vw,30px) clamp(22px,4vw,44px) clamp(20px,3vw,28px);background:rgba(255,253,248,.92);border:1px solid rgba(23,20,16,.28);box-shadow:0 20px 48px rgba(23,20,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:sgiMark .45s ease both}
+.sgi-center{position:absolute;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:calc(100vw - 40px);padding:0;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:sgiMark .45s ease both}
 @keyframes sgiMark{from{opacity:0}to{opacity:1}}
-.sgi-mark{display:flex;flex-direction:column;align-items:center;color:#171410}
-.sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#171410}
-.sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#171410}
-.sgi-rule{display:block;width:34px;height:1px;margin-top:clamp(12px,1.8vw,18px);background:rgba(23,20,16,.72)}
-.sgi-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:176px;margin-top:clamp(16px,2.2vw,22px);padding:0 26px;background:#171410;border:1px solid #171410;color:#FFFDF8;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
+.sgi-mark{display:flex;flex-direction:column;align-items:center;color:#FFFFFF}
+.sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
+.sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
+.sgi-rule{display:block;width:34px;height:1px;margin-top:clamp(12px,1.8vw,18px);background:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(0,0,0,.35);transition:background .18s ease,box-shadow .18s ease}
+.sgi-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:176px;margin-top:clamp(16px,2.2vw,22px);padding:0 26px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.85);color:#FFFFFF;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:background .2s,color .2s,border-color .2s,text-shadow .2s}
 .sgi-skip span{display:inline-flex;align-items:center;gap:10px;line-height:1.2}
-.sgi-skip:hover,.sgi-skip:focus-visible{background:#FFFDF8;color:#171410}
-.sgi-skip:focus-visible{outline:1px solid #171410;outline-offset:3px}
+.sgi-skip:hover,.sgi-skip:focus-visible{background:#FFFFFF;border-color:#FFFFFF;color:#171410;text-shadow:none}
+.sgi-skip:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
+.sgi-center[data-ink="dark"] .sgi-mark,.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{color:#171410}
+.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{text-shadow:0 0 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.8),0 1px 14px rgba(255,255,255,.5)}
+.sgi-center[data-ink="dark"] .sgi-rule{background:rgba(23,20,16,.82);box-shadow:0 0 6px rgba(255,255,255,.55)}
+.sgi-center[data-ink="dark"] .sgi-skip{background:rgba(255,253,248,.5);border-color:rgba(23,20,16,.6);color:#171410;text-shadow:0 0 6px rgba(255,253,248,.9)}
+.sgi-center[data-ink="dark"] .sgi-skip:hover,.sgi-center[data-ink="dark"] .sgi-skip:focus-visible{background:#171410;border-color:#171410;color:#FFFDF8}
+.sgi-center[data-ink="dark"] .sgi-skip:focus-visible{outline-color:#171410}
 @keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .sgi.is-leaving{animation:sgiOut .32s ease forwards;pointer-events:none}
 
@@ -1008,19 +1014,19 @@ html.intro-play .sgi{display:block}
 
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgi-stage" aria-hidden="true">
-    <figure class="sgi-frame sgi-f1 is-on"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high"></figure>
-    <figure class="sgi-frame sgi-f2"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f3"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 25%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f4"><img data-src="can-beauty-seasons.jpg" alt="" style="object-position:50% 50%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f5"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 20%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f6"><img data-src="leesle-insadong.jpg" alt="" style="object-position:64% 50%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f7"><img data-src="parkjun-balayage.jpg" alt="" style="object-position:47% 8%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f8"><img data-src="eyesu-studio-hero.jpg" alt="" style="object-position:50% 50%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f9"><img data-src="chung-studio-portrait-1.jpg" alt="" style="object-position:50% 18%" decoding="async"></figure>
-    <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 13%" decoding="async"></figure>
+    <figure class="sgi-frame sgi-f1 is-on"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
+    <figure class="sgi-frame sgi-f2"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async" data-lum="8888736888988854688888883468888882235888883134488886324547887662443788876544388888466646788756666678"></figure>
+    <figure class="sgi-frame sgi-f3"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 25%" decoding="async" data-lum="8888877888888876688888862213688886542158888676647888876775888887777788877777777888777777777788888888"></figure>
+    <figure class="sgi-frame sgi-f4"><img data-src="can-beauty-seasons.jpg" alt="" style="object-position:50% 50%" decoding="async" data-lum="7777777777767667776776666666667676666666667666666676766666567777777777777777777776556665776544333457"></figure>
+    <figure class="sgi-frame sgi-f5"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 20%" decoding="async" data-lum="9999879999999964599999996459999996455899997555499998656449999995324999999544499999943349999996118999"></figure>
+    <figure class="sgi-frame sgi-f6"><img data-src="leesle-insadong.jpg" alt="" style="object-position:64% 50%" decoding="async" data-lum="8778888767853456536788434444668743645445776777666664456777776445651567644366656765556777765566665566"></figure>
+    <figure class="sgi-frame sgi-f7"><img data-src="parkjun-balayage.jpg" alt="" style="object-position:47% 8%" decoding="async" data-lum="8877667777887523467788722334778863456577886236667787643635777843374368783247746877535886577653577667"></figure>
+    <figure class="sgi-frame sgi-f8"><img data-src="eyesu-studio-hero.jpg" alt="" style="object-position:50% 50%" decoding="async" data-lum="6668776666666766776667777777765674677776667478777666667677666665666666676656666655565455565556544555"></figure>
+    <figure class="sgi-frame sgi-f9"><img data-src="chung-studio-portrait-1.jpg" alt="" style="object-position:50% 18%" decoding="async" data-lum="7888878877888853688888887788888888879888888898988888889998888888899888888999988888788788888878888788"></figure>
+    <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 13%" decoding="async" data-lum="9999879999999955799999998589999985533699995233249997332218999961111999998221189999711116999993110899"></figure>
   </div>
   <div class="sgi-scrim" aria-hidden="true"></div>
-  <div class="sgi-center">
+  <div class="sgi-center" data-ink="dark">
     <div class="sgi-mark" aria-hidden="true">
       <span class="sgi-l1">SEOUL GLOW</span>
       <span class="sgi-l2">TRIP</span>
@@ -4142,10 +4148,56 @@ html.intro-play .sgi{display:block}
       var frames = Array.prototype.slice.call(sgiEl.querySelectorAll('.sgi-frame'));
       var CUT = 360, FADE = 90;
       var sgiDone = false, cur = 0, z = 1, loopTimer = null;
-      if (frames.length) { frames[0].classList.add('is-on'); }
+      /* Transparent centre: no plate behind the type, so the ink follows each photo's brightness under the wordmark.
+         Each frame carries a 10x10 luminance grid (deciles) of its source photo; frameInk() maps the visible crop
+         (object-fit:cover + object-position) to the wordmark rects and picks white ink or deep ink, whichever has
+         the higher contrast against that crop. */
+      var centerEl = sgiEl.querySelector('.sgi-center');
+      var inkParts = centerEl ? Array.prototype.slice.call(centerEl.querySelectorAll('.sgi-l1,.sgi-l2,.sgi-rule')) : [];
+      function frameInk(fr){
+        var img = fr.querySelector('img');
+        var grid = img ? img.getAttribute('data-lum') : null;
+        if (!img || !grid || grid.length !== 100 || !img.naturalWidth || !img.naturalHeight) return null;
+        var iw = img.naturalWidth, ih = img.naturalHeight, vw = window.innerWidth, vh = window.innerHeight;
+        var s = Math.max(vw / iw, vh / ih), cw = iw * s / 10, ch = ih * s / 10;
+        var pos = (img.style.objectPosition || '50% 50%').split(' ');
+        var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || pos[0]) / 100;
+        if (isNaN(px)) px = 0.5; if (isNaN(py)) py = 0.5;
+        var ox = (vw - iw * s) * px, oy = (vh - ih * s) * py;
+        var rects = inkParts.map(function(el){ return el.getBoundingClientRect(); });
+        var sw = 0, sd = 0, wsum = 0;
+        for (var gy = 0; gy < 10; gy++) for (var gx = 0; gx < 10; gx++) {
+          var x0 = ox + gx * cw, y0 = oy + gy * ch, ov = 0;
+          for (var r = 0; r < rects.length; r++) {
+            var rc = rects[r];
+            var w = Math.min(x0 + cw, rc.right) - Math.max(x0, rc.left);
+            var h = Math.min(y0 + ch, rc.bottom) - Math.max(y0, rc.top);
+            if (w > 0 && h > 0) ov += w * h;
+          }
+          if (ov <= 0) continue;
+          var y = Math.pow((+grid.charAt(gy * 10 + gx)) / 9, 2.2);
+          sw += ov * 1.05 / (y + 0.05);
+          sd += ov * (y + 0.05) / 0.055;
+          wsum += ov;
+        }
+        if (!wsum) return null;
+        return sd >= sw ? 'dark' : 'light';
+      }
+      function applyInk(fr){
+        if (!centerEl) return;
+        var ink = frameInk(fr);
+        if (ink) centerEl.setAttribute('data-ink', ink);
+      }
+      frames.forEach(function(fr){
+        var img = fr.querySelector('img');
+        if (img) img.addEventListener('load', function(){ if (fr === frames[cur] && !sgiDone) applyInk(fr); });
+      });
+      if (frames.length) { frames[0].classList.add('is-on'); applyInk(frames[0]); }
+      window.addEventListener('resize', function(){ if (frames.length && !sgiDone) applyInk(frames[cur]); });
       function showFrame(i){
         var next = frames[i], prev = frames[cur];
         cur = i;
+        applyInk(next);
         next.style.zIndex = String(++z);
         next.classList.add('is-on');
         if (prev && prev !== next) {
