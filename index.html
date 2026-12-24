@@ -677,6 +677,16 @@ input[aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px va
 .qp-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.6}
 .qp-row em{font-style:normal;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .qp-note{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.75;margin-top:12px}
+/* ---------- before-you-book reassurance (quote panel) + package studio note ---------- */
+.reassure{margin:16px 0 18px;padding-top:13px;border-top:1px solid var(--line)}
+.reassure-title{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);line-height:1.8}
+.reassure-row{display:grid;grid-template-columns:98px 1fr;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line-soft);margin-top:8px}
+.reassure-k{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.7;padding-top:4px}
+.reassure-v{font-family:var(--serif);font-size:15px;color:var(--ink-2);line-height:1.55;overflow-wrap:break-word}
+.pkg-studio{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.pkg-studio .label{display:block}
+.pkg-studio-v{display:block;font-family:var(--serif);font-size:15px;color:var(--ink-2);line-height:1.65;margin-top:2px}
+@media (max-width:520px){.reassure-row{grid-template-columns:82px 1fr;gap:3px 10px}.reassure-v{font-size:14.5px}}
 .qp-contact{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
 .qp-contact p{font-family:var(--serif);font-size:15px;color:var(--ink-2);line-height:1.9;word-break:break-word}
 .qp-contact .mono{font-family:var(--mono);font-size:12px}
@@ -1085,7 +1095,7 @@ html.intro-play .sgi{display:block}
 </head>
 <body>
 
-<audio id="sgtBgm" src="intro-bgm.mp3" loop preload="metadata" playsinline></audio>
+<audio id="sgtBgm" loop preload="none" playsinline data-src="intro-bgm.mp3"></audio>
 
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgi-stage" aria-hidden="true">
@@ -1116,7 +1126,7 @@ html.intro-play .sgi{display:block}
 (function(){
   if (!document.documentElement.classList.contains('intro-play')) return;
   var a = document.querySelectorAll('#sgi img[data-src]');
-  for (var i = 0; i < a.length; i++) { a[i].src = a[i].getAttribute('data-src'); }
+  for (var i = 0; i < a.length && i < 4; i++) { (function(im){ im.addEventListener('error', function(){ im.setAttribute('data-failed', '1'); }); im.src = im.getAttribute('data-src'); })(a[i]); }
 })();
 </script>
 
@@ -1257,7 +1267,7 @@ html.intro-play .sgi{display:block}
         packageLabel: 'Package',
         priceFrom: 'From',
         walkK: 'On foot',
-        walkBadge: 'All stops within walking distance — every studio and add-on is 0–12 minutes on foot from its subway exit.',
+        walkBadge: 'All stops within walking distance — every studio and add-on is 0–15 minutes on foot from its subway exit.',
         addonsAlways: 'Available in every district',
         addBtn: 'Add',
         addedBtn: 'Added',
@@ -1278,7 +1288,7 @@ html.intro-play .sgi{display:block}
         pnCatAddons: 'Add-ons',
         pnColorDesc: 'The 60-minute personal colour session that opens the day — a one-to-one draping at the studio, with a printed colour card to keep.',
         pnHairDesc: 'Hair and makeup by the artists we work with — the 90-minute styling on our Seongsu route, and the VIP hair & makeup with a profile portrait in the same room in Jongno.',
-        pnPhotoDesc: 'Studio portrait sessions — a private hour in Myeongdong, the VIP concept portrait in Seongsu, and profile portraits at Jonggak Station in Jongno.',
+        pnPhotoDesc: 'Studio portrait sessions — a private hour at Chung Studio in Myeongdong, the Signature portrait at STICKAROUND and the VIP concept portrait at EYES\'U in Seongsu, and profile portraits at SAM STUDIO · Jonggak Station in Jongno.',
         pnAddonsDesc: 'Confirmed add-on experiences in each district — a norigae class and a hand-carved seal in Insadong, a leather wallet in Chungmuro, and a facial in Myeongdong. Tap any of them for the photos, the timings and the walk from your main studio.',
         pnStudio1: '{n} studio',
         pnStudioN: '{n} studios',
@@ -1394,7 +1404,7 @@ html.intro-play .sgi{display:block}
         services: [
           { t: 'Personal colour', m: '60 min · 1:1', d: 'A consultant finds the palette that suits your skin, and the colour card is yours to keep.' },
           { t: 'Hair & makeup', m: '90 min', d: 'K-beauty artists build the look from your palette and set it to last the day.' },
-          { t: 'Studio portrait', m: '60 min', d: 'A portrait session in a bright studio, retouched and sent within five days.' }
+          { t: 'Studio portrait', m: '30–60 min', d: 'A one-concept portrait session at a partner studio, retouched and sent within days.' }
         ],
         priceLabel: 'Packages from',
         noticeTitle: 'Latest notice',
@@ -1418,9 +1428,9 @@ html.intro-play .sgi{display:block}
           lede: 'The day most people come for: colour, hair and makeup, then a studio portrait while the look is still fresh.',
           includes: [
             'Everything in Glow Essential',
-            'Studio portrait · 60 min, one concept',
-            '4–5 retouched images plus every original frame',
-            'Clothes and props from the studio rail',
+            'Studio portrait · one concept at the partner studio of your district — STICKAROUND in Seongsu',
+            'Retouched portraits delivered online — the studio, terms and timings for your district are listed below',
+            'A private studio slot, one guest at a time',
             'Timed handover between the salon and the studio'
           ]
         },
@@ -1438,7 +1448,7 @@ html.intro-play .sgi{display:block}
       ],
       addons: [
         { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
-        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
+        { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images.' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
         { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
         { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: 'The white reception counter at Skin Spa Myeongdong under a lit “SkinsPa” sign, with sheer curtains and a glass cabinet of products behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩132,000 (2027 menu, VAT included), with a four-language skin analyzer and interpreter support.' },
@@ -1571,12 +1581,12 @@ html.intro-play .sgi{display:block}
         lede: 'Opening schedules, booking policy and what to bring to your visit.',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.22',
+            id: 'n1', tag: 'notice', date: '2026.12.24',
             title: 'Partner studios open in Myeongdong, Seongsu and Jongno',
             body: [
-              'In Myeongdong: CAN BEAUTY for personal colour and Chung Studio for portraits. In Seongsu: PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait. In Jongno: SAM STUDIO · Jongno for profile portraits, right at Jonggak Station Exit 11, and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait, five minutes from Jonggak Station.',
+              'In Myeongdong: CAN BEAUTY for personal colour and Chung Studio for portraits. In Seongsu: PARKJUN BEAUTYLAB for hair & makeup, STICKAROUND for the Signature portrait and EYES\'U Studio for the VIP portrait. In Jongno: SAM STUDIO · Jongno for profile portraits, right at Jonggak Station Exit 11, and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait, five minutes from Jonggak Station.',
               'Jongno · Anguk is our third district — palaces, hanok alleys and Insadong within a short walk, with SAM STUDIO on the fourth floor of the Tongil Building at 12 Jongno 2-ga and DASEEBOM STUDIO in Gwancheol-dong, near Jonggak Station.',
-              'CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES\'U Studio work in English, Chinese and Japanese; PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.'
+              'CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES\'U Studio work in English, Chinese and Japanese; STICKAROUND works in English and Japanese, PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.'
             ]
           },
           {
@@ -1638,14 +1648,14 @@ html.intro-play .sgi{display:block}
           id: 'Seongsu', name: 'Seongsu', kr: '성수', img: 'parkjun-layered-perm.jpg',
           mood: 'Old factories turned ateliers. Concrete, coffee and quiet streets.',
           good: 'A calm first day, with good coffee between studios.',
-          transit: 'PARKJUN BEAUTYLAB — Konkuk University Station, about 8 minutes on foot · EYES\'U Studio — Seongsu Station, about 5 minutes on foot.',
+          transit: 'PARKJUN BEAUTYLAB — Konkuk University Station Exit 6, about 8 minutes on foot · STICKAROUND — Seongsu Station Exit 1, about 15 minutes on foot · EYES\'U Studio — Seongsu Station, about 5 minutes on foot.',
           course: [
             { time: '10:00', t: 'Personal colour', d: '60 min · consultation and palette card · studio confirmed in your booking reply' },
             { time: '11:30', t: 'Hair & makeup', d: '90 min · at PARKJUN BEAUTYLAB, 3F Dongil-ro 18-gil 11' },
             { time: '13:15', t: 'Café & lunch break', d: '75 min · a local café and a light lunch, with a short list of places' },
-            { time: '14:30', t: 'Studio portrait', d: '60 min · VIP at EYES\'U STUDIO, 2F Yeonmujang 7-gil 10-1 · for Signature, the studio is confirmed in your booking reply' }
+            { time: '14:30', t: 'Studio portrait', d: '30 min at STICKAROUND for Signature — Personal Light, 1 retouched portrait the same or next day · 60 min for VIP at EYES\'U STUDIO, 2F Yeonmujang 7-gil 10-1' }
           ],
-          note: 'PARKJUN BEAUTYLAB and EYES\'U Studio are 1.3 km apart — about 20 minutes on foot, 13 by bus or 14 by taxi.'
+          note: 'PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '명동', img: 'can-beauty-salon.jpg',
@@ -1730,8 +1740,8 @@ html.intro-play .sgi{display:block}
           },
           {
             t: 'Only studios we have sat in',
-            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — in Seongsu, PARKJUN BEAUTYLAB for hair & makeup and EYES\'U Studio for the VIP portrait, and in Jongno, SAM STUDIO · Jongno for profile portraits and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait.',
-            n: 'The two studios in Seongsu are 1.3 km apart — about 20 minutes on foot or 14 minutes by taxi. In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11 and DASEEBOM STUDIO is five minutes from Jonggak Station. Your route note gives the exact move for the day.'
+            d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — in Seongsu, PARKJUN BEAUTYLAB for hair & makeup, STICKAROUND for the Signature portrait and EYES\'U Studio for the VIP portrait, and in Jongno, SAM STUDIO · Jongno for profile portraits and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait.',
+            n: 'In Seongsu, PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio (about 20 minutes on foot or 14 by taxi) and 1.7 km from STICKAROUND (about 26 minutes on foot or 15 by taxi). In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11 and DASEEBOM STUDIO is five minutes from Jonggak Station. Your route note gives the exact move for the day.'
           },
           {
             t: 'One person in your language, a message away',
@@ -1750,8 +1760,8 @@ html.intro-play .sgi{display:block}
           { k: 'Palette shopping list, Olive Young & CHICOR · PDF', v: ['✓', '✓', '✓'] },
           { k: 'Hair & makeup, K-idol finish', v: ['✓', '✓', '✓'] },
           { k: 'Studio portrait', v: ['', '1 concept', '2 concepts'] },
-          { k: 'Retouched images', v: ['', '4–5', '10'] },
-          { k: 'Every original frame', v: ['', 'all', 'all'] },
+          { k: 'Retouched images', v: ['', '1–3', '10'] },
+          { k: 'Every original frame', v: ['', '', 'all'] },
           { k: 'Shopping route, self-guided', v: ['', '', '2 h'] },
           { k: 'Private cloud link', v: ['', '5 days', '5 days'] }
         ],
@@ -1766,7 +1776,7 @@ html.intro-play .sgi{display:block}
           ],
           signature: [
             'Personal colour card, printed, and the palette shopping list as a PDF',
-            'A K-idol, Cheongdam-salon finish, then 60 minutes in the studio — 4–5 retouched images and every original',
+            'A K-idol, Cheongdam-salon finish, then a one-concept studio portrait — 1 retouched portrait at STICKAROUND in Seongsu (same or next day), 2 at Chung Studio in Myeongdong, 3 at SAM STUDIO in Jongno',
             'Private cloud link within five days, full resolution, unwatermarked'
           ],
           vip: [
@@ -1779,7 +1789,7 @@ html.intro-play .sgi{display:block}
       studios: {
         label: 'Partner studios',
         title: 'The rooms your day happens in.',
-        lede: 'Six studios, three districts — the personal colour salon, the hair & makeup salon, and the private portrait studios our guests are sent to.',
+        lede: 'Seven studios, three districts — the personal colour salon, the hair & makeup salon, and the portrait studios our guests are sent to.',
         cta: 'Meet the studios'
       },
       reviews: {
@@ -1802,9 +1812,33 @@ html.intro-play .sgi{display:block}
         kinds: {
           color: 'Personal colour', studio: 'Studio portrait', hair: 'Hair & makeup', vip: 'VIP private portrait',
           profile: 'Profile portrait', vipHair: 'VIP hair & makeup + portrait', spa: 'Facial & lifting care',
-          knot: 'Maedeup & norigae class', seal: 'Seal engraving class'
+          knot: 'Maedeup & norigae class', seal: 'Seal engraving class', signature: 'Signature portrait'
         },
         places: { Myeongdong: 'Myeongdong', Seongsu: 'Seongsu', Jongno: 'Jongno', Insadong: 'Jongno · Insadong' }
+      },
+      reassure: {
+        title: 'Before you book',
+        timeK: 'Total time',
+        cancelK: 'Changes & refunds',
+        meetK: 'First meeting point',
+        cancel: 'Full prepayment when we confirm your date · free date change once up to 72 h before · inside 72 h, one move if a studio is free · prepayment is not refunded if you cannot come',
+        dur: {
+          Seongsu: { essential: 'About 3 h · 10:00–13:00 — colour → hair & makeup, transit included', signature: 'About 5 h · 10:00–15:00 — incl. the 26-min walk to STICKAROUND and the café break', vip: 'About 6–7 h — the Signature day plus a second concept and a 2-hour shopping route, transit included' },
+          Myeongdong: { essential: 'About 3 h · 11:00–14:00 — colour → hair & makeup, transit included', signature: 'About 5 h 30 min · 11:00–16:30 — incl. transit and the café break', vip: 'About 6–7 h — the Signature day plus a second concept and a 2-hour shopping route, transit included' },
+          Jongno: { essential: 'About 3 h · 11:00–14:00 — colour → hair & makeup, transit included', signature: 'About 5 h · 11:00–16:00 — incl. transit and the café break', vip: 'About 6–7 h — the Signature day plus a second concept and a 2-hour shopping route, transit included' }
+        },
+        meet: {
+          Seongsu: '10:00 personal-colour studio first — address, map pin and subway exit come with your booking reply · then PARKJUN BEAUTYLAB, 3F, 11 Dongil-ro 18-gil — Konkuk University Stn. Exit 6, about 8 min on foot',
+          Myeongdong: 'CAN BEAUTY, 6F, 57 Myeongdong 2-gil — Myeongdong Stn. Exit 5, about 4 min on foot · personal colour at 11:00',
+          Jongno: '11:00 personal-colour studio first — address, map pin and subway exit come with your booking reply · then SAM STUDIO, 4F Tongil Building, 12 Jongno 2-ga — Jonggak Stn. Exit 11, right in front',
+          JongnoVip: '11:00 personal-colour studio first — address, map pin and subway exit come with your booking reply · then DASEEBOM STUDIO, 4F Hyemi Building, 6 Samil-daero 19-gil — Jonggak Stn. Exit 12, about 5 min on foot'
+        }
+      },
+      studioNote: {
+        label: 'Portrait studio · {d}',
+        Seongsu: { signature: 'STICKAROUND — Personal Light · one concept, about 30 min · 1 retouched portrait, online the same or next day · extra originals paid on-site', vip: 'EYES\'U STUDIO — private concept portrait · 2F, 10-1 Yeonmujang 7-gil · about 5 min on foot from Seongsu Station' },
+        Myeongdong: { signature: 'CHUNG STUDIO — private studio portrait · 60 min · 2 retouched portraits', vip: 'CHUNG STUDIO — private studio portrait · 6 Dongho-ro 20-gil · about 8 min on foot from Dongguk University Station' },
+        Jongno: { signature: 'SAM STUDIO — 1:1 profile portrait · 30 min · 3 retouched cuts, online within 3 days', vip: 'DASEEBOM STUDIO — VIP hair & makeup and profile portrait in the same room · 4F Hyemi Building, 6 Samil-daero 19-gil' }
       },
       partners: [{
         id: 'can-beauty',
@@ -1929,6 +1963,39 @@ html.intro-play .sgi{display:block}
         ],
         note: "Photographs of the studio and its concept portraits, supplied by EYES'U Studio for this introduction. Tap any photograph to see it larger."
       }, {
+        id: 'stickaround',
+        label: 'Partner studio',
+        name: 'STICKAROUND',
+        place: 'Seongsu',
+        role: 'Signature studio portrait · Seongsu',
+        card: 'stickaround-hero.jpg',
+        plate: 'Seongdeokjeong 5-gil 13-1 · B1',
+        lede: 'The Signature portrait on our Seongsu route is taken here, on the basement floor of a quiet building on Seongdeokjeong 5-gil, about 15 minutes on foot from Seongsu Station. STICKAROUND is a Seongsu photo studio that shoots fashion-editorial portraits: the photographer directs the light, the composition, your gaze and your movement himself, so the result is a scene with your own mood rather than a stock profile. The Signature session is Personal Light — one concept, about 30 minutes, with one retouched portrait back online the same or next day. Extra web-size originals can be added at the studio. The studio works in English and Japanese and already takes foreign guests through overseas booking platforms.',
+        hero: {
+          img: 'stickaround-hero.jpg',
+          t: 'A studio portrait at STICKAROUND',
+          cap: 'A soft grey knit against a warm grey backdrop — a frame from the STICKAROUND profile portfolio.'
+        },
+        facts: [
+          { k: 'Studio', v: 'STICKAROUND (스틱어라운드), Seongsu' },
+          { k: 'Where', v: 'B1, 13-1 Seongdeokjeong 5-gil, Seongdong-gu, Seoul · Seongsu Stn. Exit 1, about 15 min on foot' },
+          { k: 'Session', v: 'Signature · Personal Light — one concept, about 30 min · 1 retouched portrait online the same or next day' },
+          { k: 'Languages', v: 'English and Japanese, in the studio' },
+          { k: 'Hours', v: 'Daily 11:00–19:00' }
+        ],
+        grid: [
+          { img: 'stickaround-grid-1.jpg', t: 'Blue knit, light backdrop', cap: 'Cobalt knit against a pale blue-white backdrop, hair swept over one shoulder.' },
+          { img: 'stickaround-grid-2.jpg', t: 'Straw hat, summer light', cap: 'A straw hat and freckles in bright window light — a lighter, sunnier concept.' }
+        ],
+        workLabel: 'Portfolio',
+        workTitle: 'Studio portraits',
+        work: [
+          { img: 'stickaround-work-1.jpg', t: 'Grey knit, editorial gaze', cap: 'The same grey knit in a closer, editorial frame on a soft grey backdrop.' },
+          { img: 'stickaround-work-2.jpg', t: 'White knit, fluffy hat', cap: 'A white knit and a white fur-trimmed hat on a deep grey night-sky backdrop.' },
+          { img: 'stickaround-work-3.jpg', t: 'White flower, blue butterflies', cap: 'A white flower held to the lens, blue butterfly hair clips against black hair.' }
+        ],
+        note: 'Photographs from the STICKAROUND official portfolio (stickaround.co.kr) for this introduction. Tap any photograph to see it larger.'
+      }, {
         id: 'sam-studio',
         label: 'Partner studio',
         name: 'SAM STUDIO',
@@ -2033,7 +2100,7 @@ html.intro-play .sgi{display:block}
         packageLabel: '套餐',
         priceFrom: '起',
         walkK: '步行可达',
-        walkBadge: '所有站点都可步行到达——每个工作室与加选体验，从最近的地铁出口步行 0–12 分钟。',
+        walkBadge: '所有站点都可步行到达——每个工作室与加选体验，从最近的地铁出口步行 0–15 分钟。',
         addonsAlways: '所有街区通用',
         addBtn: '添加',
         addedBtn: '已添加',
@@ -2054,7 +2121,7 @@ html.intro-play .sgi{display:block}
         pnCatAddons: '加选体验',
         pnColorDesc: '开启一天行程的 60 分钟个人色彩诊断——在工作室一对一试色，并带走一张纸质色卡。',
         pnHairDesc: '由合作老师完成发型与妆容——圣水路线的 90 分钟造型，以及钟路的 VIP 妆发与同室形象照。',
-        pnPhotoDesc: '棚拍肖像体验——明洞的私密一小时、圣水的 VIP 概念写真，以及钟路钟阁站的职业形象照。',
+        pnPhotoDesc: '棚拍肖像体验——明洞 CHUNG STUDIO 的私密一小时、圣水 STICKAROUND 的 Signature 肖像与 EYES\'U STUDIO 的 VIP 概念写真，以及钟路钟阁站 SAM STUDIO 的职业形象照。',
         pnAddonsDesc: '各街区的确认加选体验——仁寺洞的佩饰结艺与手工篆刻印章、忠武路的皮革钱包、明洞的皮肤护理。点开任意一项，看照片、时间，以及从主工作室步行过去的时间。',
         pnStudio1: '{n} 家工作室',
         pnStudioN: '{n} 家工作室',
@@ -2170,7 +2237,7 @@ html.intro-play .sgi{display:block}
         services: [
           { t: '个人色彩', m: '60 分钟 · 1:1', d: '顾问为你找出贴合肤色的色板，色卡可以带走。' },
           { t: '发型与妆容', m: '90 分钟', d: 'K-beauty 化妆师依色板打造造型，让妆发撑过一整天。' },
-          { t: '棚拍肖像', m: '60 分钟', d: '在明亮的摄影棚拍摄，五天内精修后交付。' }
+          { t: '棚拍肖像', m: '30–60 分钟', d: '在合作摄影棚拍摄一个概念，几天内精修交付。' }
         ],
         priceLabel: '套餐起价',
         noticeTitle: '最新公告',
@@ -2194,9 +2261,9 @@ html.intro-play .sgi{display:block}
           lede: '大多数人选的一天：色彩、妆发，趁造型还新鲜时进棚拍摄。',
           includes: [
             'Glow Essential 全部内容',
-            '棚拍肖像 · 60 分钟，一个造型概念',
-            '4–5 张精修，另含全部原片，五天内云端链接交付',
-            '工作室衣架上的服装与道具',
+            '棚拍肖像 · 一个造型概念，在所选街区的合作工作室拍摄——圣水为 STICKAROUND',
+            '精修照片线上交付——所选街区的工作室、内容与时效见下方',
+            '独立拍摄时段，一次只接待一位客人',
             '沙龙到摄影棚的行程衔接'
           ]
         },
@@ -2214,7 +2281,7 @@ html.intro-play .sgi{display:block}
       ],
       addons: [
         { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
-        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
+        { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修增至 10 张。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
         { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞 Skin Spa 前台：亮着 “SkinsPa” 招牌的白色接待台，背后是白色纱帘与玻璃产品柜。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩132,000 起（2027 年价目，含税），配备四国语言皮肤分析仪与翻译沟通。' },
@@ -2347,12 +2414,12 @@ html.intro-play .sgi{display:block}
         lede: '开放日程、预约规定，以及到店前需要准备的事项。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.22',
+            id: 'n1', tag: 'notice', date: '2026.12.24',
             title: '明洞、圣水、钟路合作工作室开放',
             body: [
-              '明洞：个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。圣水：发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。钟路：钟阁站 11 号出口旁的 SAM STUDIO · Jongno 负责形象照拍摄，距钟阁站步行约五分钟的 DASEEBOM STUDIO 负责 VIP 妆发与形象照。',
+              '明洞：个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。圣水：发型与妆容在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO。钟路：钟阁站 11 号出口旁的 SAM STUDIO · Jongno 负责形象照拍摄，距钟阁站步行约五分钟的 DASEEBOM STUDIO 负责 VIP 妆发与形象照。',
               '钟路·安国是我们的第三个街区——宫殿、韩屋小巷与仁寺洞都在步行范围内，SAM STUDIO 位于钟路2街 12 号统一大厦 4 层 401 号，DASEEBOM STUDIO 在贯铁洞、钟阁站附近。',
-              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 与 EYES\'U STUDIO 可用英语、中文和日语沟通；PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO 以英语接待，DASEEBOM STUDIO 可用法语和基础英语沟通，由我们的团队提供实时翻译支持。'
+              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 与 EYES\'U STUDIO 可用英语、中文和日语沟通；STICKAROUND 可用英语和日语沟通，PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO 以英语接待，DASEEBOM STUDIO 可用法语和基础英语沟通，由我们的团队提供实时翻译支持。'
             ]
           },
           {
@@ -2414,14 +2481,14 @@ html.intro-play .sgi{display:block}
           id: 'Seongsu', name: 'Seongsu', kr: '圣水', img: 'parkjun-layered-perm.jpg',
           mood: '旧工厂改成的工作室。水泥、咖啡与安静的街道。',
           good: '适合想要安静的第一天、在工作室之间喝杯咖啡的人。',
-          transit: 'PARKJUN BEAUTYLAB — 建大入口站，步行约 8 分钟 · EYES\'U Studio — 圣水站，步行约 5 分钟。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口站 6 号出口，步行约 8 分钟 · STICKAROUND — 圣水站 1 号出口，步行约 15 分钟 · EYES\'U Studio — 圣水站，步行约 5 分钟。',
           course: [
             { time: '10:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 具体工作室在预约回复中确认' },
             { time: '11:30', t: '发型与妆容', d: '90 分钟 · PARKJUN BEAUTYLAB，东一路18街 11 3层' },
             { time: '13:15', t: '咖啡与午餐', d: '75 分钟 · 附近咖啡店与简单午餐，我们附一份清单' },
-            { time: '14:30', t: '棚拍肖像', d: '60 分钟 · VIP 在 EYES\'U STUDIO，延武场7街 10-1 2层 · Signature 的摄影棚在预约回复中确认' }
+            { time: '14:30', t: '棚拍肖像', d: 'Signature 约 30 分钟 · 在 STICKAROUND（Personal Light，1 张精修当日或次日交付）· VIP 60 分钟在 EYES\'U STUDIO，延武场7街 10-1 2层' }
           ],
-          note: 'PARKJUN BEAUTYLAB 与 EYES\'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟。'
+          note: 'PARKJUN BEAUTYLAB 与 EYES\'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -2506,8 +2573,8 @@ html.intro-play .sgi{display:block}
           },
           {
             t: '每一家工作室，我们亲自坐过',
-            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO；在钟路——形象照在 SAM STUDIO · Jongno，VIP 妆发与形象照在 DASEEBOM STUDIO。',
-            n: '圣水的两家合作工作室相距 1.3 公里，步行约 20 分钟，打车约 14 分钟；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 距钟阁站步行约五分钟。当天每一段怎么走，都会写进你的路线说明。'
+            d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO；在钟路——形象照在 SAM STUDIO · Jongno，VIP 妆发与形象照在 DASEEBOM STUDIO。',
+            n: '圣水：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行约 20 分钟，打车约 14 分钟），距 STICKAROUND 1.7 公里（步行约 26 分钟，打车约 15 分钟）；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 距钟阁站步行约五分钟。当天每一段怎么走，都会写进你的路线说明。'
           },
           {
             t: '用你的语言，从第一条消息到最后',
@@ -2526,8 +2593,8 @@ html.intro-play .sgi{display:block}
           { k: 'Olive Young / CHICOR 配色购物清单 · PDF', v: ['✓', '✓', '✓'] },
           { k: 'K-idol 风妆发造型', v: ['✓', '✓', '✓'] },
           { k: '棚拍肖像', v: ['', '1 个概念', '2 个概念'] },
-          { k: '精修照片', v: ['', '4–5 张', '10 张'] },
-          { k: '全部原片', v: ['', '全部', '全部'] },
+          { k: '精修照片', v: ['', '1–3 张', '10 张'] },
+          { k: '全部原片', v: ['', '', '全部'] },
           { k: '自助购物路线', v: ['', '', '2 小时'] },
           { k: '私人云端链接', v: ['', '5 天内', '5 天内'] }
         ],
@@ -2542,7 +2609,7 @@ html.intro-play .sgi{display:block}
           ],
           signature: [
             '个人色彩诊断卡（打印）与配色购物清单（PDF）',
-            'K-idol、清潭洞沙龙风格的妆发，接着棚拍 60 分钟——4–5 张精修与全部原片',
+            'K-idol、清潭洞沙龙风格的妆发，接着一个概念的棚拍肖像——圣水 STICKAROUND 1 张精修（当日或次日），明洞 CHUNG STUDIO 2 张，钟路 SAM STUDIO 3 张',
             '五天内发送私人云端链接，原尺寸、无水印'
           ],
           vip: [
@@ -2555,7 +2622,7 @@ html.intro-play .sgi{display:block}
       studios: {
         label: '合作工作室',
         title: '你的那一天，在这些房间里发生。',
-        lede: '六间工作室、三个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
+        lede: '七间工作室、三个街区——个人色彩沙龙、发型与妆容沙龙，以及客人专属的棚拍肖像工作室。',
         cta: '认识合作工作室'
       },
       reviews: {
@@ -2578,9 +2645,33 @@ html.intro-play .sgi{display:block}
         kinds: {
           color: '个人色彩', studio: '棚拍肖像', hair: '发型与妆容', vip: 'VIP 专属棚拍',
           profile: '形象照', vipHair: 'VIP 妆发与形象照', spa: '面部护理与提拉',
-          knot: '传统结艺·佩饰体验', seal: '手工篆刻体验'
+          knot: '传统结艺·佩饰体验', seal: '手工篆刻体验', signature: 'Signature 肖像'
         },
         places: { Myeongdong: '明洞', Seongsu: '圣水', Jongno: '钟路', Insadong: '钟路·仁寺洞' }
+      },
+      reassure: {
+        title: '预约前请放心',
+        timeK: '总时长',
+        cancelK: '变更与退款',
+        meetK: '首次集合地点',
+        cancel: '确认日期时付清全款 · 到访 72 小时前可免费变更一次 · 72 小时内若有空位可再变更一次 · 无法前来则已付金额不予退还',
+        dur: {
+          Seongsu: { essential: '约 3 小时 · 10:00–13:00 — 色彩 → 妆发，含区间移动', signature: '约 5 小时 · 10:00–15:00 — 含步行 26 分钟到 STICKAROUND 与咖啡休息', vip: '约 6–7 小时 — Signature 全天 + 第二组概念 + 2 小时购物路线，含区间移动' },
+          Myeongdong: { essential: '约 3 小时 · 11:00–14:00 — 色彩 → 妆发，含区间移动', signature: '约 5 小时 30 分 · 11:00–16:30 — 含区间移动与咖啡休息', vip: '约 6–7 小时 — Signature 全天 + 第二组概念 + 2 小时购物路线，含区间移动' },
+          Jongno: { essential: '约 3 小时 · 11:00–14:00 — 色彩 → 妆发，含区间移动', signature: '约 5 小时 · 11:00–16:00 — 含区间移动与咖啡休息', vip: '约 6–7 小时 — Signature 全天 + 第二组概念 + 2 小时购物路线，含区间移动' }
+        },
+        meet: {
+          Seongsu: '10:00 先在个人色彩工作室（地址、地图定位与地铁出口随预约回复发送）· 之后 PARKJUN BEAUTYLAB，东一路18街 11 3层 — 建大入口站 6 号出口，步行约 8 分钟',
+          Myeongdong: 'CAN BEAUTY，明洞2街 57 6层 — 明洞站 5 号出口，步行约 4 分钟 · 个人色彩 11:00 开始',
+          Jongno: '11:00 先在个人色彩工作室（地址、地图定位与地铁出口随预约回复发送）· 之后 SAM STUDIO，钟路2街 12 统一大厦 4层 — 钟阁站 11 号出口旁',
+          JongnoVip: '11:00 先在个人色彩工作室（地址、地图定位与地铁出口随预约回复发送）· 之后 DASEEBOM STUDIO，三一大路19街 6 4层 — 钟阁站 12 号出口，步行约 5 分钟'
+        }
+      },
+      studioNote: {
+        label: '棚拍工作室 · {d}',
+        Seongsu: { signature: 'STICKAROUND — Personal Light · 一个概念，约 30 分钟 · 1 张精修，当日或次日线上交付 · 额外原片店内另付', vip: 'EYES\'U STUDIO — 专属概念棚拍 · 延武场7街 10-1 2层 · 从圣水站步行约 5 分钟' },
+        Myeongdong: { signature: 'CHUNG STUDIO — 包场棚拍肖像 · 60 分钟 · 2 张精修', vip: 'CHUNG STUDIO — 包场棚拍肖像 · 东湖路20街 6 · 从东国大学站步行约 8 分钟' },
+        Jongno: { signature: 'SAM STUDIO — 1:1 形象照 · 30 分钟 · 3 张精修，3 天内线上交付', vip: 'DASEEBOM STUDIO — VIP 妆发与形象照在同一间工作室完成 · 三一大路19街 6 4层' }
       },
       partners: [{
         id: 'can-beauty',
@@ -2705,6 +2796,39 @@ html.intro-play .sgi{display:block}
         ],
         note: "店内与概念肖像照片由 EYES'U Studio 提供，仅用于本站介绍。点击照片可放大查看。"
       }, {
+        id: 'stickaround',
+        label: '合作工作室',
+        name: 'STICKAROUND',
+        place: '圣水',
+        role: 'Signature 棚拍肖像 · 圣水',
+        card: 'stickaround-hero.jpg',
+        plate: '圣德亭5街 13-1 · B1',
+        lede: '我们圣水路线的 Signature 肖像就在这里拍摄——圣德亭5街一栋安静小楼的地下一层，从圣水站 1 号出口步行约 15 分钟。STICKAROUND 是圣水的一家照片工作室，主打时尚画报式的肖像：摄影师亲自安排光线、构图、视线和动作，不做千篇一律的形象照，而是拍出属于你自己的氛围。Signature 的拍摄是 Personal Light——一个造型概念、约 30 分钟，1 张精修照片当日或次日线上交付；需要更多网络用原片可在店内另行加购。店内可用英语和日语沟通，长期通过海外预订平台接待外国客人。',
+        hero: {
+          img: 'stickaround-hero.jpg',
+          t: 'STICKAROUND 的棚拍肖像',
+          cap: '柔和的灰色针织衫，配暖灰背景——STICKAROUND 肖像作品集中的一帧。'
+        },
+        facts: [
+          { k: '工作室', v: 'STICKAROUND（스틱어라운드）圣水' },
+          { k: '地址', v: '首尔 城东区 圣德亭5街 13-1 地下一层 · 圣水站 1 号出口，步行约 15 分钟' },
+          { k: '内容', v: 'Signature · Personal Light——一个概念，约 30 分钟 · 1 张精修，当日或次日线上交付' },
+          { k: '语言', v: '店内英语和日语沟通' },
+          { k: '营业时间', v: '每天 11:00–19:00' }
+        ],
+        grid: [
+          { img: 'stickaround-grid-1.jpg', t: '蓝色针织衫，浅色背景', cap: '钴蓝针织衫配浅蓝白背景，头发拨到一侧肩前。' },
+          { img: 'stickaround-grid-2.jpg', t: '草帽，夏日光线', cap: '草帽、雀斑和明亮的窗边光——更轻快的一个概念。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '棚拍肖像',
+        work: [
+          { img: 'stickaround-work-1.jpg', t: '灰色针织衫，画报感眼神', cap: '同一件灰色针织衫，更近的画报构图，柔和灰背景。' },
+          { img: 'stickaround-work-2.jpg', t: '白色针织衫与毛绒帽', cap: '白色针织衫配白色毛绒帽，深灰星空背景。' },
+          { img: 'stickaround-work-3.jpg', t: '白花与蓝蝴蝶', cap: '把一朵白花递到镜头前，黑发上别着蓝色蝴蝶发饰。' }
+        ],
+        note: '本页照片来自 STICKAROUND 官方网站作品集（stickaround.co.kr），用于本站介绍。点击照片可放大查看。'
+      }, {
         id: 'sam-studio',
         label: '合作工作室',
         name: 'SAM STUDIO',
@@ -2809,7 +2933,7 @@ html.intro-play .sgi{display:block}
         packageLabel: '方案',
         priceFrom: '起',
         walkK: '步行可達',
-        walkBadge: '所有站點都可步行抵達——每間工作室與加選體驗，從最近的地鐵出口步行 0–12 分鐘。',
+        walkBadge: '所有站點都可步行抵達——每間工作室與加選體驗，從最近的地鐵出口步行 0–15 分鐘。',
         addonsAlways: '所有街區通用',
         addBtn: '加入',
         addedBtn: '已加入',
@@ -2830,7 +2954,7 @@ html.intro-play .sgi{display:block}
         pnCatAddons: '加選體驗',
         pnColorDesc: '開啟一天行程的 60 分鐘個人色彩診斷——在工作室一對一試色，並帶走一張紙本色卡。',
         pnHairDesc: '由合作老師完成妝髮——聖水路線的 90 分鐘造型，以及鍾路的 VIP 妝髮與同室形象照。',
-        pnPhotoDesc: '棚拍肖像體驗——明洞的私密一小時、聖水的 VIP 概念寫真，以及鍾路鍾閣站的職業形象照。',
+        pnPhotoDesc: '棚拍形象照體驗——明洞 CHUNG STUDIO 的私密一小時、聖水 STICKAROUND 的 Signature 形象照與 EYES\'U STUDIO 的 VIP 概念寫真，以及鍾路鍾閣站 SAM STUDIO 的職業形象照。',
         pnAddonsDesc: '各街區的確認加選體驗——仁寺洞的佩飾結藝與手工篆刻印章、忠武路的皮革錢包、明洞的肌膚護理。點開任意一項，看照片、時間，以及從主工作室步行過去的時間。',
         pnStudio1: '{n} 家工作室',
         pnStudioN: '{n} 家工作室',
@@ -2946,7 +3070,7 @@ html.intro-play .sgi{display:block}
         services: [
           { t: '個人色彩', m: '60 分鐘 · 1:1', d: '顧問為你找出貼合膚色的色板，色卡可以帶走。' },
           { t: '妝髮造型', m: '90 分鐘', d: 'K-beauty 化妝師依色板打造造型，讓妝髮撐過一整天。' },
-          { t: '棚拍形象照', m: '60 分鐘', d: '在明亮的攝影棚拍攝，五天內精修後交付。' }
+          { t: '棚拍形象照', m: '30–60 分鐘', d: '在合作攝影棚拍攝一個概念，幾天內精修交付。' }
         ],
         priceLabel: '方案起價',
         noticeTitle: '最新公告',
@@ -2970,9 +3094,9 @@ html.intro-play .sgi{display:block}
           lede: '大多數人選的一天：色彩、妝髮，趁造型還新鮮時進棚拍攝。',
           includes: [
             'Glow Essential 全部內容',
-            '棚拍形象照 · 60 分鐘，一個造型概念',
-            '4–5 張精修，另含全部原檔，五天內雲端連結交付',
-            '工作室衣架上的服裝與道具',
+            '棚拍形象照 · 一個造型概念，在所選街區的合作工作室拍攝——聖水洞為 STICKAROUND',
+            '精修照片線上交付——所選街區的工作室、內容與時效見下方',
+            '獨立拍攝時段，一次只接待一位客人',
             '沙龍到攝影棚的行程銜接'
           ]
         },
@@ -2990,7 +3114,7 @@ html.intro-play .sgi{display:block}
       ],
       addons: [
         { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
-        { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' },
+        { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修增至 10 張。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
         { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞 Skin Spa 櫃台：亮著 “SkinsPa” 招牌的白色接待檯，後方是白色紗簾與玻璃產品櫃。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩132,000 起（2027 年價目，含稅），配備四國語言肌膚分析儀與翻譯溝通。' },
@@ -3123,12 +3247,12 @@ html.intro-play .sgi{display:block}
         lede: '開放日程、預約規定，以及到店前需要準備的事項。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.22',
+            id: 'n1', tag: 'notice', date: '2026.12.24',
             title: '明洞、聖水洞、鍾路合作工作室開放',
             body: [
-              '明洞：個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。聖水洞：妝髮造型在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO。鍾路：鍾閣站 11 號出口旁的 SAM STUDIO · Jongno 負責形象照拍攝，距鍾閣站步行約五分鐘的 DASEEBOM STUDIO 負責 VIP 妝髮與形象照。',
+              '明洞：個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO。聖水洞：妝髮造型在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO。鍾路：鍾閣站 11 號出口旁的 SAM STUDIO · Jongno 負責形象照拍攝，距鍾閣站步行約五分鐘的 DASEEBOM STUDIO 負責 VIP 妝髮與形象照。',
               '鍾路·安國是我們的第三個街區——宮殿、韓屋小巷與仁寺洞都在步行範圍內，SAM STUDIO 位於鍾路2街 12 號統一大廈 4樓 401 號，DASEEBOM STUDIO 在貫鐵洞、鍾閣站附近。',
-              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 與 EYES\'U STUDIO 可用英語、中文和日語溝通；PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO 以英語接待，DASEEBOM STUDIO 可用法語和基礎英語溝通，由我們的團隊提供即時翻譯支援。'
+              'CAN BEAUTY、CHUNG STUDIO、PARKJUN BEAUTYLAB 與 EYES\'U STUDIO 可用英語、中文和日語溝通；STICKAROUND 可用英語和日語溝通，PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO 以英語接待，DASEEBOM STUDIO 可用法語和基礎英語溝通，由我們的團隊提供即時翻譯支援。'
             ]
           },
           {
@@ -3190,14 +3314,14 @@ html.intro-play .sgi{display:block}
           id: 'Seongsu', name: 'Seongsu', kr: '聖水洞', img: 'parkjun-layered-perm.jpg',
           mood: '舊工廠改成的工作室。水泥、咖啡與安靜的街道。',
           good: '適合想要安靜的第一天、在工作室之間喝杯咖啡的人。',
-          transit: 'PARKJUN BEAUTYLAB — 建大入口站，步行約 8 分鐘 · EYES\'U Studio — 聖水站，步行約 5 分鐘。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口站 6 號出口，步行約 8 分鐘 · STICKAROUND — 聖水站 1 號出口，步行約 15 分鐘 · EYES\'U Studio — 聖水站，步行約 5 分鐘。',
           course: [
             { time: '10:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 具體工作室在預約回覆中確認' },
             { time: '11:30', t: '妝髮造型', d: '90 分鐘 · PARKJUN BEAUTYLAB，東一路18街 11 3樓' },
             { time: '13:15', t: '咖啡與午餐', d: '75 分鐘 · 附近咖啡店與簡單午餐，我們附一份清單' },
-            { time: '14:30', t: '棚拍形象照', d: '60 分鐘 · VIP 在 EYES\'U STUDIO，延武場7街 10-1 2樓 · Signature 的攝影棚在預約回覆中確認' }
+            { time: '14:30', t: '棚拍形象照', d: 'Signature 約 30 分鐘 · 在 STICKAROUND（Personal Light，1 張精修當日或次日交付）· VIP 60 分鐘在 EYES\'U STUDIO，延武場7街 10-1 2樓' }
           ],
-          note: 'PARKJUN BEAUTYLAB 與 EYES\'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘。'
+          note: 'PARKJUN BEAUTYLAB 與 EYES\'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -3282,8 +3406,8 @@ html.intro-play .sgi{display:block}
           },
           {
             t: '每一家工作室，我們親自坐過',
-            d: '每一家合作店我們都去過、做過諮詢，再以統一時段、統一價格簽約。目前確認的工作室在明洞——個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在聖水洞——妝髮造型在 PARKJUN BEAUTYLAB，VIP 棚拍在 EYES\'U STUDIO；在鍾路——形象照在 SAM STUDIO · Jongno，VIP 妝髮與形象照在 DASEEBOM STUDIO。',
-            n: '聖水洞的兩家合作工作室相距 1.3 公里，步行約 20 分鐘，計程車約 14 分鐘；明洞的 CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里，公車約 14 分鐘，計程車約 16 分鐘；鍾路的 SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 距鍾閣站步行約五分鐘。當天每一段怎麼走，都會寫進你的路線說明。'
+            d: '每一家合作店我們都去過、做過諮詢，再以統一時段、統一價格簽約。目前確認的工作室在明洞——個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在聖水洞——妝髮造型在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO；在鍾路——形象照在 SAM STUDIO · Jongno，VIP 妝髮與形象照在 DASEEBOM STUDIO。',
+            n: '聖水洞：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行約 20 分鐘，計程車約 14 分鐘），距 STICKAROUND 1.7 公里（步行約 26 分鐘，計程車約 15 分鐘）；明洞的 CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里，公車約 14 分鐘，計程車約 16 分鐘；鍾路的 SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 距鍾閣站步行約五分鐘。當天每一段怎麼走，都會寫進你的路線說明。'
           },
           {
             t: '用你的語言，從第一條訊息到最後',
@@ -3302,8 +3426,8 @@ html.intro-play .sgi{display:block}
           { k: 'Olive Young / CHICOR 配色購物清單 · PDF', v: ['✓', '✓', '✓'] },
           { k: 'K-idol 風妝髮造型', v: ['✓', '✓', '✓'] },
           { k: '棚拍形象照', v: ['', '1 個概念', '2 個概念'] },
-          { k: '精修照片', v: ['', '4–5 張', '10 張'] },
-          { k: '全部原檔', v: ['', '全部', '全部'] },
+          { k: '精修照片', v: ['', '1–3 張', '10 張'] },
+          { k: '全部原檔', v: ['', '', '全部'] },
           { k: '自助購物路線', v: ['', '', '2 小時'] },
           { k: '私人雲端連結', v: ['', '5 天內', '5 天內'] }
         ],
@@ -3318,7 +3442,7 @@ html.intro-play .sgi{display:block}
           ],
           signature: [
             '個人色彩診斷卡（列印）與配色購物清單（PDF）',
-            'K-idol、清潭洞沙龍風格的妝髮，接著棚拍 60 分鐘——4–5 張精修與全部原檔',
+            'K-idol、清潭洞沙龍風格的妝髮，接著一個概念的棚拍形象照——聖水洞 STICKAROUND 1 張精修（當日或次日），明洞 CHUNG STUDIO 2 張，鍾路 SAM STUDIO 3 張',
             '五天內傳送私人雲端連結，原尺寸、無水印'
           ],
           vip: [
@@ -3331,7 +3455,7 @@ html.intro-play .sgi{display:block}
       studios: {
         label: '合作工作室',
         title: '你的那一天，在這些房間裡發生。',
-        lede: '六間工作室、三個街區——個人色彩沙龍、妝髮造型沙龍，以及客人專屬的棚拍形象照工作室。',
+        lede: '七間工作室、三個街區——個人色彩沙龍、妝髮造型沙龍，以及客人專屬的棚拍形象照工作室。',
         cta: '認識合作工作室'
       },
       reviews: {
@@ -3354,9 +3478,33 @@ html.intro-play .sgi{display:block}
         kinds: {
           color: '個人色彩', studio: '棚拍形象照', hair: '妝髮造型', vip: 'VIP 專屬棚拍',
           profile: '形象照', vipHair: 'VIP 妝髮與形象照', spa: '臉部護理與拉提',
-          knot: '傳統結藝·佩飾體驗', seal: '手工篆刻體驗'
+          knot: '傳統結藝·佩飾體驗', seal: '手工篆刻體驗', signature: 'Signature 形象照'
         },
         places: { Myeongdong: '明洞', Seongsu: '聖水洞', Jongno: '鍾路', Insadong: '鍾路·仁寺洞' }
+      },
+      reassure: {
+        title: '預約前請放心',
+        timeK: '總時長',
+        cancelK: '變更與退款',
+        meetK: '首次集合地點',
+        cancel: '確認日期時付清全款 · 造訪 72 小時前可免費變更一次 · 72 小時內若有空位可再變更一次 · 無法前來則已付金額不予退還',
+        dur: {
+          Seongsu: { essential: '約 3 小時 · 10:00–13:00 — 色彩 → 妝髮，含區間移動', signature: '約 5 小時 · 10:00–15:00 — 含步行 26 分鐘到 STICKAROUND 與咖啡休息', vip: '約 6–7 小時 — Signature 全天 + 第二組概念 + 2 小時購物路線，含區間移動' },
+          Myeongdong: { essential: '約 3 小時 · 11:00–14:00 — 色彩 → 妝髮，含區間移動', signature: '約 5 小時 30 分 · 11:00–16:30 — 含區間移動與咖啡休息', vip: '約 6–7 小時 — Signature 全天 + 第二組概念 + 2 小時購物路線，含區間移動' },
+          Jongno: { essential: '約 3 小時 · 11:00–14:00 — 色彩 → 妝髮，含區間移動', signature: '約 5 小時 · 11:00–16:00 — 含區間移動與咖啡休息', vip: '約 6–7 小時 — Signature 全天 + 第二組概念 + 2 小時購物路線，含區間移動' }
+        },
+        meet: {
+          Seongsu: '10:00 先在個人色彩工作室（地址、地圖定位與地鐵出口隨預約回覆發送）· 之後 PARKJUN BEAUTYLAB，東一路18街 11 3樓 — 建大入口站 6 號出口，步行約 8 分鐘',
+          Myeongdong: 'CAN BEAUTY，明洞2街 57 6樓 — 明洞站 5 號出口，步行約 4 分鐘 · 個人色彩 11:00 開始',
+          Jongno: '11:00 先在個人色彩工作室（地址、地圖定位與地鐵出口隨預約回覆發送）· 之後 SAM STUDIO，鍾路2街 12 統一大廈 4樓 — 鍾閣站 11 號出口旁',
+          JongnoVip: '11:00 先在個人色彩工作室（地址、地圖定位與地鐵出口隨預約回覆發送）· 之後 DASEEBOM STUDIO，三一大路19街 6 4樓 — 鍾閣站 12 號出口，步行約 5 分鐘'
+        }
+      },
+      studioNote: {
+        label: '棚拍工作室 · {d}',
+        Seongsu: { signature: 'STICKAROUND — Personal Light · 一個概念，約 30 分鐘 · 1 張精修，當日或次日線上交付 · 額外原檔店內另付', vip: 'EYES\'U STUDIO — 專屬概念棚拍 · 延武場7街 10-1 2樓 · 從聖水站步行約 5 分鐘' },
+        Myeongdong: { signature: 'CHUNG STUDIO — 包場棚拍形象照 · 60 分鐘 · 2 張精修', vip: 'CHUNG STUDIO — 包場棚拍形象照 · 東湖路20街 6 · 從東國大學站步行約 8 分鐘' },
+        Jongno: { signature: 'SAM STUDIO — 1:1 形象照 · 30 分鐘 · 3 張精修，3 天內線上交付', vip: 'DASEEBOM STUDIO — VIP 妝髮與形象照在同一間工作室完成 · 三一大路19街 6 4樓' }
       },
       partners: [{
         id: 'can-beauty',
@@ -3481,6 +3629,39 @@ html.intro-play .sgi{display:block}
         ],
         note: "店內與概念肖像照片由 EYES'U Studio 提供，僅用於本站介紹。點一下照片即可放大查看。"
       }, {
+        id: 'stickaround',
+        label: '合作工作室',
+        name: 'STICKAROUND',
+        place: '聖水洞',
+        role: 'Signature 棚拍形象照 · 聖水洞',
+        card: 'stickaround-hero.jpg',
+        plate: '聖德亭5街 13-1 · B1',
+        lede: '我們聖水路線的 Signature 形象照就在這裡拍攝——聖德亭5街一棟安靜小樓的地下一樓，從聖水站 1 號出口步行約 15 分鐘。STICKAROUND 是聖水的一家攝影工作室，主打時尚畫報式的肖像：攝影師親自安排光線、構圖、視線與動作，不做千篇一律的形象照，而是拍出屬於你自己的氛圍。Signature 的拍攝是 Personal Light——一個造型概念、約 30 分鐘，1 張精修照片當日或次日線上交付；需要更多網路用原檔可在店內另行加購。店內可用英語與日語溝通，長期透過海外預訂平台接待外國客人。',
+        hero: {
+          img: 'stickaround-hero.jpg',
+          t: 'STICKAROUND 的棚拍形象照',
+          cap: '柔和的灰色針織衫，配暖灰背景——STICKAROUND 肖像作品集中的一幀。'
+        },
+        facts: [
+          { k: '工作室', v: 'STICKAROUND（스틱어라운드）聖水洞' },
+          { k: '地址', v: '首爾 城東區 聖德亭5街 13-1 地下一樓 · 聖水站 1 號出口，步行約 15 分鐘' },
+          { k: '內容', v: 'Signature · Personal Light——一個概念，約 30 分鐘 · 1 張精修，當日或次日線上交付' },
+          { k: '語言', v: '店內英語與日語溝通' },
+          { k: '營業時間', v: '每天 11:00–19:00' }
+        ],
+        grid: [
+          { img: 'stickaround-grid-1.jpg', t: '藍色針織衫，淺色背景', cap: '鈷藍針織衫配淺藍白背景，頭髮撥到一側肩前。' },
+          { img: 'stickaround-grid-2.jpg', t: '草帽，夏日光線', cap: '草帽、雀斑和明亮的窗邊光——更輕快的一個概念。' }
+        ],
+        workLabel: '作品集',
+        workTitle: '棚拍形象照',
+        work: [
+          { img: 'stickaround-work-1.jpg', t: '灰色針織衫，畫報感眼神', cap: '同一件灰色針織衫，更近的畫報構圖，柔和灰背景。' },
+          { img: 'stickaround-work-2.jpg', t: '白色針織衫與毛絨帽', cap: '白色針織衫配白色毛絨帽，深灰星空背景。' },
+          { img: 'stickaround-work-3.jpg', t: '白花與藍蝴蝶', cap: '把一朵白花遞到鏡頭前，黑髮上別著藍色蝴蝶髮飾。' }
+        ],
+        note: '本頁照片來自 STICKAROUND 官方網站作品集（stickaround.co.kr），用於本站介紹。點一下照片即可放大查看。'
+      }, {
         id: 'sam-studio',
         label: '合作工作室',
         name: 'SAM STUDIO',
@@ -3585,7 +3766,7 @@ html.intro-play .sgi{display:block}
         packageLabel: 'パッケージ',
         priceFrom: '料金',
         walkK: '徒歩圏内',
-        walkBadge: 'すべての立ち寄り先は徒歩圏内——各スタジオ・追加体験は最寄り駅の出口から徒歩0〜12分です。',
+        walkBadge: 'すべての立ち寄り先は徒歩圏内——各スタジオ・追加体験は最寄り駅の出口から徒歩0〜15分です。',
         addonsAlways: '全エリアで選べます',
         addBtn: '追加',
         addedBtn: '追加済み',
@@ -3606,7 +3787,7 @@ html.intro-play .sgi{display:block}
         pnCatAddons: '追加体験',
         pnColorDesc: '一日の始まりとなる60分のパーソナルカラー診断——スタジオでの1対1のドレープで、持ち帰れるカラーカード付き。',
         pnHairDesc: '提携アーティストによるヘア＆メイク——聖水コースの90分セッティングと、鐘路のVIPヘア＆メイク＋同室でのプロフィール撮影。',
-        pnPhotoDesc: 'スタジオポートレート——明洞での貸切の1時間、聖水のVIPコンセプトポートレート、鐘路・鐘閣駅のプロフィール写真。',
+        pnPhotoDesc: 'スタジオポートレート——明洞 CHUNG STUDIO での貸切の1時間、聖水 STICKAROUND の Signature ポートレートと EYES\'U STUDIO の VIP コンセプトポートレート、そして鐘路・鐘閣駅の SAM STUDIO のプロフィール撮影。',
         pnAddonsDesc: '各エリアで確認済みの追加体験——仁寺洞のノリゲ結びと手彫り印鑑づくり、忠武路のレザーウォレット、明洞のフェイシャル。タップして写真・所要時間・メインスタジオからの徒歩時間をご覧ください。',
         pnStudio1: '{n} スタジオ',
         pnStudioN: '{n} スタジオ',
@@ -3722,7 +3903,7 @@ html.intro-play .sgi{display:block}
         services: [
           { t: 'パーソナルカラー', m: '60分 · 1:1', d: '肌に合う色をカウンセラーと一緒に見つけます。カラーカードはお持ち帰りに。' },
           { t: 'ヘア＆メイク', m: '90分', d: 'K-ビューティーのアーティストが色に合わせてルックを組み、一日崩れないよう整えます。' },
-          { t: 'スタジオポートレート', m: '60分', d: '明るいスタジオで撮影し、五日以内にレタッチしてお届けします。' }
+          { t: 'スタジオポートレート', m: '30〜60分', d: 'パートナースタジオでコンセプト1つを撮影し、数日以内にレタッチしてお届けします。' }
         ],
         priceLabel: 'パッケージ料金',
         noticeTitle: '最新のお知らせ',
@@ -3746,9 +3927,9 @@ html.intro-play .sgi{display:block}
           lede: 'いちばん選ばれる一日。カラー、ヘア＆メイク、そして仕上がったばかりのルックでスタジオ撮影。',
           includes: [
             'Glow Essential のすべて',
-            'スタジオポートレート · 60分、コンセプト1つ',
-            'レタッチ4〜5カット＋オリジナル全カット、5日以内にリンクで',
-            'スタジオの衣装ラックと小道具',
+            'スタジオポートレート · コンセプト1つ、ご希望エリアのパートナースタジオで——聖水は STICKAROUND',
+            'レタッチ済み写真はオンラインでお届け——エリアごとのスタジオ・内容・日数は下に記載',
+            '貸切の撮影枠、一度にご案内するのはお一人',
             'サロンからスタジオまでの段取り'
           ]
         },
@@ -3766,7 +3947,7 @@ html.intro-play .sgi{display:block}
       ],
       addons: [
         { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
-        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
+        { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは10カットに。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
         { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞スキンスパの受付カウンター。“SkinsPa” のサインが灯る白いカウンターの奥に、白いカーテンとガラスの商品棚。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩132,000〜（2027年料金・税込）、4言語対応の肌分析機と通訳サポート付き。' },
@@ -3899,12 +4080,12 @@ html.intro-play .sgi{display:block}
         lede: 'オープン日程、予約規定、ご来店前のご準備について。',
         items: [
           {
-            id: 'n1', tag: 'notice', date: '2026.12.22',
+            id: 'n1', tag: 'notice', date: '2026.12.24',
             title: '明洞・聖水・鐘路、パートナースタジオがオープン',
             body: [
-              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プロフィール撮影）と、鐘閣駅から徒歩約5分の DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
+              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プロフィール撮影）と、鐘閣駅から徒歩約5分の DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
               '鐘路・安国は三つ目のエリア——宮殿、韓屋の路地、仁寺洞が徒歩圏内に広がり、SAM STUDIO は鐘路2街12 統一ビル4階401号、DASEEBOM STUDIO は貫鉄洞の鐘閣駅近くにあります。',
-              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO は英語で対応、DASEEBOM STUDIO はフランス語と簡単な英語で対応し、当チームがリアルタイム翻訳をサポートします。'
+              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。STICKAROUND は英語・日本語で対応、PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO は英語で対応、DASEEBOM STUDIO はフランス語と簡単な英語で対応し、当チームがリアルタイム翻訳をサポートします。'
             ]
           },
           {
@@ -3966,14 +4147,14 @@ html.intro-play .sgi{display:block}
           id: 'Seongsu', name: 'Seongsu', kr: '聖水', img: 'parkjun-layered-perm.jpg',
           mood: '古い工場を改装したアトリエ。コンクリート、コーヒー、静かな通り。',
           good: '静かな一日を過ごしたい方、スタジオの合間にコーヒーを楽しみたい方。',
-          transit: 'PARKJUN BEAUTYLAB — 建大入口駅から徒歩約8分 · EYES\'U Studio — 聖水駅から徒歩約5分。',
+          transit: 'PARKJUN BEAUTYLAB — 建大入口駅6番出口から徒歩約8分 · STICKAROUND — 聖水駅1番出口から徒歩約15分 · EYES\'U Studio — 聖水駅から徒歩約5分。',
           course: [
             { time: '10:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード · スタジオは予約の返信で確定' },
             { time: '11:30', t: 'ヘア＆メイク', d: '90分 · PARKJUN BEAUTYLAB、東一路18キル 11 3F' },
             { time: '13:15', t: 'カフェとランチ', d: '75分 · 近くのカフェと軽いランチ、お店のリストをお渡しします' },
-            { time: '14:30', t: 'スタジオポートレート', d: '60分 · VIP は EYES\'U STUDIO、延武場7キル 10-1 2F · Signature のスタジオは予約の返信で確定' }
+            { time: '14:30', t: 'スタジオポートレート', d: 'Signature は STICKAROUND で30分 — Personal Light、レタッチ1カットを当日または翌日までに · VIP は EYES\'U STUDIO、延武場7キル 10-1 2F で60分' }
           ],
-          note: 'PARKJUN BEAUTYLAB と EYES\'U Studio は 1.3km — 徒歩約20分、バス約13分、タクシー約14分です。'
+          note: 'PARKJUN BEAUTYLAB は EYES\'U Studio まで 1.3km（徒歩約20分、バス約13分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バス約24分、タクシー約15分）です。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -4058,8 +4239,8 @@ html.intro-play .sgi{display:block}
           },
           {
             t: 'すべてのスタジオに、実際に座ってきました',
-            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プロフィール撮影）と DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
-            n: '聖水の二つのスタジオは 1.3km、徒歩約20分またはタクシー約14分。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ルートのご案内にすべて記載します。'
+            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プロフィール撮影）と DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
+            n: '聖水は PARKJUN BEAUTYLAB から EYES\'U STUDIO まで 1.3km（徒歩約20分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、タクシー約15分）。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ルートのご案内にすべて記載します。'
           },
           {
             t: 'あなたの言葉で、最初のメッセージから最後まで',
@@ -4078,8 +4259,8 @@ html.intro-play .sgi{display:block}
           { k: 'Olive Young / CHICOR 買い物リスト · PDF', v: ['✓', '✓', '✓'] },
           { k: 'Kアイドル風ヘア＆メイク', v: ['✓', '✓', '✓'] },
           { k: 'スタジオ撮影', v: ['', '1案', '2案'] },
-          { k: 'レタッチ済みカット', v: ['', '4−5', '10'] },
-          { k: 'オリジナル全カット', v: ['', '全カット', '全カット'] },
+          { k: 'レタッチ済みカット', v: ['', '1〜3', '10'] },
+          { k: 'オリジナル全カット', v: ['', '', '全カット'] },
           { k: '自分で回る買い物ルート', v: ['', '', '2時間'] },
           { k: 'プライベートリンク', v: ['', '5日以内', '5日以内'] }
         ],
@@ -4094,7 +4275,7 @@ html.intro-play .sgi{display:block}
           ],
           signature: [
             'パーソナルカラーカード（印刷）と買い物リスト（PDF）',
-            'Kアイドル、清潭洞サロン仕上げのヘア＆メイク、そしてスタジオ60分 — レタッチ4〜5カットとオリジナル全カット',
+            'Kアイドル、清潭洞サロン仕上げのヘア＆メイク、そしてコンセプト1つのスタジオポートレート — 聖水 STICKAROUND はレタッチ1カット（当日または翌日）、明洞 CHUNG STUDIO は2カット、鐘路 SAM STUDIO は3カット',
             '5日以内にプライベートリンクで、フルサイズ・透かしなし'
           ],
           vip: [
@@ -4107,7 +4288,7 @@ html.intro-play .sgi{display:block}
       studios: {
         label: 'パートナースタジオ',
         title: 'その一日が、この部屋で始まります。',
-        lede: '六つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
+        lede: '七つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
         cta: 'パートナーを見る'
       },
       reviews: {
@@ -4130,9 +4311,33 @@ html.intro-play .sgi{display:block}
         kinds: {
           color: 'パーソナルカラー', studio: 'スタジオ撮影', hair: 'ヘア＆メイク', vip: 'VIP プライベート撮影',
           profile: 'プロフィール撮影', vipHair: 'VIP ヘア＆メイク＋プロフィール撮影', spa: 'フェイシャル＆リフティング',
-          knot: 'ノリゲ・結び体験', seal: '手彫り印鑑づくり'
+          knot: 'ノリゲ・結び体験', seal: '手彫り印鑑づくり', signature: 'Signature ポートレート'
         },
         places: { Myeongdong: '明洞', Seongsu: '聖水', Jongno: '鐘路', Insadong: '鐘路・仁寺洞' }
+      },
+      reassure: {
+        title: 'ご予約の前に',
+        timeK: '所要時間',
+        cancelK: '変更・返金',
+        meetK: '最初の待ち合わせ',
+        cancel: '日程確定時に全額前払い · ご訪問の72時間前までは一度無料で変更 · 72時間以内でも空きがあれば一度変更可 · お越しいただけない場合、前払い金は返金されません',
+        dur: {
+          Seongsu: { essential: '約3時間 · 10:00–13:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間 · 10:00–15:00 — STICKAROUND までの徒歩26分とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
+          Myeongdong: { essential: '約3時間 · 11:00–14:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間30分 · 11:00–16:30 — 移動とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
+          Jongno: { essential: '約3時間 · 11:00–14:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間 · 11:00–16:00 — 移動とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' }
+        },
+        meet: {
+          Seongsu: '10:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 PARKJUN BEAUTYLAB、東一路18キル 11 3F — 建大入口駅6番出口から徒歩約8分',
+          Myeongdong: 'CAN BEAUTY、明洞2キル 57 6F — 明洞駅5番出口から徒歩約4分 · パーソナルカラーは11:00開始',
+          Jongno: '11:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 SAM STUDIO、鐘路2街12 統一ビル4階 — 鐘閣駅11番出口すぐ',
+          JongnoVip: '11:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 DASEEBOM STUDIO、三一大路19キル6 4階 — 鐘閣駅12番出口から徒歩約5分'
+        }
+      },
+      studioNote: {
+        label: '撮影スタジオ · {d}',
+        Seongsu: { signature: 'STICKAROUND — Personal Light · コンセプト1つ、約30分 · レタッチ1カットを当日または翌日までに · 追加のオリジナルは現地払い', vip: 'EYES\'U STUDIO — 貸切コンセプト撮影 · 延武場7キル 10-1 2F · 聖水駅から徒歩約5分' },
+        Myeongdong: { signature: 'CHUNG STUDIO — 貸切スタジオ撮影 · 60分 · レタッチ2カット', vip: 'CHUNG STUDIO — 貸切スタジオ撮影 · 東湖路20キル 6 · 東国大学駅から徒歩約8分' },
+        Jongno: { signature: 'SAM STUDIO — 1:1 プロフィール撮影 · 30分 · レタッチ3カット、3日以内にオンラインで', vip: 'DASEEBOM STUDIO — VIP ヘア＆メイク＋プロフィール撮影を同じ部屋で · 三一大路19キル6 4階' }
       },
       partners: [{
         id: 'can-beauty',
@@ -4257,6 +4462,39 @@ html.intro-play .sgi{display:block}
         ],
         note: 'スタジオとコンセプトポートレートの写真は EYES\'U Studio が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
       }, {
+        id: 'stickaround',
+        label: 'パートナースタジオ',
+        name: 'STICKAROUND',
+        place: '聖水',
+        role: 'Signature スタジオポートレート · 聖水',
+        card: 'stickaround-hero.jpg',
+        plate: '聖德亭5キル 13-1 · B1',
+        lede: '聖水コースの Signature ポートレートはここで撮ります。聖德亭（ソンドクチョン）5キルの静かなビルの地下1階、聖水駅1番出口から徒歩約15分です。STICKAROUND は聖水のフォトスタジオで、ファッション誌のエディトリアルなルックで人物を撮るのが特徴です。光、構図、視線、動きをフォトグラファーが直接ディレクションし、型どおりのプロフィール写真ではなく、その人らしい空気の一枚に仕上げます。Signature の撮影は Personal Light ——コンセプト1つ、約30分、レタッチ1カットを当日または翌日までにオンラインでお届けします。Web用のオリジナルデータは現地で追加できます。英語と日本語で対応し、海外予約プラットフォームを通じて外国人ゲストの撮影も続けています。',
+        hero: {
+          img: 'stickaround-hero.jpg',
+          t: 'STICKAROUND のスタジオポートレート',
+          cap: 'やわらかなグレーのニットを、温かみのあるグレーの背景で。STICKAROUND のポートフォリオから一枚。'
+        },
+        facts: [
+          { k: 'スタジオ', v: 'STICKAROUND（스틱어라운드）聖水' },
+          { k: '住所', v: 'ソウル市 城東区 聖德亭5キル 13-1 地下1階 · 聖水駅1番出口から徒歩約15分' },
+          { k: '内容', v: 'Signature · Personal Light ——コンセプト1つ、約30分 · レタッチ1カットを当日または翌日までにオンラインで' },
+          { k: '言語', v: '店内は英語・日本語で対応' },
+          { k: '営業時間', v: '毎日 11:00–19:00' }
+        ],
+        grid: [
+          { img: 'stickaround-grid-1.jpg', t: 'ブルーのニット、明るい背景', cap: 'コバルトブルーのニットに淡いブルーホワイトの背景、髪を片方の肩へ流して。' },
+          { img: 'stickaround-grid-2.jpg', t: '麦わら帽子、夏の光', cap: '麦わら帽子にそばかす、窓からの明るい光——軽やかなコンセプト。' }
+        ],
+        workLabel: 'ポートフォリオ',
+        workTitle: 'スタジオポートレート',
+        work: [
+          { img: 'stickaround-work-1.jpg', t: 'グレーのニット、エディトリアルな眼差し', cap: '同じグレーのニットを、やわらかなグレーの背景でもっと寄って。' },
+          { img: 'stickaround-work-2.jpg', t: '白いニットとファーの帽子', cap: '白いニットに白いファーの帽子、深いグレーの夜空の背景。' },
+          { img: 'stickaround-work-3.jpg', t: '白い花と青い蝶', cap: '白い花をレンズの前に差し出し、黒髪に青い蝶のヘアクリップ。' }
+        ],
+        note: '写真は STICKAROUND 公式サイトのポートフォリオ（stickaround.co.kr）より、本紹介のために掲載しています。写真をタップすると大きく表示されます。'
+      }, {
         id: 'sam-studio',
         label: 'パートナースタジオ',
         name: 'SAM STUDIO',
@@ -4327,6 +4565,8 @@ html.intro-play .sgi{display:block}
   var bgmCtl = (function(){
     var bgm = document.getElementById('sgtBgm');
     if (!bgm) return { setStage: function(){} };
+    var bgmSrc = bgm.getAttribute('data-src') || '';
+    function ensureSrc(){ if (bgmSrc && !bgm.getAttribute('src')) { bgm.src = bgmSrc; } }
     var sgi = document.getElementById('sgi');
     var btns = [document.getElementById('sgiSnd'), document.getElementById('hdrSnd')].filter(Boolean);
     var VOL_INTRO = 0.32, VOL_SITE = 0.22;
@@ -4369,6 +4609,7 @@ html.intro-play .sgi{display:block}
     }
     function start(){
       if (!wantSound) { sync(); return Promise.resolve(false); }
+      ensureSrc();
       if (isPlaying()) { clearFade(); fadeTo(targetVol(), 500); sync(); return Promise.resolve(true); }
       bgm.volume = 0;
       var p = null;
@@ -4440,9 +4681,14 @@ html.intro-play .sgi{display:block}
     if (!sgiShown) stage = 'site';
     bgm.volume = 0;
     sync();
+    function tryAutoplay(){ if (!wantSound || isPlaying() || stage !== 'intro') return; start(); }
+    function scheduleDeferredStart(){
+      if (document.readyState === 'complete') { window.setTimeout(tryAutoplay, 1600); return; }
+      window.addEventListener('load', function(){ window.setTimeout(tryAutoplay, 1600); });
+    }
     if (sgiShown) {
       armGesture();
-      start();
+      scheduleDeferredStart();
     }
     return { setStage: setStage, toggle: toggle };
   })();
@@ -4452,6 +4698,14 @@ html.intro-play .sgi{display:block}
   if (sgiEl && document.documentElement.classList.contains('intro-play')) {
     (function(){
       var frames = Array.prototype.slice.call(sgiEl.querySelectorAll('.sgi-frame'));
+      function primeFrame(i){
+        var fr = frames[i], im = fr ? fr.querySelector('img') : null;
+        if (im && !im.getAttribute('src')) {
+          im.addEventListener('error', function(){ im.setAttribute('data-failed', '1'); });
+          im.src = im.getAttribute('data-src');
+        }
+      }
+      for (var pi = 0; pi < 4 && pi < frames.length; pi++) primeFrame(pi);
       var CUT = 500, FADE = 110;
       var sgiDone = false, cur = 0, z = 1, loopTimer = null;
       /* Transparent centre: no plate behind the type, so the ink follows each photo's brightness under the wordmark.
@@ -4503,6 +4757,7 @@ html.intro-play .sgi{display:block}
       function showFrame(i){
         var next = frames[i], prev = frames[cur];
         cur = i;
+        primeFrame((i + 3) % frames.length);
         applyInk(next);
         next.style.zIndex = String(++z);
         next.classList.add('is-on');
@@ -4513,7 +4768,11 @@ html.intro-play .sgi{display:block}
       if (frames.length > 1) {
         loopTimer = window.setInterval(function(){
           if (sgiDone) return;
-          showFrame((cur + 1) % frames.length);
+          var ni = (cur + 1) % frames.length;
+          var nim = frames[ni] ? frames[ni].querySelector('img') : null;
+          /* Slow connection: hold the current frame until the next one has decoded instead of cutting to a blank. */
+          if (nim && !nim.getAttribute('data-failed') && (!nim.complete || nim.naturalWidth === 0)) return;
+          showFrame(ni);
         }, CUT);
       }
       function blockScroll(e){ if (!sgiDone) e.preventDefault(); }
@@ -4945,7 +5204,7 @@ html.intro-play .sgi{display:block}
     '</article>';
   }
 
-  var PARTNER_CHAPTER = { 'can-beauty': 'color', 'chung-studio': 'photo', 'parkjun-seongsu-perfume': 'hair', 'eyesu-studio': 'photo', 'sam-studio': 'photo', 'daseebom': 'hair' };
+  var PARTNER_CHAPTER = { 'can-beauty': 'color', 'chung-studio': 'photo', 'parkjun-seongsu-perfume': 'hair', 'eyesu-studio': 'photo', 'stickaround': 'photo', 'sam-studio': 'photo', 'daseebom': 'hair' };
   var PARTNER_CHAPTERS = [
     { id: 'color', cat: 'pnCatColor', desc: 'pnColorDesc' },
     { id: 'hair', cat: 'pnCatHair', desc: 'pnHairDesc' },
@@ -5057,6 +5316,7 @@ html.intro-play .sgi{display:block}
     { id: 'chung-studio', name: 'CHUNG STUDIO', kind: 'studio', place: 'Myeongdong', rating: 5.0, count: 1, url: 'https://maps.google.com/?cid=1791274627320178491' },
     { id: 'parkjun-seongsu-perfume', name: 'PARKJUN BEAUTYLAB', kind: 'hair', place: 'Seongsu', rating: 5.0, count: 339, url: 'https://maps.google.com/?cid=9064706031473903940' },
     { id: 'eyesu-studio', name: "EYES'U STUDIO", kind: 'vip', place: 'Seongsu', rating: 5.0, count: 126, url: 'https://maps.google.com/?cid=16206331130730822168' },
+    { id: 'stickaround', name: 'STICKAROUND', kind: 'signature', place: 'Seongsu', rating: 5.0, count: 6, url: 'https://maps.google.com/?cid=1336695346191452578' },
     { id: 'sam-studio', name: 'SAM STUDIO', kind: 'profile', place: 'Jongno', rating: 4.6, count: 74, url: 'https://maps.google.com/?cid=6860326294434908903' },
     { id: 'daseebom', name: 'DASEEBOM STUDIO', kind: 'vipHair', place: 'Jongno', rating: 5.0, count: 7, url: 'https://maps.google.com/?cid=11602505469021259500' },
     { id: 'skinspa', name: 'Skin Spa Myeongdong', kind: 'spa', place: 'Myeongdong', rating: 4.9, count: 231, url: 'https://maps.google.com/?cid=8135706688561355489' },
@@ -5381,6 +5641,28 @@ html.intro-play .sgi{display:block}
         return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + '</span><em>' + esc(fmtMoney(ADDON_PRICE[id])) + '</em></li>';
       }).join('');
   }
+  function reassureHTML(){
+    var r = L().reassure;
+    if (!r) return '';
+    var d = draft.district, p = state.pkg;
+    var dur = (r.dur && r.dur[d] && r.dur[d][p]) || '';
+    var meet = (d === 'Jongno' && p === 'vip' && r.meet.JongnoVip) ? r.meet.JongnoVip : ((r.meet && r.meet[d]) || '');
+    var rows = [[r.timeK, dur], [r.cancelK, r.cancel], [r.meetK, meet]];
+    return '<div class="reassure" id="reassure">' +
+      '<p class="reassure-title">' + esc(r.title) + '</p>' +
+      rows.map(function(x){
+        return '<div class="reassure-row"><span class="reassure-k">' + esc(x[0]) + '</span><span class="reassure-v">' + esc(x[1]) + '</span></div>';
+      }).join('') +
+    '</div>';
+  }
+  function studioNoteHTML(){
+    var sn = L().studioNote;
+    if (!sn) return '';
+    var v = sn[draft.district] && sn[draft.district][state.pkg];
+    if (!v) return '';
+    return '<p class="pkg-studio" id="pkgStudio"><span class="label">' + esc(fill(sn.label || '', { d: districtLabel(draft.district) })) + '</span><span class="pkg-studio-v">' + esc(v) + '</span></p>';
+  }
+
   function quotePanelHTML(){
     var u = L().ui;
     var t = totalFor(1);
@@ -5390,6 +5672,7 @@ html.intro-play .sgi{display:block}
       '<p class="qp-amt">' + esc(fmtMoney(t.perPerson)) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span></p>' +
       '<p class="qp-sub">' + esc(u.perPerson) + ' · ' + esc(currentPkg().hours) + '</p>' +
       '<ul class="qp-list" id="qpList">' + qpRowsHTML() + '</ul>' +
+      reassureHTML() +
       '<button type="button" class="btn btn-full" data-act="open-book">' + esc(u.barBook) + '</button>' +
       '<p class="qp-note">' + esc(u.reqUsdNote) + '</p>' +
       '<div class="qp-contact">' +
@@ -5630,6 +5913,10 @@ html.intro-play .sgi{display:block}
       var ls = document.getElementById('qpList');
       if (ls) ls.innerHTML = qpRowsHTML();
     }
+    var rb = document.getElementById('reassure');
+    if (rb) rb.outerHTML = reassureHTML();
+    var ps = document.getElementById('pkgStudioSlot');
+    if (ps) ps.innerHTML = studioNoteHTML();
     updateSheetQuote();
   }
 
@@ -5971,6 +6258,7 @@ html.intro-play .sgi{display:block}
             '<p class="pkg-sub">' + esc(pk.usd) + ' · ' + esc(u.perPerson) + ' · ' + esc(pk.hours) + '</p>' +
             '<p class="pkg-plede">' + esc(pk.lede) + '</p>' +
             '<ul class="pkg-inc">' + pk.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+            '<div id="pkgStudioSlot">' + studioNoteHTML() + '</div>' +
             '<div class="pkg-leave" id="pkgLeave">' + leaveDetailHTML(pk) + '</div>' +
           '</article>' +
           '<section class="addons">' +
