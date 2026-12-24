@@ -786,37 +786,25 @@ html.bar-open .qbar{transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening film · 3.6s bright partner-photo flipbook intro (10 cuts, static, no zoom) ---------- */
+/* ---------- opening film · infinite 10-cut bright partner-photo flipbook (360ms per cut, static, no zoom) + centre SKIP ---------- */
 .sgi{display:none}
 html.intro-play .sgi{display:block}
-.sgi{position:fixed;inset:0;z-index:200;overflow:hidden;background:#FBF8F3;color:#171410;animation:sgiSafety 4.2s linear forwards}
+.sgi{position:fixed;inset:0;z-index:200;overflow:hidden;background:#FBF8F3;color:#171410}
 .sgi-stage{position:absolute;inset:0}
-.sgi-frame{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none}
+.sgi-frame{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;z-index:1;transition:opacity .09s linear}
 .sgi-frame img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
-.sgi-f1{opacity:1}
-.sgi-f2{animation:sgiCut .09s linear .36s both}
-.sgi-f3{animation:sgiCut .09s linear .72s both}
-.sgi-f4{animation:sgiCut .09s linear 1.08s both}
-.sgi-f5{animation:sgiCut .09s linear 1.44s both}
-.sgi-f6{animation:sgiCut .09s linear 1.8s both}
-.sgi-f7{animation:sgiCut .09s linear 2.16s both}
-.sgi-f8{animation:sgiCut .09s linear 2.52s both}
-.sgi-f9{animation:sgiCut .09s linear 2.88s both}
-.sgi-f10{animation:sgiCut .09s linear 3.24s both}
-@keyframes sgiCut{from{opacity:0}to{opacity:1}}
-.sgi-glow{position:absolute;left:50%;top:50%;width:min(94vw,1040px);height:clamp(104px,17vh,168px);transform:translate(-50%,-50%);background:radial-gradient(ellipse at 50% 50%,rgba(255,253,248,.62) 0%,rgba(255,253,248,.36) 48%,rgba(255,253,248,0) 78%);pointer-events:none}
-.sgi-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,.55) 0%,rgba(255,253,248,0) 15%,rgba(255,253,248,0) 88%,rgba(255,253,248,.5) 100%);pointer-events:none}
-.sgi-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;color:#171410;text-shadow:0 0 18px rgba(255,252,246,.96),0 0 6px rgba(255,252,246,.9),0 1px 0 rgba(255,252,246,.7);animation:sgiMark .45s ease both}
+.sgi-frame.is-on{opacity:1}
+.sgi-scrim{position:absolute;inset:0;z-index:1000;background:linear-gradient(180deg,rgba(255,253,248,.45) 0%,rgba(255,253,248,0) 14%,rgba(255,253,248,0) 88%,rgba(255,253,248,.42) 100%);pointer-events:none}
+.sgi-center{position:absolute;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:calc(100vw - 40px);padding:clamp(20px,3vw,30px) clamp(22px,4vw,44px) clamp(20px,3vw,28px);background:rgba(255,253,248,.92);border:1px solid rgba(23,20,16,.28);box-shadow:0 20px 48px rgba(23,20,16,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:sgiMark .45s ease both}
 @keyframes sgiMark{from{opacity:0}to{opacity:1}}
-.sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,7vw,74px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap}
-.sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(10.5px,1.5vw,16px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(8px,1.2vw,14px);line-height:1;text-transform:uppercase}
-.sgi-rule{display:block;width:38px;height:1px;margin-top:clamp(14px,2vw,20px);background:rgba(23,20,16,.8)}
-.sgi-skip{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:var(--pad);display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;background:rgba(255,253,248,.82);border:1px solid rgba(23,20,16,.5);box-sizing:border-box;color:#171410;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
-.sgi-skip span{display:inline-block;padding-bottom:3px;border-bottom:1px solid rgba(23,20,16,.8);line-height:1.2}
-.sgi-progress{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:1px;background:rgba(23,20,16,.18)}
-.sgi-progress span{display:block;width:100%;height:100%;background:#171410;transform-origin:0 50%;transform:scaleX(0);animation:sgiProg 3.6s linear both}
-@keyframes sgiProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes sgiSafety{0%,96%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.sgi-mark{display:flex;flex-direction:column;align-items:center;color:#171410}
+.sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#171410}
+.sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#171410}
+.sgi-rule{display:block;width:34px;height:1px;margin-top:clamp(12px,1.8vw,18px);background:rgba(23,20,16,.72)}
+.sgi-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:176px;margin-top:clamp(16px,2.2vw,22px);padding:0 26px;background:#171410;border:1px solid #171410;color:#FFFDF8;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s}
+.sgi-skip span{display:inline-flex;align-items:center;gap:10px;line-height:1.2}
+.sgi-skip:hover,.sgi-skip:focus-visible{background:#FFFDF8;color:#171410}
+.sgi-skip:focus-visible{outline:1px solid #171410;outline-offset:3px}
 @keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .sgi.is-leaving{animation:sgiOut .32s ease forwards;pointer-events:none}
 
@@ -1020,7 +1008,7 @@ html.intro-play .sgi{display:block}
 
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgi-stage" aria-hidden="true">
-    <figure class="sgi-frame sgi-f1"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high"></figure>
+    <figure class="sgi-frame sgi-f1 is-on"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" fetchpriority="high"></figure>
     <figure class="sgi-frame sgi-f2"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async"></figure>
     <figure class="sgi-frame sgi-f3"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 25%" decoding="async"></figure>
     <figure class="sgi-frame sgi-f4"><img data-src="can-beauty-seasons.jpg" alt="" style="object-position:50% 50%" decoding="async"></figure>
@@ -1031,15 +1019,15 @@ html.intro-play .sgi{display:block}
     <figure class="sgi-frame sgi-f9"><img data-src="chung-studio-portrait-1.jpg" alt="" style="object-position:50% 18%" decoding="async"></figure>
     <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 13%" decoding="async"></figure>
   </div>
-  <div class="sgi-glow" aria-hidden="true"></div>
   <div class="sgi-scrim" aria-hidden="true"></div>
-  <div class="sgi-mark" aria-hidden="true">
-    <span class="sgi-l1">SEOUL GLOW</span>
-    <span class="sgi-l2">TRIP</span>
-    <span class="sgi-rule"></span>
+  <div class="sgi-center">
+    <div class="sgi-mark" aria-hidden="true">
+      <span class="sgi-l1">SEOUL GLOW</span>
+      <span class="sgi-l2">TRIP</span>
+      <span class="sgi-rule"></span>
+    </div>
+    <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
   </div>
-  <button type="button" class="sgi-skip" id="sgiSkip"><span>Skip →</span></button>
-  <div class="sgi-progress" aria-hidden="true"><span></span></div>
 </div>
 <script>
 (function(){
@@ -4147,23 +4135,51 @@ html.intro-play .sgi{display:block}
     }
   };
 
-  /* ---------- opening film (3.6s, 10 cuts) ---------- */
+  /* ---------- opening film (infinite 10-cut loop · 360ms per cut · centre SKIP) ---------- */
   var sgiEl = document.getElementById('sgi');
   if (sgiEl && document.documentElement.classList.contains('intro-play')) {
     (function(){
-      var sgiDone = false;
+      var frames = Array.prototype.slice.call(sgiEl.querySelectorAll('.sgi-frame'));
+      var CUT = 360, FADE = 90;
+      var sgiDone = false, cur = 0, z = 1, loopTimer = null;
+      if (frames.length) { frames[0].classList.add('is-on'); }
+      function showFrame(i){
+        var next = frames[i], prev = frames[cur];
+        cur = i;
+        next.style.zIndex = String(++z);
+        next.classList.add('is-on');
+        if (prev && prev !== next) {
+          window.setTimeout(function(){ prev.classList.remove('is-on'); }, FADE + 15);
+        }
+      }
+      if (frames.length > 1) {
+        loopTimer = window.setInterval(function(){
+          if (sgiDone) return;
+          showFrame((cur + 1) % frames.length);
+        }, CUT);
+      }
+      function blockScroll(e){ if (!sgiDone) e.preventDefault(); }
+      window.addEventListener('wheel', blockScroll, {passive:false});
+      window.addEventListener('touchmove', blockScroll, {passive:false});
       function sgiFinish(){
         if (sgiDone) return;
         sgiDone = true;
+        if (loopTimer) window.clearInterval(loopTimer);
+        window.removeEventListener('wheel', blockScroll);
+        window.removeEventListener('touchmove', blockScroll);
         sgiEl.classList.add('is-leaving');
         window.setTimeout(function(){ sgiEl.hidden = true; }, 330);
       }
-      var sgiTimer = window.setTimeout(sgiFinish, 3600);
-      var sgiProg = sgiEl.querySelector('.sgi-progress span');
-      if (sgiProg) sgiProg.addEventListener('animationend', function(){ window.clearTimeout(sgiTimer); sgiFinish(); });
       var sgiSkip = document.getElementById('sgiSkip');
-      if (sgiSkip) sgiSkip.addEventListener('click', function(){ window.clearTimeout(sgiTimer); sgiFinish(); });
-      document.addEventListener('keydown', function(e){ if (!sgiDone && e.key === 'Escape') { window.clearTimeout(sgiTimer); sgiFinish(); } });
+      if (sgiSkip) sgiSkip.addEventListener('click', sgiFinish);
+      document.addEventListener('keydown', function(e){
+        if (sgiDone) return;
+        var k = e.key;
+        if (k === 'Escape' || k === 'Enter' || k === ' ' || k === 'Spacebar') {
+          if (k === ' ' || k === 'Spacebar') e.preventDefault();
+          sgiFinish();
+        }
+      });
     })();
   }
 
