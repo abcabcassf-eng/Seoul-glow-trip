@@ -467,10 +467,15 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .note{font-family:var(--serif);font-size:16px;color:var(--muted);line-height:1.8;margin-top:8px;max-width:54ch}
 .addon-list{margin-top:14px;border-top:1px solid var(--line)}
 .addon{display:flex;align-items:flex-start;gap:14px;width:100%;padding:16px 0;border-bottom:1px solid var(--line-soft);text-align:left;transition:opacity .2s}
+.addon-toggle{flex:1 1 auto;min-width:0;display:flex;align-items:flex-start;gap:14px;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.addon-thumb{flex:0 0 auto;display:block;width:72px;height:72px;margin:0;padding:0;border:1px solid var(--line-soft);background:var(--wash);overflow:hidden;cursor:zoom-in;transition:border-color .2s}
+.addon-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.addon-thumb:hover{border-color:var(--ink)}
+.addon-thumb:hover img{transform:scale(1.05)}
 .addon-box{flex:0 0 auto;width:16px;height:16px;margin-top:6px;border:1px solid var(--ink);display:grid;place-items:center;color:#FFFFFF}
 .addon-box svg{opacity:0;width:8px;height:8px}
-.addon[aria-pressed="true"] .addon-box{background:var(--ink)}
-.addon[aria-pressed="true"] .addon-box svg{opacity:1}
+.addon-toggle[aria-pressed="true"] .addon-box{background:var(--ink)}
+.addon-toggle[aria-pressed="true"] .addon-box svg{opacity:1}
 .addon.is-included{cursor:default}
 .addon.is-included .addon-box{background:var(--ink)}
 .addon.is-included .addon-box svg{opacity:1}
@@ -517,6 +522,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 @media (min-width:900px){
   .arow{grid-template-columns:96px 1fr;gap:20px}
   .arow-img{width:96px;height:96px}
+  .addon-thumb{width:96px;height:96px}
 }
 .req-addons .arow{grid-template-columns:58px 1fr;gap:11px;padding:12px 0}
 .req-addons .arow-img{width:58px;height:58px}
@@ -675,6 +681,7 @@ input[aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px va
 .qp-list{list-style:none;padding:14px 0 0;margin:16px 0 20px;border-top:1px solid var(--line)}
 .qp-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.6}
 .qp-row em{font-style:normal;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qp-flat{font-family:var(--sans);font-size:10.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
 .qp-note{font-family:var(--serif);font-size:14px;color:var(--muted);line-height:1.75;margin-top:12px}
 /* ---------- before-you-book reassurance (quote panel) + package studio note ---------- */
 .reassure{margin:16px 0 18px;padding-top:13px;border-top:1px solid var(--line)}
@@ -773,6 +780,7 @@ html.bar-open .qbar{transform:none}
 .lb-foot{display:flex;align-items:center;gap:14px;padding:10px var(--pad) 2px;color:var(--ink-2)}
 .lb-nav{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--ink);color:var(--ink);font-size:13px;background:#FFFFFF}
 .lb-nav:hover{background:var(--ink);color:#FFFFFF}
+.lb-nav[hidden]{display:none}
 .lb-cap{flex:1;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink-2);text-align:center}
 
 /* ---------- footer ---------- */
@@ -1070,6 +1078,7 @@ html.intro-play .sgi{display:block}
   .arow-add{min-height:44px;padding:0 14px}
   .arow-details{min-height:44px}
   .addon{padding:14px 0;gap:12px}
+  .addon-toggle{gap:12px}
   .addon-name{font-size:18.5px}
   .addon-desc{font-size:14.5px;line-height:1.6}
   .addon-meta{font-size:18px}
@@ -1165,7 +1174,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
 .pkg-opt,.dist-opt,.arow-add,.addon,.ad-add{transition:border-color .15s cubic-bezier(.76,0,.24,1),background-color .15s cubic-bezier(.76,0,.24,1),color .15s cubic-bezier(.76,0,.24,1),box-shadow .15s cubic-bezier(.76,0,.24,1),padding .15s cubic-bezier(.76,0,.24,1),transform .15s cubic-bezier(.76,0,.24,1)}
 .pkg-opt:active,.dist-opt:active,.arow-add:active,.addon:active,.ad-add:active{transform:scale(.992)}
 .pkg-opt.is-on{border-bottom-color:var(--ink)}
-.addon[aria-pressed="true"]{border-bottom-color:var(--ink)}
+.addon.is-on{border-bottom-color:var(--ink)}
 .num-pop{animation:sgtPop .26s cubic-bezier(.22,.61,.36,1) both}
 @keyframes sgtPop{0%{opacity:.25;transform:translateY(4px) scale(.985)}60%{opacity:1}100%{opacity:1;transform:none}}
 
@@ -1337,6 +1346,8 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
   var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, airport: 110000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, eorayeon: 30000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
+  /* Charged once per booking (flat vehicle rate), not multiplied by guests. */
+  var ADDON_FLAT = { airport: true };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
   var MARQUEE_TEXT = 'MYEONGDONG · SEONGSU · JONGNO · PERSONAL COLOR · HAIR &amp; MAKEUP · STUDIO PORTRAIT · 10 VERIFIED PARTNERS ·&nbsp;';
 
@@ -1425,9 +1436,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         stepAddonsKicker: 'Step 3 · Add-ons',
         addonsFor: 'Available in {d}',
         perPerson: 'per person',
+        totalForGuests: 'total · {g}',
+        flatNote: 'per car',
+        viewPhoto: 'See {t} larger',
         includesTitle: 'Included',
         addonsTitle: 'Add-on experiences',
-        addonsNote: 'Add-ons are priced per person and added to your total as you tick them. Nothing is charged until you confirm the final quote.',
+        addonsNote: 'Add-ons are priced per person and added to your total as you tick them — Private Airport Pickup is one flat rate per car. Nothing is charged until you confirm the final quote.',
         paymentTitle: 'Payment',
         totalLabel: 'Total',
         noneSelected: 'None selected',
@@ -1573,10 +1587,10 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         }
       ],
       addons: [
-        { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
-        { id: 'lookbook', t: 'Personal Glow Lookbook PDF', m: 'Digital · 24h', d: 'A six-page magazine PDF made from your personal colour result and studio day — palette HEX swatches, hair & makeup direction, an Olive Young shopping checklist and Korean counter phrases. Delivered within 24 hours.' },
-        { id: 'reel15', t: '15-Second Seoul Glow Reel', m: 'Digital · 48h', d: 'A clean 9:16 vertical Reel or TikTok edit cut from your own Seoul day photos and clips, with calm background music — no AI filters. Delivered within 48 hours.' },
-        { id: 'airport', t: 'Private Airport Pickup (ICN → Seoul)', m: 'One-way · 1–3 guests', d: 'One-way private car from Incheon Airport (ICN) to your Seoul hotel (up to 3 guests). Final timing & any late-night surcharge confirmed after flight details.' },
+        { id: 'shopping', img: 'addon-shopping.jpg', alt: 'Shoppers carrying bright green and red bags along a Myeongdong street lined with shop signs in Seoul.', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
+        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: 'Cover of the Personal Glow Lookbook PDF reading “Personal Glow Lookbook · Warm Autumn Mute · Seoul Day”.', t: 'Personal Glow Lookbook PDF', m: 'Digital · 24h', d: 'A six-page magazine PDF made from your personal colour result and studio day — palette HEX swatches, hair & makeup direction, an Olive Young shopping checklist and Korean counter phrases. Delivered within 24 hours.' },
+        { id: 'reel15', img: 'addon-reel.jpg', alt: 'A frame from the 15-second Seoul Glow Reel: a studio portrait of a smiling guest in a white blazer.', t: '15-Second Seoul Glow Reel', m: 'Digital · 48h', d: 'A clean 9:16 vertical Reel or TikTok edit cut from your own Seoul day photos and clips, with calm background music — no AI filters. Delivered within 48 hours.' },
+        { id: 'airport', img: 'addon-airport.jpg', alt: 'A black luxury sedan waiting at a private entrance for an airport pickup.', t: 'Private Airport Pickup (ICN → Seoul)', m: 'One-way · per car (1–3 guests)', d: 'One-way private car from Incheon Airport (ICN) to your Seoul hotel (up to 3 guests). The rate is per car, not per person. Final timing & any late-night surcharge confirmed after flight details.' },
         { id: 'premium', hidden: true, t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images.' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
         { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
@@ -2281,9 +2295,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         stepAddonsKicker: '第 3 步 · 加选体验',
         addonsFor: '适用于{d}',
         perPerson: '每人',
+        totalForGuests: '合计 · {g}',
+        flatNote: '每车',
+        viewPhoto: '放大查看 {t}',
         includesTitle: '包含',
         addonsTitle: '加选体验',
-        addonsNote: '加选项目按每人计价，勾选后立即计入合计。在你确认最终报价前，不会产生任何费用。',
+        addonsNote: '加选项目按每人计价，勾选后立即计入合计——仁川机场专车接机为每车固定价。在你确认最终报价前，不会产生任何费用。',
         paymentTitle: '付款方式',
         totalLabel: '合计',
         noneSelected: '未选择',
@@ -2429,10 +2446,10 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         }
       ],
       addons: [
-        { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
-        { id: 'lookbook', t: '专属 Glow 手账 PDF', m: '数字版 · 24 小时', d: '用你的个人色彩诊断结果与拍摄日记录做成的六页杂志式 PDF——色板 HEX 色值、发型与妆容方向、Olive Young 购物清单和韩语柜台用语，24 小时内交付。' },
-        { id: 'reel15', t: '15 秒首尔 Glow 短视频', m: '数字版 · 48 小时', d: '用你当天的首尔照片和片段剪成的 9:16 竖版 Instagram Reel / TikTok 短片，配舒缓的背景音乐——不用 AI 滤镜，48 小时内交付。' },
-        { id: 'airport', t: '仁川机场专车接机（ICN → 首尔）', m: '单程 · 1–3 位', d: '从仁川机场（ICN）到首尔酒店的专车单程接机（最多 3 位）。具体时间与深夜附加费将在确认航班信息后告知。' },
+        { id: 'shopping', img: 'addon-shopping.jpg', alt: '首尔明洞街上提着亮绿色和红色购物袋的行人。', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
+        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: '《专属 Glow 手账 PDF》封面——“Personal Glow Lookbook · Warm Autumn Mute · Seoul Day”。', t: '专属 Glow 手账 PDF', m: '数字版 · 24 小时', d: '用你的个人色彩诊断结果与拍摄日记录做成的六页杂志式 PDF——色板 HEX 色值、发型与妆容方向、Olive Young 购物清单和韩语柜台用语，24 小时内交付。' },
+        { id: 'reel15', img: 'addon-reel.jpg', alt: '15 秒首尔 Glow 短视频画面——身穿白色西装的客人在棚内微笑的肖像。', t: '15 秒首尔 Glow 短视频', m: '数字版 · 48 小时', d: '用你当天的首尔照片和片段剪成的 9:16 竖版 Instagram Reel / TikTok 短片，配舒缓的背景音乐——不用 AI 滤镜，48 小时内交付。' },
+        { id: 'airport', img: 'addon-airport.jpg', alt: '停在专属入口前的黑色豪华轿车。', t: '仁川机场专车接机（ICN → 首尔）', m: '单程 · 每车（1–3 位）', d: '从仁川机场（ICN）到首尔酒店的专车单程接机（最多 3 位），按车计价、不按人数。具体时间与深夜附加费将在确认航班信息后告知。' },
         { id: 'premium', hidden: true, t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修增至 10 张。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
@@ -3137,9 +3154,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         stepAddonsKicker: '第 3 步 · 加選體驗',
         addonsFor: '適用於{d}',
         perPerson: '每人',
+        totalForGuests: '合計 · {g}',
+        flatNote: '每車',
+        viewPhoto: '放大檢視 {t}',
         includesTitle: '包含',
         addonsTitle: '加選體驗',
-        addonsNote: '加選項目按每人計價，勾選後立即計入合計。在你確認最終報價前，不會產生任何費用。',
+        addonsNote: '加選項目按每人計價，勾選後立即計入合計——仁川機場專車接機為每車固定價。在你確認最終報價前，不會產生任何費用。',
         paymentTitle: '付款方式',
         totalLabel: '合計',
         noneSelected: '未選擇',
@@ -3285,10 +3305,10 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         }
       ],
       addons: [
-        { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
-        { id: 'lookbook', t: '專屬 Glow 手帳 PDF', m: '數位版 · 24 小時', d: '用你的個人色彩診斷結果與拍攝日紀錄做成的六頁雜誌式 PDF——色板 HEX 色值、髮型與妝容方向、Olive Young 購物清單與韓語櫃檯用語，24 小時內交付。' },
-        { id: 'reel15', t: '15 秒首爾 Glow 短影音', m: '數位版 · 48 小時', d: '用你當天的首爾照片與片段剪成的 9:16 直式 Instagram Reel / TikTok 短片，搭配舒緩的背景音樂——不用 AI 濾鏡，48 小時內交付。' },
-        { id: 'airport', t: '仁川機場專車接機（ICN → 首爾）', m: '單程 · 1–3 位', d: '從仁川機場（ICN）到首爾飯店的專車單程接機（最多 3 位）。確切時間與深夜附加費將於確認航班資訊後告知。' },
+        { id: 'shopping', img: 'addon-shopping.jpg', alt: '首爾明洞街上提著亮綠色和紅色購物袋的行人。', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
+        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: '《專屬 Glow 手帳 PDF》封面——「Personal Glow Lookbook · Warm Autumn Mute · Seoul Day」。', t: '專屬 Glow 手帳 PDF', m: '數位版 · 24 小時', d: '用你的個人色彩診斷結果與拍攝日紀錄做成的六頁雜誌式 PDF——色板 HEX 色值、髮型與妝容方向、Olive Young 購物清單與韓語櫃檯用語，24 小時內交付。' },
+        { id: 'reel15', img: 'addon-reel.jpg', alt: '15 秒首爾 Glow 短影音畫面——身穿白色西裝的客人在棚內微笑的肖像。', t: '15 秒首爾 Glow 短影音', m: '數位版 · 48 小時', d: '用你當天的首爾照片與片段剪成的 9:16 直式 Instagram Reel / TikTok 短片，搭配舒緩的背景音樂——不用 AI 濾鏡，48 小時內交付。' },
+        { id: 'airport', img: 'addon-airport.jpg', alt: '停在專屬入口前的黑色豪華轎車。', t: '仁川機場專車接機（ICN → 首爾）', m: '單程 · 每車（1–3 位）', d: '從仁川機場（ICN）到首爾飯店的專車單程接機（最多 3 位），按車計價、不按人數。確切時間與深夜附加費將於確認航班資訊後告知。' },
         { id: 'premium', hidden: true, t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修增至 10 張。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
@@ -3993,9 +4013,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         stepAddonsKicker: 'ステップ 3 · 追加体験',
         addonsFor: '{d} で選べる追加体験',
         perPerson: '1名',
+        totalForGuests: '合計 · {g}',
+        flatNote: '1台あたり',
+        viewPhoto: '「{t}」を大きく見る',
         includesTitle: '含まれるもの',
         addonsTitle: '追加エクスペリエンス',
-        addonsNote: '追加項目は1名ごとの料金で、選ぶとすぐ合計に反映されます。最終見積りをご確認いただくまで料金は発生しません。',
+        addonsNote: '追加項目は1名ごとの料金で、選ぶとすぐ合計に反映されます。仁川空港プライベート送迎は1台あたりの定額です。最終見積りをご確認いただくまで料金は発生しません。',
         paymentTitle: 'お支払い',
         totalLabel: '合計',
         noneSelected: '未選択',
@@ -4141,10 +4164,10 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         }
       ],
       addons: [
-        { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
-        { id: 'lookbook', t: 'パーソナル Glow ルックブック PDF', m: 'デジタル · 24時間', d: 'パーソナルカラー診断の結果と撮影日の記録をもとに作る6ページのマガジン風PDF。パレットのHEXカラー、ヘア＆メイクの方向性、Olive Youngの買い物チェックリスト、韓国のカウンターで使えるフレーズを収め、24時間以内にお届けします。' },
-        { id: 'reel15', t: '15秒 ソウル Glow リール', m: 'デジタル · 48時間', d: 'その日のソウルの写真やクリップから切り出す、9:16の縦型Instagramリール／TikTok動画。落ち着いたBGMを添えた、AIフィルターなしの仕上がりで、48時間以内にお届けします。' },
-        { id: 'airport', t: '仁川空港プライベート送迎（ICN → ソウル）', m: '片道 · 1〜3名', d: '仁川空港（ICN）からソウルのホテルまでのプライベート車の片道送迎（最大3名）。送迎時間と深夜割増の有無は、フライト情報確認後にご案内します。' },
+        { id: 'shopping', img: 'addon-shopping.jpg', alt: 'ソウル・明洞の通りを、緑と赤の紙袋を手に歩く人々。', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
+        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: '「パーソナル Glow ルックブック PDF」の表紙——「Personal Glow Lookbook · Warm Autumn Mute · Seoul Day」。', t: 'パーソナル Glow ルックブック PDF', m: 'デジタル · 24時間', d: 'パーソナルカラー診断の結果と撮影日の記録をもとに作る6ページのマガジン風PDF。パレットのHEXカラー、ヘア＆メイクの方向性、Olive Youngの買い物チェックリスト、韓国のカウンターで使えるフレーズを収め、24時間以内にお届けします。' },
+        { id: 'reel15', img: 'addon-reel.jpg', alt: '15秒 ソウル Glow リールの一場面——白いジャケットで微笑むスタジオポートレート。', t: '15秒 ソウル Glow リール', m: 'デジタル · 48時間', d: 'その日のソウルの写真やクリップから切り出す、9:16の縦型Instagramリール／TikTok動画。落ち着いたBGMを添えた、AIフィルターなしの仕上がりで、48時間以内にお届けします。' },
+        { id: 'airport', img: 'addon-airport.jpg', alt: '専用エントランスに停まる黒い高級セダン。', t: '仁川空港プライベート送迎（ICN → ソウル）', m: '片道 · 1台あたり（1〜3名）', d: '仁川空港（ICN）からソウルのホテルまでのプライベート車の片道送迎（最大3名）。料金は人数ではなく1台あたりの定額です。送迎時間と深夜割増の有無は、フライト情報確認後にご案内します。' },
         { id: 'premium', hidden: true, t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは10カットに。' },
         { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
         { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
@@ -5021,6 +5044,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     addons: [],
     lb: -1,
     lbPartner: false,
+    lbSingle: null,
     confirm: null,
     dayTab: 'Seongsu',
     sheet: false,
@@ -5132,8 +5156,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   function totalFor(guests){
     var g = Math.max(1, parseInt(guests, 10) || 1);
     var per = (PRICE[state.pkg] || 0);
-    checkedAddons().forEach(function(id){ per += (ADDON_PRICE[id] || 0); });
-    return { perPerson: per, guests: g, total: per * g };
+    var flat = 0;
+    checkedAddons().forEach(function(id){
+      if (ADDON_FLAT[id]) flat += (ADDON_PRICE[id] || 0);
+      else per += (ADDON_PRICE[id] || 0);
+    });
+    return { perPerson: per, flat: flat, guests: g, total: per * g + flat };
   }
 
   /* ---------- chrome ---------- */
@@ -6010,17 +6038,22 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   }
 
   /* ---------- quote bar ---------- */
+  function unitLabel(t){
+    var u = L().ui;
+    return t.guests === 1 ? u.perPerson : fill(u.totalForGuests, { g: guestLabel(t.guests) });
+  }
+
   function renderBar(){
     var bar = document.getElementById('qbar');
     if (!bar) return;
     var u = L().ui;
-    var t = totalFor(1);
+    var t = totalFor(draft.guests);
     var adds = checkedAddons();
     bar.innerHTML = '<div class="qbar-in">' +
       '<button type="button" class="qbar-info" data-act="nav" data-view="booking" aria-label="' + esc(u.barSel) + '">' +
         '<span class="qbar-k">' + esc(u.barSel) + '</span>' +
-        '<span class="qbar-v"><span class="qbar-amt">' + fmtMoneyHTML(t.perPerson) + '</span>' +
-          '<span class="qbar-usd">≈ ' + esc(usdFor(t.perPerson)) + ' · ' + esc(u.perPerson) + '</span></span>' +
+        '<span class="qbar-v"><span class="qbar-amt">' + fmtMoneyHTML(t.total) + '</span>' +
+          '<span class="qbar-usd">≈ ' + esc(usdFor(t.total)) + ' · ' + esc(unitLabel(t)) + '</span></span>' +
         '<span class="qbar-sub">' + esc(currentPkg().name) + (adds.length ? ' · ' + esc(adds.length === 1 ? u.barAddon1 : fill(u.barAddons, { n: adds.length })) : '') + '</span>' +
       '</button>' +
       '<button type="button" class="btn qbar-btn" data-act="open-book">' + esc(u.barBook) + '</button>' +
@@ -6031,7 +6064,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   function qpRowsHTML(){
     return '<li class="qp-row"><span>' + esc(currentPkg().name) + '</span><em>' + esc(fmtMoney(PRICE[state.pkg])) + '</em></li>' +
       checkedAddons().map(function(id){
-        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + '</span><em>' + esc(fmtMoney(ADDON_PRICE[id])) + '</em></li>';
+        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + (ADDON_FLAT[id] ? ' <small class="qp-flat">' + esc(ui('flatNote')) + '</small>' : '') + '</span><em>' + esc(fmtMoney(ADDON_PRICE[id])) + '</em></li>';
       }).join('');
   }
   function reassureHTML(){
@@ -6058,12 +6091,12 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
 
   function quotePanelHTML(){
     var u = L().ui;
-    var t = totalFor(1);
+    var t = totalFor(draft.guests);
     return '<aside class="qp" id="qp">' +
       '<p class="label">' + esc(u.barSel) + '</p>' +
       '<h2 class="qp-name">' + esc(currentPkg().name) + '</h2>' +
-      '<p class="qp-amt">' + fmtMoneyHTML(t.perPerson) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span></p>' +
-      '<p class="qp-sub">' + esc(u.perPerson) + ' · ' + esc(currentPkg().hours) + '</p>' +
+      '<p class="qp-amt">' + fmtMoneyHTML(t.total) + ' <span>≈ ' + esc(usdFor(t.total)) + '</span></p>' +
+      '<p class="qp-sub">' + esc(unitLabel(t)) + ' · ' + esc(currentPkg().hours) + '</p>' +
       '<ul class="qp-list" id="qpList">' + qpRowsHTML() + '</ul>' +
       reassureHTML() +
       '<button type="button" class="btn btn-full" data-act="open-book">' + esc(u.barBook) + '</button>' +
@@ -6277,9 +6310,9 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     box.innerHTML =
       '<div class="req-line"><span>' + esc(u.reqPkg) + '</span><b>' + esc(currentPkg().name) + ' · ' + esc(fmtMoney(PRICE[state.pkg])) + '</b></div>' +
       adds.map(function(id){
-        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(fmtMoney(ADDON_PRICE[id])) + '</b></div>';
+        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(fmtMoney(ADDON_PRICE[id])) + (ADDON_FLAT[id] ? ' · ' + esc(u.flatNote) : '') + '</b></div>';
       }).join('') +
-      '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + esc(fmtMoney(t.perPerson)) + ' × ' + esc(guestLabel(t.guests)) + '</small></span>' +
+      '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + esc(fmtMoney(t.perPerson)) + ' × ' + esc(guestLabel(t.guests)) + (t.flat ? ' + ' + esc(fmtMoney(t.flat)) + ' ' + esc(u.flatNote) : '') + '</small></span>' +
         '<strong>' + esc(fmtMoney(t.total)) + '<small>≈ ' + esc(usdFor(t.total)) + '</small></strong></div>';
     numPop(box.querySelector('.req-total strong'), 'sheet');
   }
@@ -6297,13 +6330,13 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     renderBar();
     var qp = document.getElementById('qp');
     if (qp) {
-      var t = totalFor(1);
+      var t = totalFor(draft.guests);
       var nm = qp.querySelector('.qp-name');
       if (nm) nm.textContent = currentPkg().name;
       var am = qp.querySelector('.qp-amt');
-      if (am) am.innerHTML = fmtMoneyHTML(t.perPerson) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span>';
+      if (am) am.innerHTML = fmtMoneyHTML(t.total) + ' <span>≈ ' + esc(usdFor(t.total)) + '</span>';
       var sub = qp.querySelector('.qp-sub');
-      if (sub) sub.textContent = ui('perPerson') + ' · ' + currentPkg().hours;
+      if (sub) sub.textContent = unitLabel(t) + ' · ' + currentPkg().hours;
       var ls = document.getElementById('qpList');
       if (ls) ls.innerHTML = qpRowsHTML();
     }
@@ -6418,11 +6451,15 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   function addonHTML(a, compact){
     var inc = isIncluded(a.id);
     var on = inc || state.addons.indexOf(a.id) !== -1;
-    return '<button type="button" class="addon' + (inc ? ' is-included' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
+    var thumb = (!compact && a.img)
+      ? '<button type="button" class="addon-thumb" data-act="addon-view" data-id="' + esc(a.id) + '" aria-label="' + esc(fill(ui('viewPhoto'), { t: a.t })) + '"><img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '" loading="lazy"></button>'
+      : '';
+    return '<article class="addon' + (inc ? ' is-included' : '') + (on ? ' is-on' : '') + '" data-addon="' + esc(a.id) + '">' + thumb +
+      '<button type="button" class="addon-toggle" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
       '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
       '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
       '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtMoneyHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + '</small></span>' +
-    '</button>';
+      '</button></article>';
   }
 
   function addonPriceText(a){
@@ -6988,11 +7025,13 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   }
 
   function lbList(){
+    if (state.lbSingle) return [state.lbSingle];
     return state.lbPartner ? partnerPhotos() : filteredGallery();
   }
 
   function openLb(i){
     state.lbPartner = false;
+    state.lbSingle = null;
     state.lb = i;
     paintLb();
     $('#lb').hidden = false;
@@ -7000,7 +7039,18 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   }
   function openPartnerLb(i){
     state.lbPartner = true;
+    state.lbSingle = null;
     state.lb = i;
+    paintLb();
+    $('#lb').hidden = false;
+    document.documentElement.classList.add('lb-open');
+  }
+  function openAddonLb(id){
+    var a = addonById(id);
+    if (!a || !a.img) return;
+    state.lbPartner = false;
+    state.lbSingle = { img: a.img, t: a.alt || a.t, cap: a.t };
+    state.lb = 0;
     paintLb();
     $('#lb').hidden = false;
     document.documentElement.classList.add('lb-open');
@@ -7015,11 +7065,15 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     img.src = item.img;
     img.alt = item.t;
     $('#lbCap').textContent = item.cap;
-    $('#lbCount').textContent = (state.lb + 1) + ' / ' + list.length;
+    var single = list.length === 1;
+    $('#lbPrev').hidden = single;
+    $('#lbNext').hidden = single;
+    $('#lbCount').textContent = single ? '' : (state.lb + 1) + ' / ' + list.length;
   }
   function closeLb(){
     state.lb = -1;
     state.lbPartner = false;
+    state.lbSingle = null;
     $('#lb').hidden = true;
     document.documentElement.classList.remove('lb-open');
   }
@@ -7081,6 +7135,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     else if (act === 'lb-next') { stepLb(1); }
     else if (act === 'addon') { toggleAddon(t.getAttribute('data-id')); }
     else if (act === 'addon-open') { openAddonDetail(t.getAttribute('data-id')); }
+    else if (act === 'addon-view') { openAddonLb(t.getAttribute('data-id')); }
     else if (act === 'ad-close') { closeAddonDetail(); }
     else if (act === 'ad-add') { toggleAddon(t.getAttribute('data-id')); }
     else if (act === 'pick-pkg') { pickPackage(t.getAttribute('data-pkg')); }
@@ -7115,7 +7170,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     var el = e.target;
     var name = el && el.name;
     if (!name || state.confirm) return;
-    if (name === 'guests') { draft.guests = el.value; updateSheetQuote(); renderBar(); }
+    if (name === 'guests') { draft.guests = el.value; syncQuoteAll(); }
     else if (name === 'district') { setDistrict(el.value); }
     else if (name === 'channel') { draft.channel = el.value; applyContactField(); }
     else if (name === 'date') { draft.date = el.value; }
