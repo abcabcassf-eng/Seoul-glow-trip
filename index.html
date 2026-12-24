@@ -42,7 +42,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#FFFFFF}
-html.lb-open,html.sheet-open{overflow:hidden;height:100%}
+html.lb-open,html.sheet-open,html.adetail-open{overflow:hidden;height:100%}
 body{
   margin:0;color:var(--ink);background:#FFFFFF;
   font-family:var(--serif);font-size:18px;line-height:1.8;letter-spacing:.005em;
@@ -474,12 +474,100 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .addon-meta{flex:0 0 auto;font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);white-space:nowrap;padding-top:1px;text-align:right;letter-spacing:.005em;font-variant-numeric:tabular-nums}
 .addon-meta small{display:block;font-family:var(--sans);font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:2px}
 .addon-zone{color:var(--ink-2)}
-.addon-spot{margin-top:clamp(40px,5vw,64px)}
-.addon-spot-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
-.addon-spot-strip figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--wash)}
-.addon-spot-strip img{display:block;width:100%;height:100%;object-fit:cover}
-.addon-spot-note{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);line-height:1.75;margin-top:18px}
 .loc-addon .v strong{font-weight:600;color:var(--ink)}
+/* walk badge */
+.walk-badge{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 14px;margin:0;padding:13px 16px;border:1px solid var(--ink);background:#FFFFFF;font-family:var(--serif);font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.wb-k{flex:0 0 auto;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.wb-t{flex:1 1 220px}
+.home-walk{padding-top:24px}
+.walk-badge.is-pkg{margin-top:clamp(22px,3vw,32px)}
+.walk-badge.is-sheet{margin-top:12px;padding:10px 12px;font-size:14px;gap:3px 10px}
+/* add-on rows (package + sheet) */
+.addons-always{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft);align-items:start}
+.arow-img{display:block;width:76px;height:76px;margin:0;padding:0;border:0;background:var(--wash);overflow:hidden;cursor:pointer}
+.arow-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.arow-img:hover img{transform:scale(1.05)}
+.arow-body{min-width:0}
+.arow-kicker{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.arow-name{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.5vw,21px);line-height:1.3;letter-spacing:.005em;margin-top:2px}
+.arow-title{padding:0;text-align:left;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer}
+.arow-title:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.arow-desc{font-family:var(--serif);font-size:15px;line-height:1.65;color:var(--muted);margin-top:3px}
+.arow-meta{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--ink-2);margin-top:6px;line-height:1.6}
+.arow-x{font-family:var(--sans);font-size:10px;letter-spacing:.03em;color:var(--muted);margin-top:2px;line-height:1.6}
+.arow-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.arow-price{font-family:var(--serif);font-size:19px;line-height:1.2;letter-spacing:.005em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arow-act{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.arow-details{min-height:38px;padding:0 2px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--muted);cursor:pointer}
+.arow-details:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.arow-add{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border:1px solid var(--ink);background:#FFFFFF;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:.2s;white-space:nowrap}
+.arow-add:hover,.arow-add.is-on{background:var(--ink);color:#FFFFFF}
+.arow-add.is-included{border-color:var(--line);color:var(--muted);background:var(--wash);cursor:default}
+.arow-add svg{width:9px;height:9px;flex:0 0 auto}
+.addon-empty{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft);margin-top:14px}
+.addon-empty.is-sheet{border-top:0}
+@media (min-width:900px){
+  .arow{grid-template-columns:96px 1fr;gap:20px}
+  .arow-img{width:96px;height:96px}
+}
+.req-addons .arow{grid-template-columns:58px 1fr;gap:11px;padding:12px 0}
+.req-addons .arow-img{width:58px;height:58px}
+.req-addons .arow-name{font-size:17.5px}
+.req-addons .arow-desc{font-size:13.5px;line-height:1.55}
+.req-addons .arow-meta{font-size:10px;margin-top:3px}
+.req-addons .arow-x{display:none}
+.req-addons .arow-price{font-size:16px}
+.req-addons .arow-foot{margin-top:7px}
+.req-addons .arow-add{min-height:36px;padding:0 11px}
+.req-addons .arow-details{min-height:36px}
+/* add-on detail modal */
+.adetail{position:fixed;inset:0;z-index:140;display:flex;align-items:flex-end;justify-content:center;background:rgba(26,26,26,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:sheet-fade .26s ease}
+.adetail[hidden]{display:none}
+.ad-panel{position:relative;width:100%;max-width:760px;max-height:min(93vh,960px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#FFFFFF;box-shadow:0 -24px 70px rgba(26,26,26,.2);animation:sheet-rise .34s cubic-bezier(.2,.85,.25,1);outline:none}
+.ad-top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px var(--pad) 14px;background:#FFFFFF;border-bottom:1px solid var(--line)}
+.ad-title{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:.005em;margin-top:6px}
+.ad-body{padding:20px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.ad-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ad-shot{margin:0;overflow:hidden;background:var(--wash);aspect-ratio:3/2}
+.ad-shot.is-main{grid-column:1 / -1;aspect-ratio:16/9}
+.ad-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.ad-gallery.is-portrait{grid-template-columns:repeat(3,1fr)}
+.ad-gallery.is-portrait .ad-shot,.ad-gallery.is-portrait .ad-shot.is-main{grid-column:auto;aspect-ratio:3/4}
+.ad-lede{font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--ink-2);margin-top:20px}
+.ad-items-label{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.ad-items{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.ad-items li{position:relative;padding:8px 0 8px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+.ad-items li::before{content:"";position:absolute;left:1px;top:18px;width:7px;height:1px;background:var(--ink)}
+.ad-meta{margin:22px 0 0;border-top:1px solid var(--line)}
+.ad-meta > div{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.ad-meta dt{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.ad-meta dd{font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.ad-note{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.75;color:var(--muted);margin-top:16px}
+.ad-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.ad-price{font-family:var(--serif);font-size:26px;line-height:1.2;letter-spacing:.005em;font-variant-numeric:tabular-nums}
+.ad-price small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.05em;color:var(--muted);margin-top:4px}
+.ad-add{min-height:46px;padding:0 22px;font-size:10.5px;letter-spacing:.16em}
+.ad-add.is-included{background:var(--wash);color:var(--muted);border-color:var(--line);cursor:default}
+.ad-add svg{width:10px;height:10px}
+@media (min-width:700px){.adetail{align-items:center;padding:28px}.ad-panel{border:1px solid var(--line);max-height:88vh}}
+/* add-on partners (Partners view) */
+.apx{margin-top:clamp(30px,4vw,50px);padding-top:clamp(30px,4vw,50px);border-top:1px solid var(--line)}
+:lang(zh) .apx-title em,:lang(ja) .apx-title em{display:block;font-style:normal}
+:lang(zh) .apx-title,:lang(ja) .apx-title{text-wrap:wrap;max-width:none}
+.apx-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,3vw,36px);margin-top:clamp(24px,3vw,34px)}
+@media (min-width:820px){.apx-grid{grid-template-columns:repeat(3,1fr)}}
+.apx-card{display:flex;flex-direction:column;min-width:0}
+.apx-img{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--wash);overflow:hidden;cursor:pointer}
+.apx-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.apx-img:hover img{transform:scale(1.03)}
+.apx-kicker{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.apx-name{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,28px);line-height:1.2;letter-spacing:.005em;margin-top:5px}
+.apx-lede{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--muted);margin-top:8px}
+.apx-foot{margin-top:auto;padding-top:14px}
+.apx-meta{font-family:var(--sans);font-size:10.5px;letter-spacing:.05em;color:var(--ink-2);line-height:1.6}
+.apx-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--ink);min-height:36px;cursor:pointer}
+.apx-link:hover{color:var(--muted);border-bottom-color:var(--muted)}
 .pay{margin-top:clamp(30px,4.4vw,46px);padding:clamp(20px,3vw,28px);border:1px solid var(--line);background:var(--wash)}
 .pay ul{list-style:none;padding:0;margin:12px 0 0}
 .pay li{font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.75;padding:8px 0 8px 16px;position:relative;border-top:1px solid var(--line-soft)}
@@ -717,6 +805,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
 <div class="sheet" id="sheet" hidden></div>
 
+<div class="adetail" id="addonDetail" hidden></div>
+
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true">
   <div class="lb-bar">
     <span id="lbCount"></span>
@@ -746,7 +836,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja' };
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
-  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000 };
+  var ADDON_PRICE = { shopping: 60000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 120000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
   var PKG_SHORT = { essential: 'Essential', signature: 'Signature', vip: 'VIP' };
 
@@ -790,6 +880,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         formTitle: 'Booking request',
         packageLabel: 'Package',
         priceFrom: 'From',
+        walkK: 'On foot',
+        walkBadge: 'All stops within walking distance — every studio and add-on is 0–12 minutes on foot from its subway exit.',
+        addonsAlways: 'Available in every district',
+        addBtn: 'Add',
+        addedBtn: 'Added',
+        detailsBtn: 'Details',
+        adAdd: 'Add to package',
+        noZoneAddons: 'New add-ons for Seongsu are on the way.',
+        chooseOne: 'Choose one in advance',
+        fromFmt: 'From {p}',
+        apxKicker: 'Add-on partners',
+        apxTitle: 'Add-on partners, up close',
+        apxLede: 'Three more studios we send you to for one piece of the day — a norigae class in Insadong, a leather wallet in Chungmuro and a facial in Myeongdong. Tap any of them for the photos, the timings and the walk from your main studio.',
         perPerson: 'per person',
         includesTitle: 'Included',
         addonsTitle: 'Add-on experiences',
@@ -940,28 +1043,86 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       addons: [
         { id: 'shopping', t: 'Shopping route', m: '2 h', d: 'A mapped route through Olive Young and the K-beauty floors, with a short list of what suits your palette — yours to walk at your own pace.' },
         { id: 'premium', t: 'Premium shoot upgrade', m: '+60 min', d: 'Two more looks, a second backdrop, and 10 retouched images instead of 4–5.' },
-        { id: 'leesle', zone: 'Jongno', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', d: 'A traditional knot and norigae class in Insadong. Choose tassel, beads and charms within ₩30,000, make one norigae in 30–40 minutes and take it home the same day. Up to 5 per time slot · 10:30–19:30 · closed 25 Dec & 1 Jan · extra materials paid at the shop.' }
+        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: 'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.', t: 'LEESLE Insadong — maedeup & norigae class', m: '30–40 min', w: '13 min walk from SAM STUDIO', x: '10:30–19:30 · closed 25 Dec & 1 Jan · up to 5 per slot', d: 'A traditional knot and norigae class in Insadong — pick tassel, beads and charms within ₩30,000, make one in 30–40 minutes and take it home the same day.' },
+        { id: 'manolab', zone: 'Jongno', z: 'Chungmuro', img: 'manolab-wallet.jpg', alt: 'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.', t: 'Mano Lab Made — leather craft class', m: '2 h', w: '12 min walk from Chungmuro Station', x: 'Weekdays 13:00 & 15:00 · weekends by arrangement · from 1 person', d: 'A hands-on leather class in Chungmuro: choose one piece in advance — card wallet, zip card wallet, passport case or bifold — and finish it in about two hours.' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: 'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.', from: true, t: 'Skin Spa Myeongdong — facial & lifting care', m: '70–80 min', w: '6 min walk from CAN BEAUTY', x: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays · 1–4 per session', d: 'A 70–80 minute facial in Myeongdong, a 6-minute walk from CAN BEAUTY. Four treatments from ₩120,000, with a four-language skin analyzer and interpreter support.' }
       ],
-      addonSpot: {
-        id: 'leesle',
-        kicker: 'Add-on · Jongno · Anguk',
-        title: 'LEESLE Insadong',
-        lede: 'A modern hanbok shop on the Insadong side of Jongno, with a wall of tassels, beads and knots for the class. In 30–40 minutes you choose your own colours and make one norigae to carry out the same day.',
-        rows: [
-          { k: 'Class', v: 'Traditional maedeup knot & norigae · one piece' },
-          { k: 'Price', v: '₩30,000 per person · 30–40 min' },
-          { k: 'Hours', v: '10:30–19:30 · closed 25 Dec & 1 Jan' },
-          { k: 'Group', v: 'Up to 5 people per time slot' },
-          { k: 'On the day', v: 'Extra materials paid at the shop · the finished piece goes home with you' }
-        ],
-        note: 'Add it to your request on a Jongno day.',
-        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
-        alts: [
-          'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.',
-          'Tassels on a pegboard and drawers of beads at the LEESLE Insadong class table.',
-          'The LEESLE Insadong storefront, a white modern hanbok shop under a tiled roof.'
-        ]
-      },
+      addonDetails: [
+        {
+          id: 'leesle',
+          kicker: 'Add-on · Jongno · Anguk',
+          title: 'LEESLE Insadong',
+          lede: 'A modern hanbok shop on the Insadong side of Jongno, with a wall of tassels, beads and knots for the class. In 30–40 minutes you choose your own colours and make one norigae to carry out the same day.',
+          rows: [
+            { k: 'Class', v: 'Traditional maedeup knot & norigae · one piece' },
+            { k: 'Price', v: '₩30,000 per person · 30–40 min' },
+            { k: 'Hours', v: '10:30–19:30 · closed 25 Dec & 1 Jan' },
+            { k: 'Group', v: 'Up to 5 people per time slot' },
+            { k: 'Getting there', v: '13 min on foot from SAM STUDIO · 5 min from Anguk Station' },
+            { k: 'On the day', v: 'Extra materials paid at the shop · the finished piece goes home with you' }
+          ],
+          note: 'Add it to your request on a Jongno day.',
+          portrait: true,
+          media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+          alts: [
+            'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.',
+            'Tassels on a pegboard and drawers of beads at the LEESLE Insadong class table.',
+            'The LEESLE Insadong storefront, a white modern hanbok shop under a tiled roof.'
+          ]
+        },
+        {
+          id: 'manolab',
+          kicker: 'Add-on · Jongno · Chungmuro',
+          title: 'Mano Lab Made',
+          lede: 'A leather atelier in Chungmuro where you make one piece by hand, start to finish. Pick the item before you come, choose your colour at the atelier table, and take home a wallet you made yourself.',
+          rows: [
+            { k: 'Price', v: '₩70,000 per person · about 2 hours · VAT included' },
+            { k: 'Hours', v: 'Weekdays 13:00 & 15:00 · weekends and holidays by arrangement' },
+            { k: 'Group', v: 'From 1 person · hosted in Korean or English' },
+            { k: 'Getting there', v: '12 min on foot from Chungmuro Station · about 17 min on foot from CAN BEAUTY' }
+          ],
+          items: [
+            'Business card wallet — Black · Brown · Olive · Mustard',
+            'Zip card wallet — Brown · Olive · Orange',
+            'Passport case — Black · Brown · Olive · Mustard',
+            'Bifold wallet — Black · Brown · Olive'
+          ],
+          note: 'Choose your item when you request a Jongno day — colour is chosen at the atelier.',
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          alts: [
+            'Four hand-stitched leather wallets and card holders in olive, mustard and black, laid out in sunlight.',
+            'Spools of leather thread on a white wall while two pairs of hands pick a brown leather card holder.',
+            'A student in a white top hammering the leather at the workbench in the Mano Lab atelier.'
+          ]
+        },
+        {
+          id: 'skinspa',
+          kicker: 'Add-on · Myeongdong',
+          title: 'Skin Spa Myeongdong',
+          lede: 'A quiet fourth-floor skin spa on Namdaemun-ro, six minutes on foot from CAN BEAUTY. Each session runs 70 to 80 minutes in a private room, with a skin analyzer that speaks four languages and staff who work through a translator.',
+          rows: [
+            { k: 'Price', v: '₩120,000–₩250,000 per person · 70–80 min · VAT included' },
+            { k: 'Hours', v: 'Mon–Fri 11:00–22:00 · Sat & holidays 12:00–18:00 · closed Sundays' },
+            { k: 'Group', v: '1–4 people per session · private 1-, 2- and 3-person rooms' },
+            { k: 'Language', v: 'Four-language skin analyzer (KR·EN·CN·JP) · interpreter support for every language' },
+            { k: 'Getting there', v: '6 min on foot from CAN BEAUTY · 6 min from Euljiro 1-ga Station Exit 6' }
+          ],
+          items: [
+            'Cryo AC Care — ₩120,000 · 70 min',
+            'Aqua Hydro Facial — ₩150,000 · 70 min',
+            'LDM Lifting — ₩180,000 · 80 min',
+            '24K Gold LDM Signature — ₩250,000 · 80 min'
+          ],
+          note: 'Add it on a Myeongdong day — last bookings 20:00 on weekdays and 16:00 on weekends.',
+          portrait: true,
+          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          alts: [
+            'The white reception desk of Skin Spa Myeongdong, with its lit sign on the wall behind.',
+            'A treatment room with two beds, grey linen and a blue light along the ceiling.',
+            'A tablet skin analyzer on the counter beside a potted plant, showing its menu screen.'
+          ]
+        }
+      ],
       faq: [
         {
           q: 'How much do I pay now, and how do I pay it?',
@@ -1426,6 +1587,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         formTitle: '预约咨询',
         packageLabel: '套餐',
         priceFrom: '起',
+        walkK: '步行可达',
+        walkBadge: '所有站点都可步行到达——每个工作室与加选体验，从最近的地铁出口步行 0–12 分钟。',
+        addonsAlways: '所有街区通用',
+        addBtn: '添加',
+        addedBtn: '已添加',
+        detailsBtn: '详情',
+        adAdd: '加入套餐',
+        noZoneAddons: '圣水区的加选体验即将上线。',
+        chooseOne: '请提前选好一项',
+        fromFmt: '{p} 起',
+        apxKicker: '加选合作伙伴',
+        apxTitle: '加选伙伴，走近一点',
+        apxLede: '另外三家合作工作室，为你的行程加上一段体验——仁寺洞的佩饰结艺、忠武路的皮革钱包、明洞的皮肤护理。点开任意一家，看照片、时间，以及从主工作室步行过去的时间。',
         perPerson: '每人',
         includesTitle: '包含',
         addonsTitle: '加选体验',
@@ -1576,28 +1750,86 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       addons: [
         { id: 'shopping', t: '购物路线', m: '2 小时', d: '一条标好位置的 Olive Young 与 K-beauty 购物路线，附适合你色板的清单，按自己的节奏慢慢逛。' },
         { id: 'premium', t: '高级拍摄升级', m: '+60 分钟', d: '多两组造型、第二个背景，精修由 4–5 张增至 10 张。' },
-        { id: 'leesle', zone: 'Jongno', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件佩饰，当天带走。每个时段最多 5 人 · 10:30–19:30 · 12/25、1/1 休息 · 追加材料现场补差价。' }
+        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。', t: '利瑟 仁寺店 — 传统结艺·佩饰体验', m: '30–40 分钟', w: '从 SAM STUDIO 步行 13 分钟', x: '10:30–19:30 · 12/25、1/1 休息 · 每个时段最多 5 人', d: '仁寺洞的传统结艺佩饰体验。30,000 韩元以内挑选流苏、珠子与饰件，30–40 分钟做好一件，当天带走。' },
+        { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。', t: 'Mano Lab Made — 皮革手作课', m: '2 小时', w: '从忠武路站步行 12 分钟', x: '平日 13:00、15:00 · 周末协商 · 1 人起', d: '忠武路的皮革手作课。提前选好要做的一件——名片夹、拉链卡包、护照夹或对折钱包，约两小时亲手做好带走。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。', from: true, t: 'Skin Spa Myeongdong — 面部护理与提拉', m: '70–80 分钟', w: '从 CAN BEAUTY 步行 6 分钟', x: '周一至周五 11:00–22:00 · 周六及节假日 12:00–18:00 · 周日休息 · 每场 1–4 人', d: '明洞的 70–80 分钟面部护理，距 CAN BEAUTY 步行 6 分钟。四种护理 ₩120,000 起，配备四国语言皮肤分析仪与翻译沟通。' }
       ],
-      addonSpot: {
-        id: 'leesle',
-        kicker: '加选体验 · 钟路·安国',
-        title: '利瑟 仁寺店',
-        lede: '钟路仁寺洞一带的现代韩服店，店里整面墙摆着流苏、珠子和结饰。30–40 分钟里，自己挑颜色、动手做一件佩饰，当天就能带走。',
-        rows: [
-          { k: '体验', v: '传统结艺·佩饰挂件 · 一件' },
-          { k: '费用', v: '每人 ₩30,000 · 30–40 分钟' },
-          { k: '时间', v: '10:30–19:30 · 12/25、1/1 休息' },
-          { k: '人数', v: '每个时段最多 5 人' },
-          { k: '当天', v: '追加材料现场补差价 · 成品当天带走' }
-        ],
-        note: '预订钟路行程时，在加选里勾上即可。',
-        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
-        alts: [
-          '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。',
-          '利瑟仁寺店体验台上的流苏挂板与珠子抽屉。',
-          '利瑟仁寺店外观，瓦屋檐下的白色现代韩服店。'
-        ]
-      },
+      addonDetails: [
+        {
+          id: 'leesle',
+          kicker: '加选体验 · 钟路·安国',
+          title: '利瑟 仁寺店',
+          lede: '钟路仁寺洞一带的现代韩服店，店里整面墙摆着流苏、珠子和结饰。30–40 分钟里，自己挑颜色、动手做一件佩饰，当天就能带走。',
+          rows: [
+            { k: '体验', v: '传统结艺·佩饰挂件 · 一件' },
+            { k: '费用', v: '每人 ₩30,000 · 30–40 分钟' },
+            { k: '时间', v: '10:30–19:30 · 12/25、1/1 休息' },
+            { k: '人数', v: '每个时段最多 5 人' },
+            { k: '怎么去', v: '距 SAM STUDIO 步行 13 分钟 · 距安国站步行 5 分钟' },
+            { k: '当天', v: '追加材料现场补差价 · 成品当天带走' }
+          ],
+          note: '预订钟路行程时，在加选里勾上即可。',
+          portrait: true,
+          media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+          alts: [
+            '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。',
+            '利瑟仁寺店体验台上的流苏挂板与珠子抽屉。',
+            '利瑟仁寺店外观，瓦屋檐下的白色现代韩服店。'
+          ]
+        },
+        {
+          id: 'manolab',
+          kicker: '加选体验 · 钟路·忠武路',
+          title: 'Mano Lab Made',
+          lede: '忠武路的皮革工坊。在这里亲手把一块皮做成一件成品：来之前先选好要做的款式，当天在桌前挑好颜色，做好就能带走。',
+          rows: [
+            { k: '费用', v: '每人 ₩70,000 · 约 2 小时 · 含税' },
+            { k: '时间', v: '平日 13:00、15:00 · 周末与法定节假日协商' },
+            { k: '人数', v: '1 人起 · 韩语或英语进行' },
+            { k: '怎么去', v: '距忠武路站步行 12 分钟 · 距 CAN BEAUTY 步行约 17 分钟' }
+          ],
+          items: [
+            '名片夹 — 黑 · 棕 · 橄榄绿 · 芥末黄',
+            '拉链卡包 — 棕 · 橄榄绿 · 橙',
+            '护照夹 — 黑 · 棕 · 橄榄绿 · 芥末黄',
+            '对折钱包 — 黑 · 棕 · 橄榄绿'
+          ],
+          note: '预订钟路行程时选好要做的一件即可，颜色当天在工坊挑选。',
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          alts: [
+            '阳光下摆开的四只手工缝制皮革钱包与卡包，橄榄绿、芥末黄与黑色。',
+            '白墙上挂着的一卷卷皮革线，两双手正在挑选一只棕色皮革卡包。',
+            'Mano Lab 工坊里，穿白色上衣的学员在工作台前敲打皮革。'
+          ]
+        },
+        {
+          id: 'skinspa',
+          kicker: '加选体验 · 明洞',
+          title: 'Skin Spa Myeongdong',
+          lede: '南大门路四楼的一间安静皮肤管理中心，距 CAN BEAUTY 步行 6 分钟。每次 70–80 分钟，独立包间；皮肤分析仪支持四国语言，店员通过翻译器沟通。',
+          rows: [
+            { k: '费用', v: '每人 ₩120,000–₩250,000 · 70–80 分钟 · 含税' },
+            { k: '时间', v: '周一至周五 11:00–22:00 · 周六及法定节假日 12:00–18:00 · 周日休息' },
+            { k: '人数', v: '每个时段 1–4 人 · 独立 1/2/3 人房' },
+            { k: '语言', v: '四国语言皮肤分析仪（韩·英·中·日）· 全语言翻译沟通' },
+            { k: '怎么去', v: '距 CAN BEAUTY 步行 6 分钟 · 距乙支路入口站 6 号出口步行 6 分钟' }
+          ],
+          items: [
+            'Cryo AC Care — ₩120,000 · 70 分钟',
+            'Aqua Hydro Facial — ₩150,000 · 70 分钟',
+            'LDM Lifting — ₩180,000 · 80 分钟',
+            '24K Gold LDM Signature — ₩250,000 · 80 分钟'
+          ],
+          note: '预订明洞行程时加选即可——平日最后接待 20:00，周末最后接待 16:00。',
+          portrait: true,
+          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          alts: [
+            '明洞 Skin Spa 的白色前台，墙面亮着店名招牌。',
+            '两张护理床的治疗室，铺着灰色布巾，天花板沿边亮着一圈蓝光。',
+            '柜台上的一台皮肤分析平板，旁边摆着盆栽，屏幕显示菜单。'
+          ]
+        }
+      ],
       faq: [
         {
           q: '现在要付多少钱？怎么付？',
@@ -2062,6 +2294,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         formTitle: '預約諮詢',
         packageLabel: '方案',
         priceFrom: '起',
+        walkK: '步行可達',
+        walkBadge: '所有站點都可步行抵達——每間工作室與加選體驗，從最近的地鐵出口步行 0–12 分鐘。',
+        addonsAlways: '所有街區通用',
+        addBtn: '加入',
+        addedBtn: '已加入',
+        detailsBtn: '詳情',
+        adAdd: '加入套餐',
+        noZoneAddons: '聖水洞的加選體驗即將上線。',
+        chooseOne: '請提前選好一項',
+        fromFmt: '{p} 起',
+        apxKicker: '加選合作夥伴',
+        apxTitle: '加選夥伴，走近一點',
+        apxLede: '另外三家合作工作室，為你的行程加上一段體驗——仁寺洞的佩飾結藝、忠武路的皮革錢包、明洞的肌膚護理。點開任意一家，看照片、時間，以及從主工作室步行過去的時間。',
         perPerson: '每人',
         includesTitle: '包含',
         addonsTitle: '加選體驗',
@@ -2212,28 +2457,86 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       addons: [
         { id: 'shopping', t: '專屬購物路線', m: '2 小時', d: '一條標好位置的 Olive Young 與 K-beauty 購物路線，附適合你色板的清單，按自己的節奏慢慢逛。' },
         { id: 'premium', t: '升級精緻拍攝', m: '+60 分鐘', d: '多兩組造型、第二個背景，精修由 4–5 張增至 10 張。' },
-        { id: 'leesle', zone: 'Jongno', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件佩飾，當天帶走。每個時段最多 5 人 · 10:30–19:30 · 12/25、1/1 休息 · 追加材料現場補差價。' }
+        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。', t: '利瑟 仁寺店 — 傳統結藝·佩飾體驗', m: '30–40 分鐘', w: '從 SAM STUDIO 步行 13 分鐘', x: '10:30–19:30 · 12/25、1/1 休息 · 每個時段最多 5 人', d: '仁寺洞的傳統結藝佩飾體驗。30,000 韓元以內挑選流蘇、珠子與飾件，30–40 分鐘做好一件，當天帶走。' },
+        { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。', t: 'Mano Lab Made — 皮革手作課', m: '2 小時', w: '從忠武路站步行 12 分鐘', x: '平日 13:00、15:00 · 週末協商 · 1 人起', d: '忠武路的皮革手作課。提前選好要做的一件——名片夾、拉鍊卡夾、護照套或對折錢包，約兩小時親手做好帶走。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。', from: true, t: 'Skin Spa Myeongdong — 臉部護理與拉提', m: '70–80 分鐘', w: '從 CAN BEAUTY 步行 6 分鐘', x: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息 · 每場 1–4 人', d: '明洞的 70–80 分鐘臉部護理，距 CAN BEAUTY 步行 6 分鐘。四種護理 ₩120,000 起，配備四國語言肌膚分析儀與翻譯溝通。' }
       ],
-      addonSpot: {
-        id: 'leesle',
-        kicker: '加選體驗 · 鍾路·安國',
-        title: '利瑟 仁寺店',
-        lede: '鍾路仁寺洞一帶的現代韓服店，店裡整面牆擺著流蘇、珠子與結飾。30–40 分鐘裡，自己挑顏色、動手做一件佩飾，當天就能帶走。',
-        rows: [
-          { k: '體驗', v: '傳統結藝·佩飾掛件 · 一件' },
-          { k: '費用', v: '每人 ₩30,000 · 30–40 分鐘' },
-          { k: '時間', v: '10:30–19:30 · 12/25、1/1 休息' },
-          { k: '人數', v: '每個時段最多 5 人' },
-          { k: '當天', v: '追加材料現場補差價 · 成品當天帶走' }
-        ],
-        note: '預訂鍾路行程時，在加選裡勾上即可。',
-        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
-        alts: [
-          '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。',
-          '利瑟仁寺店體驗台上的流蘇掛板與珠子抽屜。',
-          '利瑟仁寺店外觀，瓦屋簷下的白色現代韓服店。'
-        ]
-      },
+      addonDetails: [
+        {
+          id: 'leesle',
+          kicker: '加選體驗 · 鍾路·安國',
+          title: '利瑟 仁寺店',
+          lede: '鍾路仁寺洞一帶的現代韓服店，店裡整面牆擺著流蘇、珠子與結飾。30–40 分鐘裡，自己挑顏色、動手做一件佩飾，當天就能帶走。',
+          rows: [
+            { k: '體驗', v: '傳統結藝·佩飾掛件 · 一件' },
+            { k: '費用', v: '每人 ₩30,000 · 30–40 分鐘' },
+            { k: '時間', v: '10:30–19:30 · 12/25、1/1 休息' },
+            { k: '人數', v: '每個時段最多 5 人' },
+            { k: '怎麼去', v: '距 SAM STUDIO 步行 13 分鐘 · 距安國站步行 5 分鐘' },
+            { k: '當天', v: '追加材料現場補差價 · 成品當天帶走' }
+          ],
+          note: '預訂鍾路行程時，在加選裡勾上即可。',
+          portrait: true,
+          media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+          alts: [
+            '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。',
+            '利瑟仁寺店體驗台上的流蘇掛板與珠子抽屜。',
+            '利瑟仁寺店外觀，瓦屋簷下的白色現代韓服店。'
+          ]
+        },
+        {
+          id: 'manolab',
+          kicker: '加選體驗 · 鍾路·忠武路',
+          title: 'Mano Lab Made',
+          lede: '忠武路的皮革工坊。在這裡親手把一塊皮做成一件成品：來之前先選好要做的款式，當天在桌前挑好顏色，做好就能帶走。',
+          rows: [
+            { k: '費用', v: '每人 ₩70,000 · 約 2 小時 · 含稅' },
+            { k: '時間', v: '平日 13:00、15:00 · 週末與國定假日協商' },
+            { k: '人數', v: '1 人起 · 韓語或英語進行' },
+            { k: '怎麼去', v: '距忠武路站步行 12 分鐘 · 距 CAN BEAUTY 步行約 17 分鐘' }
+          ],
+          items: [
+            '名片夾 — 黑 · 棕 · 橄欖綠 · 芥末黃',
+            '拉鍊卡夾 — 棕 · 橄欖綠 · 橙',
+            '護照套 — 黑 · 棕 · 橄欖綠 · 芥末黃',
+            '對折錢包 — 黑 · 棕 · 橄欖綠'
+          ],
+          note: '預訂鍾路行程時選好要做的一件即可，顏色當天在工坊挑選。',
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          alts: [
+            '陽光下排開的四隻手工縫製皮革錢包與卡夾，橄欖綠、芥末黃與黑色。',
+            '白牆上掛著的一捲捲皮革線，兩雙手正在挑選一隻棕色皮革卡夾。',
+            'Mano Lab 工坊裡，穿白色上衣的學員在工作台前敲打皮革。'
+          ]
+        },
+        {
+          id: 'skinspa',
+          kicker: '加選體驗 · 明洞',
+          title: 'Skin Spa Myeongdong',
+          lede: '南大門路四樓的一間安靜肌膚管理中心，距 CAN BEAUTY 步行 6 分鐘。每次 70–80 分鐘，獨立包廂；肌膚分析儀支援四國語言，店員透過翻譯器溝通。',
+          rows: [
+            { k: '費用', v: '每人 ₩120,000–₩250,000 · 70–80 分鐘 · 含稅' },
+            { k: '時間', v: '週一至週五 11:00–22:00 · 週六及國定假日 12:00–18:00 · 週日休息' },
+            { k: '人數', v: '每個時段 1–4 人 · 獨立 1/2/3 人房' },
+            { k: '語言', v: '四國語言肌膚分析儀（韓·英·中·日）· 全語言翻譯溝通' },
+            { k: '怎麼去', v: '距 CAN BEAUTY 步行 6 分鐘 · 距乙支路入口站 6 號出口步行 6 分鐘' }
+          ],
+          items: [
+            'Cryo AC Care — ₩120,000 · 70 分鐘',
+            'Aqua Hydro Facial — ₩150,000 · 70 分鐘',
+            'LDM Lifting — ₩180,000 · 80 分鐘',
+            '24K Gold LDM Signature — ₩250,000 · 80 分鐘'
+          ],
+          note: '預訂明洞行程時加選即可——平日最後接待 20:00，週末最後接待 16:00。',
+          portrait: true,
+          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          alts: [
+            '明洞 Skin Spa 的白色櫃台，牆面亮著店名招牌。',
+            '兩張護理床的治療室，鋪著灰色布巾，天花板沿邊亮著一圈藍光。',
+            '櫃台上的一台肌膚分析平板，旁邊擺著盆栽，螢幕顯示菜單。'
+          ]
+        }
+      ],
       faq: [
         {
           q: '現在要付多少錢？怎麼付？',
@@ -2698,6 +3001,19 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         formTitle: '予約リクエスト',
         packageLabel: 'パッケージ',
         priceFrom: '料金',
+        walkK: '徒歩圏内',
+        walkBadge: 'すべての立ち寄り先は徒歩圏内——各スタジオ・追加体験は最寄り駅の出口から徒歩0〜12分です。',
+        addonsAlways: '全エリアで選べます',
+        addBtn: '追加',
+        addedBtn: '追加済み',
+        detailsBtn: '詳細',
+        adAdd: 'パッケージに追加',
+        noZoneAddons: '聖水エリアの追加体験は準備中です。',
+        chooseOne: '事前に1点お選びください',
+        fromFmt: '{p}〜',
+        apxKicker: '追加体験パートナー',
+        apxTitle: '追加体験パートナー、その内側',
+        apxLede: '一日にひとつの体験を足せる、3つの提携先——仁寺洞のノリゲ作り、忠武路のレザーウォレット、明洞のフェイシャル。写真・所要時間・メインスタジオからの徒歩時間は、タップしてご覧いただけます。',
         perPerson: '1名',
         includesTitle: '含まれるもの',
         addonsTitle: '追加エクスペリエンス',
@@ -2848,28 +3164,86 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       addons: [
         { id: 'shopping', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
         { id: 'premium', t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは4〜5カットから10カットに。' },
-        { id: 'leesle', zone: 'Jongno', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分でノリゲを1点仕上げて当日お持ち帰り。各回最大5名 · 10:30–19:30 · 12/25・1/1 休み · 追加の材料は現地で差額精算。' }
+        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
+        { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception.jpg', alt: '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩120,000〜、4言語対応の肌分析機と通訳サポート付き。' }
       ],
-      addonSpot: {
-        id: 'leesle',
-        kicker: '追加体験 · 鐘路・安国',
-        title: 'リースル 仁寺店',
-        lede: '鐘路・仁寺洞の一角にあるモダンハンボクの店。店内にはタッセル、ビーズ、結びの飾りが壁一面に並びます。30〜40分で好きな色を選び、ノリゲを1点作って当日お持ち帰りいただけます。',
-        rows: [
-          { k: '体験', v: '伝統結び・ノリゲ作り · 1点' },
-          { k: '料金', v: 'お一人 ₩30,000 · 30–40分' },
-          { k: '営業時間', v: '10:30–19:30 · 12/25・1/1 休み' },
-          { k: '定員', v: '各回最大5名' },
-          { k: '当日', v: '追加の材料は現地で差額精算 · 完成品は当日お渡し' }
-        ],
-        note: '鐘路のご予約の際に、追加項目からお選びください。',
-        media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
-        alts: [
-          '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。',
-          'リースル仁寺店の体験台。タッセルの掛かったボードとビーズの引き出し。',
-          '瓦屋根の下に白いファサードが映える、リースル仁寺店の外観。'
-        ]
-      },
+      addonDetails: [
+        {
+          id: 'leesle',
+          kicker: '追加体験 · 鐘路・安国',
+          title: 'リースル 仁寺店',
+          lede: '鐘路・仁寺洞の一角にあるモダンハンボクの店。店内にはタッセル、ビーズ、結びの飾りが壁一面に並びます。30〜40分で好きな色を選び、ノリゲを1点作って当日お持ち帰りいただけます。',
+          rows: [
+            { k: '体験', v: '伝統結び・ノリゲ作り · 1点' },
+            { k: '料金', v: 'お一人 ₩30,000 · 30–40分' },
+            { k: '営業時間', v: '10:30–19:30 · 12/25・1/1 休み' },
+            { k: '定員', v: '各回最大5名' },
+            { k: 'アクセス', v: 'SAM STUDIO から徒歩13分 · 安国駅から徒歩5分' },
+            { k: '当日', v: '追加の材料は現地で差額精算 · 完成品は当日お渡し' }
+          ],
+          note: '鐘路のご予約の際に、追加項目からお選びください。',
+          portrait: true,
+          media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
+          alts: [
+            '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。',
+            'リースル仁寺店の体験台。タッセルの掛かったボードとビーズの引き出し。',
+            '瓦屋根の下に白いファサードが映える、リースル仁寺店の外観。'
+          ]
+        },
+        {
+          id: 'manolab',
+          kicker: '追加体験 · 鐘路・忠武路',
+          title: 'Mano Lab Made',
+          lede: '忠武路のレザーアトリエ。来る前に作るものを選び、当日はテーブルで色を決めて、最後まで自分の手で仕上げます。できあがった財布はそのままお持ち帰り。',
+          rows: [
+            { k: '料金', v: 'お一人 ₩70,000 · 約2時間 · 税込' },
+            { k: '営業時間', v: '平日 13:00・15:00 · 週末・祝日は応相談' },
+            { k: '定員', v: '1名から · 韓国語または英語で進行' },
+            { k: 'アクセス', v: '忠武路駅から徒歩12分 · CAN BEAUTY から徒歩約17分' }
+          ],
+          items: [
+            '名刺入れ — ブラック・ブラウン・オリーブ・マスタード',
+            'ジップカードウォレット — ブラウン・オリーブ・オレンジ',
+            'パスポートケース — ブラック・ブラウン・オリーブ・マスタード',
+            '二つ折り財布 — ブラック・ブラウン・オリーブ'
+          ],
+          note: '鐘路のご予約の際に作るものをお選びください。色は当日アトリエで決めます。',
+          media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg'],
+          alts: [
+            '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。',
+            '白い壁に並ぶレザー糸のスプール。二人の手がブラウンのカードケースを選んでいる。',
+            'Mano Lab のアトリエで、白いトップスの受講生が作業台でレザーを叩いている。'
+          ]
+        },
+        {
+          id: 'skinspa',
+          kicker: '追加体験 · 明洞',
+          title: 'Skin Spa Myeongdong',
+          lede: '南大門路の4階にある静かなスキンスパ。CAN BEAUTYから徒歩6分です。1回70〜80分の個室ケアで、4言語対応の肌分析機があり、スタッフは翻訳機で対応します。',
+          rows: [
+            { k: '料金', v: 'お一人 ₩120,000〜₩250,000 · 70–80分 · 税込' },
+            { k: '営業時間', v: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休' },
+            { k: '定員', v: '各回1〜4名 · 1人・2人・3人用の個室' },
+            { k: '言語', v: '4言語対応の肌分析機（韓・英・中・日）· 全言語を翻訳機で対応' },
+            { k: 'アクセス', v: 'CAN BEAUTY から徒歩6分 · 乙支路入口駅6番出口から徒歩6分' }
+          ],
+          items: [
+            'Cryo AC Care — ₩120,000 · 70分',
+            'Aqua Hydro Facial — ₩150,000 · 70分',
+            'LDM Lifting — ₩180,000 · 80分',
+            '24K Gold LDM Signature — ₩250,000 · 80分'
+          ],
+          note: '明洞のご予約の際に追加できます——平日の最終受付は20:00、週末は16:00。',
+          portrait: true,
+          media: ['skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
+          alts: [
+            '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。',
+            'ベッドが二台並ぶ施術室。グレーのリネンと、天井に沿って光る青い間接照明。',
+            'カウンターの上の肌分析タブレット。隣に観葉植物が置かれ、画面にメニューが映っている。'
+          ]
+        }
+      ],
       faq: [
         {
           q: '今いくら払いますか？どう払いますか？',
@@ -3309,7 +3683,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     lbPartner: false,
     confirm: null,
     dayTab: 'Seongsu',
-    sheet: false
+    sheet: false,
+    addonDetail: null
   };
   var draft = { date: '', guests: '1', district: 'Seongsu', channel: 'WhatsApp', contact: '', note: '' };
   var lastFocus = null;
@@ -3706,6 +4081,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
       html += partnerBlockHTML(p, i, offset);
       offset += 1 + (p.grid || []).length + (p.work || []).length;
     });
+    html += addonPartnerSectionHTML();
     html += '</div>';
     $('#view-partners').innerHTML = html;
   }
@@ -3772,6 +4148,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '</div>' +
       '</div>' +
     '</section>';
+
+    html += '<div class="wrap home-walk">' + walkBadgeHTML() + '</div>';
 
     /* 2. Story — text left / portrait right */
     html += '<section class="split is-text-left" id="homeStory">' +
@@ -3953,7 +4331,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   function zoneAddonsHTML(zone){
     var u = L().ui;
     return addonList().filter(function(a){ return a.zone === zone; }).map(function(a){
-      return '<div class="meta-row loc-addon"><span class="k">+ ' + esc(u.reqAddons) + '</span><span class="v"><strong>' + esc(a.t) + '</strong><br>' + esc(a.d) + '</span></div>';
+      return '<div class="meta-row loc-addon"><span class="k">+ ' + esc(u.reqAddons) + '</span><span class="v"><strong>' + esc(a.t) + '</strong><br>' + esc(a.d) + (a.w ? ' · ' + esc(a.w) : '') + '</span></div>';
     }).join('');
   }
 
@@ -4056,6 +4434,11 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
               return '<label class="chip"><input type="radio" name="district" value="' + d[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(d[1]) + '</span></label>';
             }).join('') +
           '</div>' +
+          walkBadgeHTML('is-sheet') +
+        '</fieldset>' +
+        '<fieldset class="field">' +
+          '<legend class="field-label">' + esc(u.reqAddons) + '<span class="legend-note">' + esc(u.reqAddonsHint) + '</span></legend>' +
+          '<div class="addon-list req-addons" id="reqAddons">' + sheetAddonsHTML() + '</div>' +
         '</fieldset>' +
         '<fieldset class="field">' +
           '<legend class="field-label">' + esc(u.reqChannel) + '</legend>' +
@@ -4070,10 +4453,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
             '<input type="' + cm.type + '" id="fContact" name="contact" inputmode="' + cm.mode + '" autocomplete="off" value="' + esc(draft.contact) + '" placeholder="' + esc(cm.ph) + '">' +
           '</div>' +
           '<p class="field-error" id="errContact" hidden></p>' +
-        '</fieldset>' +
-        '<fieldset class="field">' +
-          '<legend class="field-label">' + esc(u.reqAddons) + '<span class="legend-note">' + esc(u.reqAddonsHint) + '</span></legend>' +
-          '<div class="addon-list req-addons" id="reqAddons">' + addonsHTML(true) + '</div>' +
         '</fieldset>' +
         '<div class="field">' +
           '<label class="field-label" for="fNote">' + esc(f.note) + '</label>' +
@@ -4335,40 +4714,183 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     '</div>';
   }
 
-  function addonsHTML(compact){
-    var list = compact ? addonList().filter(addonAllowed) : addonList();
-    return list.map(function(a){
-      var inc = isIncluded(a.id);
-      var on = inc || state.addons.indexOf(a.id) !== -1;
-      return '<button type="button" class="addon' + (inc ? ' is-included' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
-        '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
-        '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + (a.zone ? '<span class="addon-pill addon-zone">' + esc(ui('loc' + a.zone)) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
-        '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : esc(fmtMoney(ADDON_PRICE[a.id]) || '')) + '<small>' + esc(a.m) + '</small></span>' +
-      '</button>';
-    }).join('');
+  function addonHTML(a, compact){
+    var inc = isIncluded(a.id);
+    var on = inc || state.addons.indexOf(a.id) !== -1;
+    return '<button type="button" class="addon' + (inc ? ' is-included' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
+      '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
+      '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
+      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : esc(fmtMoney(ADDON_PRICE[a.id]) || '')) + '<small>' + esc(a.m) + '</small></span>' +
+    '</button>';
   }
 
-  function addonSpotHTML(){
-    var sp = L().addonSpot;
-    if (!sp || !addonById(sp.id)) return '';
+  function addonPriceText(a){
+    var u = L().ui;
+    if (!a) return '';
+    return a.from ? fill(u.fromFmt, { p: fmtMoney(ADDON_PRICE[a.id]) }) : fmtMoney(ADDON_PRICE[a.id] || 0);
+  }
+
+  function zoneAddons(zone){
+    return addonList().filter(function(a){ return a.zone === zone; });
+  }
+
+  function arowHTML(a, compact){
+    var u = L().ui;
+    var inc = isIncluded(a.id);
+    var on = inc || state.addons.indexOf(a.id) !== -1;
+    var zone = a.z || (a.zone ? ui('loc' + a.zone) : '');
+    var kick = [zone, a.w].filter(Boolean).join(' · ');
+    var price = inc ? esc(u.includedPill) : esc(addonPriceText(a));
+    var icon = on
+      ? '<svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg>'
+      : '<span aria-hidden="true">+</span>';
+    var addBtn = inc
+      ? '<span class="arow-add is-included">' + esc(u.includedPill) + '</span>'
+      : '<button type="button" class="arow-add' + (on ? ' is-on' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + esc(on ? u.addedBtn : u.addBtn) + '</button>';
+    return '<article class="arow' + (on ? ' is-on' : '') + (inc ? ' is-included' : '') + '" data-addon="' + esc(a.id) + '">' +
+      '<button type="button" class="arow-img" data-act="addon-open" data-id="' + esc(a.id) + '" aria-label="' + esc(a.t) + '"><img src="' + esc(a.img) + '" alt="' + esc(a.alt || '') + '" loading="lazy"></button>' +
+      '<div class="arow-body">' +
+        (kick ? '<p class="arow-kicker">' + esc(kick) + '</p>' : '') +
+        '<h3 class="arow-name"><button type="button" class="arow-title" data-act="addon-open" data-id="' + esc(a.id) + '">' + esc(a.t) + '</button></h3>' +
+        '<p class="arow-desc">' + esc(a.d) + '</p>' +
+        '<p class="arow-meta">' + esc(a.m) + '</p>' +
+        (a.x ? '<p class="arow-x">' + esc(a.x) + '</p>' : '') +
+        '<div class="arow-foot">' +
+          '<span class="arow-price">' + price + '</span>' +
+          '<span class="arow-act"><button type="button" class="arow-details" data-act="addon-open" data-id="' + esc(a.id) + '">' + esc(u.detailsBtn) + ' <span aria-hidden="true">→</span></button>' + addBtn + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function pkgAddonsHTML(){
+    var u = L().ui;
+    var zoneList = addonList().filter(function(a){ return !!a.zone; });
+    var globals = addonList().filter(function(a){ return !a.zone; });
+    return zoneList.map(function(a){ return arowHTML(a, false); }).join('') +
+      '<p class="label addons-always">' + esc(u.addonsAlways) + '</p>' +
+      globals.map(function(a){ return addonHTML(a, false); }).join('');
+  }
+
+  function sheetAddonsHTML(){
+    var u = L().ui;
+    var zoneList = zoneAddons(draft.district);
+    var globals = addonList().filter(function(a){ return !a.zone; });
+    var html = zoneList.length
+      ? zoneList.map(function(a){ return arowHTML(a, true); }).join('')
+      : '<p class="addon-empty is-sheet">' + esc(u.noZoneAddons) + '</p>';
+    html += '<p class="label addons-always">' + esc(u.addonsAlways) + '</p>' +
+      globals.map(function(a){ return addonHTML(a, true); }).join('');
+    return html;
+  }
+
+  function addonDetailById(id){
+    var list = L().addonDetails || [];
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
+    return null;
+  }
+
+  function addonDetailHTML(sp){
+    var u = L().ui;
+    var a = addonById(sp.id) || {};
+    var inc = isIncluded(sp.id);
+    var on = inc || state.addons.indexOf(sp.id) !== -1;
     var media = sp.media || [];
     var alts = sp.alts || [];
-    if (!media.length) return '';
-    var strip = media.slice(1).map(function(m, i){
-      return '<figure><img src="' + esc(m) + '" alt="' + esc(alts[i + 1] || '') + '" loading="lazy"></figure>';
+    var gal = media.map(function(m, i){
+      return '<figure class="ad-shot' + (i === 0 ? ' is-main' : '') + '"><img src="' + esc(m) + '" alt="' + esc(alts[i] || '') + '" loading="lazy"></figure>';
     }).join('');
-    return '<section class="split is-photo-left addon-spot" id="addon-' + esc(sp.id) + '">' +
-      '<figure class="split-media"><img src="' + esc(media[0]) + '" alt="' + esc(alts[0] || '') + '" loading="lazy" style="object-position:50% 42%"></figure>' +
-      '<div class="split-copy">' +
-        '<p class="kicker">' + esc(sp.kicker) + '</p>' +
-        '<h2 class="s-title">' + esc(sp.title) + '</h2>' +
-        '<p class="s-lede">' + esc(sp.lede) + '</p>' +
-        '<dl class="s-meta">' + sp.rows.map(function(r){
-          return '<div><dt>' + esc(r.k) + '</dt><dd>' + esc(r.v) + '</dd></div>';
-        }).join('') + '</dl>' +
-        (strip ? '<div class="addon-spot-strip">' + strip + '</div>' : '') +
-        (sp.note ? '<p class="addon-spot-note">' + esc(sp.note) + '</p>' : '') +
+    var items = (sp.items && sp.items.length)
+      ? '<p class="ad-items-label">' + esc(u.chooseOne) + '</p><ul class="ad-items">' + sp.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      : '';
+    var rows = (sp.rows || []).map(function(r){
+      return '<div><dt>' + esc(r.k) + '</dt><dd>' + esc(r.v) + '</dd></div>';
+    }).join('');
+    var addLabel = inc ? u.includedPill : (on ? u.addedBtn : u.adAdd);
+    var icon = on
+      ? '<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg>'
+      : '<span aria-hidden="true">+</span>';
+    var btn = inc
+      ? '<span class="btn ad-add is-included">' + esc(addLabel) + '</span>'
+      : '<button type="button" class="btn ad-add' + (on ? ' is-on' : '') + '" data-act="ad-add" data-id="' + esc(sp.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + '<span>' + esc(addLabel) + '</span></button>';
+    return '<div class="ad-panel" role="dialog" aria-modal="true" aria-labelledby="adTitle" tabindex="-1">' +
+      '<div class="ad-top">' +
+        '<div><p class="label">' + esc(sp.kicker) + '</p><h2 class="ad-title" id="adTitle">' + esc(sp.title) + '</h2></div>' +
+        '<button type="button" class="sheet-x" data-act="ad-close" aria-label="' + esc(u.close) + '">✕</button>' +
       '</div>' +
+      '<div class="ad-body">' +
+        (media.length ? '<div class="ad-gallery' + (sp.portrait ? ' is-portrait' : '') + '">' + gal + '</div>' : '') +
+        '<p class="ad-lede">' + esc(sp.lede) + '</p>' +
+        items +
+        (rows ? '<dl class="ad-meta">' + rows + '</dl>' : '') +
+        (sp.note ? '<p class="ad-note">' + esc(sp.note) + '</p>' : '') +
+        '<div class="ad-foot">' +
+          '<p class="ad-price">' + esc(addonPriceText(a)) + '<small>' + esc([a.m, a.w].filter(Boolean).join(' · ')) + '</small></p>' +
+          btn +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderAddonDetail(){
+    var host = document.getElementById('addonDetail');
+    if (!host) return;
+    var prev = host.querySelector('.ad-panel');
+    var top = prev ? prev.scrollTop : 0;
+    var sp = state.addonDetail ? addonDetailById(state.addonDetail) : null;
+    host.innerHTML = sp ? addonDetailHTML(sp) : '';
+    var cur = host.querySelector('.ad-panel');
+    if (cur && top) cur.scrollTop = top;
+  }
+
+  function openAddonDetail(id){
+    if (!addonDetailById(id)) return;
+    state.addonDetail = id;
+    renderAddonDetail();
+    var host = document.getElementById('addonDetail');
+    if (host) host.hidden = false;
+    document.documentElement.classList.add('adetail-open');
+    window.setTimeout(function(){
+      var p = document.querySelector('#addonDetail .ad-panel');
+      if (p) { try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); } }
+    }, 50);
+  }
+
+  function closeAddonDetail(){
+    state.addonDetail = null;
+    var host = document.getElementById('addonDetail');
+    if (host) { host.hidden = true; host.innerHTML = ''; }
+    document.documentElement.classList.remove('adetail-open');
+  }
+
+  function walkBadgeHTML(cls){
+    var u = L().ui;
+    return '<p class="walk-badge' + (cls ? ' ' + cls : '') + '"><span class="wb-k">' + esc(u.walkK) + '</span><span class="wb-t">' + esc(u.walkBadge) + '</span></p>';
+  }
+
+  function addonPartnerSectionHTML(){
+    var u = L().ui;
+    var list = L().addonDetails || [];
+    if (!list.length) return '';
+    return '<section class="apx" id="addonPartners">' +
+      '<div class="sec-head"><div><p class="eyebrow">' + esc(u.apxKicker) + '</p>' +
+        '<h2 class="sec-title apx-title">' + splitTitle(u.apxTitle) + '</h2></div></div>' +
+      '<p class="lede" style="margin-top:14px">' + esc(u.apxLede) + '</p>' +
+      '<div class="apx-grid">' + list.map(function(sp){
+        var a = addonById(sp.id) || {};
+        var media = sp.media || [];
+        var alts = sp.alts || [];
+        return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
+          '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '" loading="lazy"></button>' +
+          '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
+          '<h3 class="apx-name">' + esc(sp.title) + '</h3>' +
+          '<p class="apx-lede">' + esc(sp.lede) + '</p>' +
+          '<div class="apx-foot">' +
+            '<p class="apx-meta">' + esc([a.m, a.w].filter(Boolean).join(' · ') + ' · ' + addonPriceText(a)) + '</p>' +
+            '<button type="button" class="apx-link" data-act="addon-open" data-id="' + esc(sp.id) + '">' + esc(u.detailsBtn) + ' <span aria-hidden="true">→</span></button>' +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>' +
     '</section>';
   }
 
@@ -4376,7 +4898,8 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var p = L().pages.booking;
     var u = L().ui;
     var pk = currentPkg();
-    var html = pageHead(p.label, p.title, p.lede) + '<div class="wrap">' +
+    var html = pageHead(p.label, p.title, p.lede) + '<div class="wrap">' + walkBadgeHTML('is-pkg') + '</div>' +
+      '<div class="wrap">' +
       '<div class="bk">' +
         '<div class="bk-main">' +
           '<section>' +
@@ -4396,7 +4919,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
           '<section class="addons">' +
             '<h2 class="sec-title">' + esc(u.addonsTitle) + '</h2>' +
             '<p class="note">' + esc(u.addonsNote) + '</p>' +
-            '<div class="addon-list" id="addonList">' + addonsHTML(false) + '</div>' +
+            '<div class="addon-list" id="addonList">' + pkgAddonsHTML() + '</div>' +
           '</section>' +
           '<section class="pay"><p class="label">' + esc(u.paymentTitle) + '</p><ul>' +
             L().pay.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') +
@@ -4404,7 +4927,6 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
         '</div>' +
         '<div class="bk-side">' + quotePanelHTML() + '</div>' +
       '</div>' +
-      addonSpotHTML() +
       leaveHTML() +
     '</div>';
     $('#view-booking').innerHTML = html;
@@ -4413,9 +4935,10 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   /* ---------- selection ---------- */
   function refreshAddonUI(){
     var box = document.getElementById('addonList');
-    if (box) box.innerHTML = addonsHTML(false);
+    if (box) box.innerHTML = pkgAddonsHTML();
     var mbox = document.getElementById('reqAddons');
-    if (mbox) mbox.innerHTML = addonsHTML(true);
+    if (mbox) mbox.innerHTML = sheetAddonsHTML();
+    if (state.addonDetail) renderAddonDetail();
     syncQuoteAll();
   }
 
@@ -4423,16 +4946,30 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     try { sessionStorage.setItem(K_ADD, JSON.stringify(state.addons)); } catch (e) {}
   }
 
+  function setDistrict(value){
+    if (value !== 'Seongsu' && value !== 'Myeongdong' && value !== 'Jongno') return;
+    draft.district = value;
+    try { sessionStorage.setItem(K_DIST, draft.district); } catch (e) {}
+    state.addons = state.addons.filter(function(id){ return addonAllowed(addonById(id)); });
+    saveAddons();
+    var radios = document.querySelectorAll('input[name="district"]');
+    for (var i = 0; i < radios.length; i++) { radios[i].checked = (radios[i].value === value); }
+    refreshAddonUI();
+  }
+
   function toggleAddon(id){
     var a = addonById(id);
     if (!a || isIncluded(id)) return;
     var i = state.addons.indexOf(id);
     if (i === -1) {
-      state.addons.push(id);
       if (a.zone && draft.district !== a.zone) {
         draft.district = a.zone;
         try { sessionStorage.setItem(K_DIST, draft.district); } catch (e) {}
+        state.addons = state.addons.filter(function(x){ var b = addonById(x); return b && (!b.zone || b.zone === draft.district); });
+        var radios = document.querySelectorAll('input[name="district"]');
+        for (var j = 0; j < radios.length; j++) { radios[j].checked = (radios[j].value === draft.district); }
       }
+      state.addons.push(id);
     } else {
       state.addons.splice(i, 1);
     }
@@ -4552,6 +5089,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     showView();
     if (state.lb > -1) paintLb();
     if (state.sheet) renderSheet();
+    if (state.addonDetail) renderAddonDetail();
   }
 
   /* ---------- toast ---------- */
@@ -4567,6 +5105,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   /* ---------- events ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
+    if (state.addonDetail && t && t.id === 'addonDetail') { closeAddonDetail(); return; }
     if (state.sheet && t && t.id === 'sheet') { closeSheet(); return; }
     while (t && t !== document && !(t.getAttribute && t.getAttribute('data-act'))) {
       t = t.parentNode;
@@ -4585,6 +5124,9 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     else if (act === 'lb-prev') { stepLb(-1); }
     else if (act === 'lb-next') { stepLb(1); }
     else if (act === 'addon') { toggleAddon(t.getAttribute('data-id')); }
+    else if (act === 'addon-open') { openAddonDetail(t.getAttribute('data-id')); }
+    else if (act === 'ad-close') { closeAddonDetail(); }
+    else if (act === 'ad-add') { toggleAddon(t.getAttribute('data-id')); }
     else if (act === 'pick-pkg') { pickPackage(t.getAttribute('data-pkg')); }
     else if (act === 'book-pkg') {
       state.pkg = t.getAttribute('data-pkg');
@@ -4618,13 +5160,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
     var name = el && el.name;
     if (!name || state.confirm) return;
     if (name === 'guests') { draft.guests = el.value; updateSheetQuote(); renderBar(); }
-    else if (name === 'district') {
-      draft.district = el.value;
-      try { sessionStorage.setItem(K_DIST, draft.district); } catch (err) {}
-      state.addons = state.addons.filter(function(id){ return addonAllowed(addonById(id)); });
-      saveAddons();
-      refreshAddonUI();
-    }
+    else if (name === 'district') { setDistrict(el.value); }
     else if (name === 'channel') { draft.channel = el.value; applyContactField(); }
     else if (name === 'date') { draft.date = el.value; }
   });
@@ -4639,6 +5175,7 @@ html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   });
 
   document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && state.addonDetail) { closeAddonDetail(); return; }
     if (e.key === 'Escape' && state.sheet) { closeSheet(); return; }
     var lb = $('#lb');
     if (!lb || lb.hidden) return;
