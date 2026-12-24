@@ -366,6 +366,8 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .cb-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .cb-hero:hover img{transform:scale(1.02)}
 .cb-hero.is-natural img{aspect-ratio:auto}
+.cb-hero.is-framed{max-width:819px}
+.cb-hero.is-framed img{aspect-ratio:4/3;object-position:50% 30%}
 .cb-cap{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.6;color:var(--muted);margin-top:10px;max-width:52ch}
 .cb-facts{display:grid;margin:clamp(22px,3vw,34px) 0 0;padding:0;border-top:1px solid var(--line)}
 .cb-fact{display:grid;grid-template-columns:92px 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
@@ -567,6 +569,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 @media (min-width:820px){.apx-grid{grid-template-columns:repeat(2,1fr);column-gap:clamp(22px,3vw,40px);row-gap:clamp(32px,4vw,52px)}}
 .apx-card{display:flex;flex-direction:column;min-width:0}
 .apx-img{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--wash);overflow:hidden;cursor:pointer}
+.apx-img.is-wide{aspect-ratio:4/3}
 .apx-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .apx-img:hover img{transform:scale(1.03)}
 .apx-kicker{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:14px}
@@ -665,7 +668,9 @@ input[aria-invalid="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px va
 .qp{position:relative;border:1px solid var(--line);padding:clamp(26px,3.4vw,38px) clamp(20px,3vw,32px);background:var(--wash)}
 .qp-name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin-top:8px;letter-spacing:.005em}
 .qp-amt{font-family:var(--serif);font-size:clamp(38px,3.8vw,48px);font-weight:400;letter-spacing:.005em;line-height:1;margin-top:12px;font-variant-numeric:tabular-nums}
-.qp-amt span{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.qp-amt span:not(.won){font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+/* won symbol: Cormorant's ₩ overhangs its advance and collides with the first digit at display sizes */
+.won{font-family:inherit;font-style:inherit;font-weight:inherit;letter-spacing:normal;margin-right:.12em}
 .qp-sub{font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:var(--muted);margin-top:8px}
 .qp-list{list-style:none;padding:14px 0 0;margin:16px 0 20px;border-top:1px solid var(--line)}
 .qp-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-family:var(--serif);font-size:15.5px;color:var(--ink-2);line-height:1.6}
@@ -1755,7 +1760,7 @@ html.intro-play .sgi{display:block}
           note: 'CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.'
         },
         {
-          id: 'Jongno', name: 'Jongno · Anguk', kr: '종로·안국', img: 'sam-studio-portrait-6.jpg',
+          id: 'Jongno', name: 'Jongno · Anguk', kr: '종로·안국', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
           mood: 'Palaces, hanok alleys and print shops: the old heart of Seoul, with Gyeongbokgung, Bukchon and Insadong a short walk away.',
           good: 'A heritage day around your portrait — the palace gates and hanok streets are on the same side of town.',
           transit: 'SAM STUDIO — Jonggak Station Exit 11, right in front of the exit (4F, Tongil Building, 12 Jongno 2-ga, Jongno-gu) · DASEEBOM STUDIO — about 5 minutes on foot from Jonggak Station (4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong).',
@@ -2064,6 +2069,7 @@ html.intro-play .sgi{display:block}
         lede: 'The Signature portrait on our Seongsu route is taken here, on the basement floor of a quiet building on Seongdeokjeong 5-gil, about 15 minutes on foot from Seongsu Station. STICKAROUND is a Seongsu photo studio that shoots fashion-editorial portraits: the photographer directs the light, the composition, your gaze and your movement himself, so the result is a scene with your own mood rather than a stock profile. The Signature session is Personal Light — one concept, about 30 minutes, with one retouched portrait back online the same or next day. Extra web-size originals can be added at the studio. The studio works in English and Japanese and already takes foreign guests through overseas booking platforms.',
         hero: {
           img: 'stickaround-hero.jpg',
+          frame: 'is-framed',
           t: 'A studio portrait at STICKAROUND',
           cap: 'A soft grey knit against a warm grey backdrop — a frame from the STICKAROUND profile portfolio.'
         },
@@ -2607,7 +2613,7 @@ html.intro-play .sgi{display:block}
           note: 'CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。'
         },
         {
-          id: 'Jongno', name: 'Jongno · Anguk', kr: '钟路·安国', img: 'sam-studio-portrait-6.jpg',
+          id: 'Jongno', name: 'Jongno · Anguk', kr: '钟路·安国', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
           mood: '宫殿、韩屋小巷与印刷街：首尔的老城中心，景福宫、北村与仁寺洞都在步行范围内。',
           good: '适合把形象照和古迹排在一天的客人——宫门与韩屋街都在同一个方向。',
           transit: 'SAM STUDIO — 钟阁站 11 号出口，出站即到（首尔 钟路区 钟路2街 12 统一大厦 4层 401号）· DASEEBOM STUDIO — 钟阁站步行约 5 分钟（钟路区 三一大路19街 6 4层，贯铁洞）。',
@@ -2916,6 +2922,7 @@ html.intro-play .sgi{display:block}
         lede: '我们圣水路线的 Signature 肖像就在这里拍摄——圣德亭5街一栋安静小楼的地下一层，从圣水站 1 号出口步行约 15 分钟。STICKAROUND 是圣水的一家照片工作室，主打时尚画报式的肖像：摄影师亲自安排光线、构图、视线和动作，不做千篇一律的形象照，而是拍出属于你自己的氛围。Signature 的拍摄是 Personal Light——一个造型概念、约 30 分钟，1 张精修照片当日或次日线上交付；需要更多网络用原片可在店内另行加购。店内可用英语和日语沟通，长期通过海外预订平台接待外国客人。',
         hero: {
           img: 'stickaround-hero.jpg',
+          frame: 'is-framed',
           t: 'STICKAROUND 的棚拍肖像',
           cap: '柔和的灰色针织衫，配暖灰背景——STICKAROUND 肖像作品集中的一帧。'
         },
@@ -3459,7 +3466,7 @@ html.intro-play .sgi{display:block}
           note: 'CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。'
         },
         {
-          id: 'Jongno', name: 'Jongno · Anguk', kr: '鍾路·安國', img: 'sam-studio-portrait-6.jpg',
+          id: 'Jongno', name: 'Jongno · Anguk', kr: '鍾路·安國', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
           mood: '宮殿、韓屋小巷與印刷街：首爾的老城中心，景福宮、北村與仁寺洞都在步行範圍內。',
           good: '適合把形象照和古蹟排在一天的客人——宮門與韓屋街都在同一個方向。',
           transit: 'SAM STUDIO — 鍾閣站 11 號出口，出站即到（首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號）· DASEEBOM STUDIO — 鍾閣站步行約 5 分鐘（鍾路區 三一大路19街 6 4樓，貫鐵洞）。',
@@ -3768,6 +3775,7 @@ html.intro-play .sgi{display:block}
         lede: '我們聖水路線的 Signature 形象照就在這裡拍攝——聖德亭5街一棟安靜小樓的地下一樓，從聖水站 1 號出口步行約 15 分鐘。STICKAROUND 是聖水的一家攝影工作室，主打時尚畫報式的肖像：攝影師親自安排光線、構圖、視線與動作，不做千篇一律的形象照，而是拍出屬於你自己的氛圍。Signature 的拍攝是 Personal Light——一個造型概念、約 30 分鐘，1 張精修照片當日或次日線上交付；需要更多網路用原檔可在店內另行加購。店內可用英語與日語溝通，長期透過海外預訂平台接待外國客人。',
         hero: {
           img: 'stickaround-hero.jpg',
+          frame: 'is-framed',
           t: 'STICKAROUND 的棚拍形象照',
           cap: '柔和的灰色針織衫，配暖灰背景——STICKAROUND 肖像作品集中的一幀。'
         },
@@ -4311,7 +4319,7 @@ html.intro-play .sgi{display:block}
           note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バス約14分、タクシー約16分です。'
         },
         {
-          id: 'Jongno', name: 'Jongno · Anguk', kr: '鐘路・安国', img: 'sam-studio-portrait-6.jpg',
+          id: 'Jongno', name: 'Jongno · Anguk', kr: '鐘路・安国', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
           mood: '宮殿、韓屋の路地、印刷の街。景福宮・北村・仁寺洞が歩いてすぐの、ソウルの古い心臓部です。',
           good: 'プロフィール撮影と古宮を一日にまとめたい方に。宮殿の門も韓屋の街も同じ方向にあります。',
           transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソウル市 鐘路区 鐘路2街12 統一ビル4階401号）· DASEEBOM STUDIO — 鐘閣駅から徒歩約5分（鐘路区 三一大路19キル6 4階、貫鉄洞）。',
@@ -4620,6 +4628,7 @@ html.intro-play .sgi{display:block}
         lede: '聖水コースの Signature ポートレートはここで撮ります。聖德亭（ソンドクチョン）5キルの静かなビルの地下1階、聖水駅1番出口から徒歩約15分です。STICKAROUND は聖水のフォトスタジオで、ファッション誌のエディトリアルなルックで人物を撮るのが特徴です。光、構図、視線、動きをフォトグラファーが直接ディレクションし、型どおりのプロフィール写真ではなく、その人らしい空気の一枚に仕上げます。Signature の撮影は Personal Light ——コンセプト1つ、約30分、レタッチ1カットを当日または翌日までにオンラインでお届けします。Web用のオリジナルデータは現地で追加できます。英語と日本語で対応し、海外予約プラットフォームを通じて外国人ゲストの撮影も続けています。',
         hero: {
           img: 'stickaround-hero.jpg',
+          frame: 'is-framed',
           t: 'STICKAROUND のスタジオポートレート',
           cap: 'やわらかなグレーのニットを、温かみのあるグレーの背景で。STICKAROUND のポートフォリオから一枚。'
         },
@@ -5010,6 +5019,9 @@ html.intro-play .sgi{display:block}
     var s = String(Math.round(Number(n) || 0));
     return '₩' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
+  function fmtMoneyHTML(n){
+    return '<span class="won">₩</span>' + fmtMoney(n).slice(1);
+  }
   var USD_RATE = 1400;
   function usdFor(krw){
     var v = Math.round((Number(krw) || 0) / USD_RATE);
@@ -5342,7 +5354,7 @@ html.intro-play .sgi{display:block}
         '<p class="cb-plate" aria-hidden="true">' + esc(p.plate) + '</p>' +
       '</div>' +
       '<p class="lede" style="margin-top:14px">' + esc(p.lede) + '</p>' +
-      '<figure class="cb-hero' + (p.heroNatural ? ' is-natural' : '') + '">' +
+      '<figure class="cb-hero' + (p.heroNatural ? ' is-natural' : '') + (p.hero.frame ? ' ' + p.hero.frame : '') + '">' +
         '<button type="button" data-act="pphoto" data-i="' + offset + '" aria-label="' + esc(p.hero.t) + '">' +
           '<img src="' + esc(p.hero.img) + '" alt="' + esc(p.hero.t) + '">' +
         '</button>' +
@@ -5652,7 +5664,7 @@ html.intro-play .sgi{display:block}
         '<div class="split-copy">' +
           '<p class="kicker">' + ('0' + (i + 1)) + ' / 0' + pk.length + ' · ' + esc(p.hours) + (best ? '<span class="tag">' + esc(ui('bestBadge')) + '</span>' : '') + '</p>' +
           '<h2 class="s-title">' + esc(p.name) + '</h2>' +
-          '<p class="price"><span class="amt">' + esc(fmtMoney(PRICE[p.id])) + '</span><span class="sub">' + esc(p.usd) + ' · ' + esc(ui('perPerson')) + '</span></p>' +
+          '<p class="price"><span class="amt">' + fmtMoneyHTML(PRICE[p.id]) + '</span><span class="sub">' + esc(p.usd) + ' · ' + esc(ui('perPerson')) + '</span></p>' +
           '<p class="s-lede">' + esc(p.lede) + '</p>' +
           '<ul class="inc">' + p.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="u-link" data-act="book-pkg" data-pkg="' + esc(p.id) + '">' + esc(ui('bookPkg')) + ' <span aria-hidden="true">→</span></button>' +
@@ -5912,7 +5924,7 @@ html.intro-play .sgi{display:block}
       dayHTML() +
       L().locations.map(function(loc, i){
         return '<article class="loc" id="loc-' + esc(loc.id) + '">' +
-          '<figure class="loc-img"><img src="' + esc(loc.img) + '" alt="' + esc(loc.name) + '" loading="lazy"></figure>' +
+          '<figure class="loc-img"><img src="' + esc(loc.img) + '" alt="' + esc(loc.name) + '"' + (loc.pos ? ' style="object-position:' + esc(loc.pos) + '"' : '') + ' loading="lazy"></figure>' +
           '<div class="loc-text">' +
             '<p class="kicker">' + ('0' + (i + 1)) + ' · <span class="loc-kr" lang="ko">' + esc(loc.kr) + '</span></p>' +
             '<h2 class="loc-name">' + esc(loc.name) + '</h2>' +
@@ -5951,7 +5963,7 @@ html.intro-play .sgi{display:block}
     bar.innerHTML = '<div class="qbar-in">' +
       '<button type="button" class="qbar-info" data-act="nav" data-view="booking" aria-label="' + esc(u.barSel) + '">' +
         '<span class="qbar-k">' + esc(u.barSel) + '</span>' +
-        '<span class="qbar-v"><span class="qbar-amt">' + esc(fmtMoney(t.perPerson)) + '</span>' +
+        '<span class="qbar-v"><span class="qbar-amt">' + fmtMoneyHTML(t.perPerson) + '</span>' +
           '<span class="qbar-usd">≈ ' + esc(usdFor(t.perPerson)) + ' · ' + esc(u.perPerson) + '</span></span>' +
         '<span class="qbar-sub">' + esc(currentPkg().name) + (adds.length ? ' · ' + esc(adds.length === 1 ? u.barAddon1 : fill(u.barAddons, { n: adds.length })) : '') + '</span>' +
       '</button>' +
@@ -5994,7 +6006,7 @@ html.intro-play .sgi{display:block}
     return '<aside class="qp" id="qp">' +
       '<p class="label">' + esc(u.barSel) + '</p>' +
       '<h2 class="qp-name">' + esc(currentPkg().name) + '</h2>' +
-      '<p class="qp-amt">' + esc(fmtMoney(t.perPerson)) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span></p>' +
+      '<p class="qp-amt">' + fmtMoneyHTML(t.perPerson) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span></p>' +
       '<p class="qp-sub">' + esc(u.perPerson) + ' · ' + esc(currentPkg().hours) + '</p>' +
       '<ul class="qp-list" id="qpList">' + qpRowsHTML() + '</ul>' +
       reassureHTML() +
@@ -6232,7 +6244,7 @@ html.intro-play .sgi{display:block}
       var nm = qp.querySelector('.qp-name');
       if (nm) nm.textContent = currentPkg().name;
       var am = qp.querySelector('.qp-amt');
-      if (am) am.innerHTML = esc(fmtMoney(t.perPerson)) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span>';
+      if (am) am.innerHTML = fmtMoneyHTML(t.perPerson) + ' <span>≈ ' + esc(usdFor(t.perPerson)) + '</span>';
       var sub = qp.querySelector('.qp-sub');
       if (sub) sub.textContent = ui('perPerson') + ' · ' + currentPkg().hours;
       var ls = document.getElementById('qpList');
@@ -6337,7 +6349,7 @@ html.intro-play .sgi{display:block}
             '<span class="pkg-opt-name">' + esc(p.name) + (best ? '<span class="pkg-opt-tag">' + esc(ui('bestBadge')) + '</span>' : '') + '</span>' +
             '<span class="pkg-opt-sub">' + esc(p.hours) + ' · ' + esc(ui('pkSub' + p.id.charAt(0).toUpperCase() + p.id.slice(1))) + '</span>' +
           '</span>' +
-          '<span class="pkg-opt-price">' + esc(fmtMoney(PRICE[p.id])) + '<small>' + esc(p.usd) + '</small></span>' +
+          '<span class="pkg-opt-price">' + fmtMoneyHTML(PRICE[p.id]) + '<small>' + esc(p.usd) + '</small></span>' +
         '</button>';
       }).join('') +
     '</div>';
@@ -6349,7 +6361,7 @@ html.intro-play .sgi{display:block}
     return '<button type="button" class="addon' + (inc ? ' is-included' : '') + '" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
       '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
       '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
-      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : esc(fmtMoney(ADDON_PRICE[a.id]) || '')) + '<small>' + esc(a.m) + '</small></span>' +
+      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtMoneyHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + '</small></span>' +
     '</button>';
   }
 
@@ -6357,6 +6369,11 @@ html.intro-play .sgi{display:block}
     var u = L().ui;
     if (!a) return '';
     return a.from ? fill(u.fromFmt, { p: fmtMoney(ADDON_PRICE[a.id]) }) : fmtMoney(ADDON_PRICE[a.id] || 0);
+  }
+  function addonPriceHTML(a){
+    var u = L().ui;
+    if (!a) return '';
+    return a.from ? fill(u.fromFmt, { p: fmtMoneyHTML(ADDON_PRICE[a.id]) }) : fmtMoneyHTML(ADDON_PRICE[a.id] || 0);
   }
 
   function zoneAddons(zone){
@@ -6369,7 +6386,7 @@ html.intro-play .sgi{display:block}
     var on = inc || state.addons.indexOf(a.id) !== -1;
     var zone = a.z || (a.zone ? ui('loc' + a.zone) : '');
     var kick = [zone, a.w].filter(Boolean).join(' · ');
-    var price = inc ? esc(u.includedPill) : esc(addonPriceText(a));
+    var price = inc ? esc(u.includedPill) : addonPriceHTML(a);
     var icon = on
       ? '<svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg>'
       : '<span aria-hidden="true">+</span>';
@@ -6523,7 +6540,7 @@ html.intro-play .sgi{display:block}
     var ph = !media.length;
     var hero = ph
       ? '<button type="button" class="apx-img is-ph" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '">' + addonPlaceholderHTML('card') + '</button>'
-      : '<button type="button" class="apx-img" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '"' + (sp.pos ? ' style="object-position:' + esc(sp.pos) + '"' : '') + ' loading="lazy"></button>';
+      : '<button type="button" class="apx-img' + (sp.portrait ? '' : ' is-wide') + '" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '"' + (sp.pos ? ' style="object-position:' + esc(sp.pos) + '"' : '') + ' loading="lazy"></button>';
     return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
       hero +
       '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
@@ -6579,7 +6596,7 @@ html.intro-play .sgi{display:block}
           '</section>' +
           '<article class="pkg-card-detail" style="margin-top:20px">' +
             '<p class="label">' + esc(u.includesTitle) + '</p>' +
-            '<p class="pkg-amount">' + esc(fmtMoney(PRICE[pk.id])) + '</p>' +
+            '<p class="pkg-amount">' + fmtMoneyHTML(PRICE[pk.id]) + '</p>' +
             '<p class="pkg-sub">' + esc(pk.usd) + ' · ' + esc(u.perPerson) + ' · ' + esc(pk.hours) + '</p>' +
             '<p class="pkg-plede">' + esc(pk.lede) + '</p>' +
             '<ul class="pkg-inc">' + pk.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
@@ -6672,7 +6689,7 @@ html.intro-play .sgi{display:block}
     });
     var pk = currentPkg();
     var amt = $('.pkg-card-detail .pkg-amount');
-    if (amt) amt.textContent = fmtMoney(PRICE[pk.id]);
+    if (amt) amt.innerHTML = fmtMoneyHTML(PRICE[pk.id]);
     var sub = $('.pkg-card-detail .pkg-sub');
     if (sub) sub.textContent = pk.usd + ' · ' + ui('perPerson') + ' · ' + pk.hours;
     var pl = $('.pkg-card-detail .pkg-plede');
