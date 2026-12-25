@@ -806,6 +806,9 @@ html.bar-open .qbar{transform:none}
 .reelm-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px var(--pad);background:var(--wash)}
 .reelm-video{display:block;width:auto;height:auto;max-width:100%;max-height:min(62vh,600px);background:#111111;border:1px solid var(--line)}
 .reelm-foot{flex:0 0 auto;padding:14px var(--pad) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.reelm-fb{margin:0;padding:10px var(--pad);font-family:var(--serif);font-size:14px;line-height:1.65;color:var(--muted);background:#FFFFFF;border-top:1px solid var(--line-soft);text-align:center}
+.reelm-fb[hidden]{display:none}
+.reelm-fb a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
 .reelm-note{font-family:var(--serif);font-size:14.5px;line-height:1.7;color:var(--muted);margin:0}
 .reelm-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
 .reelm-price{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:.005em;font-variant-numeric:tabular-nums}
@@ -1425,6 +1428,7 @@ html:lang(ja) body{overflow-wrap:break-word}
       <button type="button" class="sheet-x" data-act="reel-close" aria-label="Close">✕</button>
     </div>
     <div class="reelm-stage" id="reelStage"></div>
+    <p class="reelm-fb" id="reelFallback" hidden><span id="reelFallbackText"></span> <a id="reelFallbackLink" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/index.html" target="_blank" rel="noopener"></a></p>
     <div class="reelm-foot" id="reelFoot"></div>
   </div>
 </div>
@@ -1543,6 +1547,8 @@ html:lang(ja) body{overflow-wrap:break-word}
         reelWatch: 'Watch sample',
         reelKicker: '15-second sample reel',
         reelNote: 'A 15-second sample cut from real partner-studio photographs — no AI filters, calm background music. Your own Reel is edited from your day.',
+        reelFallback: 'Video playback is not available here.',
+        reelFallbackLink: 'Open the sample on the website',
         includesTitle: 'Included',
         addonsTitle: 'Add-on experiences',
         addonsNote: 'Add-ons are priced per person and added to your total as you tick them — Private Airport Pickup is one flat rate per car. Nothing is charged until you confirm the final quote.',
@@ -2407,6 +2413,8 @@ html:lang(ja) body{overflow-wrap:break-word}
         reelWatch: '观看样片',
         reelKicker: '15 秒样片',
         reelNote: '15 秒样片由合作工作室的真实照片剪成，不用 AI 滤镜，配舒缓的背景音乐。你的短片会用你当天的照片和片段剪辑。',
+        reelFallback: '此环境无法播放视频。',
+        reelFallbackLink: '在网站上观看样片',
         includesTitle: '包含',
         addonsTitle: '加选体验',
         addonsNote: '加选项目按每人计价，勾选后立即计入合计——仁川机场专车接机为每车固定价。在你确认最终报价前，不会产生任何费用。',
@@ -3271,6 +3279,8 @@ html:lang(ja) body{overflow-wrap:break-word}
         reelWatch: '觀看樣片',
         reelKicker: '15 秒樣片',
         reelNote: '15 秒樣片由合作工作室的真實照片剪成，不用 AI 濾鏡，搭配舒緩的背景音樂。你的短影音會用你當天的照片與片段剪輯。',
+        reelFallback: '此環境無法播放影片。',
+        reelFallbackLink: '在網站上觀看樣片',
         includesTitle: '包含',
         addonsTitle: '加選體驗',
         addonsNote: '加選項目按每人計價，勾選後立即計入合計——仁川機場專車接機為每車固定價。在你確認最終報價前，不會產生任何費用。',
@@ -4135,6 +4145,8 @@ html:lang(ja) body{overflow-wrap:break-word}
         reelWatch: 'サ⁠ン⁠プ⁠ル再生',
         reelKicker: '15秒サ⁠ン⁠プ⁠ル映像',
         reelNote: '15秒のサ⁠ン⁠プ⁠ル映像は提携ス⁠タ⁠ジ⁠オの実際の写真をつなぎ、AIフ⁠ィ⁠ル⁠タ⁠ーなし、落ち着いたBGMを添えています。あなたのリ⁠ー⁠ルは当日の写真とク⁠リ⁠ッ⁠プから編集します。',
+        reelFallback: 'ここでは動画を再生できません。',
+        reelFallbackLink: 'ウェブサイトでサンプル映像を見る',
         includesTitle: '含まれるもの',
         addonsTitle: '追加エ⁠ク⁠ス⁠ペ⁠リ⁠エ⁠ン⁠ス',
         addonsNote: '追加項目は1名ごとの料金で、選ぶとすぐ合計に反映されます。仁川空港プ⁠ラ⁠イ⁠ベ⁠ー⁠ト送迎は1台あたりの定額です。最終見積りをご確認いただくまで料金は発生しません。',
@@ -7231,6 +7243,10 @@ html:lang(ja) body{overflow-wrap:break-word}
     if (k) k.textContent = (u.reelKicker || '') + ' · 0:15';
     if (t) t.textContent = a.t || '';
     if (x) x.setAttribute('aria-label', u.reqClose || u.close || 'Close');
+    var ft = document.getElementById('reelFallbackText');
+    var fl = document.getElementById('reelFallbackLink');
+    if (ft) ft.textContent = u.reelFallback || '';
+    if (fl) fl.textContent = u.reelFallbackLink || '';
   }
 
   function paintReelFoot(){
@@ -7252,15 +7268,25 @@ html:lang(ja) body{overflow-wrap:break-word}
     var host = document.getElementById('reelModal');
     if (!host) return;
     state.reel = true;
+    var fbOn = document.getElementById('reelFallback');
+    if (fbOn) fbOn.hidden = true;
     paintReelHead();
     paintReelFoot();
     var stage = document.getElementById('reelStage');
     if (stage && !stage.querySelector('video')) {
       var a = reelAddon();
       /* preload="none" in the markup: the 5.4 MB file is attached only now that the modal is open, never during page load. */
-      stage.innerHTML = '<video id="reelVideo" class="reelm-video" controls playsinline preload="none" width="1080" height="1920" aria-label="' + esc((a.t || '') + ' · 0:15') + '"><source src="' + esc(REEL_SRC) + '" type="video/mp4"></video>';
+      stage.innerHTML = '<video id="reelVideo" class="reelm-video" controls playsinline preload="none" width="1080" height="1920" src="' + esc(REEL_SRC) + '" aria-label="' + esc((a.t || '') + ' · 0:15') + '"></video>';
       var v = stage.querySelector('video');
-      if (v) { try { v.load(); } catch (e) {} }
+      if (v) {
+        /* If the file cannot load (inside the mini-app the mp4 is not part of the page folder), offer the website link instead. */
+        v.addEventListener('error', function(){
+          try { v.style.display = 'none'; } catch (e) {}
+          var f = document.getElementById('reelFallback');
+          if (f && state.reel) f.hidden = false;
+        });
+        try { v.load(); } catch (e) {}
+      }
     }
     host.hidden = false;
     document.documentElement.classList.add('reel-open');
@@ -7286,6 +7312,8 @@ html:lang(ja) body{overflow-wrap:break-word}
     }
     var stage = document.getElementById('reelStage');
     if (stage) stage.innerHTML = '';
+    var fb = document.getElementById('reelFallback');
+    if (fb) fb.hidden = true;
     if (host) host.hidden = true;
     document.documentElement.classList.remove('reel-open');
   }
