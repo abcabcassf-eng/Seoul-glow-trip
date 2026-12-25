@@ -366,6 +366,8 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 .cb-hero img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .cb-hero:hover img{transform:scale(1.02)}
 .cb-hero.is-natural img{aspect-ratio:auto}
+/* DASEEBOM hero is 998x824 — cap the plate at its own pixel width instead of stretching it to the 1168px column */
+.cb-hero.is-natural{max-width:998px}
 .cb-hero.is-framed{max-width:819px}
 .cb-hero.is-framed img{aspect-ratio:4/3;object-position:50% 30%}
 .cb-cap{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.6;color:var(--muted);margin-top:10px;max-width:52ch}
@@ -434,6 +436,7 @@ main{padding-top:calc(var(--hdr) + env(safe-area-inset-top))}
 
 /* ---------- booking view ---------- */
 .bk{display:grid;gap:clamp(34px,5vw,44px);margin-top:clamp(26px,3.6vw,42px)}
+.bk > *{min-width:0}
 .bk-side{align-self:stretch}
 .bk-note{font-family:var(--serif);font-size:16px;color:var(--muted);margin-top:8px;line-height:1.8;max-width:46ch}
 .bk-perk{font-style:italic;color:var(--ink-2);margin-top:2px}
@@ -1221,6 +1224,60 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
   .pkg-opt,.dist-opt,.arow-add,.addon,.ad-add{transition:none}
 }
 
+/* ============================================================
+   CJK EDITORIAL RHYTHM (简体中文 · 繁體中文 · 日本語)
+   Latin copy is light Cormorant with open leading; the CJK serif fallback
+   (Songti SC / Hiragino Mincho / Noto Serif CJK) has no side-bearing and reads
+   tighter and heavier, so it gets a little tracking and leading, and the small
+   sans labels drop from 500 to 400.
+   ============================================================ */
+:lang(zh) body,:lang(ja) body{letter-spacing:.02em}
+:lang(zh) .lede,:lang(ja) .lede{letter-spacing:.03em;line-height:1.95}
+:lang(zh) .hero-lede,:lang(ja) .hero-lede{letter-spacing:.03em;line-height:1.95}
+:lang(zh) .s-lede,:lang(ja) .s-lede{letter-spacing:.03em;line-height:2}
+:lang(zh) .note,:lang(ja) .note,
+:lang(zh) .bk-note,:lang(ja) .bk-note{letter-spacing:.025em;line-height:1.95}
+:lang(zh) .pkg-plede,:lang(ja) .pkg-plede{letter-spacing:.025em;line-height:1.95}
+:lang(zh) .pkg-inc li,:lang(ja) .pkg-inc li{letter-spacing:.02em;line-height:1.85}
+:lang(zh) .addon-desc,:lang(ja) .addon-desc{letter-spacing:.02em;line-height:1.85}
+:lang(zh) .addon-name,:lang(ja) .addon-name{letter-spacing:.005em;line-height:1.42}
+:lang(zh) .faq-a p,:lang(ja) .faq-a p{letter-spacing:.025em;line-height:1.95}
+:lang(zh) .pch-desc,:lang(ja) .pch-desc{letter-spacing:.025em;line-height:1.9}
+:lang(zh) .apx-lede,:lang(ja) .apx-lede{letter-spacing:.025em;line-height:1.9}
+:lang(zh) .cb-fact dd,:lang(ja) .cb-fact dd{letter-spacing:.02em;line-height:1.82}
+:lang(zh) .cb-cap,:lang(ja) .cb-cap{letter-spacing:.02em;line-height:1.75}
+:lang(zh) .g-cap,:lang(ja) .g-cap{letter-spacing:.02em;line-height:1.65}
+:lang(zh) .hint,:lang(ja) .hint{letter-spacing:.02em;line-height:1.85}
+:lang(zh) .ftr-desc,:lang(ja) .ftr-desc{letter-spacing:.02em;line-height:1.9}
+:lang(zh) .ntc-body,:lang(ja) .ntc-body{letter-spacing:.025em;line-height:1.9}
+:lang(zh) .req-body,:lang(ja) .req-body{letter-spacing:.02em;line-height:1.95}
+:lang(zh) .gv-text,:lang(ja) .gv-text{letter-spacing:.02em;line-height:1.75}
+:lang(zh) .s-title,:lang(ja) .s-title{letter-spacing:.05em;line-height:1.38}
+:lang(zh) .hero-title,:lang(ja) .hero-title{letter-spacing:.045em;line-height:1.4}
+:lang(zh) .page-title,:lang(ja) .page-title{letter-spacing:.05em;line-height:1.32}
+:lang(zh) .pch-title,:lang(ja) .pch-title{letter-spacing:.05em;line-height:1.28}
+:lang(zh) .opener-title,:lang(ja) .opener-title{letter-spacing:.05em;line-height:1.36}
+:lang(zh) .cb-name,:lang(ja) .cb-name{letter-spacing:.04em;line-height:1.3}
+:lang(zh) .apx-name,:lang(ja) .apx-name{letter-spacing:.04em;line-height:1.35}
+:lang(zh) .rv-soon-title,:lang(ja) .rv-soon-title{letter-spacing:.05em;line-height:1.4}
+:lang(zh) .gv-title,:lang(ja) .gv-title{letter-spacing:.04em;line-height:1.42}
+:lang(zh) .kicker,:lang(ja) .kicker,
+:lang(zh) .eyebrow,:lang(ja) .eyebrow,
+:lang(zh) .label,:lang(ja) .label,
+:lang(zh) .p-role,:lang(ja) .p-role,
+:lang(zh) .rv-role,:lang(ja) .rv-role,
+:lang(zh) .apx-kicker,:lang(ja) .apx-kicker,
+:lang(zh) .reassure-k,:lang(ja) .reassure-k,
+:lang(zh) .wb-k,:lang(ja) .wb-k{font-weight:400}
+
+/* ---------- Japanese line breaking ----------
+   Word joiners (U+2060) inside katakana loanwords in the ja copy keep ルックブック /
+   スタジオポートレート / キャンセル whole (see work/seoul-glow-trip/polish-20261225/), strict kinsoku
+   keeps 。、」ー and small kana off the start of a line, and break-word stays as the
+   emergency break for a word that cannot fit its box. */
+html:lang(ja){line-break:strict}
+html:lang(ja) body{overflow-wrap:break-word}
+
 </style>
 <script>
 (function(){
@@ -1660,6 +1717,8 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
           ],
           note: 'Add it to your request on a Jongno day.',
           portrait: true,
+          /* card is 4:3 like the other add-on cards (uniform Partners row); the detail gallery stays 3-up portrait */
+          pos: '50% 8%',
           media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
           alts: [
             'A finished pink norigae — flower charms, beads and a tassel — held up in a hanok courtyard.',
@@ -2228,7 +2287,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         name: 'DASEEBOM STUDIO',
         place: 'Jongno · Jonggak',
         role: 'VIP hair & makeup + profile portrait · Jongno · Jonggak',
-        card: 'daseebom-exclusive-group.jpg',
+        card: 'daseebom-hero.jpg',
         plate: 'Samil-daero 19-gil 6 · 4F',
         lede: 'The VIP hair & makeup in Jongno happens at DASEEBOM STUDIO (다시봄사진관), on the fourth floor of the Hyemi Building in Gwancheol-dong, about five minutes on foot from Jonggak Station. A stylist stays with you through hair and makeup, and the portrait is taken in the same room by a photographer with more than 25 years in editorial and magazine work. The mood is editorial, not passport-photo: profile portraits and ID photos sit in the portfolio alongside hanbok and street sittings. Guests who fly home before the prints are ready can make their selection online.',
         hero: {
@@ -2522,6 +2581,8 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
           ],
           note: '预订钟路行程时，在加选里勾上即可。',
           portrait: true,
+          /* card is 4:3 like the other add-on cards (uniform Partners row); the detail gallery stays 3-up portrait */
+          pos: '50% 8%',
           media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
           alts: [
             '在韩屋庭院前举起做好的粉色佩饰——花饰、珠子与流苏。',
@@ -3090,7 +3151,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         name: 'DASEEBOM STUDIO',
         place: '钟路·钟阁',
         role: 'VIP 妆发与形象照 · 钟路·钟阁',
-        card: 'daseebom-exclusive-group.jpg',
+        card: 'daseebom-hero.jpg',
         plate: '三一大路19街 6 · 4层',
         lede: '钟路的 VIP 发型与妆容在 DASEEBOM STUDIO（다시봄사진관）完成——位于贯铁洞惠美大厦四层，从钟阁站步行约五分钟。造型师全程负责发型与妆容，拍摄在同一间工作室里进行，掌镜的摄影师有二十五年以上的杂志与编辑摄影经验。风格偏杂志感而非证件照：作品集里既有形象照、证件照，也有韩服与街拍主题的创作肖像。若你回程在冲印之前，也可以线上完成选片。',
         hero: {
@@ -3384,6 +3445,8 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
           ],
           note: '預訂鍾路行程時，在加選裡勾上即可。',
           portrait: true,
+          /* card is 4:3 like the other add-on cards (uniform Partners row); the detail gallery stays 3-up portrait */
+          pos: '50% 8%',
           media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
           alts: [
             '在韓屋庭院前舉起做好的粉色佩飾——花飾、珠子與流蘇。',
@@ -3952,7 +4015,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         name: 'DASEEBOM STUDIO',
         place: '鍾路·鍾閣',
         role: 'VIP 妝髮與形象照 · 鍾路·鍾閣',
-        card: 'daseebom-exclusive-group.jpg',
+        card: 'daseebom-hero.jpg',
         plate: '三一大路19街 6 · 4樓',
         lede: '鍾路的 VIP 妝髮造型在 DASEEBOM STUDIO（다시봄사진관）完成——位於貫鐵洞惠美大廈四樓，從鍾閣站步行約五分鐘。造型師全程負責妝髮造型，拍攝在同一間工作室裡進行，掌鏡的攝影師有二十五年以上的雜誌與編輯攝影經驗。風格偏雜誌感而非證件照：作品集裡既有形象照、證件照，也有韓服與街拍主題的創作肖像。若你回程在沖印之前，也可以線上完成選片。',
         hero: {
@@ -3985,96 +4048,96 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     ja: {
       ui: {
         brand: 'SEOUL GLOW TRIP',
-        slogan: 'ソウルで、あなたの輝きに出会う。',
-        introKicker: 'ソウル · K-ビューティースタジオ',
-        introSub: 'パーソナルカラー、ヘア＆メイク、スタジオポートレートを、ソウルの一日に。三つのパッケージ、同じチームで。',
+        slogan: 'ソ⁠ウ⁠ルで、あなたの輝きに出会う。',
+        introKicker: 'ソ⁠ウ⁠ル · K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ー⁠ス⁠タ⁠ジ⁠オ',
+        introSub: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トを、ソ⁠ウ⁠ルの一日に。三つのパ⁠ッ⁠ケ⁠ー⁠ジ、同じチ⁠ー⁠ムで。',
         issue: '第 01 号 · 2026 年冬',
-        coverFolio: 'ソウル、一日のなかで',
+        coverFolio: 'ソ⁠ウ⁠ル、一日のなかで',
         servicesLabel: '三つの所作',
         introLines: [
-          '明洞、午前十時。CAN BEAUTY でコーラルのドレープを顎の下に当てると、顔の光がふっと変わります。',
+          '明洞、午前十時。CAN BEAUTY でコ⁠ー⁠ラ⁠ルのド⁠レ⁠ー⁠プを顎の下に当てると、顔の光がふっと変わります。',
           '少し歩けば CHUNG STUDIO。素朴な背景に柔らかな光が顔を照らし、たった六十分があなたのものです。',
-          '聖水では PARKJUN BEAUTYLAB が、午前中に見つけた色に合わせてヘアとメイクを整えます。',
-          "最後は EYES'U STUDIO。パールのヘッドバンドに白いレース、そして撮りたかったコンセプトへ。",
-          '鐘路、鐘閣駅の出口から歩いてすぐ。SAM STUDIO には白いブラウス、黒のジャケット、ネクタイが用意され、三十分の一対一プロフィール撮影。'
+          '聖水では PARKJUN BEAUTYLAB が、午前中に見つけた色に合わせてヘ⁠アとメ⁠イ⁠クを整えます。',
+          "最後は EYES'U STUDIO。パ⁠ー⁠ルのヘ⁠ッ⁠ド⁠バ⁠ン⁠ドに白いレ⁠ー⁠ス、そして撮りたかったコ⁠ン⁠セ⁠プ⁠トへ。",
+          '鐘路、鐘閣駅の出口から歩いてすぐ。SAM STUDIO には白いブ⁠ラ⁠ウ⁠ス、黒のジ⁠ャ⁠ケ⁠ッ⁠ト、ネ⁠ク⁠タ⁠イが用意され、三十分の一対一プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影。'
         ],
         enter: '中へ入る',
-        navHome: 'ホーム',
+        navHome: 'ホ⁠ー⁠ム',
         navNotice: 'お知らせ',
-        navGallery: 'ギャラリー',
-        navReviews: '口コミ',
+        navGallery: 'ギ⁠ャ⁠ラ⁠リ⁠ー',
+        navReviews: '口コ⁠ミ',
         navLocations: '場所',
-        navPartners: 'パートナー',
-        navBooking: 'パッケージ',
+        navPartners: 'パ⁠ー⁠ト⁠ナ⁠ー',
+        navBooking: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         catAll: 'すべて',
-        catColor: 'パーソナルカラー',
-        catMakeup: 'ヘア＆メイク',
-        catStudio: 'スタジオ撮影',
-        catSeoul: 'ソウル',
+        catColor: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー',
+        catMakeup: 'ヘ⁠ア＆メ⁠イ⁠ク',
+        catStudio: 'ス⁠タ⁠ジ⁠オ撮影',
+        catSeoul: 'ソ⁠ウ⁠ル',
         tagNotice: 'お知らせ',
         tagGuide: 'ご案内',
         tagPolicy: '規約',
         goodFor: 'こんな方に',
         route: '当日の流れ',
-        getting: 'アクセス',
-        bookDistrict: 'このエリアで相談する',
-        galleryHint: '写真をタップすると大きく表示されます。',
+        getting: 'ア⁠ク⁠セ⁠ス',
+        bookDistrict: 'このエ⁠リ⁠アで相談する',
+        galleryHint: '写真をタ⁠ッ⁠プすると大きく表示されます。',
         rvShowOrig: '原文',
         rvShowTrans: '翻訳',
-        rvReadAll: 'すべての口コミを見る',
-        rvAllChip: 'すべてのパートナー',
-        rvMaps: 'Google マップ',
+        rvReadAll: 'すべての口コ⁠ミを見る',
+        rvAllChip: 'すべてのパ⁠ー⁠ト⁠ナ⁠ー',
+        rvMaps: 'Google マ⁠ッ⁠プ',
         rvStarsAria: '5つ星のうち {r}',
-        rvShowOrigAria: 'Google マップに投稿されたままの原文を読む',
-        rvShowTransAria: 'この口コミの翻訳を読む',
+        rvShowOrigAria: 'Google マ⁠ッ⁠プに投稿されたままの原文を読む',
+        rvShowTransAria: 'この口コ⁠ミの翻訳を読む',
         rvReadMore: '続きを読む',
         rvShowLess: '閉じる',
-        formTitle: '予約リクエスト',
-        packageLabel: 'パッケージ',
+        formTitle: '予約リ⁠ク⁠エ⁠ス⁠ト',
+        packageLabel: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         priceFrom: '料金',
         walkK: '徒歩圏内',
-        walkBadge: 'すべての立ち寄り先は徒歩圏内——各スタジオ・追加体験は最寄り駅の出口から徒歩0〜15分です。',
-        addonsAlways: '全エリアで選べます',
+        walkBadge: 'すべての立ち寄り先は徒歩圏内——各ス⁠タ⁠ジ⁠オ・追加体験は最寄り駅の出口から徒歩0〜15分です。',
+        addonsAlways: '全エ⁠リ⁠アで選べます',
         addBtn: '追加',
         addedBtn: '追加済み',
         detailsBtn: '詳細',
-        adAdd: 'パッケージに追加',
-        noZoneAddons: '聖水エリアの追加体験は準備中です。',
+        adAdd: 'パ⁠ッ⁠ケ⁠ー⁠ジに追加',
+        noZoneAddons: '聖水エ⁠リ⁠アの追加体験は準備中です。',
         chooseOne: '事前に1点お選びください',
         fromFmt: '{p}〜',
-        apxKicker: '追加体験パートナー',
-        apxTitle: '追加体験パートナー、その内側',
-        apxLede: '一日にひとつの体験を足せる、3つの提携先——仁寺洞のノリゲ作り、忠武路のレザーウォレット、明洞のフェイシャル。写真・所要時間・メインスタジオからの徒歩時間は、タップしてご覧いただけます。',
+        apxKicker: '追加体験パ⁠ー⁠ト⁠ナ⁠ー',
+        apxTitle: '追加体験パ⁠ー⁠ト⁠ナ⁠ー、その内側',
+        apxLede: '一日にひとつの体験を足せる、3つの提携先——仁寺洞のノ⁠リ⁠ゲ作り、忠武路のレ⁠ザ⁠ー⁠ウ⁠ォ⁠レ⁠ッ⁠ト、明洞のフ⁠ェ⁠イ⁠シ⁠ャ⁠ル。写真・所要時間・メ⁠イ⁠ン⁠ス⁠タ⁠ジ⁠オからの徒歩時間は、タ⁠ッ⁠プしてご覧いただけます。',
         photosOnTheWay: '写真は近日公開',
-        pnBarLabel: 'パートナー分類',
+        pnBarLabel: 'パ⁠ー⁠ト⁠ナ⁠ー分類',
         pnBarAll: 'すべて',
-        pnCatColor: 'パーソナルカラー',
-        pnCatHair: 'ヘア＆メイク',
-        pnCatPhoto: 'フォトグラフィー',
+        pnCatColor: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー',
+        pnCatHair: 'ヘ⁠ア＆メ⁠イ⁠ク',
+        pnCatPhoto: 'フ⁠ォ⁠ト⁠グ⁠ラ⁠フ⁠ィ⁠ー',
         pnCatAddons: '追加体験',
-        pnColorDesc: '一日の始まりとなる60分のパーソナルカラー診断——スタジオでの1対1のドレープで、持ち帰れるカラーカード付き。',
-        pnHairDesc: '提携アーティストによるヘア＆メイク——聖水コースの90分セッティングと、鐘路のVIPヘア＆メイク＋同室でのプロフィール撮影。',
-        pnPhotoDesc: 'スタジオポートレート——明洞 CHUNG STUDIO での貸切の1時間、聖水 STICKAROUND の Signature ポートレートと EYES\'U STUDIO の VIP コンセプトポートレート、そして鐘路・鐘閣駅の SAM STUDIO のプロフィール撮影。',
-        pnAddonsDesc: '各エリアで確認済みの追加体験——仁寺洞のノリゲ結びと手彫り印鑑づくり、忠武路のレザーウォレット、明洞のフェイシャル。タップして写真・所要時間・メインスタジオからの徒歩時間をご覧ください。',
-        pnStudio1: '{n} スタジオ',
-        pnStudioN: '{n} スタジオ',
+        pnColorDesc: '一日の始まりとなる60分のパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断——ス⁠タ⁠ジ⁠オでの1対1のド⁠レ⁠ー⁠プで、持ち帰れるカ⁠ラ⁠ー⁠カ⁠ー⁠ド付き。',
+        pnHairDesc: '提携ア⁠ー⁠テ⁠ィ⁠ス⁠トによるヘ⁠ア＆メ⁠イ⁠ク——聖水コ⁠ー⁠スの90分セ⁠ッ⁠テ⁠ィ⁠ン⁠グと、鐘路のVIPヘ⁠ア＆メ⁠イ⁠ク＋同室でのプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影。',
+        pnPhotoDesc: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト——明洞 CHUNG STUDIO での貸切の1時間、聖水 STICKAROUND の Signature ポ⁠ー⁠ト⁠レ⁠ー⁠トと EYES\'U STUDIO の VIP コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト、そして鐘路・鐘閣駅の SAM STUDIO のプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影。',
+        pnAddonsDesc: '各エ⁠リ⁠アで確認済みの追加体験——仁寺洞のノ⁠リ⁠ゲ結びと手彫り印鑑づくり、忠武路のレ⁠ザ⁠ー⁠ウ⁠ォ⁠レ⁠ッ⁠ト、明洞のフ⁠ェ⁠イ⁠シ⁠ャ⁠ル。タ⁠ッ⁠プして写真・所要時間・メ⁠イ⁠ン⁠ス⁠タ⁠ジ⁠オからの徒歩時間をご覧ください。',
+        pnStudio1: '{n} ス⁠タ⁠ジ⁠オ',
+        pnStudioN: '{n} ス⁠タ⁠ジ⁠オ',
         pnAddonN: '{n} 件の追加体験',
-        stepDistrictKicker: 'ステップ 1 · エリア',
-        stepDistrictTitle: 'まずエリアを選ぶ',
-        stepDistrictNote: '一日のコースは1つのエリアで進みます。ここで選ぶと、ステップ 3 にはそのエリアで追加できる体験だけが表示されます——ご予約リクエストにも同じエリアが引き継がれます。',
-        stepPkgKicker: 'ステップ 2 · パッケージ',
-        stepAddonsKicker: 'ステップ 3 · 追加体験',
+        stepDistrictKicker: 'ス⁠テ⁠ッ⁠プ 1 · エ⁠リ⁠ア',
+        stepDistrictTitle: 'まずエ⁠リ⁠アを選ぶ',
+        stepDistrictNote: '一日のコ⁠ー⁠スは1つのエ⁠リ⁠アで進みます。ここで選ぶと、ス⁠テ⁠ッ⁠プ 3 にはそのエ⁠リ⁠アで追加できる体験だけが表示されます——ご予約リ⁠ク⁠エ⁠ス⁠トにも同じエ⁠リ⁠アが引き継がれます。',
+        stepPkgKicker: 'ス⁠テ⁠ッ⁠プ 2 · パ⁠ッ⁠ケ⁠ー⁠ジ',
+        stepAddonsKicker: 'ス⁠テ⁠ッ⁠プ 3 · 追加体験',
         addonsFor: '{d} で選べる追加体験',
         perPerson: '1名',
         totalForGuests: '合計 · {g}',
         flatNote: '1台あたり',
         viewPhoto: '「{t}」を大きく見る',
-        reelWatch: 'サンプル再生',
-        reelKicker: '15秒サンプル映像',
-        reelNote: '15秒のサンプル映像は提携スタジオの実際の写真をつなぎ、AIフィルターなし、落ち着いたBGMを添えています。あなたのリールは当日の写真とクリップから編集します。',
+        reelWatch: 'サ⁠ン⁠プ⁠ル再生',
+        reelKicker: '15秒サ⁠ン⁠プ⁠ル映像',
+        reelNote: '15秒のサ⁠ン⁠プ⁠ル映像は提携ス⁠タ⁠ジ⁠オの実際の写真をつなぎ、AIフ⁠ィ⁠ル⁠タ⁠ーなし、落ち着いたBGMを添えています。あなたのリ⁠ー⁠ルは当日の写真とク⁠リ⁠ッ⁠プから編集します。',
         includesTitle: '含まれるもの',
-        addonsTitle: '追加エクスペリエンス',
-        addonsNote: '追加項目は1名ごとの料金で、選ぶとすぐ合計に反映されます。仁川空港プライベート送迎は1台あたりの定額です。最終見積りをご確認いただくまで料金は発生しません。',
+        addonsTitle: '追加エ⁠ク⁠ス⁠ペ⁠リ⁠エ⁠ン⁠ス',
+        addonsNote: '追加項目は1名ごとの料金で、選ぶとすぐ合計に反映されます。仁川空港プ⁠ラ⁠イ⁠ベ⁠ー⁠ト送迎は1台あたりの定額です。最終見積りをご確認いただくまで料金は発生しません。',
         paymentTitle: 'お支払い',
         totalLabel: '合計',
         noneSelected: '未選択',
@@ -4082,14 +4145,14 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         locSeongsu: '聖水',
         locJongno: '鐘路・安国',
         locMyeongdong: '明洞',
-        hours: 'スタジオ 10:00–19:00／月曜定休',
-        hoursNote: 'ソウル時間（KST）· 二週間前から予約可能',
+        hours: 'ス⁠タ⁠ジ⁠オ 10:00–19:00／月曜定休',
+        hoursNote: 'ソ⁠ウ⁠ル時間（KST）· 二週間前から予約可能',
         districtsLine: '明洞 · 聖水 · 鐘路 · 安国',
-        locationsSoon: '鐘路・安国は三つ目のエリア。鐘閣駅11番出口すぐの SAM STUDIO · Jongno がプロフィール撮影を担当します。',
-        footerDesc: 'ソウルでの一日 K-ビューティー体験：パーソナルカラー、ヘア＆メイク、スタジオポートレート。',
+        locationsSoon: '鐘路・安国は三つ目のエ⁠リ⁠ア。鐘閣駅11番出口すぐの SAM STUDIO · Jongno がプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を担当します。',
+        footerDesc: 'ソ⁠ウ⁠ルでの一日 K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ー体験：パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト。',
         contactTitle: 'お問い合わせ',
         hoursTitle: '営業時間',
-        districtsTitle: 'エリア',
+        districtsTitle: 'エ⁠リ⁠ア',
         rights: '© 2026 SEOUL GLOW TRIP · Seoul, Korea',
         bizTitle: '事業者情報',
         bizNameL: '商号',
@@ -4100,202 +4163,204 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
         bizReg: '208-26-13604',
         bizAddrL: '事業所所在地',
         bizAddr: '603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu, Seoul, Korea',
-        bizEmailL: 'メール',
+        bizEmailL: 'メ⁠ー⁠ル',
         bizEmail: 'abcabcassd@naver.com',
         bizTelL: '電話 / WhatsApp',
         bizTel: '+82 10-4851-0451',
-        mainMenu: 'メインメニュー',
+        mainMenu: 'メ⁠イ⁠ン⁠メ⁠ニ⁠ュ⁠ー',
         language: '言語',
         slideshow: '写真',
         close: '閉じる',
         prev: '前へ',
         next: '次へ',
-        pkTitle: '三つのパッケージ、一日',
-        pkLede: 'スタジオもアーティストも同じ。違うのは、一日のうちどこまでを自分のために残すかです。',
-        bookPkg: 'このパッケージで予約',
-        pkgSelect: 'パッケージを選ぶ',
+        pkTitle: '三つのパ⁠ッ⁠ケ⁠ー⁠ジ、一日',
+        pkLede: 'ス⁠タ⁠ジ⁠オもア⁠ー⁠テ⁠ィ⁠ス⁠トも同じ。違うのは、一日のうちどこまでを自分のために残すかです。',
+        bookPkg: 'このパ⁠ッ⁠ケ⁠ー⁠ジで予約',
+        pkgSelect: 'パ⁠ッ⁠ケ⁠ー⁠ジを選ぶ',
         pkgSelectNote: 'いつでも変更できます。合計はその場で更新されます。',
-        directPerk: 'このサイトから直接ご予約の Signature・VIP には、レタッチ済みカットを2枚追加してお届けします。',
-        pkSubEssential: 'カラーとメイクのみ',
-        pkSubSignature: 'カラー、メイク、撮影',
-        pkSubVip: '一日まるごと・2コンセプト＋買い物ルート',
+        directPerk: 'このサ⁠イ⁠トから直接ご予約の Signature・VIP には、レ⁠タ⁠ッ⁠チ済みカ⁠ッ⁠トを2枚追加してお届けします。',
+        pkSubEssential: 'カ⁠ラ⁠ーとメ⁠イ⁠クのみ',
+        pkSubSignature: 'カ⁠ラ⁠ー、メ⁠イ⁠ク、撮影',
+        pkSubVip: '一日まるごと・2コ⁠ン⁠セ⁠プ⁠ト＋買い物ル⁠ー⁠ト',
         bestBadge: '人気No.1',
         dayLabel: '標準の一日',
         dayTitle: '一日の流れ、時間ごとに',
-        dayLede: 'どのパッケージも同じエリアで同じ四か所を巡ります。ルートは明洞・聖水・鐘路で確定しているパートナーを中心に組み、同じエリア内のスタジオ間はバスかタクシーで少しの移動です。',
+        dayLede: 'どのパ⁠ッ⁠ケ⁠ー⁠ジも同じエ⁠リ⁠アで同じ四か所を巡ります。ル⁠ー⁠トは明洞・聖水・鐘路で確定しているパ⁠ー⁠ト⁠ナ⁠ーを中心に組み、同じエ⁠リ⁠ア内のス⁠タ⁠ジ⁠オ間はバ⁠スかタ⁠ク⁠シ⁠ーで少しの移動です。',
         dayArriveT: '到着とご案内',
-        dayArriveD: '10分前にお越しください。お茶を一杯、カラーブックを見ながら始めます。',
-        dayAfter: '{time}以降は自由時間。レタッチ済みの写真は五日以内にお届けします。',
+        dayArriveD: '10分前にお越しください。お茶を一杯、カ⁠ラ⁠ー⁠ブ⁠ッ⁠クを見ながら始めます。',
+        dayAfter: '{time}以降は自由時間。レ⁠タ⁠ッ⁠チ済みの写真は五日以内にお届けします。',
         faqTitle: 'ご予約前のよくある質問',
         faqLede: 'お客様から多い五つの質問に、そのままお答えします。',
         barSel: '選択中',
         barBook: '予約する',
         barAddons: '追加{n}件',
         barAddon1: '追加1件',
-        reqTitle: '予約リクエスト',
-        reqSub: '日付、人数、ご連絡先だけ。作成するとすぐにリクエストカードができ上がります。',
-        reqPkg: 'パッケージ',
+        reqTitle: '予約リ⁠ク⁠エ⁠ス⁠ト',
+        reqSub: '日付、人数、ご連絡先だけ。作成するとすぐにリ⁠ク⁠エ⁠ス⁠ト⁠カ⁠ー⁠ドができ上がります。',
+        reqPkg: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         reqAddons: '追加項目',
         reqAddonsHint: '任意・1名ごと',
         reqDate: 'ご希望の日付',
         reqGuests: '人数',
-        reqDistrict: 'エリア',
+        reqDistrict: 'エ⁠リ⁠ア',
         reqChannel: '返信方法',
         reqNote: '準備しておくこと',
         reqTotal: '概算合計',
-        reqUsdNote: '米ドルは概算です（₩1,400 = US$1）。ここでは料金は発生しません。',
-        reqSubmit: 'リクエストを作成',
-        reqSummaryTitle: 'リクエストができました',
+        reqUsdNote: '米ド⁠ルは概算です（₩1,400 = US$1）。ここでは料金は発生しません。',
+        reqSubmit: 'リ⁠ク⁠エ⁠ス⁠トを作成',
+        reqSummaryTitle: 'リ⁠ク⁠エ⁠ス⁠トができました',
         reqSummarySub: '{channel} でお送りください。24時間お席を仮押さえし、一営業日以内に確定見積りをお返しします。',
         reqRef: '受付番号',
-        reqCopy: '内容をコピー',
-        reqCopied: 'クリップボードにコピーしました。',
-        reqCopyHint: '上のテキストを長押しするとコピーできます。',
+        reqCopy: '内容をコ⁠ピ⁠ー',
+        reqCopied: 'ク⁠リ⁠ッ⁠プ⁠ボ⁠ー⁠ドにコ⁠ピ⁠ーしました。',
+        reqCopyHint: '上のテ⁠キ⁠ス⁠トを長押しするとコ⁠ピ⁠ーできます。',
         reqEdit: '内容を修正',
         reqClose: '閉じる',
-        reqReady: 'リクエストカードができました。',
-        reqContactNote: 'WhatsApp・KakaoTalk +82 10-4851-0451 — メール abcabcassd@naver.com — Instagram @seoulglowtrip.official',
+        reqReady: 'リ⁠ク⁠エ⁠ス⁠ト⁠カ⁠ー⁠ドができました。',
+        reqContactNote: 'WhatsApp・KakaoTalk +82 10-4851-0451 — メ⁠ー⁠ル abcabcassd@naver.com — Instagram @seoulglowtrip.official',
         waCta: 'WhatsAppで相談',
         bookOnWa: 'WhatsApp でご予約いただけます'
       },
       pages: {
-        notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オープン日程、予約規定、ご来店前のご準備について。' },
-        gallery: { label: 'ギャラリー', title: 'スタジオの風景', lede: '明洞・聖水・鐘路のパートナースタジオで撮影した写真です。' },
-        reviews: { label: '口コミ', title: 'ゲストがGoogleに書いた、ありのままの声', lede: 'ご案内しているスタジオ・アトリエの Google マップの一覧に投稿された本物の口コミです。あなたの言語に翻訳していますが、各口コミの「原文」をタップすると投稿されたままの言葉で読めます。' },
-        locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエリアをひとつお選びください。現在確定している提携スタジオは明洞・聖水・鐘路にあり、同じエリア内のスタジオはバスかタクシーで少しの移動です。' },
-        partners: { label: 'パートナー', title: 'パートナー、その内側', lede: '聖水・明洞・鐘路コースの背景にある提携スタジオ。ご案内する部屋、担当者、そしてそのテーブル。いずれも実際に訪ね、ゲストごとに同じ料金で契約し、時間と基準を守るかぎりリストに残します。' },
-        booking: { label: 'パッケージと予約', title: '一日の過ごし方、三つ', lede: 'パッケージを選び、追加項目を足して、リクエストをお送りください。一営業日以内に返信します。' }
+        notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オ⁠ー⁠プ⁠ン日程、予約規定、ご来店前のご準備について。' },
+        gallery: { label: 'ギ⁠ャ⁠ラ⁠リ⁠ー', title: 'ス⁠タ⁠ジ⁠オの風景', lede: '明洞・聖水・鐘路のパ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オで撮影した写真です。' },
+        reviews: { label: '口コ⁠ミ', title: 'ゲ⁠ス⁠トがGoogleに書いた、ありのままの声', lede: 'ご案内しているス⁠タ⁠ジ⁠オ・ア⁠ト⁠リ⁠エの Google マ⁠ッ⁠プの一覧に投稿された本物の口コ⁠ミです。あなたの言語に翻訳していますが、各口コ⁠ミの「原文」をタ⁠ッ⁠プすると投稿されたままの言葉で読めます。' },
+        locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエ⁠リ⁠アをひとつお選びください。現在確定している提携ス⁠タ⁠ジ⁠オは明洞・聖水・鐘路にあり、同じエ⁠リ⁠ア内のス⁠タ⁠ジ⁠オはバ⁠スかタ⁠ク⁠シ⁠ーで少しの移動です。' },
+        partners: { label: 'パ⁠ー⁠ト⁠ナ⁠ー', title: 'パ⁠ー⁠ト⁠ナ⁠ー、その内側', lede: '聖水・明洞・鐘路コ⁠ー⁠スの背景にある提携ス⁠タ⁠ジ⁠オ。ご案内する部屋、担当者、そしてそのテ⁠ー⁠ブ⁠ル。いずれも実際に訪ね、ゲ⁠ス⁠トごとに同じ料金で契約し、時間と基準を守るかぎりリ⁠ス⁠トに残します。' },
+        booking: { label: 'パ⁠ッ⁠ケ⁠ー⁠ジと予約', title: '一日の過ごし方、三つ', lede: 'パ⁠ッ⁠ケ⁠ー⁠ジを選び、追加項目を足して、リ⁠ク⁠エ⁠ス⁠トをお送りください。一営業日以内に返信します。' }
       },
       home: {
-        label: '韓国 · ソウル',
-        title: 'ソウルの一日、持ち帰り方は三つ。',
-        lede: 'パーソナルカラー、ヘア＆メイク、スタジオポートレートを三つのパッケージにまとめました。一日のどこまでを自分のために残すか、選べます。',
-        cta: 'パッケージを見る',
-        cta2: 'エリアを見る',
-        cta3: '三つのパッケージを比較',
+        label: '韓国 · ソ⁠ウ⁠ル',
+        title: 'ソ⁠ウ⁠ルの一日、持ち帰り方は三つ。',
+        lede: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トを三つのパ⁠ッ⁠ケ⁠ー⁠ジにまとめました。一日のどこまでを自分のために残すか、選べます。',
+        cta: 'パ⁠ッ⁠ケ⁠ー⁠ジを見る',
+        cta2: 'エ⁠リ⁠アを見る',
+        cta3: '三つのパ⁠ッ⁠ケ⁠ー⁠ジを比較',
         servicesTitle: '一日の内容',
         services: [
-          { t: 'パーソナルカラー', m: '60分 · 1:1', d: '肌に合う色をカウンセラーと一緒に見つけます。カラーカードはお持ち帰りに。' },
-          { t: 'ヘア＆メイク', m: '90分', d: 'K-ビューティーのアーティストが色に合わせてルックを組み、一日崩れないよう整えます。' },
-          { t: 'スタジオポートレート', m: '30〜60分', d: 'パートナースタジオでコンセプト1つを撮影し、数日以内にレタッチしてお届けします。' }
+          { t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', m: '60分 · 1:1', d: '肌に合う色をカ⁠ウ⁠ン⁠セ⁠ラ⁠ーと一緒に見つけます。カ⁠ラ⁠ー⁠カ⁠ー⁠ドはお持ち帰りに。' },
+          { t: 'ヘ⁠ア＆メ⁠イ⁠ク', m: '90分', d: 'K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーのア⁠ー⁠テ⁠ィ⁠ス⁠トが色に合わせてル⁠ッ⁠クを組み、一日崩れないよう整えます。' },
+          { t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', m: '30〜60分', d: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オでコ⁠ン⁠セ⁠プ⁠ト1つを撮影し、数日以内にレ⁠タ⁠ッ⁠チしてお届けします。' }
         ],
-        priceLabel: 'パッケージ料金',
+        priceLabel: 'パ⁠ッ⁠ケ⁠ー⁠ジ料金',
         noticeTitle: '最新のお知らせ',
-        districtsTitle: 'エリア',
-        districtsNote: 'ソウルの三エリア。'
+        districtsTitle: 'エ⁠リ⁠ア',
+        districtsNote: 'ソ⁠ウ⁠ルの三エ⁠リ⁠ア。'
       },
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '約 US$205', hours: '2.5〜3時間',
-          lede: '診断とルックだけ。余分に過ごす時間はありません。写真は自分で撮りたい方、夜の予定がある方に。',
+          lede: '診断とル⁠ッ⁠クだけ。余分に過ごす時間はありません。写真は自分で撮りたい方、夜の予定がある方に。',
           includes: [
-            '1:1 パーソナルカラー診断 · 60分、カラーカードは店頭で印刷',
-            '色に合わせた Olive Young / CHICOR 買い物リスト · PDF',
-            'K-ビューティーのヘア＆メイク · 90分',
-            '個室、英語・中国語・日本語サポート',
-            'サロン内でご自分のスマホ撮影は自由'
+            '1:1 パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断 · 60分、カ⁠ラ⁠ー⁠カ⁠ー⁠ドは店頭で印刷',
+            '色に合わせた Olive Young / CHICOR 買い物リ⁠ス⁠ト · PDF',
+            'K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーのヘ⁠ア＆メ⁠イ⁠ク · 90分',
+            '個室、英語・中国語・日本語サ⁠ポ⁠ー⁠ト',
+            'サ⁠ロ⁠ン内でご自分のス⁠マ⁠ホ撮影は自由'
           ]
         },
         {
           id: 'signature', name: 'Seoul Glow Signature', usd: '約 US$305', hours: '4〜5時間',
-          lede: 'いちばん選ばれる一日。カラー、ヘア＆メイク、そして仕上がったばかりのルックでスタジオ撮影。',
+          lede: 'いちばん選ばれる一日。カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、そして仕上がったばかりのル⁠ッ⁠クでス⁠タ⁠ジ⁠オ撮影。',
           includes: [
             'Glow Essential のすべて',
-            'スタジオポートレート · コンセプト1つ、ご希望エリアのパートナースタジオで——聖水は STICKAROUND',
-            'レタッチ済み写真はオンラインでお届け——エリアごとのスタジオ・内容・日数は下に記載',
+            'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · コ⁠ン⁠セ⁠プ⁠ト1つ、ご希望エ⁠リ⁠アのパ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オで——聖水は STICKAROUND',
+            'レ⁠タ⁠ッ⁠チ済み写真はオ⁠ン⁠ラ⁠イ⁠ンでお届け——エ⁠リ⁠アごとのス⁠タ⁠ジ⁠オ・内容・日数は下に記載',
             '貸切の撮影枠、一度にご案内するのはお一人',
-            'サロンからスタジオまでの段取り'
+            'サ⁠ロ⁠ンからス⁠タ⁠ジ⁠オまでの段取り'
           ]
         },
         {
           id: 'vip', name: 'Seoul Glow VIP Private', usd: '約 US$430', hours: '6〜7時間',
-          lede: '一日をまるごと。パーソナルカラー、ヘア＆メイク、2コンセプトの撮影、そして2時間のK-ビューティー買い物ルート。当日はメッセージで私たちがずっと支えます。',
+          lede: '一日をまるごと。パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、2コ⁠ン⁠セ⁠プ⁠トの撮影、そして2時間のK-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ー買い物ル⁠ー⁠ト。当日はメ⁠ッ⁠セ⁠ー⁠ジで私たちがずっと支えます。',
           includes: [
             'Seoul Glow Signature のすべて',
-            'Olive Young と K-ビューティーの買い物ルート · 2時間（色に合う買い物リストと地図ピン付き）',
-            'プレミアムスタジオへのアップグレード · 2コンセプト、レタッチ10カット、全データ、5日以内にリンクで',
-            '終日メッセージで多言語サポート — 英語・中国語・日本語',
-            '優先予約と、ホテル用のスタジオ案内カード（住所・地図ピン・最寄り駅出口）'
+            'Olive Young と K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーの買い物ル⁠ー⁠ト · 2時間（色に合う買い物リ⁠ス⁠トと地図ピ⁠ン付き）',
+            'プ⁠レ⁠ミ⁠ア⁠ム⁠ス⁠タ⁠ジ⁠オへのア⁠ッ⁠プ⁠グ⁠レ⁠ー⁠ド · 2コ⁠ン⁠セ⁠プ⁠ト、レ⁠タ⁠ッ⁠チ10カ⁠ッ⁠ト、全デ⁠ー⁠タ、5日以内にリ⁠ン⁠クで',
+            '終日メ⁠ッ⁠セ⁠ー⁠ジで多言語サ⁠ポ⁠ー⁠ト — 英語・中国語・日本語',
+            '優先予約と、ホ⁠テ⁠ル用のス⁠タ⁠ジ⁠オ案内カ⁠ー⁠ド（住所・地図ピ⁠ン・最寄り駅出口）'
           ]
         }
       ],
       addons: [
-        { id: 'shopping', img: 'addon-shopping.jpg', alt: 'ソウル・明洞の通りを、緑と赤の紙袋を手に歩く人々。', t: 'ショッピングルート', m: '2時間', d: 'Olive YoungとK-ビューティーの売り場を回るルートを地図ピン付きでご用意。色に合う商品リストも添えて、ご自分のペースでどうぞ。' },
-        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: '「パーソナル Glow ルックブック PDF」の表紙——「Personal Glow Lookbook · Warm Autumn Mute · Seoul Day」。', t: 'パーソナル Glow ルックブック PDF', m: 'デジタル · 24時間', d: 'パーソナルカラー診断の結果と撮影日の記録をもとに作る6ページのマガジン風PDF。パレットのHEXカラー、ヘア＆メイクの方向性、Olive Youngの買い物チェックリスト、韓国のカウンターで使えるフレーズを収め、24時間以内にお届けします。' },
-        { id: 'reel15', img: 'addon-reel.jpg', alt: '15秒 ソウル Glow リールの一場面——白いジャケットで微笑むスタジオポートレート。', t: '15秒 ソウル Glow リール', m: 'デジタル · 48時間', d: 'その日のソウルの写真やクリップから切り出す、9:16の縦型Instagramリール／TikTok動画。落ち着いたBGMを添えた、AIフィルターなしの仕上がりで、48時間以内にお届けします。' },
-        { id: 'airport', img: 'addon-airport.jpg', alt: '専用エントランスに停まる黒い高級セダン。', t: '仁川空港プライベート送迎（ICN → ソウル）', m: '片道 · 1台あたり（1〜3名）', d: '仁川空港（ICN）からソウルのホテルまでのプライベート車の片道送迎（最大3名）。料金は人数ではなく1台あたりの定額です。送迎時間と深夜割増の有無は、フライト情報確認後にご案内します。' },
-        { id: 'premium', hidden: true, t: 'プレミアム撮影アップグレード', m: '+60分', d: 'ルックを二つ追加し、背景ももう一枚。レタッチは10カットに。' },
-        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。', t: 'リースル 仁寺店 — ノリゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノリゲを作る体験。30,000ウォン以内でタッセル・ビーズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
-        { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。', t: 'Mano Lab Made — レザークラフト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレザークラフト体験。事前に作るものを1つ選びます——名刺入れ、ジップカードウォレット、パスポートケース、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
-        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞スキンスパの受付カウンター。“SkinsPa” のサインが灯る白いカウンターの奥に、白いカーテンとガラスの商品棚。', from: true, t: 'Skin Spa Myeongdong — フェイシャル＆リフティング', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フェイシャル。CAN BEAUTYから徒歩6分。4種のメニューが₩132,000〜（2027年料金・税込）、4言語対応の肌分析機と通訳サポート付き。' },
-        { id: 'eorayeon', zone: 'Jongno', z: '鐘路・仁寺洞', img: 'eorayeon-experience.jpg', alt: '仁寺洞のアトリエで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲスト。', t: 'EORAYEON 篆刻体験館 — 手彫り印鑑づくり', m: '30分', w: 'SAM STUDIO から徒歩8分', x: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休', d: '仁寺洞の手彫り印鑑づくり体験。アトリエで石とデザインを選び、約30分で印鑑を1本仕上げて当日お持ち帰りいただけます。お一人 ₩30,000（税込）、英語での応対と英語の案内書をご用意しています。' }
+        { id: 'shopping', img: 'addon-shopping.jpg', alt: 'ソ⁠ウ⁠ル・明洞の通りを、緑と赤の紙袋を手に歩く人々。', t: 'シ⁠ョ⁠ッ⁠ピ⁠ン⁠グ⁠ル⁠ー⁠ト', m: '2時間', d: 'Olive YoungとK-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーの売り場を回るル⁠ー⁠トを地図ピ⁠ン付きでご用意。色に合う商品リ⁠ス⁠トも添えて、ご自分のペ⁠ー⁠スでどうぞ。' },
+        { id: 'lookbook', img: 'addon-lookbook.jpg', alt: '「パ⁠ー⁠ソ⁠ナ⁠ル Glow ル⁠ッ⁠ク⁠ブ⁠ッ⁠ク PDF」の表紙——「Personal Glow Lookbook · Warm Autumn Mute · Seoul Day」。', t: 'パ⁠ー⁠ソ⁠ナ⁠ル Glow ル⁠ッ⁠ク⁠ブ⁠ッ⁠ク PDF', m: 'デ⁠ジ⁠タ⁠ル · 24時間', d: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断の結果と撮影日の記録をもとに作る6ペ⁠ー⁠ジのマ⁠ガ⁠ジ⁠ン風PDF。パ⁠レ⁠ッ⁠トのHEXカ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠クの方向性、Olive Youngの買い物チ⁠ェ⁠ッ⁠ク⁠リ⁠ス⁠ト、韓国のカ⁠ウ⁠ン⁠タ⁠ーで使えるフ⁠レ⁠ー⁠ズを収め、24時間以内にお届けします。' },
+        { id: 'reel15', img: 'addon-reel.jpg', alt: '15秒 ソ⁠ウ⁠ル Glow リ⁠ー⁠ルの一場面——白いジ⁠ャ⁠ケ⁠ッ⁠トで微笑むス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト。', t: '15秒 ソ⁠ウ⁠ル Glow リ⁠ー⁠ル', m: 'デ⁠ジ⁠タ⁠ル · 48時間', d: 'その日のソ⁠ウ⁠ルの写真やク⁠リ⁠ッ⁠プから切り出す、9:16の縦型Instagramリ⁠ー⁠ル／TikTok動画。落ち着いたBGMを添えた、AIフ⁠ィ⁠ル⁠タ⁠ーなしの仕上がりで、48時間以内にお届けします。' },
+        { id: 'airport', img: 'addon-airport.jpg', alt: '専用エ⁠ン⁠ト⁠ラ⁠ン⁠スに停まる黒い高級セ⁠ダ⁠ン。', t: '仁川空港プ⁠ラ⁠イ⁠ベ⁠ー⁠ト送迎（ICN → ソ⁠ウ⁠ル）', m: '片道 · 1台あたり（1〜3名）', d: '仁川空港（ICN）からソ⁠ウ⁠ルのホ⁠テ⁠ルまでのプ⁠ラ⁠イ⁠ベ⁠ー⁠ト車の片道送迎（最大3名）。料金は人数ではなく1台あたりの定額です。送迎時間と深夜割増の有無は、フ⁠ラ⁠イ⁠ト情報確認後にご案内します。' },
+        { id: 'premium', hidden: true, t: 'プ⁠レ⁠ミ⁠ア⁠ム撮影ア⁠ッ⁠プ⁠グ⁠レ⁠ー⁠ド', m: '+60分', d: 'ル⁠ッ⁠クを二つ追加し、背景ももう一枚。レ⁠タ⁠ッ⁠チは10カ⁠ッ⁠トに。' },
+        { id: 'leesle', zone: 'Jongno', img: 'leesle-norigae.jpg', alt: '韓屋の庭で、出来上がったピ⁠ン⁠クのノ⁠リ⁠ゲ（花飾り・ビ⁠ー⁠ズ・タ⁠ッ⁠セ⁠ル）を掲げて。', t: 'リ⁠ー⁠ス⁠ル 仁寺店 — ノ⁠リ⁠ゲ・結び体験', m: '30–40分', w: 'SAM STUDIO から徒歩13分', x: '10:30–19:30 · 12/25・1/1 休み · 各回最大5名', d: '仁寺洞で伝統結びとノ⁠リ⁠ゲを作る体験。30,000ウ⁠ォ⁠ン以内でタ⁠ッ⁠セ⁠ル・ビ⁠ー⁠ズ・飾りを選び、30〜40分で1点仕上げて当日お持ち帰り。' },
+        { id: 'manolab', zone: 'Jongno', z: '忠武路', img: 'manolab-wallet.jpg', alt: '日差しの下に並んだ手縫いのレ⁠ザ⁠ー⁠ウ⁠ォ⁠レ⁠ッ⁠トとカ⁠ー⁠ド⁠ケ⁠ー⁠ス。オ⁠リ⁠ー⁠ブ、マ⁠ス⁠タ⁠ー⁠ド、ブ⁠ラ⁠ッ⁠ク。', t: 'Mano Lab Made — レ⁠ザ⁠ー⁠ク⁠ラ⁠フ⁠ト体験', m: '2時間', w: '忠武路駅から徒歩12分', x: '平日 13:00・15:00 · 週末は応相談 · 1名から', d: '忠武路のレ⁠ザ⁠ー⁠ク⁠ラ⁠フ⁠ト体験。事前に作るものを1つ選びます——名刺入れ、ジ⁠ッ⁠プ⁠カ⁠ー⁠ド⁠ウ⁠ォ⁠レ⁠ッ⁠ト、パ⁠ス⁠ポ⁠ー⁠ト⁠ケ⁠ー⁠ス、二つ折り財布。約2時間で仕上げてお持ち帰り。' },
+        { id: 'skinspa', zone: 'Myeongdong', img: 'skinspa-reception-wide.jpg', pos: '100% 50%', alt: '明洞ス⁠キ⁠ン⁠ス⁠パの受付カ⁠ウ⁠ン⁠タ⁠ー。“SkinsPa” のサ⁠イ⁠ンが灯る白いカ⁠ウ⁠ン⁠タ⁠ーの奥に、白いカ⁠ー⁠テ⁠ンとガ⁠ラ⁠スの商品棚。', from: true, t: 'Skin Spa Myeongdong — フ⁠ェ⁠イ⁠シ⁠ャ⁠ル＆リ⁠フ⁠テ⁠ィ⁠ン⁠グ', m: '70–80分', w: 'CAN BEAUTY から徒歩6分', x: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休 · 各回1〜4名', d: '明洞の70〜80分フ⁠ェ⁠イ⁠シ⁠ャ⁠ル。CAN BEAUTYから徒歩6分。4種のメ⁠ニ⁠ュ⁠ーが₩132,000〜（2027年料金・税込）、4言語対応の肌分析機と通訳サ⁠ポ⁠ー⁠ト付き。' },
+        { id: 'eorayeon', zone: 'Jongno', z: '鐘路・仁寺洞', img: 'eorayeon-experience.jpg', alt: '仁寺洞のア⁠ト⁠リ⁠エで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲ⁠ス⁠ト。', t: 'EORAYEON 篆刻体験館 — 手彫り印鑑づくり', m: '30分', w: 'SAM STUDIO から徒歩8分', x: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休', d: '仁寺洞の手彫り印鑑づくり体験。ア⁠ト⁠リ⁠エで石とデ⁠ザ⁠イ⁠ンを選び、約30分で印鑑を1本仕上げて当日お持ち帰りいただけます。お一人 ₩30,000（税込）、英語での応対と英語の案内書をご用意しています。' }
       ],
       addonDetails: [
         {
           id: 'leesle',
           kicker: '追加体験 · 鐘路・安国',
-          title: 'リースル 仁寺店',
-          lede: '鐘路・仁寺洞の一角にあるモダンハンボクの店。店内にはタッセル、ビーズ、結びの飾りが壁一面に並びます。30〜40分で好きな色を選び、ノリゲを1点作って当日お持ち帰りいただけます。',
+          title: 'リ⁠ー⁠ス⁠ル 仁寺店',
+          lede: '鐘路・仁寺洞の一角にあるモ⁠ダ⁠ン⁠ハ⁠ン⁠ボ⁠クの店。店内にはタ⁠ッ⁠セ⁠ル、ビ⁠ー⁠ズ、結びの飾りが壁一面に並びます。30〜40分で好きな色を選び、ノ⁠リ⁠ゲを1点作って当日お持ち帰りいただけます。',
           rows: [
-            { k: '体験', v: '伝統結び・ノリゲ作り · 1点' },
+            { k: '体験', v: '伝統結び・ノ⁠リ⁠ゲ作り · 1点' },
             { k: '料金', v: 'お一人 ₩30,000 · 30–40分' },
             { k: '営業時間', v: '10:30–19:30 · 12/25・1/1 休み' },
             { k: '定員', v: '各回最大5名' },
-            { k: 'アクセス', v: 'SAM STUDIO から徒歩13分 · 安国駅から徒歩5分' },
+            { k: 'ア⁠ク⁠セ⁠ス', v: 'SAM STUDIO から徒歩13分 · 安国駅から徒歩5分' },
             { k: '当日', v: '追加の材料は現地で差額精算 · 完成品は当日お渡し' }
           ],
           note: '鐘路のご予約の際に、追加項目からお選びください。',
           portrait: true,
+          /* card is 4:3 like the other add-on cards (uniform Partners row); the detail gallery stays 3-up portrait */
+          pos: '50% 8%',
           media: ['leesle-norigae.jpg', 'leesle-class.jpg', 'leesle-insadong.jpg'],
           alts: [
-            '韓屋の庭で、出来上がったピンクのノリゲ（花飾り・ビーズ・タッセル）を掲げて。',
-            'リースル仁寺店の体験台。タッセルの掛かったボードとビーズの引き出し。',
-            '瓦屋根の下に白いファサードが映える、リースル仁寺店の外観。'
+            '韓屋の庭で、出来上がったピ⁠ン⁠クのノ⁠リ⁠ゲ（花飾り・ビ⁠ー⁠ズ・タ⁠ッ⁠セ⁠ル）を掲げて。',
+            'リ⁠ー⁠ス⁠ル仁寺店の体験台。タ⁠ッ⁠セ⁠ルの掛かったボ⁠ー⁠ドとビ⁠ー⁠ズの引き出し。',
+            '瓦屋根の下に白いフ⁠ァ⁠サ⁠ー⁠ドが映える、リ⁠ー⁠ス⁠ル仁寺店の外観。'
           ]
         },
         {
           id: 'manolab',
           kicker: '追加体験 · 鐘路・忠武路',
           title: 'Mano Lab Made',
-          lede: '忠武路のレザーアトリエ。来る前に作るものを選び、当日はテーブルで色を決めて、最後まで自分の手で仕上げます。できあがった財布はそのままお持ち帰り。',
+          lede: '忠武路のレ⁠ザ⁠ー⁠ア⁠ト⁠リ⁠エ。来る前に作るものを選び、当日はテ⁠ー⁠ブ⁠ルで色を決めて、最後まで自分の手で仕上げます。できあがった財布はそのままお持ち帰り。',
           rows: [
             { k: '料金', v: 'お一人 ₩70,000 · 約2時間 · 税込' },
             { k: '営業時間', v: '平日 13:00・15:00 · 週末・祝日は応相談' },
             { k: '定員', v: '1名から · 韓国語または英語で進行' },
-            { k: 'アクセス', v: '忠武路駅から徒歩12分 · CAN BEAUTY から徒歩約17分' }
+            { k: 'ア⁠ク⁠セ⁠ス', v: '忠武路駅から徒歩12分 · CAN BEAUTY から徒歩約17分' }
           ],
           items: [
-            '名刺入れ — ブラック・ブラウン・オリーブ・マスタード',
-            'ジップカードウォレット — ブラウン・オリーブ・オレンジ',
-            'パスポートケース — ブラック・ブラウン・オリーブ・マスタード',
-            '二つ折り財布 — ブラック・ブラウン・オリーブ'
+            '名刺入れ — ブ⁠ラ⁠ッ⁠ク・ブ⁠ラ⁠ウ⁠ン・オ⁠リ⁠ー⁠ブ・マ⁠ス⁠タ⁠ー⁠ド',
+            'ジ⁠ッ⁠プ⁠カ⁠ー⁠ド⁠ウ⁠ォ⁠レ⁠ッ⁠ト — ブ⁠ラ⁠ウ⁠ン・オ⁠リ⁠ー⁠ブ・オレンジ',
+            'パ⁠ス⁠ポ⁠ー⁠ト⁠ケ⁠ー⁠ス — ブ⁠ラ⁠ッ⁠ク・ブ⁠ラ⁠ウ⁠ン・オ⁠リ⁠ー⁠ブ・マ⁠ス⁠タ⁠ー⁠ド',
+            '二つ折り財布 — ブ⁠ラ⁠ッ⁠ク・ブ⁠ラ⁠ウ⁠ン・オ⁠リ⁠ー⁠ブ'
           ],
-          note: '鐘路のご予約の際に作るものをお選びください。色は当日アトリエで決めます。',
+          note: '鐘路のご予約の際に作るものをお選びください。色は当日ア⁠ト⁠リ⁠エで決めます。',
           quad: true,
           media: ['manolab-wallet.jpg', 'manolab-threads.jpg', 'manolab-craft.jpg', 'manolab-class.jpg'],
           alts: [
-            '日差しの下に並んだ手縫いのレザーウォレットとカードケース。オリーブ、マスタード、ブラック。',
-            '白い壁に並ぶレザー糸のスプール。二人の手がブラウンのカードケースを選んでいる。',
-            'Mano Lab のアトリエで、白いトップスの受講生が作業台でレザーを叩いている。',
-            'アトリエのテーブルで、木製の道具を使ってブラウンのレザーの縁を磨く二人のゲスト。'
+            '日差しの下に並んだ手縫いのレ⁠ザ⁠ー⁠ウ⁠ォ⁠レ⁠ッ⁠トとカ⁠ー⁠ド⁠ケ⁠ー⁠ス。オ⁠リ⁠ー⁠ブ、マ⁠ス⁠タ⁠ー⁠ド、ブ⁠ラ⁠ッ⁠ク。',
+            '白い壁に並ぶレ⁠ザ⁠ー糸のス⁠プ⁠ー⁠ル。二人の手がブ⁠ラ⁠ウ⁠ンのカ⁠ー⁠ド⁠ケ⁠ー⁠スを選んでいる。',
+            'Mano Lab のア⁠ト⁠リ⁠エで、白いト⁠ッ⁠プ⁠スの受講生が作業台でレ⁠ザ⁠ーを叩いている。',
+            'ア⁠ト⁠リ⁠エのテ⁠ー⁠ブ⁠ルで、木製の道具を使ってブ⁠ラ⁠ウ⁠ンのレ⁠ザ⁠ーの縁を磨く二人のゲ⁠ス⁠ト。'
           ]
         },
         {
           id: 'skinspa',
           kicker: '追加体験 · 明洞',
           title: 'Skin Spa Myeongdong',
-          lede: '南大門路の4階にある静かなスキンスパ。CAN BEAUTYから徒歩6分です。1回70〜80分の個室ケアで、4言語対応の肌分析機があり、スタッフは翻訳機で対応します。',
+          lede: '南大門路の4階にある静かなス⁠キ⁠ン⁠ス⁠パ。CAN BEAUTYから徒歩6分です。1回70〜80分の個室ケ⁠アで、4言語対応の肌分析機があり、ス⁠タ⁠ッ⁠フは翻訳機で対応します。',
           rows: [
-            { k: '料金', v: 'お一人 ₩132,000〜₩275,000 · 70–80分 · 税込 · 2027年メニュー' },
+            { k: '料金', v: 'お一人 ₩132,000〜₩275,000 · 70–80分 · 税込 · 2027年メ⁠ニ⁠ュ⁠ー' },
             { k: '営業時間', v: '月〜金 11:00–22:00 · 土・祝 12:00–18:00 · 日曜定休' },
             { k: '定員', v: '各回1〜4名 · 1人・2人・3人用の個室' },
             { k: '言語', v: '4言語対応の肌分析機（韓・英・中・日）· 全言語を翻訳機で対応' },
-            { k: 'アクセス', v: 'CAN BEAUTY から徒歩6分 · 乙支路入口駅6番出口から徒歩6分' }
+            { k: 'ア⁠ク⁠セ⁠ス', v: 'CAN BEAUTY から徒歩6分 · 乙支路入口駅6番出口から徒歩6分' }
           ],
           items: [
             'Cryo AC Care — ₩132,000 · 70分',
             'Aqua Hydro Facial — ₩165,000 · 70分',
-            'LDM ウォータードロップリフト — ₩198,000 · 80分',
+            'LDM ウ⁠ォ⁠ー⁠タ⁠ー⁠ド⁠ロ⁠ッ⁠プ⁠リ⁠フ⁠ト — ₩198,000 · 80分',
             '24K Gold LDM Signature — ₩275,000 · 80分'
           ],
           note: '明洞のご予約の際に追加できます——平日の最終受付は20:00、週末は16:00。表示は2027年1月1日から適用の税込料金です。',
@@ -4303,10 +4368,10 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
           pos: '100% 50%',
           media: ['skinspa-reception-wide.jpg', 'skinspa-reception.jpg', 'skinspa-room.jpg', 'skinspa-analyzer.jpg'],
           alts: [
-            '明洞スキンスパの受付カウンター。“SkinsPa” のサインが灯る白いカウンターの奥に、白いカーテンとガラスの商品棚。',
-            '明洞スキンスパの白い受付カウンター。奥の壁に店名のサインが灯る。',
-            'ベッドが二台並ぶ施術室。グレーのリネンと、天井に沿って光る青い間接照明。',
-            'カウンターの上の肌分析タブレット。隣に観葉植物が置かれ、画面にメニューが映っている。'
+            '明洞ス⁠キ⁠ン⁠ス⁠パの受付カ⁠ウ⁠ン⁠タ⁠ー。“SkinsPa” のサ⁠イ⁠ンが灯る白いカ⁠ウ⁠ン⁠タ⁠ーの奥に、白いカ⁠ー⁠テ⁠ンとガ⁠ラ⁠スの商品棚。',
+            '明洞ス⁠キ⁠ン⁠ス⁠パの白い受付カ⁠ウ⁠ン⁠タ⁠ー。奥の壁に店名のサ⁠イ⁠ンが灯る。',
+            'ベ⁠ッ⁠ドが二台並ぶ施術室。グ⁠レ⁠ーのリ⁠ネ⁠ンと、天井に沿って光る青い間接照明。',
+            'カ⁠ウ⁠ン⁠タ⁠ーの上の肌分析タ⁠ブ⁠レ⁠ッ⁠ト。隣に観葉植物が置かれ、画面にメ⁠ニ⁠ュ⁠ーが映っている。'
           ]
         },
         {
@@ -4319,68 +4384,68 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
             { k: '料金', v: 'お一人 ₩30,000 · 税込' },
             { k: '営業時間', v: '10:00–18:00 · 昼休み 12:00–13:00 · 毎時 10:00–17:00 開始 · 日曜・祝日定休' },
             { k: '言語', v: '英語での応対 · 英語の案内書あり' },
-            { k: 'アクセス', v: 'SAM STUDIO から徒歩8分（Kakao Map）· 安国駅から徒歩8分 · ソウル市 鐘路区 仁寺洞キル 34 2階 202号' }
+            { k: 'ア⁠ク⁠セ⁠ス', v: 'SAM STUDIO から徒歩8分（Kakao Map）· 安国駅から徒歩8分 · ソ⁠ウ⁠ル市 鐘路区 仁寺洞キ⁠ル 34 2階 202号' }
           ],
           note: '鐘路のご予約の際に、追加項目からお選びください。',
           media: ['eorayeon-experience.jpg', 'eorayeon-studio.jpg', 'eorayeon-seal.jpg'],
           alts: [
-            '仁寺洞のアトリエで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲスト。',
-            'EORAYEON 体験館の館内：白い壁に並ぶ額装された篆刻作品、長いテーブルと仁寺洞に面した木格子の窓。',
-            '仕上がった手彫りの印鑑を名刺に赤く押したところ。隣に青いシルクの印鑑袋。'
+            '仁寺洞のア⁠ト⁠リ⁠エで、木製の彫刻台に向かい手彫りで印鑑を彫る二人のゲ⁠ス⁠ト。',
+            'EORAYEON 体験館の館内：白い壁に並ぶ額装された篆刻作品、長いテ⁠ー⁠ブ⁠ルと仁寺洞に面した木格子の窓。',
+            '仕上がった手彫りの印鑑を名刺に赤く押したところ。隣に青いシ⁠ル⁠クの印鑑袋。'
           ]
         }
       ],
       faq: [
         {
           q: '今いくら払いますか？どう払いますか？',
-          a: 'このページでは料金は発生しません。日程確定時に全額を前払い（カードまたは振込）いただき、お支払い完了と同時にお席を確保します。当日、スタジオでのお支払いはありません。'
+          a: 'このペ⁠ー⁠ジでは料金は発生しません。日程確定時に全額を前払い（カ⁠ー⁠ドまたは振込）いただき、お支払い完了と同時にお席を確保します。当日、ス⁠タ⁠ジ⁠オでのお支払いはありません。'
         },
         {
           q: '当日の支度と待ち合わせは？',
-          a: 'すっぴん、髪は洗って乾かした状態で、撮られたい服を着てお越しください。ガウン、道具、小道具、衣装ラックはスタジオにあります。撮影はメガネよりコンタクトのほうが楽です。確定のご連絡に住所、地図、最寄りの出口をお送りします。'
+          a: 'すっぴん、髪は洗って乾かした状態で、撮られたい服を着てお越しください。ガ⁠ウ⁠ン、道具、小道具、衣装ラ⁠ッ⁠クはス⁠タ⁠ジ⁠オにあります。撮影はメ⁠ガ⁠ネよりコ⁠ン⁠タ⁠ク⁠トのほうが楽です。確定のご連絡に住所、地図、最寄りの出口をお送りします。'
         },
         {
           q: '自分の言語を話す人はいますか？',
-          a: '提携スタジオは英語・中国語・日本語で対応します。聖水の PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフランス語と簡単な英語で対応、当チームがリアルタイム翻訳をサポートします。CAN BEAUTY では院長が日本語でパーソナルカラー診断を行い、英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。アフターケアの説明と領収書もご希望の言語でご用意します。'
+          a: '提携ス⁠タ⁠ジ⁠オは英語・中国語・日本語で対応します。聖水の PARKJUN BEAUTYLAB はス⁠ペ⁠イ⁠ン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフ⁠ラ⁠ン⁠ス語と簡単な英語で対応、当チ⁠ー⁠ムがリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳をサ⁠ポ⁠ー⁠トします。CAN BEAUTY では院長が日本語でパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断を行い、英語・中国語のお客様には事前に短いご案内をお送りし、当日はリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳でサ⁠ポ⁠ー⁠トします。ア⁠フ⁠タ⁠ー⁠ケ⁠アの説明と領収書もご希望の言語でご用意します。'
         },
         {
-          q: '一人でも、パートナーと一緒でも、男性でも大丈夫ですか？',
-          a: 'どれも普通のことです。スタジオは個室なのでお一人のご予約も多く、同じ枠に最大4名までご一緒いただけます。男性も歓迎です。備考にご記入いただければ、メイクとスタイリングを合わせてご用意します。'
+          q: '一人でも、パ⁠ー⁠ト⁠ナ⁠ーと一緒でも、男性でも大丈夫ですか？',
+          a: 'どれも普通のことです。ス⁠タ⁠ジ⁠オは個室なのでお一人のご予約も多く、同じ枠に最大4名までご一緒いただけます。男性も歓迎です。備考にご記入いただければ、メ⁠イ⁠クとス⁠タ⁠イ⁠リ⁠ン⁠グを合わせてご用意します。'
         },
         {
-          q: 'フライトが変わった、体調を崩した場合は？',
-          a: 'ご予約の24時間前までは無料でキャンセルできます。24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
+          q: 'フ⁠ラ⁠イ⁠トが変わった、体調を崩した場合は？',
+          a: 'ご予約の24時間前までは無料でキ⁠ャ⁠ン⁠セ⁠ルできます。24時間以内のキ⁠ャ⁠ン⁠セ⁠ル、当日キ⁠ャ⁠ン⁠セ⁠ル、無断キ⁠ャ⁠ン⁠セ⁠ルは返金いたしません。多くの旅行保険で対象になりますので、必要であれば証明書を発行します。'
         }
       ],
       notices: {
         title: 'お知らせ',
-        lede: 'オープン日程、予約規定、ご来店前のご準備について。',
+        lede: 'オ⁠ー⁠プ⁠ン日程、予約規定、ご来店前のご準備について。',
         items: [
           {
             id: 'n1', tag: 'notice', date: '2026.12.24',
-            title: '明洞・聖水・鐘路、パートナースタジオがオープン',
+            title: '明洞・聖水・鐘路、パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オがオ⁠ー⁠プ⁠ン',
             body: [
-              '明洞は CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プロフィール撮影）と、鐘閣駅から徒歩約5分の DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
-              '鐘路・安国は三つ目のエリア——宮殿、韓屋の路地、仁寺洞が徒歩圏内に広がり、SAM STUDIO は鐘路2街12 統一ビル4階401号、DASEEBOM STUDIO は貫鉄洞の鐘閣駅近くにあります。',
-              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。STICKAROUND は英語・日本語で対応、PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO は英語で対応、DASEEBOM STUDIO はフランス語と簡単な英語で対応し、当チームがリアルタイム翻訳をサポートします。'
+              '明洞は CAN BEAUTY（パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー）と CHUNG STUDIO（撮影）。聖水は PARKJUN BEAUTYLAB（ヘ⁠ア＆メ⁠イ⁠ク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）。鐘路は鐘閣駅11番出口すぐの SAM STUDIO · Jongno（プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）と、鐘閣駅から徒歩約5分の DASEEBOM STUDIO（VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）です。',
+              '鐘路・安国は三つ目のエ⁠リ⁠ア——宮殿、韓屋の路地、仁寺洞が徒歩圏内に広がり、SAM STUDIO は鐘路2街12 統一ビ⁠ル4階401号、DASEEBOM STUDIO は貫鉄洞の鐘閣駅近くにあります。',
+              'CAN BEAUTY・CHUNG STUDIO・PARKJUN BEAUTYLAB・EYES\'U STUDIO は英語・中国語・日本語で対応します。STICKAROUND は英語・日本語で対応、PARKJUN BEAUTYLAB はス⁠ペ⁠イ⁠ン語も可能、SAM STUDIO は英語で対応、DASEEBOM STUDIO はフ⁠ラ⁠ン⁠ス語と簡単な英語で対応し、当チ⁠ー⁠ムがリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳をサ⁠ポ⁠ー⁠トします。'
             ]
           },
           {
             id: 'n2', tag: 'policy', date: '2026.12.24',
-            title: '前払い・キャンセル・無断キャンセルについて',
+            title: '前払い・キ⁠ャ⁠ン⁠セ⁠ル・無断キ⁠ャ⁠ン⁠セ⁠ルについて',
             body: [
               '日程確定時に全額を前払いいただきます。お支払い完了と同時にお席を確保します。',
-              'ご予約の24時間前までは無料でキャンセルできます。',
-              '24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。15分以上遅れた場合、その分だけ体験時間が短くなります。'
+              'ご予約の24時間前までは無料でキ⁠ャ⁠ン⁠セ⁠ルできます。',
+              '24時間以内のキ⁠ャ⁠ン⁠セ⁠ル、当日キ⁠ャ⁠ン⁠セ⁠ル、無断キ⁠ャ⁠ン⁠セ⁠ルは返金いたしません。15分以上遅れた場合、その分だけ体験時間が短くなります。'
             ]
           },
           {
             id: 'n3', tag: 'guide', date: '2026.11.25',
-            title: 'パッケージごとの所要時間',
+            title: 'パ⁠ッ⁠ケ⁠ー⁠ジごとの所要時間',
             body: [
-              'Glow Essential は約2.5〜3時間。60分のカラー診断と90分のヘア＆メイクを、同じサロンで行います。',
-              'Seoul Glow Signature は4〜5時間。メイクのあと、そのままスタジオ撮影に入ります。',
-              'Seoul Glow VIP Private は6〜7時間。Signature の一日に、2時間の買い物ルートと2コンセプトの撮影が加わります。'
+              'Glow Essential は約2.5〜3時間。60分のカ⁠ラ⁠ー診断と90分のヘ⁠ア＆メ⁠イ⁠クを、同じサ⁠ロ⁠ンで行います。',
+              'Seoul Glow Signature は4〜5時間。メ⁠イ⁠クのあと、そのままス⁠タ⁠ジ⁠オ撮影に入ります。',
+              'Seoul Glow VIP Private は6〜7時間。Signature の一日に、2時間の買い物ル⁠ー⁠トと2コ⁠ン⁠セ⁠プ⁠トの撮影が加わります。'
             ]
           },
           {
@@ -4388,140 +4453,140 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
             title: '年末の営業時間',
             body: [
               '12月24日・25日は休業します。12月31日は17:00まで、1月1日は12:00から営業します。',
-              '12月24日から1月2日のご予約は、各スタジオの枠を確保するため12月20日までに確定をお願いしています。'
+              '12月24日から1月2日のご予約は、各ス⁠タ⁠ジ⁠オの枠を確保するため12月20日までに確定をお願いしています。'
             ]
           },
           {
             id: 'n5', tag: 'guide', date: '2026.11.20',
             title: '言語と通訳',
             body: [
-              'パートナースタジオは英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はスペイン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフランス語と簡単な英語で対応、当チームがリアルタイム翻訳をサポートします。',
-              'CAN BEAUTY では院長が日本語でパーソナルカラー診断を行います。英語・中国語のお客様には事前に短いご案内をお送りし、当日はリアルタイム翻訳でサポートします。',
-              '体験のご案内、アフターケアの説明、領収書は三言語でご用意します。'
+              'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オは英語・中国語・日本語で対応します。PARKJUN BEAUTYLAB はス⁠ペ⁠イ⁠ン語も可能、鐘路の SAM STUDIO は英語で対応し、DASEEBOM STUDIO はフ⁠ラ⁠ン⁠ス語と簡単な英語で対応、当チ⁠ー⁠ムがリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳をサ⁠ポ⁠ー⁠トします。',
+              'CAN BEAUTY では院長が日本語でパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断を行います。英語・中国語のお客様には事前に短いご案内をお送りし、当日はリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳でサ⁠ポ⁠ー⁠トします。',
+              '体験のご案内、ア⁠フ⁠タ⁠ー⁠ケ⁠アの説明、領収書は三言語でご用意します。'
             ]
           }
         ]
       },
       gallery: [
-        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: 'ドレープ · コーラル', cap: '明洞の CAN BEAUTY で、コーラルのドレープを顎の下に当てて。' },
-        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: 'ドレープ · ティール', cap: '同じ顔をクールなティールで、並べて比べます。' },
-        { img: 'can-beauty-seasons.jpg', cat: 'color', t: '四季のカラーボード', cap: '自然光の下の四季のカラーボードとドレープブック。' },
-        { img: 'can-beauty-mirror.jpg', cat: 'color', t: '鏡の一角', cap: 'ドレープを顔に当てる、鏡の一角。' },
-        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: 'ウェディング・撮影メイク', cap: 'PARKJUN BEAUTYLAB 聖水パフューム店のメイク：低い位置のアップスタイルと薄い前髪、ツヤのある肌にやわらかなリップ。' },
-        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: '顔まわりを明るくするバレイヤージュ', cap: 'ロングのレイヤーにやわらかなバレイヤージュ、顔まわりに毛束を残して波を作りました。' },
-        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: 'レイヤーパーマ · サイド分け', cap: 'ロングのレイヤーに、毛先に向けたゆるいCカール。サイドで分けたスタイル。' },
-        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: 'ショートのSカールボブ', cap: 'あご下のボブにやわらかなSカール、前髪はそろえて。' },
-        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'ホワイトスーツのポートレート · 着席', cap: 'CHUNG STUDIO の淡いグレーの背景にホワイトのスーツ、正面からのやわらかな光。' },
-        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'オフショルダーニットのポートレート', cap: '黒のニット、デニム、ブーツのコーディネート。' },
-        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' },
-        { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: 'モノクロポートレート · 柄のワンピース', cap: 'SAM STUDIO の暗い背景に、柄のワンピースとブーツで木のスツールに座るモノクロ写真。' },
-        { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: 'プロフィール · チェック柄ジャケット', cap: '白い背景に、ブラウンのチェック柄ジャケットと黒のトップス、腕を組んで。' },
-        { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: 'プロフィール · ネイビーのダブルジャケット', cap: 'やわらかなグレーの背景に、ネイビーのダブルブレストジャケットと白いトップス。' },
-        { img: 'sam-studio-portrait-8.jpg', cat: 'studio', t: 'プロフィール · ダークスーツ', cap: 'チャコールの背景にダークティールのスーツ、腕時計と長いウェーブ。' }
+        { img: 'can-beauty-drape-coral.jpg', cat: 'color', t: 'ド⁠レ⁠ー⁠プ · コ⁠ー⁠ラ⁠ル', cap: '明洞の CAN BEAUTY で、コ⁠ー⁠ラ⁠ルのド⁠レ⁠ー⁠プを顎の下に当てて。' },
+        { img: 'can-beauty-drape-teal.jpg', cat: 'color', t: 'ド⁠レ⁠ー⁠プ · テ⁠ィ⁠ー⁠ル', cap: '同じ顔をク⁠ー⁠ルなテ⁠ィ⁠ー⁠ルで、並べて比べます。' },
+        { img: 'can-beauty-seasons.jpg', cat: 'color', t: '四季のカ⁠ラ⁠ー⁠ボ⁠ー⁠ド', cap: '自然光の下の四季のカ⁠ラ⁠ー⁠ボ⁠ー⁠ドとド⁠レ⁠ー⁠プ⁠ブ⁠ッ⁠ク。' },
+        { img: 'can-beauty-mirror.jpg', cat: 'color', t: '鏡の一角', cap: 'ド⁠レ⁠ー⁠プを顔に当てる、鏡の一角。' },
+        { img: 'parkjun-wedding-makeup.jpg', cat: 'makeup', t: 'ウェディング・撮影メ⁠イ⁠ク', cap: 'PARKJUN BEAUTYLAB 聖水パ⁠フ⁠ュ⁠ー⁠ム店のメ⁠イ⁠ク：低い位置のア⁠ッ⁠プ⁠ス⁠タ⁠イ⁠ルと薄い前髪、ツ⁠ヤのある肌にやわらかなリ⁠ッ⁠プ。' },
+        { img: 'parkjun-balayage.jpg', cat: 'makeup', t: '顔まわりを明るくするバ⁠レ⁠イ⁠ヤ⁠ー⁠ジ⁠ュ', cap: 'ロ⁠ン⁠グのレ⁠イ⁠ヤ⁠ーにやわらかなバ⁠レ⁠イ⁠ヤ⁠ー⁠ジ⁠ュ、顔まわりに毛束を残して波を作りました。' },
+        { img: 'parkjun-layered-perm.jpg', cat: 'makeup', t: 'レ⁠イ⁠ヤ⁠ー⁠パ⁠ー⁠マ · サ⁠イ⁠ド分け', cap: 'ロ⁠ン⁠グのレ⁠イ⁠ヤ⁠ーに、毛先に向けたゆるいCカ⁠ー⁠ル。サ⁠イ⁠ドで分けたス⁠タ⁠イ⁠ル。' },
+        { img: 'parkjun-nana-perm.jpg', cat: 'makeup', t: 'シ⁠ョ⁠ー⁠トのSカ⁠ー⁠ル⁠ボ⁠ブ', cap: 'あご下のボ⁠ブにやわらかなSカ⁠ー⁠ル、前髪はそろえて。' },
+        { img: 'chung-studio-portrait-1.jpg', cat: 'studio', t: 'ホ⁠ワ⁠イ⁠ト⁠ス⁠ー⁠ツのポ⁠ー⁠ト⁠レ⁠ー⁠ト · 着席', cap: 'CHUNG STUDIO の淡いグ⁠レ⁠ーの背景にホ⁠ワ⁠イ⁠トのス⁠ー⁠ツ、正面からのやわらかな光。' },
+        { img: 'chung-studio-portrait-3.jpg', cat: 'studio', t: 'オ⁠フ⁠シ⁠ョ⁠ル⁠ダ⁠ー⁠ニ⁠ッ⁠トのポ⁠ー⁠ト⁠レ⁠ー⁠ト', cap: '黒のニ⁠ッ⁠ト、デ⁠ニ⁠ム、ブ⁠ー⁠ツのコ⁠ー⁠デ⁠ィ⁠ネ⁠ー⁠ト。' },
+        { img: 'eyesu-portrait-pearl.jpg', cat: 'studio', t: 'パ⁠ー⁠ルのヘ⁠ア⁠バ⁠ン⁠ド · 白いレ⁠ー⁠ス', cap: 'パ⁠ー⁠ルのヘ⁠ア⁠バ⁠ン⁠ドに長いダ⁠ー⁠ク⁠ウ⁠ェ⁠ー⁠ブ、レ⁠ー⁠ス縁の白いト⁠ッ⁠プ⁠スにロ⁠ー⁠ズのリ⁠ッ⁠プ。' },
+        { img: 'sam-studio-portrait-5.jpg', cat: 'studio', t: 'モ⁠ノ⁠ク⁠ロ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 柄のワ⁠ン⁠ピ⁠ー⁠ス', cap: 'SAM STUDIO の暗い背景に、柄のワ⁠ン⁠ピ⁠ー⁠スとブ⁠ー⁠ツで木のス⁠ツ⁠ー⁠ルに座るモ⁠ノ⁠ク⁠ロ写真。' },
+        { img: 'sam-studio-portrait-6.jpg', cat: 'studio', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル · チ⁠ェ⁠ッ⁠ク柄ジ⁠ャ⁠ケ⁠ッ⁠ト', cap: '白い背景に、ブ⁠ラ⁠ウ⁠ンのチ⁠ェ⁠ッ⁠ク柄ジ⁠ャ⁠ケ⁠ッ⁠トと黒のト⁠ッ⁠プ⁠ス、腕を組んで。' },
+        { img: 'sam-studio-portrait-7.jpg', cat: 'studio', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル · ネ⁠イ⁠ビ⁠ーのダ⁠ブ⁠ル⁠ジ⁠ャ⁠ケ⁠ッ⁠ト', cap: 'やわらかなグ⁠レ⁠ーの背景に、ネ⁠イ⁠ビ⁠ーのダ⁠ブ⁠ル⁠ブ⁠レ⁠ス⁠ト⁠ジ⁠ャ⁠ケ⁠ッ⁠トと白いト⁠ッ⁠プ⁠ス。' },
+        { img: 'sam-studio-portrait-8.jpg', cat: 'studio', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル · ダ⁠ー⁠ク⁠ス⁠ー⁠ツ', cap: 'チ⁠ャ⁠コ⁠ー⁠ルの背景にダ⁠ー⁠ク⁠テ⁠ィ⁠ー⁠ルのス⁠ー⁠ツ、腕時計と長いウ⁠ェ⁠ー⁠ブ。' }
       ],
       locations: [
         {
           id: 'Seongsu', name: 'Seongsu', kr: '聖水', img: 'parkjun-layered-perm.jpg',
-          mood: '古い工場を改装したアトリエ。コンクリート、コーヒー、静かな通り。',
-          good: '静かな一日を過ごしたい方、スタジオの合間にコーヒーを楽しみたい方。',
+          mood: '古い工場を改装したア⁠ト⁠リ⁠エ。コ⁠ン⁠ク⁠リ⁠ー⁠ト、コ⁠ー⁠ヒ⁠ー、静かな通り。',
+          good: '静かな一日を過ごしたい方、ス⁠タ⁠ジ⁠オの合間にコ⁠ー⁠ヒ⁠ーを楽しみたい方。',
           transit: 'PARKJUN BEAUTYLAB — 建大入口駅6番出口から徒歩約8分 · STICKAROUND — 聖水駅1番出口から徒歩約15分 · EYES\'U Studio — 聖水駅から徒歩約5分。',
           course: [
-            { time: '10:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード · スタジオは予約の返信で確定' },
-            { time: '11:30', t: 'ヘア＆メイク', d: '90分 · PARKJUN BEAUTYLAB、東一路18キル 11 3F' },
-            { time: '13:15', t: 'カフェとランチ', d: '75分 · 近くのカフェと軽いランチ、お店のリストをお渡しします' },
-            { time: '14:30', t: 'スタジオポートレート', d: 'Signature は STICKAROUND で30分 — Personal Light、レタッチ1カットを当日または翌日までに · VIP は EYES\'U STUDIO、延武場7キル 10-1 2F で60分' }
+            { time: '10:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '11:30', t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '90分 · PARKJUN BEAUTYLAB、東一路18キ⁠ル 11 3F' },
+            { time: '13:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 近くのカ⁠フ⁠ェと軽いラ⁠ン⁠チ、お店のリ⁠ス⁠トをお渡しします' },
+            { time: '14:30', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: 'Signature は STICKAROUND で30分 — Personal Light、レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までに · VIP は EYES\'U STUDIO、延武場7キ⁠ル 10-1 2F で60分' }
           ],
-          note: 'PARKJUN BEAUTYLAB は EYES\'U Studio まで 1.3km（徒歩約20分、バス約13分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バス約24分、タクシー約15分）です。'
+          note: 'PARKJUN BEAUTYLAB は EYES\'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約15分）です。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
-          mood: 'コスメカウンターと明るい灯り。K-ビューティーショッピングの中心。',
+          mood: 'コ⁠ス⁠メ⁠カ⁠ウ⁠ン⁠タ⁠ーと明るい灯り。K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ー⁠シ⁠ョ⁠ッ⁠ピ⁠ン⁠グの中心。',
           good: '近くに宿泊している方、VIPで当日に買い物も済ませたい方。',
           transit: 'CAN BEAUTY — 明洞駅から徒歩約4分 · CHUNG STUDIO — 東国大学駅から徒歩約8分。',
           course: [
-            { time: '11:00', t: 'パーソナルカラー', d: '60分 · CAN BEAUTY、明洞2キル 57 6F · 診断とカラーカード' },
-            { time: '12:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成 · スタジオは予約の返信で確定' },
-            { time: '14:15', t: 'カフェとランチ', d: '75分 · 近くの百貨店とOlive Youngは同じ通りにあります' },
-            { time: '15:30', t: 'スタジオポートレート', d: '60分 · CHUNG STUDIO、東湖路20キル 6 · Signature と VIP' }
+            { time: '11:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · CAN BEAUTY、明洞2キ⁠ル 57 6F · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド' },
+            { time: '12:30', t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '90分 · 色に合わせてル⁠ッ⁠クを構成 · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '14:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 近くの百貨店とOlive Youngは同じ通りにあります' },
+            { time: '15:30', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: '60分 · CHUNG STUDIO、東湖路20キ⁠ル 6 · Signature と VIP' }
           ],
-          note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バス約14分、タクシー約16分です。'
+          note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約16分です。'
         },
         {
           id: 'Jongno', name: 'Jongno · Anguk', kr: '鐘路・安国', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
-          mood: '宮殿、韓屋の路地、印刷の街。景福宮・北村・仁寺洞が歩いてすぐの、ソウルの古い心臓部です。',
-          good: 'プロフィール撮影と古宮を一日にまとめたい方に。宮殿の門も韓屋の街も同じ方向にあります。',
-          transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソウル市 鐘路区 鐘路2街12 統一ビル4階401号）· DASEEBOM STUDIO — 鐘閣駅から徒歩約5分（鐘路区 三一大路19キル6 4階、貫鉄洞）。',
+          mood: '宮殿、韓屋の路地、印刷の街。景福宮・北村・仁寺洞が歩いてすぐの、ソ⁠ウ⁠ルの古い心臓部です。',
+          good: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影と古宮を一日にまとめたい方に。宮殿の門も韓屋の街も同じ方向にあります。',
+          transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソ⁠ウ⁠ル市 鐘路区 鐘路2街12 統一ビ⁠ル4階401号）· DASEEBOM STUDIO — 鐘閣駅から徒歩約5分（鐘路区 三一大路19キ⁠ル6 4階、貫鉄洞）。',
           course: [
-            { time: '11:00', t: 'パーソナルカラー', d: '60分 · 診断とカラーカード · スタジオは予約の返信で確定' },
-            { time: '12:30', t: 'ヘア＆メイク', d: '90分 · 色に合わせてルックを構成 · スタジオは予約の返信で確定' },
-            { time: '14:15', t: 'カフェとランチ', d: '75分 · 仁寺洞の茶房と益善洞の路地、歩いてすぐ' },
-            { time: '15:30', t: 'プロフィール撮影', d: '30分 · SAM STUDIO、鐘路2街12 統一ビル4階 · 一対一のプロフィール撮影、レタッチ3カットを3日以内にオンラインで' }
+            { time: '11:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '12:30', t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '90分 · 色に合わせてル⁠ッ⁠クを構成 · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '14:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 仁寺洞の茶房と益善洞の路地、歩いてすぐ' },
+            { time: '15:30', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影', d: '30分 · SAM STUDIO、鐘路2街12 統一ビ⁠ル4階 · 一対一のプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影、レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠トを3日以内にオ⁠ン⁠ラ⁠イ⁠ンで' }
           ],
           note: 'SAM STUDIO は鐘閣駅11番出口のすぐ前。景福宮、北村韓屋村、仁寺洞は徒歩20分圏内です。'
         }
       ],
       pay: [
-        '日程確定時に全額前払い — 当日スタジオでのお支払いはありません',
-        'ご予約の24時間前までは無料でキャンセル可能（24時間以内・当日・無断キャンセルは返金なし）',
-        '追加項目もパッケージと合わせて前払い'
+        '日程確定時に全額前払い — 当日ス⁠タ⁠ジ⁠オでのお支払いはありません',
+        'ご予約の24時間前までは無料でキ⁠ャ⁠ン⁠セ⁠ル可能（24時間以内・当日・無断キ⁠ャ⁠ン⁠セ⁠ルは返金なし）',
+        '追加項目もパ⁠ッ⁠ケ⁠ー⁠ジと合わせて前払い'
       ],
       form: {
         date: 'ご希望の日付',
         errDate: 'ご希望の日付を選んでください。',
         errDatePast: '本日以降の日付を選んでください。',
-        district: 'エリア',
+        district: 'エ⁠リ⁠ア',
         guests: '人数',
         channel: '返信はどこに？',
         instagram: 'Instagram ID',
         instagramPh: '@yourhandle',
         whatsapp: 'WhatsApp 番号',
         whatsappPh: '+82 10 0000 0000',
-        email: 'メールアドレス',
+        email: 'メ⁠ー⁠ル⁠ア⁠ド⁠レ⁠ス',
         emailPh: 'you@example.com',
         kakao: 'KakaoTalk ID',
         kakaoPh: 'KakaoTalk の ID',
         note: 'こちらで準備しておくこと',
-        notePh: '記念日、髪の長さ、アレルギー、なりたいイメージなど…',
-        notice: '無断キャンセル防止のため、日程確定時に全額の前払いをお願いしています。お支払い完了後、お席を確保します。ご予約の24時間前までは無料でキャンセルできます。24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。',
+        notePh: '記念日、髪の長さ、ア⁠レ⁠ル⁠ギ⁠ー、なりたいイ⁠メ⁠ー⁠ジなど…',
+        notice: '無断キ⁠ャ⁠ン⁠セ⁠ル防止のため、日程確定時に全額の前払いをお願いしています。お支払い完了後、お席を確保します。ご予約の24時間前までは無料でキ⁠ャ⁠ン⁠セ⁠ルできます。24時間以内のキ⁠ャ⁠ン⁠セ⁠ル、当日キ⁠ャ⁠ン⁠セ⁠ル、無断キ⁠ャ⁠ン⁠セ⁠ルは返金いたしません。',
         errContact: '返信先の ID または番号を入力してください。',
-        submit: '予約リクエストを送る',
-        summaryTitle: 'リクエスト内容',
-        pkgRow: 'パッケージ',
+        submit: '予約リ⁠ク⁠エ⁠ス⁠トを送る',
+        summaryTitle: 'リ⁠ク⁠エ⁠ス⁠ト内容',
+        pkgRow: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         addonRow: '追加項目',
         perPersonLine: '1名あたり'
       },
       confirm: {
-        label: '予約リクエスト',
-        title: 'リクエストを受け付けました。',
-        body: '空きのあるスタジオ、確定したお見積り、お支払いリンクを {channel} で一営業日以内にお送りします。',
+        label: '予約リ⁠ク⁠エ⁠ス⁠ト',
+        title: 'リ⁠ク⁠エ⁠ス⁠トを受け付けました。',
+        body: '空きのあるス⁠タ⁠ジ⁠オ、確定したお見積り、お支払いリ⁠ン⁠クを {channel} で一営業日以内にお送りします。',
         ref: '受付番号',
-        package: 'パッケージ',
+        package: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         date: '日付',
         addons: '追加項目',
         total: '合計',
         reply: '返信先',
-        note: 'メモ',
-        again: 'もう一度リクエストする',
-        toast: 'リクエストをこの端末に保存しました。'
+        note: 'メ⁠モ',
+        again: 'もう一度リ⁠ク⁠エ⁠ス⁠トする',
+        toast: 'リ⁠ク⁠エ⁠ス⁠トをこの端末に保存しました。'
       },
       why: {
         label: '選ばれる理由',
         title: '三つの約束を、お支払いの前に。',
-        lede: '韓国で K-ビューティーの一日を自分で組むと、スタジオ三軒、読めないハングルの料金表三枚、週末まで返事が来るかわからないチャットが一つ。その部分はこちらで引き受けます。',
+        lede: '韓国で K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーの一日を自分で組むと、ス⁠タ⁠ジ⁠オ三軒、読めないハ⁠ン⁠グ⁠ルの料金表三枚、週末まで返事が来るかわからないチ⁠ャ⁠ッ⁠トが一つ。その部分はこちらで引き受けます。',
         items: [
           {
             t: '韓国の方と同じ料金。観光客料金ではありません',
-            d: 'どのパッケージも、スタジオが韓国の方に提示している料金をもとに組んでいます。当日の追加はありません。外国人料金も、英語対応料も、現金での前払い要求もありません。ご確認いただいた見積もりが、そのままお支払い額になります。',
-            n: '見積もりにはパッケージ、追加オプション、合計がウォンとドルで並び、お支払い前にすべて見えます。'
+            d: 'どのパ⁠ッ⁠ケ⁠ー⁠ジも、ス⁠タ⁠ジ⁠オが韓国の方に提示している料金をもとに組んでいます。当日の追加はありません。外国人料金も、英語対応料も、現金での前払い要求もありません。ご確認いただいた見積もりが、そのままお支払い額になります。',
+            n: '見積もりにはパ⁠ッ⁠ケ⁠ー⁠ジ、追加オ⁠プ⁠シ⁠ョ⁠ン、合計がウ⁠ォ⁠ンとド⁠ルで並び、お支払い前にすべて見えます。'
           },
           {
-            t: 'すべてのスタジオに、実際に座ってきました',
-            d: '提携先は一軒ずつ訪ね、カウンセリングを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プロフィール撮影）と DASEEBOM STUDIO（VIP ヘア＆メイク＋プロフィール撮影）です。',
-            n: '聖水は PARKJUN BEAUTYLAB から EYES\'U STUDIO まで 1.3km（徒歩約20分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、タクシー約15分）。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バス約14分またはタクシー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ルートのご案内にすべて記載します。'
+            t: 'すべてのス⁠タ⁠ジ⁠オに、実際に座ってきました',
+            d: '提携先は一軒ずつ訪ね、カ⁠ウ⁠ン⁠セ⁠リ⁠ン⁠グを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘ⁠ア＆メ⁠イ⁠ク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）と DASEEBOM STUDIO（VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）です。',
+            n: '聖水は PARKJUN BEAUTYLAB から EYES\'U STUDIO まで 1.3km（徒歩約20分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、タ⁠ク⁠シ⁠ー約15分）。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バ⁠ス約14分またはタ⁠ク⁠シ⁠ー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ル⁠ー⁠トのご案内にすべて記載します。'
           },
           {
-            t: 'あなたの言葉で、最初のメッセージから最後まで',
-            d: 'WhatsApp・カカオトーク・Instagram の窓口は一つ。英語・中国語・日本語で、行く前から帰るまでお答えします。日程とスタジオを確定し、各立ち寄り先の地図ピンと最寄り駅出口を載せたルートのご案内をお送りし、ご到着前にアーティストへ希望を伝え、当日はメッセージで進み具合を確認し、夜にはアフターケアの説明をあなたの言葉でお送りします。',
+            t: 'あなたの言葉で、最初のメ⁠ッ⁠セ⁠ー⁠ジから最後まで',
+            d: 'WhatsApp・カカオトーク・Instagram の窓口は一つ。英語・中国語・日本語で、行く前から帰るまでお答えします。日程とス⁠タ⁠ジ⁠オを確定し、各立ち寄り先の地図ピ⁠ンと最寄り駅出口を載せたル⁠ー⁠トのご案内をお送りし、ご到着前にア⁠ー⁠テ⁠ィ⁠ス⁠トへ希望を伝え、当日はメ⁠ッ⁠セ⁠ー⁠ジで進み具合を確認し、夜にはア⁠フ⁠タ⁠ー⁠ケ⁠アの説明をあなたの言葉でお送りします。',
             n: '出発前に全額お支払いいただければ、その時間はあなたのものです。飛び込みのお客さまの後ろに並ぶことも、受付で値段を交わすことも、一つの椅子を二人に売ることもありません。'
           }
         ]
@@ -4529,318 +4594,318 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
       leave: {
         label: '持ち帰るもの',
         title: '形のあるものを持ち帰る。',
-        lede: 'どのパッケージも、終わるときには鞄の中に一つ、受信箱に一つ。何が残るのか、三つの違いはどこかをはっきり書きます。',
+        lede: 'どのパ⁠ッ⁠ケ⁠ー⁠ジも、終わるときには鞄の中に一つ、受信箱に一つ。何が残るのか、三つの違いはどこかをはっきり書きます。',
         firstCol: '持ち帰るもの',
         rows: [
-          { k: 'パーソナルカラーカード（印刷）', v: ['✓', '✓', '✓'] },
-          { k: 'Olive Young / CHICOR 買い物リスト · PDF', v: ['✓', '✓', '✓'] },
-          { k: 'Kアイドル風ヘア＆メイク', v: ['✓', '✓', '✓'] },
-          { k: 'スタジオ撮影', v: ['', '1案', '2案'] },
-          { k: 'レタッチ済みカット', v: ['', '1〜3', '10'] },
-          { k: 'オリジナル全カット', v: ['', '', '全カット'] },
-          { k: '自分で回る買い物ルート', v: ['', '', '2時間'] },
-          { k: 'プライベートリンク', v: ['', '5日以内', '5日以内'] }
+          { k: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ド（印刷）', v: ['✓', '✓', '✓'] },
+          { k: 'Olive Young / CHICOR 買い物リ⁠ス⁠ト · PDF', v: ['✓', '✓', '✓'] },
+          { k: 'Kア⁠イ⁠ド⁠ル風ヘ⁠ア＆メ⁠イ⁠ク', v: ['✓', '✓', '✓'] },
+          { k: 'ス⁠タ⁠ジ⁠オ撮影', v: ['', '1案', '2案'] },
+          { k: 'レ⁠タ⁠ッ⁠チ済みカ⁠ッ⁠ト', v: ['', '1〜3', '10'] },
+          { k: 'オ⁠リ⁠ジ⁠ナ⁠ル全カ⁠ッ⁠ト', v: ['', '', '全カ⁠ッ⁠ト'] },
+          { k: '自分で回る買い物ル⁠ー⁠ト', v: ['', '', '2時間'] },
+          { k: 'プ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠ク', v: ['', '5日以内', '5日以内'] }
         ],
-        note: 'データはフルサイズ・透かしなしのリンクでお送りします。カラーカードは店頭で印刷し、写真にも残すので、帰りの飛行機で折れても大丈夫です。',
-        detailTitle: 'このパッケージで持ち帰るもの',
-        noteShort: 'レタッチデータとカラーカードは5日以内にプライベートリンクで届きます。覚えておかなければいけない住所はありません。',
+        note: 'デ⁠ー⁠タはフルサイズ・透かしなしのリ⁠ン⁠クでお送りします。カ⁠ラ⁠ー⁠カ⁠ー⁠ドは店頭で印刷し、写真にも残すので、帰りの飛行機で折れても大丈夫です。',
+        detailTitle: 'このパ⁠ッ⁠ケ⁠ー⁠ジで持ち帰るもの',
+        noteShort: 'レ⁠タ⁠ッ⁠チ⁠デ⁠ー⁠タとカ⁠ラ⁠ー⁠カ⁠ー⁠ドは5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで届きます。覚えておかなければいけない住所はありません。',
         detail: {
           essential: [
-            'パーソナルカラーカード（店頭で印刷）— あなたの色、いちばん似合う三枚のドレープ、裏に書いたリップの色番',
-            'Olive Young と CHICOR の買い物リスト（PDF）',
-            'Kアイドル、清潭洞（チョンダム）サロン仕上げのヘア＆メイク。夜まで持ちます。スタジオ撮影は含まれません'
+            'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ド（店頭で印刷）— あなたの色、いちばん似合う三枚のド⁠レ⁠ー⁠プ、裏に書いたリ⁠ッ⁠プの色番',
+            'Olive Young と CHICOR の買い物リ⁠ス⁠ト（PDF）',
+            'Kア⁠イ⁠ド⁠ル、清潭洞（チ⁠ョ⁠ン⁠ダ⁠ム）サ⁠ロ⁠ン仕上げのヘ⁠ア＆メ⁠イ⁠ク。夜まで持ちます。ス⁠タ⁠ジ⁠オ撮影は含まれません'
           ],
           signature: [
-            'パーソナルカラーカード（印刷）と買い物リスト（PDF）',
-            'Kアイドル、清潭洞サロン仕上げのヘア＆メイク、そしてコンセプト1つのスタジオポートレート — 聖水 STICKAROUND はレタッチ1カット（当日または翌日）、明洞 CHUNG STUDIO は2カット、鐘路 SAM STUDIO は3カット',
-            '5日以内にプライベートリンクで、フルサイズ・透かしなし'
+            'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ド（印刷）と買い物リ⁠ス⁠ト（PDF）',
+            'Kア⁠イ⁠ド⁠ル、清潭洞サ⁠ロ⁠ン仕上げのヘ⁠ア＆メ⁠イ⁠ク、そしてコ⁠ン⁠セ⁠プ⁠ト1つのス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト — 聖水 STICKAROUND はレ⁠タ⁠ッ⁠チ1カ⁠ッ⁠ト（当日または翌日）、明洞 CHUNG STUDIO は2カ⁠ッ⁠ト、鐘路 SAM STUDIO は3カ⁠ッ⁠ト',
+            '5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
           ],
           vip: [
-            'パーソナルカラーカードと、リストを持って回る2時間の Olive Young / CHICOR 買い物ルート',
-            'Kアイドル、清潭洞サロン仕上げのヘア＆メイク、プレミアムスタジオで2コンセプト — レタッチ10カットとオリジナル全カット',
-            '5日以内にプライベートリンクで、フルサイズ・透かしなし'
+            'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ドと、リ⁠ス⁠トを持って回る2時間の Olive Young / CHICOR 買い物ル⁠ー⁠ト',
+            'Kア⁠イ⁠ド⁠ル、清潭洞サ⁠ロ⁠ン仕上げのヘ⁠ア＆メ⁠イ⁠ク、プ⁠レ⁠ミ⁠ア⁠ム⁠ス⁠タ⁠ジ⁠オで2コ⁠ン⁠セ⁠プ⁠ト — レ⁠タ⁠ッ⁠チ10カ⁠ッ⁠トとオ⁠リ⁠ジ⁠ナ⁠ル全カ⁠ッ⁠ト',
+            '5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
           ]
         }
       },
       studios: {
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         title: 'その一日が、この部屋で始まります。',
-        lede: '七つのスタジオ、三つの街。パーソナルカラーのサロン、ヘア＆メイクのサロン、そしてお客様をお迎えするプライベートな撮影スタジオです。',
-        cta: 'パートナーを見る'
+        lede: '七つのス⁠タ⁠ジ⁠オ、三つの街。パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーのサ⁠ロ⁠ン、ヘ⁠ア＆メ⁠イ⁠クのサ⁠ロ⁠ン、そしてお客様をお迎えするプ⁠ラ⁠イ⁠ベ⁠ー⁠トな撮影ス⁠タ⁠ジ⁠オです。',
+        cta: 'パ⁠ー⁠ト⁠ナ⁠ーを見る'
       },
       reviews: {
-        kicker: 'Google マップで確認 · 2026年12月',
+        kicker: 'Google マ⁠ッ⁠プで確認 · 2026年12月',
 
-        pageBarLabel: 'パートナーで口コミを絞り込む',
-        statIn: '{n} パートナーの Google 口コミ合計',
-        countIn: '{total} 件の Google クチコミ · {n} 店',
+        pageBarLabel: 'パ⁠ー⁠ト⁠ナ⁠ーで口コ⁠ミを絞り込む',
+        statIn: '{n} パ⁠ー⁠ト⁠ナ⁠ーの Google 口コ⁠ミ合計',
+        countIn: '{total} 件の Google ク⁠チ⁠コ⁠ミ · {n} 店',
         statShown: '掲載 {total} 件中 {shown} 件を表示',
-        note: '掲載している口コミは、各パートナーの Google マップに公開されている実際のゲストの口コミです（読みやすいよう翻訳しています。投稿どおりの原文は「原文」をタップ）。',
-        noteMore: '2026年12月24日時点で、Google 上でこれら {n} パートナーの口コミは計 {total} 件あります。ここでは各一覧で全文公開されている {shown} 件を一言一句そのまま載せています。残りは各口コミの Google マップからご覧ください。',
-        title: '提携パートナーの実際の評価、そして最初のゲストの声',
-        lede: '下の数字はすべて、実際にご案内しているスタジオ・工房の Google マップ上の評価をそのまま載せたものです。私たちが書いた口コミはなく、四捨五入もしていません。',
-        statLabel: '確定パートナー{n}店の Google クチコミ合計',
-        colWho: 'パートナー',
+        note: '掲載している口コ⁠ミは、各パ⁠ー⁠ト⁠ナ⁠ーの Google マ⁠ッ⁠プに公開されている実際のゲ⁠ス⁠トの口コ⁠ミです（読みやすいよう翻訳しています。投稿どおりの原文は「原文」をタ⁠ッ⁠プ）。',
+        noteMore: '2026年12月24日時点で、Google 上でこれら {n} パ⁠ー⁠ト⁠ナ⁠ーの口コ⁠ミは計 {total} 件あります。ここでは各一覧で全文公開されている {shown} 件を一言一句そのまま載せています。残りは各口コ⁠ミの Google マ⁠ッ⁠プからご覧ください。',
+        title: '提携パ⁠ー⁠ト⁠ナ⁠ーの実際の評価、そして最初のゲ⁠ス⁠トの声',
+        lede: '下の数字はすべて、実際にご案内しているス⁠タ⁠ジ⁠オ・工房の Google マ⁠ッ⁠プ上の評価をそのまま載せたものです。私たちが書いた口コ⁠ミはなく、四捨五入もしていません。',
+        statLabel: '確定パ⁠ー⁠ト⁠ナ⁠ー{n}店の Google ク⁠チ⁠コ⁠ミ合計',
+        colWho: 'パ⁠ー⁠ト⁠ナ⁠ー',
         colRating: 'Google 評価',
-        colCount: 'Google クチコミ',
-        reviewUnit: '件の Google クチコミ',
-        reviewOne: '件の Google クチコミ',
-        mapsLink: 'Google マップ',
-        source: '評価の出典は Google マップ（2026年12月24日確認）。数字は新しいクチコミで変わります。',
-        slotNote: 'この場所は、SEOUL GLOW TRIP の最初のゲストの本物の声をお届けするために空けています。',
-        soonKicker: 'ゲストの声',
-        soonTitle: '最初のゲストの声、まもなく',
-        soonText: '最初のゲストの皆さまが1日を終えるまでは、SEOUL GLOW TRIP のゲストの声はまだありません——つくり話は載せません。最初の数組が体験を終え次第、確認できた声と写真をここに追加します。',
-        perkTitle: '最初のゲストになる',
+        colCount: 'Google ク⁠チ⁠コ⁠ミ',
+        reviewUnit: '件の Google ク⁠チ⁠コ⁠ミ',
+        reviewOne: '件の Google ク⁠チ⁠コ⁠ミ',
+        mapsLink: 'Google マ⁠ッ⁠プ',
+        source: '評価の出典は Google マ⁠ッ⁠プ（2026年12月24日確認）。数字は新しいク⁠チ⁠コ⁠ミで変わります。',
+        slotNote: 'この場所は、SEOUL GLOW TRIP の最初のゲ⁠ス⁠トの本物の声をお届けするために空けています。',
+        soonKicker: 'ゲ⁠ス⁠トの声',
+        soonTitle: '最初のゲ⁠ス⁠トの声、まもなく',
+        soonText: '最初のゲ⁠ス⁠トの皆さまが1日を終えるまでは、SEOUL GLOW TRIP のゲ⁠ス⁠トの声はまだありません——つくり話は載せません。最初の数組が体験を終え次第、確認できた声と写真をここに追加します。',
+        perkTitle: '最初のゲ⁠ス⁠トになる',
         kinds: {
-          color: 'パーソナルカラー', studio: 'スタジオ撮影', hair: 'ヘア＆メイク', vip: 'VIP プライベート撮影',
-          profile: 'プロフィール撮影', vipHair: 'VIP ヘア＆メイク＋プロフィール撮影', spa: 'フェイシャル＆リフティング',
-          knot: 'ノリゲ・結び体験', seal: '手彫り印鑑づくり', signature: 'Signature ポートレート'
+          color: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', studio: 'ス⁠タ⁠ジ⁠オ撮影', hair: 'ヘ⁠ア＆メ⁠イ⁠ク', vip: 'VIP プ⁠ラ⁠イ⁠ベ⁠ー⁠ト撮影',
+          profile: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影', vipHair: 'VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影', spa: 'フ⁠ェ⁠イ⁠シ⁠ャ⁠ル＆リ⁠フ⁠テ⁠ィ⁠ン⁠グ',
+          knot: 'ノ⁠リ⁠ゲ・結び体験', seal: '手彫り印鑑づくり', signature: 'Signature ポ⁠ー⁠ト⁠レ⁠ー⁠ト'
         },
         places: { Myeongdong: '明洞', Seongsu: '聖水', Jongno: '鐘路', Insadong: '鐘路・仁寺洞' }
       },
       reassure: {
         title: 'ご予約の前に',
         timeK: '所要時間',
-        cancelK: 'キャンセル・返金',
+        cancelK: 'キ⁠ャ⁠ン⁠セ⁠ル・返金',
         meetK: '最初の待ち合わせ',
-        cancel: '日程確定時に全額前払い · ご予約の24時間前までは無料でキャンセル可 · 24時間以内のキャンセル・当日キャンセル・無断キャンセルは返金なし',
+        cancel: '日程確定時に全額前払い · ご予約の24時間前までは無料でキ⁠ャ⁠ン⁠セ⁠ル可 · 24時間以内のキ⁠ャ⁠ン⁠セ⁠ル・当日キ⁠ャ⁠ン⁠セ⁠ル・無断キ⁠ャ⁠ン⁠セ⁠ルは返金なし',
         dur: {
-          Seongsu: { essential: '約3時間 · 10:00–13:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間 · 10:00–15:00 — STICKAROUND までの徒歩26分とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
-          Myeongdong: { essential: '約3時間 · 11:00–14:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間30分 · 11:00–16:30 — 移動とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' },
-          Jongno: { essential: '約3時間 · 11:00–14:00 — カラー → ヘア＆メイク、移動込み', signature: '約5時間 · 11:00–16:00 — 移動とカフェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコンセプト＋2時間の買い物ルート、移動込み' }
+          Seongsu: { essential: '約3時間 · 10:00–13:00 — カ⁠ラ⁠ー → ヘ⁠ア＆メ⁠イ⁠ク、移動込み', signature: '約5時間 · 10:00–15:00 — STICKAROUND までの徒歩26分とカ⁠フ⁠ェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコ⁠ン⁠セ⁠プ⁠ト＋2時間の買い物ル⁠ー⁠ト、移動込み' },
+          Myeongdong: { essential: '約3時間 · 11:00–14:00 — カ⁠ラ⁠ー → ヘ⁠ア＆メ⁠イ⁠ク、移動込み', signature: '約5時間30分 · 11:00–16:30 — 移動とカ⁠フ⁠ェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコ⁠ン⁠セ⁠プ⁠ト＋2時間の買い物ル⁠ー⁠ト、移動込み' },
+          Jongno: { essential: '約3時間 · 11:00–14:00 — カ⁠ラ⁠ー → ヘ⁠ア＆メ⁠イ⁠ク、移動込み', signature: '約5時間 · 11:00–16:00 — 移動とカ⁠フ⁠ェ休憩を含む', vip: '約6〜7時間 — Signature の一日＋2つ目のコ⁠ン⁠セ⁠プ⁠ト＋2時間の買い物ル⁠ー⁠ト、移動込み' }
         },
         meet: {
-          Seongsu: '10:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 PARKJUN BEAUTYLAB、東一路18キル 11 3F — 建大入口駅6番出口から徒歩約8分',
-          Myeongdong: 'CAN BEAUTY、明洞2キル 57 6F — 明洞駅5番出口から徒歩約4分 · パーソナルカラーは11:00開始',
-          Jongno: '11:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 SAM STUDIO、鐘路2街12 統一ビル4階 — 鐘閣駅11番出口すぐ',
-          JongnoVip: '11:00 まずパーソナルカラーのスタジオ（住所・地図ピン・最寄り出口はご予約返信でお送りします）· その後 DASEEBOM STUDIO、三一大路19キル6 4階 — 鐘閣駅12番出口から徒歩約5分'
+          Seongsu: '10:00 まずパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーのス⁠タ⁠ジ⁠オ（住所・地図ピ⁠ン・最寄り出口はご予約返信でお送りします）· その後 PARKJUN BEAUTYLAB、東一路18キ⁠ル 11 3F — 建大入口駅6番出口から徒歩約8分',
+          Myeongdong: 'CAN BEAUTY、明洞2キ⁠ル 57 6F — 明洞駅5番出口から徒歩約4分 · パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーは11:00開始',
+          Jongno: '11:00 まずパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーのス⁠タ⁠ジ⁠オ（住所・地図ピ⁠ン・最寄り出口はご予約返信でお送りします）· その後 SAM STUDIO、鐘路2街12 統一ビ⁠ル4階 — 鐘閣駅11番出口すぐ',
+          JongnoVip: '11:00 まずパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーのス⁠タ⁠ジ⁠オ（住所・地図ピ⁠ン・最寄り出口はご予約返信でお送りします）· その後 DASEEBOM STUDIO、三一大路19キ⁠ル6 4階 — 鐘閣駅12番出口から徒歩約5分'
         }
       },
       studioNote: {
-        label: '撮影スタジオ · {d}',
-        Seongsu: { signature: 'STICKAROUND — Personal Light · コンセプト1つ、約30分 · レタッチ1カットを当日または翌日までに · 追加のオリジナルは現地払い', vip: 'EYES\'U STUDIO — 貸切コンセプト撮影 · 延武場7キル 10-1 2F · 聖水駅から徒歩約5分' },
-        Myeongdong: { signature: 'CHUNG STUDIO — 貸切スタジオ撮影 · 60分 · レタッチ2カット', vip: 'CHUNG STUDIO — 貸切スタジオ撮影 · 東湖路20キル 6 · 東国大学駅から徒歩約8分' },
-        Jongno: { signature: 'SAM STUDIO — 1:1 プロフィール撮影 · 30分 · レタッチ3カット、3日以内にオンラインで', vip: 'DASEEBOM STUDIO — VIP ヘア＆メイク＋プロフィール撮影を同じ部屋で · 三一大路19キル6 4階' }
+        label: '撮影ス⁠タ⁠ジ⁠オ · {d}',
+        Seongsu: { signature: 'STICKAROUND — Personal Light · コ⁠ン⁠セ⁠プ⁠ト1つ、約30分 · レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までに · 追加のオ⁠リ⁠ジ⁠ナ⁠ルは現地払い', vip: 'EYES\'U STUDIO — 貸切コ⁠ン⁠セ⁠プ⁠ト撮影 · 延武場7キ⁠ル 10-1 2F · 聖水駅から徒歩約5分' },
+        Myeongdong: { signature: 'CHUNG STUDIO — 貸切ス⁠タ⁠ジ⁠オ撮影 · 60分 · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト', vip: 'CHUNG STUDIO — 貸切ス⁠タ⁠ジ⁠オ撮影 · 東湖路20キ⁠ル 6 · 東国大学駅から徒歩約8分' },
+        Jongno: { signature: 'SAM STUDIO — 1:1 プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 30分 · レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠ト、3日以内にオ⁠ン⁠ラ⁠イ⁠ンで', vip: 'DASEEBOM STUDIO — VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を同じ部屋で · 三一大路19キ⁠ル6 4階' }
       },
       partners: [{
         id: 'can-beauty',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'CAN BEAUTY',
         place: '明洞',
-        role: 'パーソナルカラー · 明洞',
+        role: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー · 明洞',
         card: 'can-beauty-drape-teal.jpg',
-        plate: '明洞 2キル 57 · 6F',
-        lede: '明洞コースのパーソナルカラー六十分は、ここで受けます。明洞2キル57、六階の静かなスタジオです。CAN BEAUTY は明洞で組んでいるスタジオで、院長が日本語で直接対応します。英語・中国語のお客様には事前に短いご案内をお送りし、当日は最初のドレープから色カードの受け取りまでリアルタイム翻訳でサポートします。',
+        plate: '明洞 2キ⁠ル 57 · 6F',
+        lede: '明洞コ⁠ー⁠スのパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー六十分は、ここで受けます。明洞2キ⁠ル57、六階の静かなス⁠タ⁠ジ⁠オです。CAN BEAUTY は明洞で組んでいるス⁠タ⁠ジ⁠オで、院長が日本語で直接対応します。英語・中国語のお客様には事前に短いご案内をお送りし、当日は最初のド⁠レ⁠ー⁠プから色カ⁠ー⁠ドの受け取りまでリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳でサ⁠ポ⁠ー⁠トします。',
         hero: {
           img: 'can-beauty-logo.jpg',
-          t: 'CAN BEAUTY のロゴウォール',
-          cap: '六階の入口にあるロゴウォール。光は上から落ちています。'
+          t: 'CAN BEAUTY のロ⁠ゴ⁠ウ⁠ォ⁠ー⁠ル',
+          cap: '六階の入口にあるロ⁠ゴ⁠ウ⁠ォ⁠ー⁠ル。光は上から落ちています。'
         },
         facts: [
-          { k: 'スタジオ', v: 'CAN BEAUTY（캔뷰티）明洞' },
-          { k: '住所', v: 'ソウル市 中区 明洞2キル 57、6階' },
-          { k: '内容', v: 'パーソナルカラー診断 · 60分' },
-          { k: '言語', v: '日本語での直接対応（英語・中国語は事前案内とリアルタイム翻訳サポート）' }
+          { k: 'ス⁠タ⁠ジ⁠オ', v: 'CAN BEAUTY（캔뷰티）明洞' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 中区 明洞2キ⁠ル 57、6階' },
+          { k: '内容', v: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー診断 · 60分' },
+          { k: '言語', v: '日本語での直接対応（英語・中国語は事前案内とリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳サ⁠ポ⁠ー⁠ト）' }
         ],
         grid: [
-          { img: 'can-beauty-salon.jpg', t: '明洞のスタジオ', cap: 'スタジオ内観。壁の四季のカラーチャート、ローテーブルとリネンのソファ。' },
-          { img: 'can-beauty-mirror.jpg', t: '鏡の一角', cap: 'ドレープを顔に当てる、鏡の一角。' },
-          { img: 'can-beauty-walls.jpg', t: '壁の四季', cap: '壁の春・秋・夏・冬のチャートと、下に重ねたドレープブック。' },
-          { img: 'can-beauty-seasons.jpg', t: '四季のカラーボード', cap: '自然光の下の四季のカラーボードとドレープブック。' },
-          { img: 'can-beauty-drape-coral.jpg', t: 'ドレープ · コーラル', cap: 'コーラルのドレープを顎の下に当てて。' },
-          { img: 'can-beauty-drape-teal.jpg', t: 'ドレープ · ティール', cap: '同じ顔をクールなティールで、並べて比べます。' }
+          { img: 'can-beauty-salon.jpg', t: '明洞のス⁠タ⁠ジ⁠オ', cap: 'ス⁠タ⁠ジ⁠オ内観。壁の四季のカ⁠ラ⁠ー⁠チ⁠ャ⁠ー⁠ト、ロ⁠ー⁠テ⁠ー⁠ブ⁠ルとリ⁠ネ⁠ンのソ⁠フ⁠ァ。' },
+          { img: 'can-beauty-mirror.jpg', t: '鏡の一角', cap: 'ド⁠レ⁠ー⁠プを顔に当てる、鏡の一角。' },
+          { img: 'can-beauty-walls.jpg', t: '壁の四季', cap: '壁の春・秋・夏・冬のチ⁠ャ⁠ー⁠トと、下に重ねたド⁠レ⁠ー⁠プ⁠ブ⁠ッ⁠ク。' },
+          { img: 'can-beauty-seasons.jpg', t: '四季のカ⁠ラ⁠ー⁠ボ⁠ー⁠ド', cap: '自然光の下の四季のカ⁠ラ⁠ー⁠ボ⁠ー⁠ドとド⁠レ⁠ー⁠プ⁠ブ⁠ッ⁠ク。' },
+          { img: 'can-beauty-drape-coral.jpg', t: 'ド⁠レ⁠ー⁠プ · コ⁠ー⁠ラ⁠ル', cap: 'コ⁠ー⁠ラ⁠ルのド⁠レ⁠ー⁠プを顎の下に当てて。' },
+          { img: 'can-beauty-drape-teal.jpg', t: 'ド⁠レ⁠ー⁠プ · テ⁠ィ⁠ー⁠ル', cap: '同じ顔をク⁠ー⁠ルなテ⁠ィ⁠ー⁠ルで、並べて比べます。' }
         ],
-        note: '写真は CAN BEAUTY 明洞店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: '写真は CAN BEAUTY 明洞店が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'chung-studio',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'CHUNG STUDIO',
         place: '明洞',
-        role: 'スタジオ撮影 · 明洞',
+        role: 'ス⁠タ⁠ジ⁠オ撮影 · 明洞',
         card: 'chung-studio-portrait-3.jpg',
-        plate: '東湖路20キル 6 · 明洞',
-        lede: '明洞コースのスタジオポートレート一時間は、ここで撮ります。東湖路20キルにある CHUNG STUDIO です。撮影の時間は貸し切りで、たっぷり六十分、レタッチ済みのカットが二枚つきます。片側には高い窓が並んで自然光が差し込み、反対側にはライティング機材と背景があります。英語・中国語・日本語で対応してくれます。',
+        plate: '東湖路20キ⁠ル 6 · 明洞',
+        lede: '明洞コ⁠ー⁠スのス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト一時間は、ここで撮ります。東湖路20キ⁠ルにある CHUNG STUDIO です。撮影の時間は貸し切りで、たっぷり六十分、レ⁠タ⁠ッ⁠チ済みのカ⁠ッ⁠トが二枚つきます。片側には高い窓が並んで自然光が差し込み、反対側にはラ⁠イ⁠テ⁠ィ⁠ン⁠グ機材と背景があります。英語・中国語・日本語で対応してくれます。',
         hero: {
           img: 'chung-studio-hero.jpg',
-          t: 'CHUNG STUDIO のメインスタジオ',
-          cap: 'メインスタジオ。片側に高い窓が並び、窓際にアームチェア、中央は広い撮影スペースです。'
+          t: 'CHUNG STUDIO のメ⁠イ⁠ン⁠ス⁠タ⁠ジ⁠オ',
+          cap: 'メ⁠イ⁠ン⁠ス⁠タ⁠ジ⁠オ。片側に高い窓が並び、窓際にア⁠ー⁠ム⁠チ⁠ェ⁠ア、中央は広い撮影ス⁠ペ⁠ー⁠スです。'
         },
         facts: [
-          { k: 'スタジオ', v: 'CHUNG STUDIO（청스튜디오）明洞' },
-          { k: '住所', v: 'ソウル市 中区 東湖路20キル 6' },
-          { k: '内容', v: 'スタジオポートレート · 60分・貸し切り · レタッチ2カット' },
+          { k: 'ス⁠タ⁠ジ⁠オ', v: 'CHUNG STUDIO（청스튜디오）明洞' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 中区 東湖路20キ⁠ル 6' },
+          { k: '内容', v: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 60分・貸し切り · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト' },
           { k: '言語', v: '店内で英語・中国語・日本語に対応' }
         ],
         grid: [
-          { img: 'chung-studio-room-2.jpg', t: 'ラウンジと撮影スペース', cap: 'ラウンジ側から見た室内。窓とソファの向こうに、ライティング機材と背景が見えます。' },
-          { img: 'chung-studio-room-3.jpg', t: 'メイク・着替えコーナー', cap: 'ブラインドの奥に、鏡の照明とベンチ、棚。撮影前にここで落ち着けます。' }
+          { img: 'chung-studio-room-2.jpg', t: 'ラ⁠ウ⁠ン⁠ジと撮影ス⁠ペ⁠ー⁠ス', cap: 'ラ⁠ウ⁠ン⁠ジ側から見た室内。窓とソ⁠フ⁠ァの向こうに、ラ⁠イ⁠テ⁠ィ⁠ン⁠グ機材と背景が見えます。' },
+          { img: 'chung-studio-room-3.jpg', t: 'メ⁠イ⁠ク・着替えコ⁠ー⁠ナ⁠ー', cap: 'ブ⁠ラ⁠イ⁠ン⁠ドの奥に、鏡の照明とベ⁠ン⁠チ、棚。撮影前にここで落ち着けます。' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'ポートレート撮影',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'ポ⁠ー⁠ト⁠レ⁠ー⁠ト撮影',
         work: [
-          { img: 'chung-studio-portrait-1.jpg', t: 'ホワイトスーツのポートレート · 着席', cap: '淡いグレーの背景にホワイトのスーツ、正面からのやわらかな光。' },
-          { img: 'chung-studio-portrait-2.jpg', t: 'ホワイトスーツのポートレート · 笑顔', cap: '同じ背景で、少し引いた構図。肩の力が抜けた笑顔。' },
-          { img: 'chung-studio-portrait-3.jpg', t: 'オフショルダーニットのポートレート', cap: '黒のニット、デニム、ブーツのコーディネート。' },
-          { img: 'chung-studio-portrait-4.jpg', t: 'ホワイトスーツのポートレート · 笑った瞬間', cap: '最後のほうのカット、ポーズがほどけた瞬間。' },
-          { img: 'chung-studio-portrait-5.jpg', t: '白いノースリーブのアップ', cap: 'カメラをまっすぐ見つめた、白いノースリーブのアップ。' }
+          { img: 'chung-studio-portrait-1.jpg', t: 'ホ⁠ワ⁠イ⁠ト⁠ス⁠ー⁠ツのポ⁠ー⁠ト⁠レ⁠ー⁠ト · 着席', cap: '淡いグ⁠レ⁠ーの背景にホ⁠ワ⁠イ⁠トのス⁠ー⁠ツ、正面からのやわらかな光。' },
+          { img: 'chung-studio-portrait-2.jpg', t: 'ホ⁠ワ⁠イ⁠ト⁠ス⁠ー⁠ツのポ⁠ー⁠ト⁠レ⁠ー⁠ト · 笑顔', cap: '同じ背景で、少し引いた構図。肩の力が抜けた笑顔。' },
+          { img: 'chung-studio-portrait-3.jpg', t: 'オ⁠フ⁠シ⁠ョ⁠ル⁠ダ⁠ー⁠ニ⁠ッ⁠トのポ⁠ー⁠ト⁠レ⁠ー⁠ト', cap: '黒のニ⁠ッ⁠ト、デ⁠ニ⁠ム、ブ⁠ー⁠ツのコ⁠ー⁠デ⁠ィ⁠ネ⁠ー⁠ト。' },
+          { img: 'chung-studio-portrait-4.jpg', t: 'ホ⁠ワ⁠イ⁠ト⁠ス⁠ー⁠ツのポ⁠ー⁠ト⁠レ⁠ー⁠ト · 笑った瞬間', cap: '最後のほうのカ⁠ッ⁠ト、ポ⁠ー⁠ズがほどけた瞬間。' },
+          { img: 'chung-studio-portrait-5.jpg', t: '白いノ⁠ー⁠ス⁠リ⁠ー⁠ブのア⁠ッ⁠プ', cap: 'カ⁠メ⁠ラをまっすぐ見つめた、白いノ⁠ー⁠ス⁠リ⁠ー⁠ブのア⁠ッ⁠プ。' }
         ],
-        note: 'スタジオとポートレート作品の写真は CHUNG STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: 'ス⁠タ⁠ジ⁠オとポ⁠ー⁠ト⁠レ⁠ー⁠ト作品の写真は CHUNG STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'parkjun-seongsu-perfume',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'PARKJUN BEAUTYLAB',
-        place: '聖水パフューム店',
-        role: 'ヘア＆メイク · 聖水',
+        place: '聖水パ⁠フ⁠ュ⁠ー⁠ム店',
+        role: 'ヘ⁠ア＆メ⁠イ⁠ク · 聖水',
         card: 'parkjun-layered-perm.jpg',
-        plate: '東一路18キル 11 · 3F',
-        lede: '聖水コースのヘアメイク九十分は、ここで。東一路18キルの友利（ウリ）ビル3階、建大入口駅の近くです。店内はスチールと深い紫。曲線の受付カウンター、ライトで照らした商品棚、そしてメインフロアから離れた二人掛けのメイク専用室があります。ヘアはこのサロンの出発点で、カット・カラー・パーマ、顔まわりを明るくするバレイヤージュからレイヤーの波、短いSカールのボブまで。デイリー・ウェディング・撮影のメイクは専属のメイクアップアーティストが担当します。受付では英語・中国語・スペイン語で対応してくれます。',
+        plate: '東一路18キ⁠ル 11 · 3F',
+        lede: '聖水コ⁠ー⁠スのヘ⁠ア⁠メ⁠イ⁠ク九十分は、ここで。東一路18キ⁠ルの友利（ウ⁠リ）ビ⁠ル3階、建大入口駅の近くです。店内はス⁠チ⁠ー⁠ルと深い紫。曲線の受付カ⁠ウ⁠ン⁠タ⁠ー、ラ⁠イ⁠トで照らした商品棚、そしてメ⁠イ⁠ン⁠フ⁠ロ⁠アから離れた二人掛けのメ⁠イ⁠ク専用室があります。ヘ⁠アはこのサ⁠ロ⁠ンの出発点で、カ⁠ッ⁠ト・カ⁠ラ⁠ー・パ⁠ー⁠マ、顔まわりを明るくするバ⁠レ⁠イ⁠ヤ⁠ー⁠ジ⁠ュからレ⁠イ⁠ヤ⁠ーの波、短いSカ⁠ー⁠ルのボ⁠ブまで。デイリー・ウェディング・撮影のメ⁠イ⁠クは専属のメ⁠イ⁠ク⁠ア⁠ッ⁠プ⁠ア⁠ー⁠テ⁠ィ⁠ス⁠トが担当します。受付では英語・中国語・ス⁠ペ⁠イ⁠ン語で対応してくれます。',
         hero: {
           img: 'parkjun-seongsu-hero.jpg',
-          t: 'PARKJUN BEAUTYLAB 聖水パフューム店の受付',
-          cap: '3階の受付。曲線のスチールカウンター、ライトに照らされた商品棚、奥に紫の壁。'
+          t: 'PARKJUN BEAUTYLAB 聖水パ⁠フ⁠ュ⁠ー⁠ム店の受付',
+          cap: '3階の受付。曲線のス⁠チ⁠ー⁠ル⁠カ⁠ウ⁠ン⁠タ⁠ー、ラ⁠イ⁠トに照らされた商品棚、奥に紫の壁。'
         },
         facts: [
-          { k: 'サロン', v: 'PARKJUN BEAUTYLAB 聖水パフューム店（박준뷰티랩 성수퍼퓸점）' },
-          { k: '住所', v: 'ソウル市 広津区 東一路18キル 11 友利ビル3階 · 建大入口駅から近く' },
-          { k: '内容', v: 'ヘア＆メイク · 90分 · ブロー・セットとフルメイク' },
-          { k: '言語', v: '店内で英語・中国語・スペイン語に対応' }
+          { k: 'サ⁠ロ⁠ン', v: 'PARKJUN BEAUTYLAB 聖水パ⁠フ⁠ュ⁠ー⁠ム店（박준뷰티랩 성수퍼퓸점）' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 広津区 東一路18キ⁠ル 11 友利ビ⁠ル3階 · 建大入口駅から近く' },
+          { k: '内容', v: 'ヘ⁠ア＆メ⁠イ⁠ク · 90分 · ブロー・セットとフルメ⁠イ⁠ク' },
+          { k: '言語', v: '店内で英語・中国語・ス⁠ペ⁠イ⁠ン語に対応' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'ヘア＆メイク',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'ヘ⁠ア＆メ⁠イ⁠ク',
         work: [
-          { img: 'parkjun-balayage.jpg', t: '顔まわりを明るくするバレイヤージュ', cap: 'ロングのレイヤーにやわらかなバレイヤージュ、顔まわりに毛束を残して波を作りました。' },
-          { img: 'parkjun-wedding-makeup.jpg', t: 'ウェディング・撮影メイク', cap: '低い位置のアップスタイルと薄い前髪、ツヤのある肌にやわらかなリップ。ドレス合わせや撮影に。' },
-          { img: 'parkjun-layered-perm.jpg', t: 'レイヤーパーマ · サイド分け', cap: 'ロングのレイヤーに、毛先に向けたゆるいCカール。サイドで分けたスタイル。' },
-          { img: 'parkjun-nana-perm.jpg', t: 'ショートのSカールボブ', cap: 'あご下のボブにやわらかなSカール、前髪はそろえて。' }
+          { img: 'parkjun-balayage.jpg', t: '顔まわりを明るくするバ⁠レ⁠イ⁠ヤ⁠ー⁠ジ⁠ュ', cap: 'ロ⁠ン⁠グのレ⁠イ⁠ヤ⁠ーにやわらかなバ⁠レ⁠イ⁠ヤ⁠ー⁠ジ⁠ュ、顔まわりに毛束を残して波を作りました。' },
+          { img: 'parkjun-wedding-makeup.jpg', t: 'ウェディング・撮影メ⁠イ⁠ク', cap: '低い位置のア⁠ッ⁠プ⁠ス⁠タ⁠イ⁠ルと薄い前髪、ツ⁠ヤのある肌にやわらかなリ⁠ッ⁠プ。ド⁠レ⁠ス合わせや撮影に。' },
+          { img: 'parkjun-layered-perm.jpg', t: 'レ⁠イ⁠ヤ⁠ー⁠パ⁠ー⁠マ · サ⁠イ⁠ド分け', cap: 'ロ⁠ン⁠グのレ⁠イ⁠ヤ⁠ーに、毛先に向けたゆるいCカ⁠ー⁠ル。サ⁠イ⁠ドで分けたス⁠タ⁠イ⁠ル。' },
+          { img: 'parkjun-nana-perm.jpg', t: 'シ⁠ョ⁠ー⁠トのSカ⁠ー⁠ル⁠ボ⁠ブ', cap: 'あご下のボ⁠ブにやわらかなSカ⁠ー⁠ル、前髪はそろえて。' }
         ],
-        note: '店内とヘアメイクの写真は PARKJUN BEAUTYLAB 聖水パフューム店が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: '店内とヘ⁠ア⁠メ⁠イ⁠クの写真は PARKJUN BEAUTYLAB 聖水パ⁠フ⁠ュ⁠ー⁠ム店が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'eyesu-studio',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: "EYES'U STUDIO",
         place: '聖水',
-        role: 'VIP プライベート撮影 · 聖水',
+        role: 'VIP プ⁠ラ⁠イ⁠ベ⁠ー⁠ト撮影 · 聖水',
         card: 'eyesu-portrait-pearl.jpg',
-        plate: '延武場7キル 10-1 · 2F',
-        lede: "VIPプライベートコースの専属スタジオポートレートは、ここで撮ります。延武場（ヨンムジャン）7キルの静かなビルの2階、聖水駅から歩いて数分です。EYES'U はヘアメイクとポートレートのスタジオ。K-POPのステージや雑誌のグラビア、広告の現場で活躍するヘアメイクアーティストが担当し、レースのドレスやステージ衣装、ハット、パールの小物が並ぶクローゼットルームと、電球付きの鏡が並ぶメイクルームを備えています。撮影は貸し切りの時間枠で、一度にひとつのコンセプトだけを撮影。英語・日本語・中国語・韓国語で対応してくれます。",
+        plate: '延武場7キ⁠ル 10-1 · 2F',
+        lede: "VIPプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠コ⁠ー⁠スの専属ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トは、ここで撮ります。延武場（ヨ⁠ン⁠ム⁠ジ⁠ャ⁠ン）7キ⁠ルの静かなビ⁠ルの2階、聖水駅から歩いて数分です。EYES'U はヘ⁠ア⁠メ⁠イ⁠クとポ⁠ー⁠ト⁠レ⁠ー⁠トのス⁠タ⁠ジ⁠オ。K-POPのス⁠テ⁠ー⁠ジや雑誌のグ⁠ラ⁠ビ⁠ア、広告の現場で活躍するヘ⁠ア⁠メ⁠イ⁠ク⁠ア⁠ー⁠テ⁠ィ⁠ス⁠トが担当し、レ⁠ー⁠スのド⁠レ⁠スやス⁠テ⁠ー⁠ジ衣装、ハ⁠ッ⁠ト、パ⁠ー⁠ルの小物が並ぶク⁠ロ⁠ー⁠ゼ⁠ッ⁠ト⁠ル⁠ー⁠ムと、電球付きの鏡が並ぶメ⁠イ⁠ク⁠ル⁠ー⁠ムを備えています。撮影は貸し切りの時間枠で、一度にひとつのコ⁠ン⁠セ⁠プ⁠トだけを撮影。英語・日本語・中国語・韓国語で対応してくれます。",
         hero: {
           img: 'eyesu-studio-hero.jpg',
-          t: "EYES'U STUDIO のメイクルーム",
-          cap: '2階のメイクルーム。電球付きの鏡が二面、白いチェア、アイボリーのカーテンがスタジオ側に掛かっています。'
+          t: "EYES'U STUDIO のメ⁠イ⁠ク⁠ル⁠ー⁠ム",
+          cap: '2階のメ⁠イ⁠ク⁠ル⁠ー⁠ム。電球付きの鏡が二面、白いチ⁠ェ⁠ア、ア⁠イ⁠ボ⁠リ⁠ーのカ⁠ー⁠テ⁠ンがス⁠タ⁠ジ⁠オ側に掛かっています。'
         },
         facts: [
-          { k: 'スタジオ', v: "EYES'U Studio（아이즈유 스튜디오）聖水" },
-          { k: '住所', v: 'ソウル市 城東区 延武場7キル 10-1 2階 · 聖水駅から近く' },
-          { k: '内容', v: '貸し切りスタジオポートレート · 1コンセプト · レタッチ2カット・全オリジナル・4×6アクリルフレーム、当日お渡し' },
+          { k: 'ス⁠タ⁠ジ⁠オ', v: "EYES'U Studio（아이즈유 스튜디오）聖水" },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 城東区 延武場7キ⁠ル 10-1 2階 · 聖水駅から近く' },
+          { k: '内容', v: '貸し切りス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 1コ⁠ン⁠セ⁠プ⁠ト · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト・全オ⁠リ⁠ジ⁠ナ⁠ル・4×6ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ム、当日お渡し' },
           { k: '言語', v: '店内で英語・日本語・中国語・韓国語に対応' }
         ],
         grid: [
-          { img: 'eyesu-costume-room.jpg', t: 'クローゼットルーム', cap: 'レースのドレスやステージ衣装、黒いドレスが並ぶラック。上段にはハット、端には白い羽根のボア。' },
-          { img: 'eyesu-accessories.jpg', t: '小物とアクセサリー', cap: '引き出しにはイヤリングとリング、鏡の脇にはパールやネックレスが掛かっています。' }
+          { img: 'eyesu-costume-room.jpg', t: 'ク⁠ロ⁠ー⁠ゼ⁠ッ⁠ト⁠ル⁠ー⁠ム', cap: 'レ⁠ー⁠スのド⁠レ⁠スやス⁠テ⁠ー⁠ジ衣装、黒いド⁠レ⁠スが並ぶラ⁠ッ⁠ク。上段にはハ⁠ッ⁠ト、端には白い羽根のボ⁠ア。' },
+          { img: 'eyesu-accessories.jpg', t: '小物とア⁠ク⁠セ⁠サ⁠リ⁠ー', cap: '引き出しにはイ⁠ヤ⁠リ⁠ン⁠グとリ⁠ン⁠グ、鏡の脇にはパ⁠ー⁠ルやネ⁠ッ⁠ク⁠レ⁠スが掛かっています。' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'コンセプトポートレート',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト',
         work: [
-          { img: 'eyesu-portrait-pearl.jpg', t: 'パールのヘアバンド · 白いレース', cap: 'パールのヘアバンドに長いダークウェーブ、レース縁の白いトップスにローズのリップ。' }
+          { img: 'eyesu-portrait-pearl.jpg', t: 'パ⁠ー⁠ルのヘ⁠ア⁠バ⁠ン⁠ド · 白いレ⁠ー⁠ス', cap: 'パ⁠ー⁠ルのヘ⁠ア⁠バ⁠ン⁠ドに長いダ⁠ー⁠ク⁠ウ⁠ェ⁠ー⁠ブ、レ⁠ー⁠ス縁の白いト⁠ッ⁠プ⁠スにロ⁠ー⁠ズのリ⁠ッ⁠プ。' }
         ],
-        note: 'スタジオとコンセプトポートレートの写真は EYES\'U Studio が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: 'ス⁠タ⁠ジ⁠オとコ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トの写真は EYES\'U Studio が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'stickaround',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'STICKAROUND',
         place: '聖水',
-        role: 'Signature スタジオポートレート · 聖水',
+        role: 'Signature ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 聖水',
         card: 'stickaround-grid-1.jpg',
-        plate: '聖德亭5キル 13-1 · B1',
-        lede: '聖水コースの Signature ポートレートはここで撮ります。聖德亭（ソンドクチョン）5キルの静かなビルの地下1階、聖水駅1番出口から徒歩約15分です。STICKAROUND は聖水のフォトスタジオで、ファッション誌のエディトリアルなルックで人物を撮るのが特徴です。光、構図、視線、動きをフォトグラファーが直接ディレクションし、型どおりのプロフィール写真ではなく、その人らしい空気の一枚に仕上げます。Signature の撮影は Personal Light ——コンセプト1つ、約30分、レタッチ1カットを当日または翌日までにオンラインでお届けします。Web用のオリジナルデータは現地で追加できます。英語と日本語で対応し、海外予約プラットフォームを通じて外国人ゲストの撮影も続けています。',
+        plate: '聖德亭5キ⁠ル 13-1 · B1',
+        lede: '聖水コ⁠ー⁠スの Signature ポ⁠ー⁠ト⁠レ⁠ー⁠トはここで撮ります。聖德亭（ソ⁠ン⁠ド⁠ク⁠チ⁠ョ⁠ン）5キ⁠ルの静かなビ⁠ルの地下1階、聖水駅1番出口から徒歩約15分です。STICKAROUND は聖水のフ⁠ォ⁠ト⁠ス⁠タ⁠ジ⁠オで、フ⁠ァ⁠ッ⁠シ⁠ョ⁠ン誌のエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ルなル⁠ッ⁠クで人物を撮るのが特徴です。光、構図、視線、動きをフ⁠ォ⁠ト⁠グ⁠ラ⁠フ⁠ァ⁠ーが直接デ⁠ィ⁠レ⁠ク⁠シ⁠ョ⁠ンし、型どおりのプ⁠ロ⁠フ⁠ィ⁠ー⁠ル写真ではなく、その人らしい空気の一枚に仕上げます。Signature の撮影は Personal Light ——コ⁠ン⁠セ⁠プ⁠ト1つ、約30分、レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までにオ⁠ン⁠ラ⁠イ⁠ンでお届けします。Web用のオ⁠リ⁠ジ⁠ナ⁠ル⁠デ⁠ー⁠タは現地で追加できます。英語と日本語で対応し、海外予約プ⁠ラ⁠ッ⁠ト⁠フ⁠ォ⁠ー⁠ムを通じて外国人ゲ⁠ス⁠トの撮影も続けています。',
         hero: {
           img: 'stickaround-hero.jpg',
           frame: 'is-framed',
-          t: 'STICKAROUND のスタジオポートレート',
-          cap: 'やわらかなグレーのニットを、温かみのあるグレーの背景で。STICKAROUND のポートフォリオから一枚。'
+          t: 'STICKAROUND のス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト',
+          cap: 'やわらかなグ⁠レ⁠ーのニ⁠ッ⁠トを、温かみのあるグ⁠レ⁠ーの背景で。STICKAROUND のポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オから一枚。'
         },
         facts: [
-          { k: 'スタジオ', v: 'STICKAROUND（스틱어라운드）聖水' },
-          { k: '住所', v: 'ソウル市 城東区 聖德亭5キル 13-1 地下1階 · 聖水駅1番出口から徒歩約15分' },
-          { k: '内容', v: 'Signature · Personal Light ——コンセプト1つ、約30分 · レタッチ1カットを当日または翌日までにオンラインで' },
+          { k: 'ス⁠タ⁠ジ⁠オ', v: 'STICKAROUND（스틱어라운드）聖水' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 城東区 聖德亭5キ⁠ル 13-1 地下1階 · 聖水駅1番出口から徒歩約15分' },
+          { k: '内容', v: 'Signature · Personal Light ——コ⁠ン⁠セ⁠プ⁠ト1つ、約30分 · レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までにオ⁠ン⁠ラ⁠イ⁠ンで' },
           { k: '言語', v: '店内は英語・日本語で対応' },
           { k: '営業時間', v: '毎日 11:00–19:00' }
         ],
         grid: [
-          { img: 'stickaround-grid-1.jpg', t: 'ブルーのニット、明るい背景', cap: 'コバルトブルーのニットに淡いブルーホワイトの背景、髪を片方の肩へ流して。' },
-          { img: 'stickaround-grid-2.jpg', t: '麦わら帽子、夏の光', cap: '麦わら帽子にそばかす、窓からの明るい光——軽やかなコンセプト。' }
+          { img: 'stickaround-grid-1.jpg', t: 'ブ⁠ル⁠ーのニ⁠ッ⁠ト、明るい背景', cap: 'コ⁠バ⁠ル⁠ト⁠ブ⁠ル⁠ーのニ⁠ッ⁠トに淡いブ⁠ル⁠ー⁠ホ⁠ワ⁠イ⁠トの背景、髪を片方の肩へ流して。' },
+          { img: 'stickaround-grid-2.jpg', t: '麦わら帽子、夏の光', cap: '麦わら帽子にそばかす、窓からの明るい光——軽やかなコ⁠ン⁠セ⁠プ⁠ト。' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'スタジオポートレート',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト',
         work: [
-          { img: 'stickaround-work-1.jpg', t: 'グレーのニット、エディトリアルな眼差し', cap: '同じグレーのニットを、やわらかなグレーの背景でもっと寄って。' },
-          { img: 'stickaround-work-2.jpg', t: '白いニットとファーの帽子', cap: '白いニットに白いファーの帽子、深いグレーの夜空の背景。' },
-          { img: 'stickaround-work-3.jpg', t: '白い花と青い蝶', cap: '白い花をレンズの前に差し出し、黒髪に青い蝶のヘアクリップ。' }
+          { img: 'stickaround-work-1.jpg', t: 'グ⁠レ⁠ーのニ⁠ッ⁠ト、エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ルな眼差し', cap: '同じグ⁠レ⁠ーのニ⁠ッ⁠トを、やわらかなグ⁠レ⁠ーの背景でもっと寄って。' },
+          { img: 'stickaround-work-2.jpg', t: '白いニ⁠ッ⁠トとフ⁠ァ⁠ーの帽子', cap: '白いニ⁠ッ⁠トに白いフ⁠ァ⁠ーの帽子、深いグ⁠レ⁠ーの夜空の背景。' },
+          { img: 'stickaround-work-3.jpg', t: '白い花と青い蝶', cap: '白い花をレ⁠ン⁠ズの前に差し出し、黒髪に青い蝶のヘ⁠ア⁠ク⁠リ⁠ッ⁠プ。' }
         ],
-        note: '写真は STICKAROUND 公式サイトのポートフォリオ（stickaround.co.kr）より、本紹介のために掲載しています。写真をタップすると大きく表示されます。'
+        note: '写真は STICKAROUND 公式サ⁠イ⁠トのポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ（stickaround.co.kr）より、本紹介のために掲載しています。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'sam-studio',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'SAM STUDIO',
         place: '鐘路・安国',
-        role: 'プロフィール撮影 · 鐘路・安国',
+        role: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 鐘路・安国',
         card: 'sam-studio-portrait-2.jpg',
         plate: '鐘路2街 12 · 4F 401',
-        lede: '鐘路コースのプロフィール撮影は、鐘路2街12 統一ビルの4階、鐘閣駅11番出口のすぐ前で行います。SAM STUDIO は一対一のポートレートスタジオで、外国からのお客様の予約も多く受けてきました。撮影は三十分、白いブラウス・黒のジャケット・ネクタイが用意され、レタッチ3カットは3日以内にオンラインで届きます。店内は英語で対応します。',
+        lede: '鐘路コ⁠ー⁠スのプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影は、鐘路2街12 統一ビ⁠ルの4階、鐘閣駅11番出口のすぐ前で行います。SAM STUDIO は一対一のポ⁠ー⁠ト⁠レ⁠ー⁠ト⁠ス⁠タ⁠ジ⁠オで、外国からのお客様の予約も多く受けてきました。撮影は三十分、白いブ⁠ラ⁠ウ⁠ス・黒のジ⁠ャ⁠ケ⁠ッ⁠ト・ネ⁠ク⁠タ⁠イが用意され、レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠トは3日以内にオ⁠ン⁠ラ⁠イ⁠ンで届きます。店内は英語で対応します。',
         hero: {
           img: 'sam-studio-hero.jpg',
-          t: 'SAM STUDIO の撮影フロア',
-          cap: 'ソフトボックス、透過アンブレラ、そして奥の壁に SAM STUDIO のロゴ。'
+          t: 'SAM STUDIO の撮影フ⁠ロ⁠ア',
+          cap: 'ソ⁠フ⁠ト⁠ボ⁠ッ⁠ク⁠ス、透過ア⁠ン⁠ブ⁠レ⁠ラ、そして奥の壁に SAM STUDIO のロ⁠ゴ。'
         },
         facts: [
-          { k: 'スタジオ', v: 'SAM STUDIO（샘스튜디오）鐘路' },
-          { k: '住所', v: 'ソウル市 鐘路区 鐘路2街12 統一ビル4階401号 · 鐘閣駅11番出口すぐ' },
-          { k: '内容', v: '1:1 プロフィール撮影 · 30分 · レタッチ3カット、3日以内にオンラインで' },
+          { k: 'ス⁠タ⁠ジ⁠オ', v: 'SAM STUDIO（샘스튜디오）鐘路' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 鐘路区 鐘路2街12 統一ビ⁠ル4階401号 · 鐘閣駅11番出口すぐ' },
+          { k: '内容', v: '1:1 プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 30分 · レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠ト、3日以内にオ⁠ン⁠ラ⁠イ⁠ンで' },
           { k: '言語', v: '店内は英語で対応 · 外国人予約の経験豊富' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'プロフィール撮影',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影',
         work: [
-          { img: 'sam-studio-portrait-1.jpg', t: 'ダークスーツのプロフィール', cap: '白い背景にチャコールのスリーピーススーツとネクタイ、腕を組んで。' },
-          { img: 'sam-studio-portrait-2.jpg', t: 'ネイビージャケットのプロフィール', cap: '淡いスカイブルーの背景に、ネイビージャケットと白いトップス。' },
-          { img: 'sam-studio-portrait-3.jpg', t: '白いワンピースのポートレート', cap: '淡いグレーの背景に白いノースリーブのワンピース、長いウェーブを片側に。' },
-          { img: 'sam-studio-portrait-4.jpg', t: 'モノクロのスタジオポートレート', cap: '黒のジャケットと白いネックライン、木のスツールに座って、暗い背景でモノクロ。' }
+          { img: 'sam-studio-portrait-1.jpg', t: 'ダ⁠ー⁠ク⁠ス⁠ー⁠ツのプ⁠ロ⁠フ⁠ィ⁠ー⁠ル', cap: '白い背景にチ⁠ャ⁠コ⁠ー⁠ルのス⁠リ⁠ー⁠ピ⁠ー⁠ス⁠ス⁠ー⁠ツとネ⁠ク⁠タ⁠イ、腕を組んで。' },
+          { img: 'sam-studio-portrait-2.jpg', t: 'ネ⁠イ⁠ビ⁠ー⁠ジ⁠ャ⁠ケ⁠ッ⁠トのプ⁠ロ⁠フ⁠ィ⁠ー⁠ル', cap: '淡いス⁠カ⁠イ⁠ブ⁠ル⁠ーの背景に、ネ⁠イ⁠ビ⁠ー⁠ジ⁠ャ⁠ケ⁠ッ⁠トと白いト⁠ッ⁠プ⁠ス。' },
+          { img: 'sam-studio-portrait-3.jpg', t: '白いワ⁠ン⁠ピ⁠ー⁠スのポ⁠ー⁠ト⁠レ⁠ー⁠ト', cap: '淡いグ⁠レ⁠ーの背景に白いノ⁠ー⁠ス⁠リ⁠ー⁠ブのワ⁠ン⁠ピ⁠ー⁠ス、長いウ⁠ェ⁠ー⁠ブを片側に。' },
+          { img: 'sam-studio-portrait-4.jpg', t: 'モ⁠ノ⁠ク⁠ロのス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', cap: '黒のジ⁠ャ⁠ケ⁠ッ⁠トと白いネ⁠ッ⁠ク⁠ラ⁠イ⁠ン、木のス⁠ツ⁠ー⁠ルに座って、暗い背景でモ⁠ノ⁠ク⁠ロ。' }
         ],
-        note: 'スタジオとプロフィール撮影の写真は SAM STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: 'ス⁠タ⁠ジ⁠オとプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影の写真は SAM STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }, {
         id: 'daseebom',
-        label: 'パートナースタジオ',
+        label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
         name: 'DASEEBOM STUDIO',
         place: '鐘路・鐘閣',
-        role: 'VIP ヘア＆メイク＋プロフィール撮影 · 鐘路・鐘閣',
-        card: 'daseebom-exclusive-group.jpg',
-        plate: '三一大路19キル 6 · 4F',
-        lede: '鐘路の VIP ヘア＆メイクは、DASEEBOM STUDIO（다시봄사진관）で。貫鉄洞のヘミビル4階、鐘閣駅から徒歩約5分の場所にあります。ヘアメイクはスタイリストが最初から最後まで担当し、撮影は同じ部屋で、雑誌やエディトリアルを25年以上撮ってきたフォトグラファーが行います。パスポート写真ではなくマガジンの空気感で——ポートフォリオにはプロフィール写真や証明写真のほか、韓服やストリートの創作ポートレートも並びます。帰国がプリントの仕上がりより早い場合も、オンラインでセレクトできます。',
+        role: 'VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 鐘路・鐘閣',
+        card: 'daseebom-hero.jpg',
+        plate: '三一大路19キ⁠ル 6 · 4F',
+        lede: '鐘路の VIP ヘ⁠ア＆メ⁠イ⁠クは、DASEEBOM STUDIO（다시봄사진관）で。貫鉄洞のヘ⁠ミ⁠ビ⁠ル4階、鐘閣駅から徒歩約5分の場所にあります。ヘ⁠ア⁠メ⁠イ⁠クはス⁠タ⁠イ⁠リ⁠ス⁠トが最初から最後まで担当し、撮影は同じ部屋で、雑誌やエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ルを25年以上撮ってきたフ⁠ォ⁠ト⁠グ⁠ラ⁠フ⁠ァ⁠ーが行います。パ⁠ス⁠ポ⁠ー⁠ト写真ではなくマ⁠ガ⁠ジ⁠ンの空気感で——ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オにはプ⁠ロ⁠フ⁠ィ⁠ー⁠ル写真や証明写真のほか、韓服やス⁠ト⁠リ⁠ー⁠トの創作ポ⁠ー⁠ト⁠レ⁠ー⁠トも並びます。帰国がプ⁠リ⁠ン⁠トの仕上がりより早い場合も、オ⁠ン⁠ラ⁠イ⁠ンでセ⁠レ⁠ク⁠トできます。',
         hero: {
           img: 'daseebom-hero.jpg',
-          t: 'DASEEBOM STUDIO のメイクチェア',
-          cap: 'メイクアーティストが椅子の横で手を動かし、同じ部屋にはフォトグラファー、ソフトボックス、鏡の電飾——DASEEBOM の撮影風景。'
+          t: 'DASEEBOM STUDIO のメ⁠イ⁠ク⁠チ⁠ェ⁠ア',
+          cap: 'メ⁠イ⁠ク⁠ア⁠ー⁠テ⁠ィ⁠ス⁠トが椅子の横で手を動かし、同じ部屋にはフ⁠ォ⁠ト⁠グ⁠ラ⁠フ⁠ァ⁠ー、ソ⁠フ⁠ト⁠ボ⁠ッ⁠ク⁠ス、鏡の電飾——DASEEBOM の撮影風景。'
         },
         heroNatural: true,
         facts: [
-          { k: 'スタジオ', v: 'DASEEBOM STUDIO（다시봄사진관）鐘路' },
-          { k: '住所', v: 'ソウル市 鐘路区 三一大路19キル 6 4階（貫鉄洞）· 鐘閣駅から徒歩約5分' },
-          { k: '内容', v: 'VIP ヘア＆メイク＋プロフィール撮影 · 雑誌・エディトリアル撮影25年以上' },
-          { k: '言語', v: '店内はフランス語と簡単な英語で対応 · 当チームがリアルタイム翻訳をサポート' }
+          { k: 'ス⁠タ⁠ジ⁠オ', v: 'DASEEBOM STUDIO（다시봄사진관）鐘路' },
+          { k: '住所', v: 'ソ⁠ウ⁠ル市 鐘路区 三一大路19キ⁠ル 6 4階（貫鉄洞）· 鐘閣駅から徒歩約5分' },
+          { k: '内容', v: 'VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 雑誌・エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影25年以上' },
+          { k: '言語', v: '店内はフ⁠ラ⁠ン⁠ス語と簡単な英語で対応 · 当チ⁠ー⁠ムがリ⁠ア⁠ル⁠タ⁠イ⁠ム翻訳をサ⁠ポ⁠ー⁠ト' }
         ],
         gridSquare: true,
         grid: [
-          { img: 'daseebom-portraits.jpg', t: 'プロフィール写真ポートフォリオ', cap: 'DASEEBOM のプロフィール写真から：やわらかな光、すっきりした背景、そして「らしさ」が残る仕上がり。' },
-          { img: 'daseebom-idphotos.jpg', t: '証明写真ポートフォリオ', cap: '証明写真ポートフォリオから：白、スカイブルー、やわらかなパステルの背景。' }
+          { img: 'daseebom-portraits.jpg', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル写真ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ', cap: 'DASEEBOM のプ⁠ロ⁠フ⁠ィ⁠ー⁠ル写真から：やわらかな光、すっきりした背景、そして「らしさ」が残る仕上がり。' },
+          { img: 'daseebom-idphotos.jpg', t: '証明写真ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ', cap: '証明写真ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オから：白、ス⁠カ⁠イ⁠ブ⁠ル⁠ー、やわらかなパ⁠ス⁠テ⁠ルの背景。' }
         ],
-        workLabel: 'ポートフォリオ',
-        workTitle: 'エディトリアル＆プロフィール',
+        workLabel: 'ポ⁠ー⁠ト⁠フ⁠ォ⁠リ⁠オ',
+        workTitle: 'エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル＆プ⁠ロ⁠フ⁠ィ⁠ー⁠ル',
         work: [
-          { img: 'daseebom-exclusive-hanbok.jpg', t: '韓服のエディトリアル', cap: '韓服の創作ポートレート：低いお団子ヘアに髪飾り、白い衿と深い緑のシルク、閉じた目。' },
-          { img: 'daseebom-exclusive-group.jpg', t: 'モノクロの三人写真', cap: '黒と白の衣装の三人が、顔の横で両手を枠にして笑うモノクロのスタジオ撮影。' }
+          { img: 'daseebom-exclusive-hanbok.jpg', t: '韓服のエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル', cap: '韓服の創作ポ⁠ー⁠ト⁠レ⁠ー⁠ト：低いお団子ヘ⁠アに髪飾り、白い衿と深い緑のシ⁠ル⁠ク、閉じた目。' },
+          { img: 'daseebom-exclusive-group.jpg', t: 'モ⁠ノ⁠ク⁠ロの三人写真', cap: '黒と白の衣装の三人が、顔の横で両手を枠にして笑うモ⁠ノ⁠ク⁠ロのス⁠タ⁠ジ⁠オ撮影。' }
         ],
-        note: 'スタジオと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタップすると大きく表示されます。'
+        note: 'ス⁠タ⁠ジ⁠オと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }
       ]
     }
@@ -5346,6 +5411,8 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     'eyesu-portrait-pearl.jpg': '50% 14%',
     'sam-studio-portrait-2.jpg': '50% 12%',
     'daseebom-exclusive-group.jpg': '50% 0%',
+    'daseebom-portraits.jpg': '50% 20%',
+    'daseebom-hero.jpg': '50% 30%',
     'stickaround-hero.jpg': '55% 30%',
     'stickaround-grid-1.jpg': '45% 22%'
   };
@@ -5716,7 +5783,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     var locs = L().locations || [];
     var partners = partnerList();
     var pkgImgs = ['parkjun-nana-perm.jpg', 'chung-studio-portrait-5.jpg', 'sam-studio-portrait-4.jpg'];
-    var zoneImgs = { Myeongdong: 'chung-studio-portrait-1.jpg', Seongsu: 'parkjun-balayage.jpg', Jongno: 'daseebom-exclusive-hanbok.jpg' };
+    var zoneImgs = { Myeongdong: 'chung-studio-portrait-1.jpg', Seongsu: 'parkjun-balayage.jpg', Jongno: 'daseebom-portraits.jpg' };
     var partnerCta = st.cta || u.navPartners;
     var html = '';
 
@@ -6702,7 +6769,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
     var ph = !media.length;
     var hero = ph
       ? '<button type="button" class="apx-img is-ph" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '">' + addonPlaceholderHTML('card') + '</button>'
-      : '<button type="button" class="apx-img' + (sp.portrait ? '' : ' is-wide') + '" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '"' + (sp.pos ? ' style="object-position:' + esc(sp.pos) + '"' : '') + ' loading="lazy"></button>';
+      : '<button type="button" class="apx-img' + (sp.cardPortrait ? '' : ' is-wide') + '" data-act="addon-open" data-id="' + esc(sp.id) + '" aria-label="' + esc(sp.title) + '"><img src="' + esc(media[0] || '') + '" alt="' + esc(alts[0] || '') + '"' + (sp.pos ? ' style="object-position:' + esc(sp.pos) + '"' : '') + ' loading="lazy"></button>';
     return '<article class="apx-card" id="addon-partner-' + esc(sp.id) + '">' +
       hero +
       '<p class="apx-kicker">' + esc(sp.kicker) + '</p>' +
