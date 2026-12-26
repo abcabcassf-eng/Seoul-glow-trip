@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>My Day Pass · SEOUL GLOW TRIP</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"Cormorant";src:url("cormorant-300.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("cormorant-300i.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("cormorant-400.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("cormorant-400i.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --paper:#FFFFFF;
+  --ink:#141414;
+  --ink-2:#2E2C29;
+  --muted:#716C64;
+  --soft:#E6E2DB;
+  --wash:#FAF8F4;
+  --serif:"Cormorant","Playfair Display","Songti SC","Noto Serif CJK SC","Hiragino Mincho ProN","Yu Mincho","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Apple SD Gothic Neo","Hiragino Sans","Noto Sans CJK SC","Yu Gothic",sans-serif;
+  --col:540px;
+  --pad:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#FFFFFF}
+body{
+  margin:0;background:#FFFFFF;color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));
+}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--ink);color:#fff}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+[hidden]{display:none !important}
+
+/* ---------- page column ---------- */
+.page{max-width:var(--col);margin:0 auto;background:#fff;min-height:100vh}
+@media (min-width:600px){
+  body{background:#FBFAF8}
+  .page{border-left:1px solid var(--soft);border-right:1px solid var(--soft)}
+}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:46px;padding:0 var(--pad);
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--ink);
+}
+.wordmark{font-family:var(--serif);font-weight:500;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.langs{display:flex;align-items:center;gap:1px}
+.langs button{
+  font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.04em;line-height:1;
+  padding:8px 5px 7px;color:var(--muted);border-bottom:1px solid transparent;white-space:nowrap;
+}
+.langs button.is-on{color:var(--ink);border-bottom-color:var(--ink)}
+.langs button:active{color:var(--ink)}
+
+/* ---------- ticket / pass header ---------- */
+.hero{padding:18px var(--pad) 0}
+.ticket{position:relative;border:1px solid var(--ink);background:#fff}
+.ticket-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 16px 0}
+.ticket-top .tk-brand{font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.ticket-top .tk-kind{font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.tk-name{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(46px,14vw,68px);line-height:1;letter-spacing:-.005em;padding:18px 16px 0;overflow-wrap:anywhere;word-break:break-word}
+.tk-name.is-pkg{font-size:clamp(30px,9vw,42px);font-style:normal;font-weight:400;line-height:1.12}
+.tk-pkg{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;padding:8px 16px 0}
+.tk-sub{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:8px 16px 16px}
+:lang(zh-Hans) .tk-pkg,:lang(zh-Hant) .tk-pkg,:lang(ja) .tk-pkg,:lang(ko) .tk-pkg{font-size:19px;letter-spacing:.02em}
+:lang(zh-Hans) .tk-name,:lang(zh-Hant) .tk-name,:lang(ja) .tk-name,:lang(ko) .tk-name{font-size:clamp(36px,11vw,52px);line-height:1.1;letter-spacing:.02em}
+:lang(zh-Hans) .tk-name.is-pkg,:lang(zh-Hant) .tk-name.is-pkg,:lang(ja) .tk-name.is-pkg,:lang(ko) .tk-name.is-pkg{font-size:clamp(22px,7vw,30px)}
+.perf{position:relative;margin:0;border-top:1px dashed var(--ink)}
+.perf::before,.perf::after{content:"";position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid var(--ink)}
+.perf::before{left:-8px}
+.perf::after{right:-8px}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr}
+.tk-cell{padding:12px 16px 13px;border-bottom:1px solid var(--soft);min-width:0}
+.tk-cell:nth-child(odd){border-right:1px solid var(--soft)}
+.tk-cell .k{display:block;font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.tk-cell .v{display:block;font-family:var(--serif);font-size:20px;line-height:1.28;margin-top:3px;overflow-wrap:anywhere}
+:lang(zh-Hans) .tk-cell .v,:lang(zh-Hant) .tk-cell .v,:lang(ja) .tk-cell .v,:lang(ko) .tk-cell .v{font-size:17px;letter-spacing:.01em}
+.tk-cell .v.is-tbc{color:var(--muted);font-style:italic}
+.tk-foot{padding:10px 16px;text-align:center;font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+
+/* ---------- sections ---------- */
+.sec{border-top:1px solid var(--ink);margin-top:26px;padding:27px var(--pad) 6px}
+.sec-kicker{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.sec-kicker::before{content:"";display:block;width:16px;height:1px;background:var(--ink);flex:none}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.1;letter-spacing:.005em;margin-top:10px;text-wrap:balance}
+:lang(zh-Hans) .sec-title,:lang(zh-Hant) .sec-title,:lang(ja) .sec-title,:lang(ko) .sec-title{font-size:24px;line-height:1.3;letter-spacing:.03em}
+.sec-lede{font-family:var(--serif);font-size:16.5px;line-height:1.6;color:var(--muted);margin-top:10px;max-width:44ch}
+
+/* ---------- route ---------- */
+.route{margin-top:22px}
+.stop{position:relative}
+.stop-top{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.stop-no{font-family:var(--serif);font-weight:300;font-style:italic;font-size:34px;line-height:.9;letter-spacing:-.01em;min-width:38px}
+.stop-role{flex:1;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;line-height:1.5;padding-top:2px}
+.stop-chip{font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:2px}
+.stop-chip::before{content:"● ";font-size:6px;vertical-align:1px}
+.stop-photo{margin:14px 0 0;border:1px solid var(--ink);background:var(--wash);overflow:hidden}
+.stop-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+.stop-photo.is-portrait img{object-position:50% 22%}
+.stop-name{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.08;letter-spacing:.012em;margin-top:14px;overflow-wrap:anywhere}
+:lang(zh-Hans) .stop-name,:lang(zh-Hant) .stop-name,:lang(ja) .stop-name,:lang(ko) .stop-name{font-size:22px;letter-spacing:.03em}
+.stop-place{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stop-session{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink-2);margin-top:9px}
+:lang(zh-Hans) .stop-session,:lang(zh-Hant) .stop-session,:lang(ja) .stop-session,:lang(ko) .stop-session{font-size:15.5px;line-height:1.7}
+.stop-note{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;color:var(--muted);margin-top:7px}
+.meta{margin:14px 0 0;border-top:1px solid var(--soft)}
+.meta .row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--soft)}
+.meta dt{font-family:var(--sans);font-size:8.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3.5px;line-height:1.5}
+.meta dd{font-family:var(--serif);font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}
+:lang(zh-Hans) .meta dd,:lang(zh-Hant) .meta dd,:lang(ja) .meta dd,:lang(ko) .meta dd{font-size:14.5px;line-height:1.6}
+.meta .row.is-lang dd{font-family:var(--sans);font-size:12px;line-height:1.6;letter-spacing:.005em;color:var(--ink-2);padding-top:1px}
+:lang(zh-Hans) .meta .row.is-lang dd,:lang(zh-Hant) .meta .row.is-lang dd,:lang(ja) .meta .row.is-lang dd,:lang(ko) .meta .row.is-lang dd{font-size:12px;line-height:1.65}
+.map-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:52px;
+  margin-top:16px;padding:0 15px 0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);
+  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.4;
+  -webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease;
+}
+.map-btn .ar{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:0;line-height:1}
+.map-btn:active{background:var(--ink);color:#fff}
+
+/* open slot */
+.openbox{margin-top:14px;border:1px dashed var(--ink);padding:17px 16px 16px;background:#fff}
+.open-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.open-title{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15;letter-spacing:.005em;overflow-wrap:anywhere}
+:lang(zh-Hans) .open-title,:lang(zh-Hant) .open-title,:lang(ja) .open-title,:lang(ko) .open-title{font-size:18.5px;line-height:1.45;letter-spacing:.02em}
+.open-body{font-family:var(--serif);font-size:16.5px;line-height:1.55;color:var(--muted);margin-top:9px}
+:lang(zh-Hans) .open-body,:lang(zh-Hant) .open-body,:lang(ja) .open-body,:lang(ko) .open-body{font-size:14.5px;line-height:1.7}
+
+/* leg between stops */
+.leg{display:flex;flex-direction:column;align-items:center;padding:2px 0}
+.leg-line{display:block;width:1px;height:15px;background:var(--ink)}
+.leg-txt{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;color:var(--muted);text-align:center;padding:5px 8px;max-width:26em}
+.leg-txt::before{content:"↓";display:block;font-family:var(--serif);font-size:15px;letter-spacing:0;line-height:1;color:var(--ink);margin-bottom:4px}
+
+/* between footnote */
+.between{margin-top:22px;padding:13px 15px 14px;background:var(--wash);border:1px solid var(--soft)}
+.between .k{font-family:var(--sans);font-size:8.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.between .t{font-family:var(--serif);font-size:16px;line-height:1.5;margin-top:4px}
+:lang(zh-Hans) .between .t,:lang(zh-Hant) .between .t,:lang(ja) .between .t,:lang(ko) .between .t{font-size:14px;line-height:1.7}
+
+/* ---------- before you arrive ---------- */
+.tips{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:14px 0 15px;border-bottom:1px solid var(--soft)}
+.tip-no{font-family:var(--serif);font-style:italic;font-weight:300;font-size:21px;line-height:1.1;color:var(--muted)}
+.tips h3{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.6}
+.tips p{font-family:var(--serif);font-size:16.5px;line-height:1.5;color:var(--ink-2);margin-top:4px}
+:lang(zh-Hans) .tips p,:lang(zh-Hant) .tips p,:lang(ja) .tips p,:lang(ko) .tips p{font-size:14.5px;line-height:1.72}
+.foot-note-line{font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.55;color:var(--muted);margin-top:14px}
+
+/* ---------- policy ---------- */
+.policy{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
+.policy li{position:relative;padding:13px 0 13px 24px;border-bottom:1px solid var(--soft);font-family:var(--serif);font-size:18px;line-height:1.45;color:var(--ink-2)}
+.policy li::before{content:"";position:absolute;left:1px;top:25px;width:9px;height:1px;background:var(--ink)}
+:lang(zh-Hans) .policy li,:lang(zh-Hant) .policy li,:lang(ja) .policy li,:lang(ko) .policy li{font-size:15.5px;line-height:1.7;padding-top:12px;padding-bottom:12px}
+:lang(zh-Hans) .policy li::before,:lang(zh-Hant) .policy li::before,:lang(ja) .policy li::before,:lang(ko) .policy li::before{top:24px}
+.policy-note{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.55;color:var(--muted);margin-top:14px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:40px;padding:30px var(--pad) 30px;border-top:1px solid var(--ink);text-align:center}
+.foot-slogan{font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;line-height:1.25}
+.foot-brand{font-family:var(--serif);font-size:11.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;margin-top:10px}
+.foot-small{font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:.1em;line-height:1.9;color:var(--muted);margin-top:14px}
+.foot-link{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+
+/* ---------- fixed bottom WhatsApp bar ---------- */
+.wabar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid var(--ink);
+  padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom));
+}
+.wabar a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  max-width:calc(var(--col) - 32px);margin:0 auto;height:46px;padding:0 16px;
+  background:var(--ink);color:#fff;-webkit-tap-highlight-color:transparent;
+}
+.wabar .k{font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.wabar .v{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;line-height:1;white-space:nowrap}
+.wabar a:active{background:#2E2C29}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="SEOUL GLOW TRIP">SEOUL GLOW TRIP</a>
+    <nav class="langs" id="langs" aria-label="Language"></nav>
+  </header>
+
+  <main id="app">
+    <section class="hero" id="hero" aria-labelledby="passH1"></section>
+    <section class="sec" id="route"></section>
+    <section class="sec" id="prep"></section>
+    <section class="sec" id="policy"></section>
+    <footer class="foot" id="foot"></footer>
+  </main>
+</div>
+
+<div class="wabar">
+  <a id="waBar" href="#" target="_blank" rel="noopener"><span class="k" id="waK"></span><span class="v" id="waV"></span></a>
+</div>
+
+<script id="guide-data" type="application/json">{"L":{"en":{"slogan":"Discover Your Glow in Seoul.","pkg":{"essential":{"name":"Glow Essential","hours":"2.5–3 hours"},"signature":{"name":"Seoul Glow Signature","hours":"4–5 hours"},"vip":{"name":"Seoul Glow VIP Private","hours":"6–7 hours"}},"prep":{"kicker":"Before you arrive","title":"What to bring, and how to dress.","lede":"Four small things that make the day run smoothly — from the first colour drape to the last portrait.","note":"Your booking confirmation lists the exact address, subway exit and map pin for every stop.","items":[{"t":"Personal colour","d":"Come with bare skin or light makeup, and take out coloured contact lenses if you can. A white or neutral top shows your skin tone most clearly."},{"t":"Hair & makeup","d":"Arrive with clean, dry hair — no heavy wax or oil. A button-down or wide-neck top slips off easily, so your styling stays intact."},{"t":"Studio portrait","d":"VIP guests shoot two concepts, so bring one backup outfit. Solid, neutral tones photograph best; loud patterns take the focus off you."},{"t":"Timing & transit","d":"Arrive 5–10 minutes early for a calm start. Wear comfortable walking shoes — the stops are a short walk or ride apart."}]},"vd":{"short":{"Seongsu":"Seongsu","Myeongdong":"Myeongdong","Jongno":"Jongno"},"slots":{"pc":"Personal colour","hm":"Hair & makeup","pt":"Editorial portrait"},"confirmed":"Confirmed partner","uponBooking":"Confirmed upon booking","addressK":"Address","subwayK":"Subway","betweenK":"Between stops","mapCta":"Open in Google Maps","seg":{"Seongsu":{"sig":"About 26 min on foot","vip":"About 20 min on foot"},"Myeongdong":{"sig":"About 14 min by bus","vip":"About 14 min by bus"},"Jongno":{"sig":"Jonggak Stn. · Exits 11 & 12","vip":"Same studio · same room"}},"between":{"Seongsu":"PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.","Myeongdong":"CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.","Jongno":"Both studios sit beside Jonggak Station — SAM STUDIO right at Exit 11 and DASEEBOM STUDIO about 5 minutes on foot from Exit 12."},"districts":{"Seongsu":{"between":"PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"confirmed","name":"PARKJUN BEAUTYLAB","place":"Seongsu Perfume","session":"90 min · blow-dry and setting, full makeup","address":"3F, Woori Building, 11 Dongil-ro 18-gil, Gwangjin-gu, Seoul","subway":"Konkuk University Stn. Exit 6 · about 8 min on foot","hours":"Sun–Thu 10:00–20:00 · Fri–Sat 10:00–22:00","map":"https://maps.google.com/?cid=9064706031473903940","img":"parkjun-seongsu-hero.jpg"},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"STICKAROUND","place":"Seongsu","session":"Personal Light · one concept, about 30 min · 1 retouched portrait online the same or next day","address":"B1, 13-1 Seongdeokjeong 5-gil, Seongdong-gu, Seoul","subway":"Seongsu Stn. Exit 1 · about 15 min on foot","hours":"Daily 11:00–19:00","map":"https://maps.google.com/?cid=1336695346191452578","img":"stickaround-grid-2.jpg"},{"tier":"vip","name":"EYES'U STUDIO","place":"Seongsu","session":"Private studio portrait · 60 min · 2 retouched portraits, all originals and a 4×6 frame the same day","address":"2F, 10-1 Yeonmujang 7-gil, Seongdong-gu, Seoul","subway":"Seongsu Stn. · about 5 min on foot","map":"https://maps.google.com/?cid=16206331130730822168","img":"eyesu-studio-hero.jpg"}]}]},"Myeongdong":{"between":"CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.","slots":[{"role":"pc","state":"confirmed","name":"CAN BEAUTY","place":"Myeongdong","session":"60 min · consultation and palette card","address":"6F, 57 Myeongdong 2-gil, Jung-gu, Seoul","subway":"Myeongdong Stn. Exit 5 · about 4 min on foot","map":"https://maps.google.com/?cid=3688616342974746090","img":"can-beauty-mirror.jpg"},{"role":"hm","state":"open"},{"role":"pt","state":"confirmed","name":"CHUNG STUDIO","place":"Myeongdong","session":"Signature & VIP · 60 min private shoot · 2 retouched portraits","address":"6 Dongho-ro 20-gil, Jung-gu, Seoul","subway":"Dongguk University Stn. · about 8 min on foot","map":"https://maps.google.com/?cid=1791274627320178491","img":"chung-studio-hero.jpg"}]},"Jongno":{"between":"Both studios sit beside Jonggak Station — SAM STUDIO right at Exit 11 and DASEEBOM STUDIO about 5 minutes on foot from Exit 12.","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"tiers","entries":[{"tier":"signature","name":"DASEEBOM STUDIO","place":"Jongno · Jonggak","session":"Hair & makeup in Jongno · Signature slot confirmed upon booking","address":"4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul","subway":"Jonggak Stn. Exit 12 · about 5 min on foot","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg","note":"Included in VIP · Signature studio confirmed on booking"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"Jongno · Jonggak","session":"VIP hair & makeup and portrait in the same room","address":"4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul","subway":"Jonggak Stn. Exit 12 · about 5 min on foot","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg"}]},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"SAM STUDIO","place":"Jongno · Anguk","session":"1:1 profile portrait · 30 min · 3 retouched cuts within 3 days","address":"4F 401, Tongil Building, 12 Jongno 2-ga, Jongno-gu, Seoul","subway":"Jonggak Stn. Exit 11 · right in front of the exit","map":"https://maps.google.com/?cid=6860326294434908903","img":"sam-studio-hero.jpg"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"Jongno · Jonggak","session":"VIP hair & makeup and profile portrait in the same room","address":"4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul","subway":"Jonggak Stn. Exit 12 · about 5 min on foot","map":"https://maps.google.com/?cid=11602505469021259500"}]}]}}},"langs":{"can-beauty":"Japanese in-studio · Pre-visit guide & live translation support for EN/ZH","chung-studio":"English, Chinese and Japanese, in the studio","parkjun-seongsu-perfume":"English, Chinese and Spanish, at the salon","stickaround":"Simple Japanese (with translator as needed) · English & other languages via translator app · SEOUL GLOW TRIP assists if detailed explanation is needed","eyesu-studio":"English, Japanese, Chinese and Korean, in the studio","sam-studio":"English, at the studio · long experience with foreign guests","daseebom":"French and basic English at the studio · live translation support from our team"},"ui":{"docTitle":"My Day Pass · SEOUL GLOW TRIP","passKicker":"MY DAY PASS","h1Fallback":"Your Day Pass","dateK":"Date","timeK":"Start time (KST)","guestsK":"Guests","districtK":"District","tbc":"To be confirmed","present":"Show this pass at each studio · No login needed","routeKicker":"Your route","routeTitle":"The day, stop by stop","confirmedChip":"Confirmed","openChip":"48h prior","openTitle":"Final studio pin sent 48h prior","openBody":"The studio for this stop is being confirmed. Its name, address, subway exit and map pin arrive on WhatsApp 48 hours before your day.","openOverrideBody":"Address, subway exit and map pin are sent on WhatsApp 48 hours before your day.","legPin":"Pin & transit sent 48h prior","langK":"Languages","policyKicker":"Cancellation & late arrival","policyTitle":"Good to know","policy":["Free cancellation up to 24 hours before your appointment.","There is no refund within 24 hours, for same-day cancellations, or for no-shows.","Arriving more than 15 minutes late shortens the session by the time lost."],"policyNote":"Plans changed or feeling unwell? Message us on WhatsApp as early as you can — we will help where we can.","helpK":"Need Help?","waV":"WhatsApp ↗","waMsg":"Hi SEOUL GLOW TRIP! This is {name}. My {pkg} day in {district} is on {date}. I have a question —","waMsgNoName":"Hi SEOUL GLOW TRIP! My {pkg} day in {district} is on {date}. I have a question —","waDateTbc":"a date to be confirmed","dateJoin":" · ","footNote":"Keep this page or take a screenshot — it is your pass for the day.","footLink":"See the full day & studio details ↗","langAria":"Language"}},"zh":{"slogan":"在首尔，遇见你的光。","pkg":{"essential":{"name":"Glow Essential","hours":"2.5–3 小时"},"signature":{"name":"Seoul Glow Signature","hours":"4–5 小时"},"vip":{"name":"Seoul Glow VIP Private","hours":"6–7 小时"}},"prep":{"kicker":"来店之前","title":"需要带什么，怎么穿。","lede":"四件小事，让这一天从第一块色布到最后一组肖像都顺顺利利。","note":"预约确认信里会写明每一站的详细地址、地铁出口与地图定位。","items":[{"t":"个人色彩","d":"素颜或淡妆最佳，如方便请摘掉彩色隐形眼镜。白色或中性色上衣，最能看清肤色。"},{"t":"发型与妆容","d":"头发洗净、吹干，不要抹厚重的发蜡或发油。衬衫或宽领上衣更方便穿脱，妆发不易弄乱。"},{"t":"棚拍肖像","d":"VIP 客人拍两个概念，可多带一套备用衣服。纯色、中性色最上镜；张扬的图案会抢走焦点。"},{"t":"时间与交通","d":"提前 5–10 分钟到店，从容开始。穿舒适的步行鞋——各站之间步行或短途车程即可到达。"}]},"vd":{"short":{"Seongsu":"圣水","Myeongdong":"明洞","Jongno":"钟路"},"slots":{"pc":"个人色彩","hm":"发型与妆容","pt":"棚拍肖像"},"confirmed":"已确认合作工作室","uponBooking":"预约确认时告知","addressK":"地址","subwayK":"地铁","betweenK":"两站之间","mapCta":"在 Google 地图中打开","seg":{"Seongsu":{"sig":"步行约 26 分钟","vip":"步行约 20 分钟"},"Myeongdong":{"sig":"公交约 14 分钟","vip":"公交约 14 分钟"},"Jongno":{"sig":"钟阁站 · 11、12 号出口","vip":"同一间工作室"}},"between":{"Seongsu":"PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。","Myeongdong":"CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。","Jongno":"SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 从钟阁站 12 号出口步行约 5 分钟——两间都在钟阁站旁。"},"districts":{"Seongsu":{"between":"PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"confirmed","name":"PARKJUN BEAUTYLAB","place":"圣水香氛店","session":"90 分钟 · 吹整造型与完整妆容","address":"首尔 广津区 东一路18街 11 友利大厦3层","subway":"建大入口站 6 号出口 · 步行约 8 分钟","hours":"周日至周四 10:00–20:00 · 周五、周六 10:00–22:00","map":"https://maps.google.com/?cid=9064706031473903940","img":"parkjun-seongsu-hero.jpg"},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"STICKAROUND","place":"圣水","session":"Personal Light · 一个概念，约 30 分钟 · 1 张精修，当日或次日线上交付","address":"首尔 城东区 圣德亭5街 13-1 地下一层","subway":"圣水站 1 号出口 · 步行约 15 分钟","hours":"每天 11:00–19:00","map":"https://maps.google.com/?cid=1336695346191452578","img":"stickaround-grid-2.jpg"},{"tier":"vip","name":"EYES'U STUDIO","place":"圣水","session":"专属棚拍肖像 · 60 分钟 · 2 张精修、全部原片与 4×6 相框当日交付","address":"首尔 城东区 延武场7街 10-1 2层","subway":"圣水站 · 步行约 5 分钟","map":"https://maps.google.com/?cid=16206331130730822168","img":"eyesu-studio-hero.jpg"}]}]},"Myeongdong":{"between":"CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。","slots":[{"role":"pc","state":"confirmed","name":"CAN BEAUTY","place":"明洞","session":"60 分钟 · 诊断与色卡","address":"首尔 中区 明洞2街 57号 6层","subway":"明洞站 5 号出口 · 步行约 4 分钟","map":"https://maps.google.com/?cid=3688616342974746090","img":"can-beauty-mirror.jpg"},{"role":"hm","state":"open"},{"role":"pt","state":"confirmed","name":"CHUNG STUDIO","place":"明洞","session":"Signature 与 VIP · 60 分钟包场棚拍 · 2 张精修","address":"首尔 中区 东湖路20街 6","subway":"东国大学站 · 步行约 8 分钟","map":"https://maps.google.com/?cid=1791274627320178491","img":"chung-studio-hero.jpg"}]},"Jongno":{"between":"SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 从钟阁站 12 号出口步行约 5 分钟——两间都在钟阁站旁。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"tiers","entries":[{"tier":"signature","name":"DASEEBOM STUDIO","place":"钟路·钟阁","session":"钟路的发型与妆容 · Signature 档期于预约确认时告知","address":"首尔 钟路区 三一大路19街 6 4层（贯铁洞）","subway":"钟阁站 12 号出口 · 步行约 5 分钟","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg","note":"含于 VIP · Signature 妆发于预约确认时告知"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"钟路·钟阁","session":"VIP 妆发与形象照在同一间工作室完成","address":"首尔 钟路区 三一大路19街 6 4层（贯铁洞）","subway":"钟阁站 12 号出口 · 步行约 5 分钟","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg"}]},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"SAM STUDIO","place":"钟路·安国","session":"1:1 形象照 · 30 分钟 · 3 张精修，3 天内线上交付","address":"首尔 钟路区 钟路2街 12 统一大厦 4层 401号","subway":"钟阁站 11 号出口 · 出站即到","map":"https://maps.google.com/?cid=6860326294434908903","img":"sam-studio-hero.jpg"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"钟路·钟阁","session":"VIP 妆发与形象照在同一间工作室完成","address":"首尔 钟路区 三一大路19街 6 4层（贯铁洞）","subway":"钟阁站 12 号出口 · 步行约 5 分钟","map":"https://maps.google.com/?cid=11602505469021259500"}]}]}}},"langs":{"can-beauty":"店内日语直接沟通 · 英/中文提供行前指引与实时翻译支持","chung-studio":"店内提供英语、中文、日语沟通","parkjun-seongsu-perfume":"店内可用英语、中文、西班牙语沟通","stickaround":"简单日语（必要时使用翻译）· 英语及其他语言通过翻译 App · 如需详细说明，SEOUL GLOW TRIP 会协助","eyesu-studio":"店内提供英语、日语、中文、韩语沟通","sam-studio":"店内英语沟通 · 已有丰富的外国客人预约经验","daseebom":"店内以法语和基础英语沟通 · 我们的团队提供实时翻译支持"},"ui":{"docTitle":"我的 Day Pass · SEOUL GLOW TRIP","passKicker":"MY DAY PASS","h1Fallback":"你的 Day Pass","dateK":"日期","timeK":"开始时间（韩国时间）","guestsK":"人数","districtK":"区域","tbc":"待确认","present":"到店时出示本通行证 · 无需登录","routeKicker":"今日路线","routeTitle":"一站一站，走完这一天","confirmedChip":"已确认","openChip":"48 小时前","openTitle":"最终工作室定位将于 48 小时前发送","openBody":"这一站的工作室正在确认中。名称、地址、地铁出口与地图定位会在你到访前 48 小时通过 WhatsApp 发送。","openOverrideBody":"地址、地铁出口与地图定位会在到访前 48 小时通过 WhatsApp 发送。","legPin":"定位与交通方式将于 48 小时前发送","langK":"语言","policyKicker":"取消与迟到","policyTitle":"需要知道的事","policy":["预约时间前 24 小时可免费取消。","24 小时以内取消、当日取消或未到店（爽约）不予退款。","迟到超过 15 分钟，体验时间将相应缩短。"],"policyNote":"行程有变或身体不适？请尽早通过 WhatsApp 告诉我们，我们会尽量协助。","helpK":"需要帮助？","waV":"WhatsApp ↗","waMsg":"你好 SEOUL GLOW TRIP！我是{name}，我在{district}的 {pkg} 行程是 {date}。想咨询一下——","waMsgNoName":"你好 SEOUL GLOW TRIP！我在{district}的 {pkg} 行程是 {date}。想咨询一下——","waDateTbc":"日期待确认","dateJoin":" · ","footNote":"保存本页面或截图——这就是你当天的通行证。","footLink":"查看完整行程与工作室详情 ↗","langAria":"语言"}},"zhtw":{"slogan":"在首爾，遇見你的光。","pkg":{"essential":{"name":"Glow Essential","hours":"2.5–3 小時"},"signature":{"name":"Seoul Glow Signature","hours":"4–5 小時"},"vip":{"name":"Seoul Glow VIP Private","hours":"6–7 小時"}},"prep":{"kicker":"來店之前","title":"需要帶什麼，怎麼穿。","lede":"四件小事，讓這一天從第一塊色布到最後一組形象照都順順利利。","note":"預約確認信裡會寫明每一站的詳細地址、地鐵出口與地圖定位。","items":[{"t":"個人色彩","d":"素顏或淡妝最佳，如方便請摘下彩色隱形眼鏡。白色或中性色上衣，最能看清膚色。"},{"t":"妝髮造型","d":"頭髮洗淨、吹乾，不要抹厚重的髮蠟或髮油。襯衫或寬領上衣更方便穿脫，妝髮不易弄亂。"},{"t":"棚拍形象照","d":"VIP 客人拍兩個概念，可多帶一套備用衣物。純色、中性色最上鏡；搶眼的圖案會搶走焦點。"},{"t":"時間與交通","d":"提前 5–10 分鐘到店，從容開始。穿舒適的步行鞋——各站之間步行或短程車程即可到達。"}]},"vd":{"short":{"Seongsu":"聖水","Myeongdong":"明洞","Jongno":"鍾路"},"slots":{"pc":"個人色彩","hm":"妝髮造型","pt":"棚拍形象照"},"confirmed":"已確認合作工作室","uponBooking":"預約確認時告知","addressK":"地址","subwayK":"地鐵","betweenK":"兩站之間","mapCta":"在 Google 地圖中開啟","seg":{"Seongsu":{"sig":"步行約 26 分鐘","vip":"步行約 20 分鐘"},"Myeongdong":{"sig":"公車約 14 分鐘","vip":"公車約 14 分鐘"},"Jongno":{"sig":"鍾閣站 · 11、12 號出口","vip":"同一間工作室"}},"between":{"Seongsu":"PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。","Myeongdong":"CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。","Jongno":"SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 從鍾閣站 12 號出口步行約 5 分鐘——兩間都在鍾閣站旁。"},"districts":{"Seongsu":{"between":"PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"confirmed","name":"PARKJUN BEAUTYLAB","place":"聖水香氛店","session":"90 分鐘 · 吹整造型與完整妝容","address":"首爾 廣津區 東一路18街 11 友利大廈3樓","subway":"建大入口站 6 號出口 · 步行約 8 分鐘","hours":"週日至週四 10:00–20:00 · 週五、週六 10:00–22:00","map":"https://maps.google.com/?cid=9064706031473903940","img":"parkjun-seongsu-hero.jpg"},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"STICKAROUND","place":"聖水洞","session":"Personal Light · 一個概念，約 30 分鐘 · 1 張精修，當日或次日線上交付","address":"首爾 城東區 聖德亭5街 13-1 地下一樓","subway":"聖水站 1 號出口 · 步行約 15 分鐘","hours":"每天 11:00–19:00","map":"https://maps.google.com/?cid=1336695346191452578","img":"stickaround-grid-2.jpg"},{"tier":"vip","name":"EYES'U STUDIO","place":"聖水洞","session":"專屬棚拍肖像 · 60 分鐘 · 2 張精修、全部原檔與 4×6 相框當日交付","address":"首爾 城東區 延武場7街 10-1 2樓","subway":"聖水站 · 步行約 5 分鐘","map":"https://maps.google.com/?cid=16206331130730822168","img":"eyesu-studio-hero.jpg"}]}]},"Myeongdong":{"between":"CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。","slots":[{"role":"pc","state":"confirmed","name":"CAN BEAUTY","place":"明洞","session":"60 分鐘 · 診斷與色卡","address":"首爾 中區 明洞2街 57號 6樓","subway":"明洞站 5 號出口 · 步行約 4 分鐘","map":"https://maps.google.com/?cid=3688616342974746090","img":"can-beauty-mirror.jpg"},{"role":"hm","state":"open"},{"role":"pt","state":"confirmed","name":"CHUNG STUDIO","place":"明洞","session":"Signature 與 VIP · 60 分鐘包場棚拍 · 2 張精修","address":"首爾 中區 東湖路20街 6","subway":"東國大學站 · 步行約 8 分鐘","map":"https://maps.google.com/?cid=1791274627320178491","img":"chung-studio-hero.jpg"}]},"Jongno":{"between":"SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 從鍾閣站 12 號出口步行約 5 分鐘——兩間都在鍾閣站旁。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"tiers","entries":[{"tier":"signature","name":"DASEEBOM STUDIO","place":"鍾路·鍾閣","session":"鍾路的妝髮造型 · Signature 檔期於預約確認時告知","address":"首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）","subway":"鍾閣站 12 號出口 · 步行約 5 分鐘","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg","note":"含於 VIP · Signature 妝髮於預約確認時告知"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"鍾路·鍾閣","session":"VIP 妝髮與形象照在同一間工作室完成","address":"首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）","subway":"鍾閣站 12 號出口 · 步行約 5 分鐘","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg"}]},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"SAM STUDIO","place":"鍾路·安國","session":"1:1 形象照 · 30 分鐘 · 3 張精修，3 天內線上交付","address":"首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號","subway":"鍾閣站 11 號出口 · 出站即到","map":"https://maps.google.com/?cid=6860326294434908903","img":"sam-studio-hero.jpg"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"鍾路·鍾閣","session":"VIP 妝髮與形象照在同一間工作室完成","address":"首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）","subway":"鍾閣站 12 號出口 · 步行約 5 分鐘","map":"https://maps.google.com/?cid=11602505469021259500"}]}]}}},"langs":{"can-beauty":"店內日語直接溝通 · 英／中文提供行前指引與即時翻譯支援","chung-studio":"店內提供英語、中文、日語溝通","parkjun-seongsu-perfume":"店內可用英語、中文、西班牙語溝通","stickaround":"簡單日語（必要時使用翻譯）· 英語及其他語言透過翻譯 App · 如需詳細說明，SEOUL GLOW TRIP 會協助","eyesu-studio":"店內提供英語、日語、中文、韓語溝通","sam-studio":"店內英語溝通 · 已有豐富的外國客人預約經驗","daseebom":"店內以法語和基礎英語溝通 · 我們的團隊提供即時翻譯支援"},"ui":{"docTitle":"我的 Day Pass · SEOUL GLOW TRIP","passKicker":"MY DAY PASS","h1Fallback":"你的 Day Pass","dateK":"日期","timeK":"開始時間（韓國時間）","guestsK":"人數","districtK":"區域","tbc":"待確認","present":"到店時出示本通行證 · 無需登入","routeKicker":"今日路線","routeTitle":"一站一站，走完這一天","confirmedChip":"已確認","openChip":"48 小時前","openTitle":"最終工作室定位將於 48 小時前傳送","openBody":"這一站的工作室正在確認中。名稱、地址、地鐵出口與地圖定位會在到訪前 48 小時透過 WhatsApp 傳送。","openOverrideBody":"地址、地鐵出口與地圖定位會在到訪前 48 小時透過 WhatsApp 傳送。","legPin":"定位與交通方式將於 48 小時前傳送","langK":"語言","policyKicker":"取消與遲到","policyTitle":"需要知道的事","policy":["預約時間前 24 小時可免費取消。","24 小時內取消、當日取消或未到店（爽約）不予退款。","遲到超過 15 分鐘，體驗時間將相應縮短。"],"policyNote":"行程有變或身體不適？請盡早透過 WhatsApp 告訴我們，我們會盡量協助。","helpK":"需要協助？","waV":"WhatsApp ↗","waMsg":"你好 SEOUL GLOW TRIP！我是{name}，我在{district}的 {pkg} 行程是 {date}。想詢問一下——","waMsgNoName":"你好 SEOUL GLOW TRIP！我在{district}的 {pkg} 行程是 {date}。想詢問一下——","waDateTbc":"日期待確認","dateJoin":" · ","footNote":"保存本頁面或截圖——這就是你當天的通行證。","footLink":"查看完整行程與工作室詳情 ↗","langAria":"語言"}},"ja":{"slogan":"ソウルで、あなたの輝きに出会う。","pkg":{"essential":{"name":"Glow Essential","hours":"2.5〜3時間"},"signature":{"name":"Seoul Glow Signature","hours":"4〜5時間"},"vip":{"name":"Seoul Glow VIP Private","hours":"6〜7時間"}},"prep":{"kicker":"ご来店前に","title":"持ち物とドレスコード。","lede":"最初のドレープから最後の撮影まで、一日をスムーズに過ごすための四つの小さなポイントです。","note":"ご予約確定の際に、各スタジオの正確な住所・最寄り出口・地図ピンをお送りします。","items":[{"t":"パーソナルカラー","d":"すっぴんか薄いメイクでお越しください。カラーコンタクトは、可能なら外していただくと肌色がよくわかります。白かニュートラルカラーのトップスが最も肌色を映します。"},{"t":"ヘア＆メイク","d":"髪は洗った状態で乾かしてからお越しください。重いワックスやオイルは避けてください。ボタンダウンや広い襟元のトップスなら着替えやすく、整えたヘア＆メイクも崩れにくいです。"},{"t":"スタジオポートレート","d":"VIP の方は二つのコンセプトを撮るので、着替えを一着お持ちください。無地のニュートラルカラーが一番写りやすく、派手な柄は顔から目をそらします。"},{"t":"時間と移動","d":"5〜10分前に到着すると、落ち着いて始められます。歩きやすい靴でお越しください。各スタジオ間は徒歩か短い移動で回れます。"}]},"vd":{"short":{"Seongsu":"聖水","Myeongdong":"明洞","Jongno":"鐘路"},"slots":{"pc":"パーソナルカラー","hm":"ヘア＆メイク","pt":"スタジオポートレート"},"confirmed":"提携確定","uponBooking":"ご予約確定時にお知らせ","addressK":"住所","subwayK":"最寄り駅","betweenK":"移動","mapCta":"Google マップで開く","seg":{"Seongsu":{"sig":"徒歩約26分","vip":"徒歩約20分"},"Myeongdong":{"sig":"バス約14分","vip":"バス約14分"},"Jongno":{"sig":"鐘閣駅 · 11・12番出口","vip":"同じスタジオ"}},"between":{"Seongsu":"PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バス約13分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バス約24分、タクシー約15分）です。","Myeongdong":"CAN BEAUTY と CHUNG STUDIO は 2.8km — バス約14分、タクシー約16分です。","Jongno":"SAM STUDIO は鐘閣駅11番出口のすぐ前、DASEEBOM STUDIO は鐘閣駅12番出口から徒歩約5分 — どちらも鐘閣駅のそばです。"},"districts":{"Seongsu":{"between":"PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バス約13分、タクシー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バス約24分、タクシー約15分）です。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"confirmed","name":"PARKJUN BEAUTYLAB","place":"聖水パフューム店","session":"90分 · ブロー・セッティングとフルメイク","address":"ソウル市 広津区 東一路18キル 11 友利ビル3階","subway":"建大入口駅6番出口から徒歩約8分","hours":"日〜木 10:00–20:00 · 金・土 10:00–22:00","map":"https://maps.google.com/?cid=9064706031473903940","img":"parkjun-seongsu-hero.jpg"},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"STICKAROUND","place":"聖水","session":"Personal Light · コンセプト1つ、約30分 · レタッチ1カットを当日または翌日までに","address":"ソウル市 城東区 聖德亭5キル 13-1 地下1階","subway":"聖水駅1番出口から徒歩約15分","hours":"毎日 11:00–19:00","map":"https://maps.google.com/?cid=1336695346191452578","img":"stickaround-grid-2.jpg"},{"tier":"vip","name":"EYES'U STUDIO","place":"聖水","session":"貸切スタジオ撮影 · 60分 · レタッチ2カット、全オリジナルと4×6フレームを当日お渡し","address":"ソウル市 城東区 延武場7キル 10-1 2階","subway":"聖水駅から徒歩約5分","map":"https://maps.google.com/?cid=16206331130730822168","img":"eyesu-studio-hero.jpg"}]}]},"Myeongdong":{"between":"CAN BEAUTY と CHUNG STUDIO は 2.8km — バス約14分、タクシー約16分です。","slots":[{"role":"pc","state":"confirmed","name":"CAN BEAUTY","place":"明洞","session":"60分 · 診断とカラーカード","address":"ソウル市 中区 明洞2キル 57、6階","subway":"明洞駅5番出口から徒歩約4分","map":"https://maps.google.com/?cid=3688616342974746090","img":"can-beauty-mirror.jpg"},{"role":"hm","state":"open"},{"role":"pt","state":"confirmed","name":"CHUNG STUDIO","place":"明洞","session":"Signature・VIP · 貸切スタジオ撮影 60分 · レタッチ2カット","address":"ソウル市 中区 東湖路20キル 6","subway":"東国大学駅から徒歩約8分","map":"https://maps.google.com/?cid=1791274627320178491","img":"chung-studio-hero.jpg"}]},"Jongno":{"between":"SAM STUDIO は鐘閣駅11番出口のすぐ前、DASEEBOM STUDIO は鐘閣駅12番出口から徒歩約5分 — どちらも鐘閣駅のそばです。","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"tiers","entries":[{"tier":"signature","name":"DASEEBOM STUDIO","place":"鐘路・鐘閣","session":"鐘路のヘア＆メイク · Signature の枠はご予約確定時にお知らせ","address":"ソウル市 鐘路区 三一大路19キル 6 4階（貫鉄洞）","subway":"鐘閣駅12番出口から徒歩約5分","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg","note":"VIP に含む · Signature のヘア＆メイクはご予約確定時にお知らせ"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"鐘路・鐘閣","session":"VIP ヘア＆メイク＋プロフィール撮影を同じ部屋で","address":"ソウル市 鐘路区 三一大路19キル 6 4階（貫鉄洞）","subway":"鐘閣駅12番出口から徒歩約5分","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg"}]},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"SAM STUDIO","place":"鐘路・安国","session":"1:1 プロフィール撮影 · 30分 · レタッチ3カット、3日以内にオンラインで","address":"ソウル市 鐘路区 鐘路2街12 統一ビル4階401号","subway":"鐘閣駅11番出口すぐ","map":"https://maps.google.com/?cid=6860326294434908903","img":"sam-studio-hero.jpg"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"鐘路・鐘閣","session":"VIP ヘア＆メイク＋プロフィール撮影を同じ部屋で","address":"ソウル市 鐘路区 三一大路19キル 6 4階（貫鉄洞）","subway":"鐘閣駅12番出口から徒歩約5分","map":"https://maps.google.com/?cid=11602505469021259500"}]}]}}},"langs":{"can-beauty":"日本語での直接対応（英語・中国語は事前案内とリアルタイム翻訳サポート）","chung-studio":"店内で英語・中国語・日本語に対応","parkjun-seongsu-perfume":"店内で英語・中国語・スペイン語に対応","stickaround":"簡単な日本語（必要に応じて翻訳機を使用）· 英語およびその他の言語は翻訳アプリで対応 · 詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします","eyesu-studio":"店内で英語・日本語・中国語・韓国語に対応","sam-studio":"店内は英語で対応 · 外国人予約の経験豊富","daseebom":"店内はフランス語と簡単な英語で対応 · 当チームがリアルタイム翻訳をサポート"},"ui":{"docTitle":"My Day Pass · SEOUL GLOW TRIP","passKicker":"MY DAY PASS","h1Fallback":"あなたの Day Pass","dateK":"日付","timeK":"開始時間（韓国時間）","guestsK":"人数","districtK":"エリア","tbc":"予約確定時にご案内","present":"各スタジオでこのパスを提示 · ログイン不要","routeKicker":"本日のルート","routeTitle":"一日の流れを、立ち寄る順に","confirmedChip":"提携確定","openChip":"48時間前","openTitle":"最終スタジオのピンは48時間前に送信","openBody":"この立ち寄り先のスタジオは最終調整中です。名称・住所・最寄り出口・地図ピンは、ご来店の48時間前にWhatsAppでお送りします。","openOverrideBody":"住所・最寄り出口・地図ピンは、ご来店の48時間前にWhatsAppでお送りします。","legPin":"ピンと移動案内は48時間前に送信","langK":"対応言語","policyKicker":"キャンセル・遅刻について","policyTitle":"知っておいてほしいこと","policy":["ご予約の24時間前までは無料でキャンセルできます。","24時間以内のキャンセル、当日キャンセル、無断キャンセルは返金いたしません。","15分以上遅れた場合、その分だけ体験時間が短くなります。"],"policyNote":"予定の変更や体調不良の際は、お早めにWhatsAppでご連絡ください。できる限り対応します。","helpK":"お困りですか？","waV":"WhatsApp ↗","waMsg":"こんにちは、SEOUL GLOW TRIPです！{name}と申します。{date}の{district}・{pkg}について質問があります。","waMsgNoName":"こんにちは、SEOUL GLOW TRIPです！{date}の{district}・{pkg}について質問があります。","waDateTbc":"日程確定後","dateJoin":"・","footNote":"このページは当日のパスです。保存するかスクリーンショットを。","footLink":"一日の詳細・スタジオ情報を見る ↗","langAria":"言語"}},"ko":{"slogan":"서울에서, 당신만의 빛을 찾다.","pkg":{"essential":{"name":"Glow Essential","hours":"2.5–3시간"},"signature":{"name":"Seoul Glow Signature","hours":"4–5시간"},"vip":{"name":"Seoul Glow VIP Private","hours":"6–7시간"}},"prep":{"kicker":"오시기 전에","title":"무엇을 챙기고, 어떻게 입을까.","lede":"첫 드레이프부터 마지막 화보까지, 하루가 매끄럽게 흐르도록 챙기면 좋은 네 가지.","note":"예약 확정 안내에 각 코스의 정확한 주소, 지하철 출구, 지도 핀이 정리되어 있습니다.","items":[{"t":"퍼스널컬러","d":"맨 얼굴이나 가벼운 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 컬러의 상의가 피부 톤을 가장 정확하게 보여줍니다."},{"t":"헤어 & 메이크업","d":"깨끗하고 마른 머리로 와 주세요 — 무거운 왁스나 오일은 피해 주세요. 앞이 트이거나 목이 넓은 옷이면 스타일링이 망가지지 않게 쉽게 벗을 수 있습니다."},{"t":"스튜디오 화보","d":"VIP는 컨셉을 두 가지 촬영하므로 여벌 옷 한 벌을 챙겨 주세요. 무채색 계열의 단정한 옷이 가장 잘 나오며, 큰 패턴은 시선을 분산시킵니다."},{"t":"시간 & 이동","d":"여유로운 시작을 위해 5~10분 일찍 도착해 주세요. 편한 신발을 신는 것이 좋습니다 — 코스들은 도보나 짧은 차량 이동 거리에 있습니다."}]},"vd":{"short":{"Seongsu":"성수","Myeongdong":"명동","Jongno":"종로"},"slots":{"pc":"퍼스널컬러","hm":"헤어 & 메이크업","pt":"에디토리얼 화보"},"confirmed":"확정 파트너","uponBooking":"예약 확정 시 안내","addressK":"주소","subwayK":"지하철","betweenK":"코스 사이 이동","mapCta":"Google Maps에서 열기","seg":{"Seongsu":{"sig":"도보 약 26분","vip":"도보 약 20분"},"Myeongdong":{"sig":"버스 약 14분","vip":"버스 약 14분"},"Jongno":{"sig":"종각역 · 11·12번 출구","vip":"같은 스튜디오 · 같은 공간"}},"between":{"Seongsu":"PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 14분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 15분입니다.","Myeongdong":"CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 16분.","Jongno":"두 스튜디오 모두 종각역 옆에 있습니다 — SAM STUDIO는 11번 출구 바로 앞, DASEEBOM STUDIO는 12번 출구에서 도보 약 5분."},"districts":{"Seongsu":{"between":"PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 14분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 15분입니다.","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"confirmed","name":"PARKJUN BEAUTYLAB","place":"성수퍼퓸점","session":"90분 · 드라이와 세팅, 풀 메이크업","address":"서울 광진구 동일로18길 11 우리빌딩 3층","subway":"건국대입구역 6번 출구 · 도보 약 8분","hours":"일–목 10:00–20:00 · 금–토 10:00–22:00","map":"https://maps.google.com/?cid=9064706031473903940","img":"parkjun-seongsu-hero.jpg"},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"STICKAROUND","place":"성수","session":"Personal Light · 컨셉 1가지, 약 30분 · 보정 화보 1장 당일 또는 다음 날 온라인 전달","address":"서울 성동구 성덕정5길 13-1 지하 1층","subway":"성수역 1번 출구 · 도보 약 15분","hours":"매일 11:00–19:00","map":"https://maps.google.com/?cid=1336695346191452578","img":"stickaround-grid-2.jpg"},{"tier":"vip","name":"EYES'U STUDIO","place":"성수","session":"프라이빗 스튜디오 화보 · 60분 · 보정 화보 2장, 원본 전체와 4×6 프레임 당일 전달","address":"서울 성동구 연무장7가길 10-1 2층","subway":"성수역 · 도보 약 5분","map":"https://maps.google.com/?cid=16206331130730822168","img":"eyesu-studio-hero.jpg"}]}]},"Myeongdong":{"between":"CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 16분.","slots":[{"role":"pc","state":"confirmed","name":"CAN BEAUTY","place":"명동","session":"60분 · 상담 및 팔레트 카드","address":"서울 중구 명동2길 57 6층","subway":"명동역 5번 출구 · 도보 약 4분","map":"https://maps.google.com/?cid=3688616342974746090","img":"can-beauty-mirror.jpg"},{"role":"hm","state":"open"},{"role":"pt","state":"confirmed","name":"CHUNG STUDIO","place":"명동","session":"Signature & VIP · 60분 프라이빗 촬영 · 보정 화보 2장","address":"서울 중구 동호로20길 6","subway":"동국대입구역 · 도보 약 8분","map":"https://maps.google.com/?cid=1791274627320178491","img":"chung-studio-hero.jpg"}]},"Jongno":{"between":"두 스튜디오 모두 종각역 옆에 있습니다 — SAM STUDIO는 11번 출구 바로 앞, DASEEBOM STUDIO는 12번 출구에서 도보 약 5분.","slots":[{"role":"pc","state":"open"},{"role":"hm","state":"tiers","entries":[{"tier":"signature","name":"DASEEBOM STUDIO","place":"종로 · 종각","session":"종로에서의 헤어 & 메이크업 · Signature 시간은 예약 확정 시 안내","address":"서울 종로구 삼일대로19길 6 혜미빌딩 4층 (관철동)","subway":"종각역 12번 출구 · 도보 약 5분","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg","note":"VIP에 포함 · Signature 스튜디오는 예약 시 확정"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"종로 · 종각","session":"VIP 헤어 & 메이크업과 같은 공간에서의 프로필 촬영","address":"서울 종로구 삼일대로19길 6 혜미빌딩 4층 (관철동)","subway":"종각역 12번 출구 · 도보 약 5분","map":"https://maps.google.com/?cid=11602505469021259500","img":"daseebom-hero.jpg"}]},{"role":"pt","state":"tiers","entries":[{"tier":"signature","name":"SAM STUDIO","place":"종로 · 안국","session":"1:1 프로필 사진 · 30분 · 보정 컷 3장을 3일 이내에","address":"서울 종로구 종로2가 12 통일빌딩 4층 401호","subway":"종각역 11번 출구 · 출구 바로 앞","map":"https://maps.google.com/?cid=6860326294434908903","img":"sam-studio-hero.jpg"},{"tier":"vip","name":"DASEEBOM STUDIO","place":"종로 · 종각","session":"VIP 헤어 & 메이크업과 같은 공간에서의 프로필 촬영","address":"서울 종로구 삼일대로19길 6 혜미빌딩 4층 (관철동)","subway":"종각역 12번 출구 · 도보 약 5분","map":"https://maps.google.com/?cid=11602505469021259500"}]}]}}},"langs":{"can-beauty":"스튜디오 내 일본어 · 영어/중국어 게스트는 방문 전 가이드 & 실시간 통역 지원","chung-studio":"영어, 중국어, 일본어 — 스튜디오에서","parkjun-seongsu-perfume":"영어, 중국어, 스페인어 — 살롱에서","stickaround":"간단한 일본어(필요 시 번역기 사용) · 영어 및 기타 언어는 번역 앱으로 안내 · 자세한 설명이 필요하면 SEOUL GLOW TRIP이 함께 안내합니다","eyesu-studio":"영어, 일본어, 중국어, 한국어 — 스튜디오에서","sam-studio":"영어 — 스튜디오에서 · 외국인 게스트 응대 경험 다수","daseebom":"스튜디오 내 프랑스어와 기초 영어 · 저희 팀이 실시간 통역 지원"},"ui":{"docTitle":"My Day Pass · SEOUL GLOW TRIP","passKicker":"MY DAY PASS","h1Fallback":"나의 Day Pass","dateK":"날짜","timeK":"시작 시간 (KST)","guestsK":"인원","districtK":"지역","tbc":"확정 예정","present":"각 스튜디오에서 이 패스를 보여 주세요 · 로그인 불필요","routeKicker":"오늘의 코스","routeTitle":"하루의 순서, 한 곳씩","confirmedChip":"확정","openChip":"48시간 전","openTitle":"최종 스튜디오 위치는 48시간 전에 보내 드립니다","openBody":"이곳의 스튜디오를 확정 중입니다. 이름, 주소, 지하철 출구, 지도 핀은 방문 48시간 전에 WhatsApp으로 보내 드립니다.","openOverrideBody":"주소, 지하철 출구, 지도 핀은 방문 48시간 전에 WhatsApp으로 보내 드립니다.","legPin":"위치와 이동 안내는 48시간 전에 보냅니다","langK":"언어","policyKicker":"취소 · 지각 안내","policyTitle":"알아 두시면 좋아요","policy":["예약 시간 24시간 전까지는 무료 취소가 가능합니다.","24시간 이내 취소, 당일 취소, 노쇼의 경우 환불되지 않습니다.","15분 이상 늦게 도착하시면 지연된 시간만큼 세션이 짧아집니다."],"policyNote":"일정이 바뀌었거나 몸이 좋지 않다면 최대한 빨리 WhatsApp으로 알려 주세요. 도울 수 있는 부분은 최선을 다해 돕겠습니다.","helpK":"도움이 필요하세요?","waV":"WhatsApp ↗","waMsg":"안녕하세요 SEOUL GLOW TRIP! {name}입니다. {date} {district} {pkg} 일정에 대해 문의드려요.","waMsgNoName":"안녕하세요 SEOUL GLOW TRIP! {date} {district} {pkg} 일정에 대해 문의드려요.","waDateTbc":"날짜 확정 예정","dateJoin":" ","footNote":"이 페이지를 저장하거나 스크린샷해 두세요 — 오늘의 패스입니다.","footLink":"하루 전체 일정 · 스튜디오 안내 보기 ↗","langAria":"언어"}}}}</script>
+<script>
+(function(){
+  'use strict';
+  var G = JSON.parse(document.getElementById('guide-data').textContent);
+  var LANGS = ['en','zh','zhtw','ja','ko'];
+  var SHORT = {en:'EN', zh:'简', zhtw:'繁', ja:'日', ko:'한'};
+  var FULL  = {en:'English', zh:'简体中文', zhtw:'繁體中文', ja:'日本語', ko:'한국어'};
+  var TAG   = {en:'en', zh:'zh-Hans', zhtw:'zh-Hant', ja:'ja', ko:'ko'};
+  var LOCALE= {en:'en-GB', zh:'zh-CN', zhtw:'zh-TW', ja:'ja-JP', ko:'ko-KR'};
+  var DISTRICTS = {seongsu:'Seongsu', myeongdong:'Myeongdong', jongno:'Jongno'};
+  var DEFAULT_TIME = {Seongsu:'10:00', Myeongdong:'11:00', Jongno:'11:00'};
+  var WA_NUM = '821048510451';
+  var HOME = 'https://abcabcassf-eng.github.io/Seoul-glow-trip/';
+
+  var STUDIO_ID = {
+    'CAN BEAUTY':'can-beauty',
+    'CHUNG STUDIO':'chung-studio',
+    'PARKJUN BEAUTYLAB':'parkjun-seongsu-perfume',
+    'STICKAROUND':'stickaround',
+    "EYES'U STUDIO":'eyesu-studio',
+    'SAM STUDIO':'sam-studio',
+    'DASEEBOM STUDIO':'daseebom'
+  };
+  var PHOTO = {
+    'can-beauty':'can-beauty-drape-coral.jpg',
+    'chung-studio':'chung-studio-hero.jpg',
+    'parkjun-seongsu-perfume':'parkjun-wedding-makeup.jpg',
+    'stickaround':'stickaround-hero.jpg',
+    'eyesu-studio':'eyesu-studio-hero.jpg',
+    'sam-studio':'sam-studio-portrait-7.jpg',
+    'daseebom':'daseebom-hero.jpg'
+  };
+  var PORTRAIT = {'parkjun-seongsu-perfume':1, 'stickaround':1, 'sam-studio':1};
+
+  var ROMAN = ['i','ii','iii','iv'];
+
+  function qs(){
+    var out = {};
+    var raw = location.search.replace(/^\?/, '');
+    if(!raw) return out;
+    raw.split('&').forEach(function(pair){
+      if(!pair) return;
+      var i = pair.indexOf('=');
+      var k = i < 0 ? pair : pair.slice(0, i);
+      var v = i < 0 ? '' : pair.slice(i + 1);
+      try { k = decodeURIComponent(k.replace(/\+/g, ' ')); v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch(e){}
+      out[k] = v;
+    });
+    return out;
+  }
+
+  function parseState(){
+    var q = qs();
+    var lang = String(q.lang || '').toLowerCase();
+    if(LANGS.indexOf(lang) < 0) lang = 'en';
+    var d = String(q.d || '').toLowerCase().replace(/[^a-z]/g,'');
+    var district = DISTRICTS[d] || 'Seongsu';
+    var t = String(q.t || '').toLowerCase();
+    if(['essential','signature','vip'].indexOf(t) < 0) t = 'signature';
+    var date = '';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(q.date || '')){
+      var probe = new Date(q.date + 'T00:00:00');
+      if(!isNaN(probe.getTime())) date = q.date;
+    }
+    var time = '';
+    if(/^([01]?\d|2[0-3]):[0-5]\d$/.test(q.time || '')){
+      var parts = q.time.split(':');
+      time = ('0' + parts[0]).slice(-2) + ':' + parts[1];
+    }
+    if(!time) time = DEFAULT_TIME[district];
+    var g = parseInt(q.g, 10);
+    if(isNaN(g) || g < 1) g = 1;
+    if(g > 4) g = 4;
+    function safeName(v){
+      if(v == null) return '';
+      v = String(v).replace(/\s+/g, ' ').trim();
+      if(v.length > 28) v = v.slice(0, 28).trim();
+      return v;
+    }
+    return {
+      lang: lang, district: district, tier: t, date: date, time: time, guests: g,
+      name: safeName(q.name),
+      s1: safeName(q.s1), s2: safeName(q.s2), s3: safeName(q.s3)
+    };
+  }
+
+  var S = parseState();
+
+  function L(){ return G.L[S.lang]; }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function clear(node){ while(node.firstChild) node.removeChild(node.firstChild); }
+
+  function fmtDate(iso){
+    if(!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    if(isNaN(d.getTime())) return iso;
+    try {
+      return new Intl.DateTimeFormat(LOCALE[S.lang], {weekday:'short', year:'numeric', month:'short', day:'numeric'}).format(d);
+    } catch(e){ return iso; }
+  }
+  function guestLabel(n){
+    var s = String(n);
+    if(S.lang === 'zh' || S.lang === 'zhtw') return s + ' 位';
+    if(S.lang === 'ja') return s + ' 名';
+    if(S.lang === 'ko') return s + '명';
+    return s + (s === '1' ? ' guest' : ' guests');
+  }
+
+  /* resolve a venueDetail slot for the chosen tier → null when finalising */
+  function resolveSlot(slot, tier){
+    if(!slot) return null;
+    if(slot.state === 'confirmed') return slot;
+    if(slot.state === 'tiers'){
+      var want = (tier === 'vip') ? 'vip' : 'signature';
+      var list = slot.entries || [];
+      for(var i = 0; i < list.length; i++){ if(list[i].tier === want) return list[i]; }
+      return list[0] || null;
+    }
+    return null;
+  }
+
+  /* ---------- top bar language switcher ---------- */
+  function renderLangs(){
+    var nav = document.getElementById('langs');
+    clear(nav);
+    nav.setAttribute('aria-label', L().ui.langAria);
+    LANGS.forEach(function(code){
+      var b = el('button', code === S.lang ? 'is-on' : '', SHORT[code]);
+      b.type = 'button';
+      b.setAttribute('aria-label', FULL[code]);
+      b.setAttribute('aria-pressed', code === S.lang ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        if(S.lang === code) return;
+        S.lang = code;
+        try {
+          var u = new URL(location.href);
+          u.searchParams.set('lang', code);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch(e){}
+        render();
+      });
+      nav.appendChild(b);
+    });
+  }
+
+  /* ---------- hero ticket ---------- */
+  function renderHero(){
+    var host = document.getElementById('hero');
+    var ui = L().ui, vd = L().vd, pkg = L().pkg[S.tier];
+    clear(host);
+
+    var tk = el('div', 'ticket');
+    var top = el('div', 'ticket-top');
+    top.appendChild(el('span', 'tk-brand', 'SEOUL GLOW TRIP'));
+    top.appendChild(el('span', 'tk-kind', ui.passKicker));
+    tk.appendChild(top);
+
+    var h1 = el('h1', 'tk-name' + (S.name ? '' : ' is-pkg'), S.name ? S.name : ui.h1Fallback);
+    h1.id = 'passH1';
+    tk.appendChild(h1);
+
+    if(S.name){
+      tk.appendChild(el('p', 'tk-pkg', pkg.name));
+      tk.appendChild(el('p', 'tk-sub', pkg.hours + ui.dateJoin + vd.short[S.district]));
+    } else {
+      tk.appendChild(el('p', 'tk-sub', pkg.hours + ui.dateJoin + vd.short[S.district]));
+    }
+
+    tk.appendChild(el('div', 'perf'));
+
+    var grid = el('div', 'tk-grid');
+    var dateStr = S.date ? fmtDate(S.date) : ui.tbc;
+    var cells = [
+      [ui.dateK, dateStr, !S.date],
+      [ui.timeK, S.time, false],
+      [ui.guestsK, guestLabel(S.guests), false],
+      [ui.districtK, vd.short[S.district], false]
+    ];
+    cells.forEach(function(c){
+      var cell = el('div', 'tk-cell');
+      cell.appendChild(el('span', 'k', c[0]));
+      cell.appendChild(el('span', 'v' + (c[2] ? ' is-tbc' : ''), c[1]));
+      grid.appendChild(cell);
+    });
+    tk.appendChild(grid);
+    tk.appendChild(el('p', 'tk-foot', ui.present));
+    host.appendChild(tk);
+  }
+
+  /* ---------- route ---------- */
+  function renderRoute(){
+    var host = document.getElementById('route');
+    var ui = L().ui, vd = L().vd, D = vd.districts[S.district];
+    clear(host);
+
+    host.appendChild(el('p', 'sec-kicker', ui.routeKicker));
+    host.appendChild(el('h2', 'sec-title', ui.routeTitle));
+
+    var route = el('div', 'route');
+    var count = (S.tier === 'essential') ? 2 : 3;
+    var slots = D.slots.slice(0, count);
+    var overrides = [S.s1, S.s2, S.s3];
+
+    var resolved = slots.map(function(slot, i){
+      var data = resolveSlot(slot, S.tier);
+      return {role: slot.role, data: data, override: overrides[i] || ''};
+    });
+
+    resolved.forEach(function(r, i){
+      var no = ('0' + (i + 1)).slice(-2);
+      var roleLabel = vd.slots[r.role] || r.role;
+
+      if(r.data){
+        var sid = STUDIO_ID[r.data.name] || '';
+        var st = el('article', 'stop');
+        st.setAttribute('aria-label', 'Stop ' + no + ' — ' + r.data.name);
+
+        var head = el('div', 'stop-top');
+        head.appendChild(el('span', 'stop-no', no));
+        head.appendChild(el('span', 'stop-role', roleLabel));
+        head.appendChild(el('span', 'stop-chip', ui.confirmedChip));
+        st.appendChild(head);
+
+        var imgFile = (sid === 'daseebom' && r.role === 'pt') ? 'daseebom-portraits.jpg' : (PHOTO[sid] || r.data.img || '');
+        if(imgFile){
+          var fig = el('figure', 'stop-photo' + (sid === 'daseebom' && r.role === 'pt' ? '' : (PORTRAIT[sid] ? ' is-portrait' : '')));
+          var img = document.createElement('img');
+          img.src = imgFile;
+          img.alt = r.data.name + ' — ' + roleLabel;
+          img.loading = i === 0 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+          fig.appendChild(img);
+          st.appendChild(fig);
+        }
+
+        st.appendChild(el('h3', 'stop-name', r.data.name));
+        if(r.data.place) st.appendChild(el('p', 'stop-place', r.data.place));
+        if(r.data.session) st.appendChild(el('p', 'stop-session', r.data.session));
+        if(r.data.note) st.appendChild(el('p', 'stop-note', r.data.note));
+        else if(S.district === 'Jongno' && r.role === 'hm' && S.tier !== 'vip') st.appendChild(el('p', 'stop-note', vd.uponBooking));
+
+        var meta = el('dl', 'meta');
+        function addRow(k, v, cls){
+          if(!v) return;
+          var row = el('div', 'row' + (cls ? ' ' + cls : ''));
+          row.appendChild(el('dt', '', k));
+          row.appendChild(el('dd', '', v));
+          meta.appendChild(row);
+        }
+        addRow(vd.addressK, r.data.address);
+        addRow(vd.subwayK, r.data.subway);
+        if(sid && L().langs[sid]) addRow(ui.langK, L().langs[sid], 'is-lang');
+        if(meta.childNodes.length) st.appendChild(meta);
+
+        if(r.data.map){
+          var a = el('a', 'map-btn');
+          a.href = r.data.map;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.appendChild(el('span', '', vd.mapCta));
+          var ar = el('span', 'ar', '↗');
+          ar.setAttribute('aria-hidden', 'true');
+          a.appendChild(ar);
+          st.appendChild(a);
+        }
+        route.appendChild(st);
+
+      } else {
+        var st2 = el('article', 'stop is-open');
+        var head2 = el('div', 'stop-top');
+        head2.appendChild(el('span', 'stop-no', no));
+        head2.appendChild(el('span', 'stop-role', roleLabel));
+        head2.appendChild(el('span', 'stop-chip', ui.openChip));
+        st2.appendChild(head2);
+
+        var box = el('div', 'openbox');
+        var btop = el('div', 'open-top');
+        btop.appendChild(el('h3', 'open-title', r.override ? r.override : ui.openTitle));
+        box.appendChild(btop);
+        box.appendChild(el('p', 'open-body', r.override ? ui.openOverrideBody : ui.openBody));
+        st2.appendChild(box);
+        route.appendChild(st2);
+      }
+
+      /* leg to the next stop */
+      if(i < resolved.length - 1){
+        var legText = ui.legPin;
+        if(S.district === 'Seongsu' && i === 1 && resolved.length === 3){
+          legText = vd.seg.Seongsu[S.tier === 'vip' ? 'vip' : 'sig'];
+        } else if(S.district === 'Jongno' && i === 1 && resolved.length === 3){
+          legText = vd.seg.Jongno[S.tier === 'vip' ? 'vip' : 'sig'];
+        }
+        var leg = el('div', 'leg');
+        leg.appendChild(el('span', 'leg-line'));
+        leg.appendChild(el('p', 'leg-txt', legText));
+        leg.appendChild(el('span', 'leg-line'));
+        route.appendChild(leg);
+      }
+    });
+
+    host.appendChild(route);
+
+    /* between-stops note — only where the verified district sentence matches this tier's stops */
+    var showBetween = (S.district === 'Myeongdong' && S.tier !== 'essential') ||
+                      (S.district === 'Jongno' && S.tier === 'signature');
+    if(showBetween){
+      var bw = el('div', 'between');
+      bw.appendChild(el('p', 'k', vd.betweenK));
+      bw.appendChild(el('p', 't', D.between));
+      host.appendChild(bw);
+    }
+  }
+
+  /* ---------- before you arrive ---------- */
+  function renderPrep(){
+    var host = document.getElementById('prep');
+    var p = L().prep;
+    clear(host);
+    host.appendChild(el('p', 'sec-kicker', p.kicker));
+    host.appendChild(el('h2', 'sec-title', p.title));
+    if(p.lede) host.appendChild(el('p', 'sec-lede', p.lede));
+
+    var ol = el('ol', 'tips');
+    p.items.forEach(function(it, i){
+      var li = el('li');
+      li.appendChild(el('span', 'tip-no', ROMAN[i] || String(i + 1)));
+      var box = el('div');
+      box.appendChild(el('h3', '', it.t));
+      box.appendChild(el('p', '', it.d));
+      li.appendChild(box);
+      ol.appendChild(li);
+    });
+    host.appendChild(ol);
+    if(p.note) host.appendChild(el('p', 'foot-note-line', p.note));
+  }
+
+  /* ---------- cancellation / late policy ---------- */
+  function renderPolicy(){
+    var host = document.getElementById('policy');
+    var ui = L().ui;
+    clear(host);
+    host.appendChild(el('p', 'sec-kicker', ui.policyKicker));
+    host.appendChild(el('h2', 'sec-title', ui.policyTitle));
+    var ul = el('ul', 'policy');
+    ui.policy.forEach(function(line){
+      ul.appendChild(el('li', '', line));
+    });
+    host.appendChild(ul);
+    host.appendChild(el('p', 'policy-note', ui.policyNote));
+  }
+
+  /* ---------- footer + WhatsApp bar ---------- */
+  function renderFoot(){
+    var host = document.getElementById('foot');
+    var ui = L().ui;
+    clear(host);
+    host.appendChild(el('p', 'foot-slogan', L().slogan));
+    host.appendChild(el('p', 'foot-brand', 'SEOUL GLOW TRIP'));
+    host.appendChild(el('p', 'foot-small', ui.footNote));
+    var a = el('a', 'foot-link', ui.footLink);
+    a.href = HOME;
+    host.appendChild(a);
+
+    var pkgName = L().pkg[S.tier].name;
+    var distName = L().vd.short[S.district];
+    var dateStr = S.date ? fmtDate(S.date) : ui.waDateTbc;
+    var msg;
+    if(S.name){
+      msg = ui.waMsg.replace('{name}', S.name);
+    } else {
+      msg = ui.waMsgNoName;
+    }
+    msg = msg.replace('{pkg}', pkgName).replace('{district}', distName).replace('{date}', dateStr);
+
+    var bar = document.getElementById('waBar');
+    bar.href = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg);
+    document.getElementById('waK').textContent = ui.helpK;
+    document.getElementById('waV').textContent = ui.waV;
+    bar.setAttribute('aria-label', ui.helpK + ' ' + ui.waV);
+  }
+
+  function render(){
+    document.documentElement.lang = TAG[S.lang];
+    document.title = L().ui.docTitle;
+    renderLangs();
+    renderHero();
+    renderRoute();
+    renderPrep();
+    renderPolicy();
+    renderFoot();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
