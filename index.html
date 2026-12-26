@@ -1652,10 +1652,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .vr-tall{display:none}
   .vr-wide{display:block}
 }
+.vd-card{position:relative}
 .vd-card.is-hit{animation:vrhit 1.7s cubic-bezier(.22,.61,.36,1) both}
-@keyframes vrhit{0%{background:var(--wash);box-shadow:inset 0 0 0 1px var(--ink)}55%{background:var(--wash);box-shadow:inset 0 0 0 1px var(--ink)}100%{background:transparent;box-shadow:inset 0 0 0 1px transparent}}
+.vd-card.is-hit::after{content:"";position:absolute;left:-10px;right:-10px;top:-10px;bottom:-10px;border:1px solid var(--ink);pointer-events:none;animation:vrhitline 1.7s ease both}
+@keyframes vrhit{0%{background:var(--wash)}55%{background:var(--wash)}100%{background:transparent}}
+@keyframes vrhitline{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){
-  .vd-card.is-hit{animation:none;box-shadow:inset 0 0 0 1px var(--ink);background:var(--wash)}
+  .vd-card.is-hit{animation:none;background:var(--wash)}
+  .vd-card.is-hit::after{animation:none}
   .vd-route *{transition:none !important}
 }
 
