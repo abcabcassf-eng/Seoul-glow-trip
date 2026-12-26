@@ -1937,6 +1937,48 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .qa-thread{padding:0 22px}
   .qa-note{padding:13px 22px 15px}
 }
+
+/* ---------- home · upcoming main lines — Cheongdam & Apgujeong (K-Pop Idol Makeover · Mini Pre-Wedding) ---------- */
+.up-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) var(--pad) clamp(60px,7.6vw,110px)}
+.up-wrap{max-width:1180px;margin:0 auto}
+.up-head .kicker{margin:0}
+.up-head .s-title{margin-top:12px;max-width:26ch}
+.up-head .s-lede{max-width:62ch;margin-top:14px}
+.up-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.8;max-width:76ch}
+.up-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(26px,3.4vw,44px);border:1px solid var(--line);background:#FFFFFF}
+.up-card{display:flex;flex-direction:column;min-width:0}
+.up-card + .up-card{border-top:1px solid var(--line)}
+.up-media{position:relative;margin:0}
+.up-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--wash)}
+.up-ref-tag{position:absolute;left:14px;top:14px;display:inline-block;padding:4px 9px 3px;background:#FFFFFF;border:1px solid var(--ink);font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.6}
+.up-refcap{display:block;padding:10px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.up-body{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;padding:clamp(22px,2.4vw,34px) clamp(20px,2.4vw,34px) clamp(24px,2.8vw,36px)}
+.up-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.up-no{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.up-name{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.3vw,32px);line-height:1.14;letter-spacing:.005em;color:var(--ink);margin-top:10px;text-wrap:balance}
+.up-place{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.7;margin-top:8px}
+.up-lede{font-family:var(--serif);font-size:16.5px;line-height:1.82;color:var(--muted);margin-top:12px}
+.up-inc{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line-soft)}
+.up-inc li{position:relative;padding:9px 0 9px 18px;border-bottom:1px solid var(--line-soft);font-family:var(--serif);font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.up-inc li::before{content:"";position:absolute;left:1px;top:19px;width:8px;height:1px;background:var(--ink)}
+.up-inc li:last-child{border-bottom:0}
+.up-foot{margin-top:auto;padding-top:20px}
+.up-price{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--muted);line-height:1.35}
+.up-price .amt{font-family:var(--serif);font-size:clamp(30px,2.7vw,38px);line-height:1.05;letter-spacing:.005em;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 2px}
+.up-status{display:inline-block;margin-top:14px;padding:3px 9px 2px;border:1px solid var(--line);font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.8}
+.up-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:16px;padding:0 18px;border:1px solid var(--ink);background:#FFFFFF;color:var(--ink);font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.35;text-align:left;transition:background .22s,color .22s}
+.up-cta:hover,.up-cta:focus-visible{background:var(--ink);color:#FFFFFF}
+.up-cta-arrow{display:inline-block;font-size:15px;letter-spacing:0;line-height:1;transition:transform .25s}
+.up-cta:hover .up-cta-arrow{transform:translate(2px,-2px)}
+:lang(zh) .up-name,:lang(ja) .up-name{letter-spacing:.02em}
+:lang(zh) .up-lede,:lang(ja) .up-lede{letter-spacing:.02em;line-height:1.95}
+:lang(zh) .up-inc li,:lang(ja) .up-inc li{letter-spacing:.02em;line-height:1.8}
+:lang(ko) .up-name{letter-spacing:-.01em}
+:lang(ko) .up-lede{line-height:1.9}
+@media (min-width:900px){
+  .up-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .up-card + .up-card{border-top:0;border-left:1px solid var(--line)}
+}
 </style>
 <script>
 (function(){
@@ -2343,6 +2385,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: 'Where we work',
         districtsNote: 'Three districts in Seoul.'
       },
+      upcoming: {"kicker":"Upcoming · Cheongdam & Apgujeong","title":"Two new main lines, arriving in Cheongdam & Apgujeong.","lede":"Two half-day lines for the Cheongdam & Apgujeong side of Seoul — a K-pop idol makeover for one, and a mini pre-wedding for two. Salons and bridal studios are being finalised right now, so these are not open to book yet: leave an early inquiry and we will contact you first when the first dates open.","note":"Partner studios being finalised · Prices are estimates · Early inquiry is free — no payment now.","refTag":"Style reference","cards":[{"id":"idol","no":"Line 01","meta":"1 guest · Half-day","name":"K-Pop Idol Makeover","place":"Cheongdam / Apgujeong · Hair & Makeup + Concept Portrait","lede":"A half-day styling session built around a K-pop idol concept — hair & makeup first, then a concept portrait while the look is fresh.","includes":["1 guest · half-day session","Hair & makeup — K-pop idol styling","Concept portrait shoot","Cheongdam / Apgujeong studio partner being finalised"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"Style reference: a concept portrait with a pearl-beaded headband, long dark waves and a white lace bodice.","ref":"EYES'U Studio concept portrait · Seongsu","price":459000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 guests · Half-day","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"Cheongdam / Apgujeong · Bridals & Couples","lede":"A half-day bridal and couple session: hair & makeup for both, a mini dress or suit rental, a 1.5-hour editorial shoot, and your digital originals with a retouched set. An acrylic frame or photobook can be added on inquiry.","includes":["2 guests · Hair & makeup for both","Mini dress or suit rental","1.5-hour editorial shoot","Digital originals & retouched set","Optional acrylic frame / photobook — on inquiry"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"Style reference: bridal makeup with a soft low bun and a white off-shoulder dress.","ref":"PARKJUN BEAUTYLAB bridal makeup · Seongsu","price":790000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: 'approx. US$205', hours: '2.5–3 hours',
@@ -3555,6 +3598,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: '服务区域',
         districtsNote: '首尔三大街区。'
       },
+      upcoming: {"kicker":"即将推出 · 清潭 & 狎鸥亭","title":"两条全新主线，即将登陆清潭 & 狎鸥亭。","lede":"为清潭与狎鸥亭打造的两条半日主线：一人的 K-Pop 偶像改造，两人的迷你婚纱照。合作美发沙龙与婚纱摄影工作室正在最后确认中，目前暂未开放预约——留下早鸟咨询，首批档期开放时我们会第一时间联系你。","note":"合作工作室确认中 · 价格为预估价 · 早鸟咨询免费，现在无需付款。","refTag":"风格参考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鸥亭 · 发型 & 妆容 + 概念肖像","lede":"半日偶像造型体验：先围绕 K-pop 偶像概念打造发型与妆容，再趁状态最佳拍摄概念肖像。","includes":["1 位客人 · 半日行程","发型 & 妆容 — K-pop 偶像造型","概念肖像拍摄","清潭 / 狎鸥亭工作室合作方确认中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"风格参考：珍珠发箍、黑色长卷发与白色蕾丝礼服的肖像。","ref":"EYES'U Studio 概念肖像 · 圣水","price":459000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鸥亭 · 婚纱 & 情侣","lede":"半日婚纱与情侣拍摄：两人发型 & 妆容、迷你婚纱或西装租赁、1.5 小时杂志风拍摄，以及全部数码原片与精修组。可另外咨询亚克力相框或相册。","includes":["2 位客人 · 两人发型 & 妆容","迷你婚纱或西装租赁","1.5 小时编辑风拍摄","数码原片 & 精修组","可选亚克力相框 / 相册 — 请咨询"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"风格参考：新娘低盘发与白色露肩礼服的妆容。","ref":"PARKJUN BEAUTYLAB 新娘妆容 · 圣水","price":790000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '约 US$205', hours: '2.5–3 小时',
@@ -4767,6 +4811,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: '服務區域',
         districtsNote: '首爾三大街區。'
       },
+      upcoming: {"kicker":"即將推出 · 清潭 & 狎鷗亭","title":"兩條全新主線，即將登陸清潭 & 狎鷗亭。","lede":"為清潭與狎鷗亭打造的兩條半日主線：一人的 K-Pop 偶像改造，兩人的迷你婚紗照。合作美髮沙龍與婚紗攝影工作室正在最後確認中，目前尚未開放預約——留下早鳥諮詢，首批檔期開放時我們會第一時間聯絡你。","note":"合作工作室確認中 · 價格為預估價 · 早鳥諮詢免費，現在無需付款。","refTag":"風格參考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鷗亭 · 髮型 & 妝容 + 概念肖像","lede":"半日偶像造型體驗：先圍繞 K-pop 偶像概念打造髮型與妝容，再趁狀態最佳拍攝概念肖像。","includes":["1 位客人 · 半日行程","髮型 & 妝容 — K-pop 偶像造型","概念肖像拍攝","清潭 / 狎鷗亭工作室合作方確認中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"風格參考：珍珠髮箍、黑色長捲髮與白色蕾絲禮服的肖像。","ref":"EYES'U Studio 概念肖像 · 聖水","price":459000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鷗亭 · 婚紗 & 情侶","lede":"半日婚紗與情侶拍攝：兩人髮型 & 妝容、迷你婚紗或西裝租借、1.5 小時雜誌風拍攝，以及全部數位原檔與精修組。可另外洽詢壓克力相框或相簿。","includes":["2 位客人 · 兩人髮型 & 妝容","迷你婚紗或西裝租借","1.5 小時編輯風拍攝","數位原檔 & 精修組","可選壓克力相框 / 相簿 — 請洽詢"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"風格參考：新娘低盤髮與白色露肩禮服的妝容。","ref":"PARKJUN BEAUTYLAB 新娘妝容 · 聖水","price":790000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '約 US$205', hours: '2.5–3 小時',
@@ -5979,6 +6024,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: 'エ⁠リ⁠ア',
         districtsNote: 'ソ⁠ウ⁠ルの三エ⁠リ⁠ア。'
       },
+      upcoming: {"kicker":"近日登⁠場 · 清⁠潭・狎⁠鴎⁠亭","title":"新しい2つのメ⁠イ⁠ン⁠ラ⁠イ⁠ン、清⁠潭・狎⁠鴎⁠亭にまもなく登⁠場。","lede":"清⁠潭・狎⁠鴎⁠亭⁠エ⁠リ⁠アのための半日プ⁠ラ⁠ンを2つご用意しています。お一人さまの K-Pop ア⁠イ⁠ド⁠ル⁠メ⁠イ⁠ク⁠オ⁠ー⁠バ⁠ーと、お二人さまのミ⁠ニ⁠前⁠撮⁠り。提携サ⁠ロ⁠ン・ブ⁠ラ⁠イ⁠ダ⁠ル⁠ス⁠タ⁠ジ⁠オは現在最⁠終⁠調⁠整⁠中のため、まだご予約はいただけません。早⁠期お問い合わせにご登録いただいた方から順に、最初の枠がオ⁠ー⁠プ⁠ンした際にご連絡します。","note":"提携ス⁠タ⁠ジ⁠オは調⁠整⁠中 · 料金は目安 · 早⁠期お問い合わせは無料、今はお支払い不要です。","refTag":"ス⁠タ⁠イ⁠ル参考","cards":[{"id":"idol","no":"Line 01","meta":"お一人さま · 半日","name":"K-Pop Idol Makeover","place":"清⁠潭 / 狎⁠鴎⁠亭 · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク + コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト","lede":"半日のア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ：K-Pop ア⁠イ⁠ド⁠ル⁠コ⁠ン⁠セ⁠プ⁠トに合わせてヘ⁠ア⁠＆⁠メ⁠イ⁠クを仕上げ、そのままの状態でコ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トを撮影します。","includes":["お一人さま · 半日","ヘ⁠ア⁠＆⁠メ⁠イ⁠ク — K-Pop ア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ","コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト撮影","清⁠潭 / 狎⁠鴎⁠亭の提携ス⁠タ⁠ジ⁠オは調⁠整⁠中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"ス⁠タ⁠イ⁠ル参考：パールのヘ⁠ア⁠バ⁠ン⁠ド、黒のロ⁠ン⁠グ⁠ウ⁠ェ⁠ー⁠ブ、白いレ⁠ー⁠スのボ⁠デ⁠ィ⁠スのポ⁠ー⁠ト⁠レ⁠ー⁠ト。","ref":"EYES'U Studio コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 聖水","price":459000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"お二人さま · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清⁠潭 / 狎⁠鴎⁠亭 · ブ⁠ラ⁠イ⁠ダ⁠ル & カ⁠ッ⁠プ⁠ル","lede":"半日のブ⁠ラ⁠イ⁠ダ⁠ル＆カ⁠ッ⁠プ⁠ル撮影：お二人のヘ⁠ア⁠＆⁠メ⁠イ⁠ク、ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツのレ⁠ン⁠タ⁠ル、1.5時間のエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影、デ⁠ジ⁠タ⁠ル原稿とレ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト付き。ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ムやフ⁠ォ⁠ト⁠ブ⁠ッ⁠クはご相談で追加できます。","includes":["お二人さま · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク込み","ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツ レ⁠ン⁠タ⁠ル","1.5時間 エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影","デ⁠ジ⁠タ⁠ル原稿 & レ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト","ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ム / フ⁠ォ⁠ト⁠ブ⁠ッ⁠ク（任意）— ご相談ください"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"ス⁠タ⁠イ⁠ル参考：ローバンと白いオ⁠フ⁠シ⁠ョ⁠ル⁠ダ⁠ー⁠ド⁠レ⁠スのブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク。","ref":"PARKJUN BEAUTYLAB ブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク · 聖水","price":790000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '約 US$205', hours: '2.5〜3時間',
@@ -7227,6 +7273,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "districtsTitle": "작업 지역",
         "districtsNote": "서울의 세 지역."
        },
+       "upcoming":{"kicker":"출시 예정 · 청담 & 압구정","title":"새로운 두 개의 메인 라인, 청담 & 압구정에서 곧 만나요.","lede":"청담·압구정을 위해 준비한 두 개의 반나절 라인입니다. 1인 K-팝 아이돌 메이크오버와 2인 미니 프리웨딩. 파트너 살롱과 브라이덜 스튜디오를 지금 최종 조율 중이라 아직 예약은 열리지 않았습니다. 얼리 인콰이어리를 남겨 주시면 첫 일정이 열릴 때 가장 먼저 연락드립니다.","note":"파트너 스튜디오 조율 중 · 가격은 예상가 · 얼리 인콰이어리는 무료, 지금은 결제 없음.","refTag":"스타일 참고","cards":[{"id":"idol","no":"Line 01","meta":"1인 · 반나절","name":"K-Pop Idol Makeover","place":"청담 / 압구정 · 헤어 & 메이크업 + 콘셉트 화보","lede":"반나절 아이돌 스타일링: K-팝 아이돌 콘셉트에 맞춰 헤어·메이크업을 마친 뒤, 그대로 콘셉트 화보를 촬영합니다.","includes":["1인 · 반나절 세션","헤어 & 메이크업 — K-팝 아이돌 스타일링","콘셉트 화보 촬영","청담 / 압구정 스튜디오 파트너 조율 중"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"스타일 참고: 진주 헤어밴드와 검은 긴 웨이브, 화이트 레이스 상의의 화보.","ref":"EYES'U Studio 콘셉트 화보 · 성수","price":459000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2인 · 반나절","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"청담 / 압구정 · 브라이덜 & 커플","lede":"반나절 브라이덜·커플 촬영: 두 분 헤어·메이크업, 미니 드레스 또는 수트 대여, 1.5시간 에디토리얼 촬영, 디지털 원본과 보정 세트까지. 아크릴 액자·포토북은 문의 시 추가할 수 있습니다.","includes":["2인 · 두 분 헤어 & 메이크업","미니 드레스 또는 수트 대여","1.5시간 에디토리얼 촬영","디지털 원본 & 보정 세트","아크릴 액자 / 포토북 선택 — 문의"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"스타일 참고: 낮게 묶은 번헤어와 화이트 오프숄더 드레스의 브라이덜 메이크업.","ref":"PARKJUN BEAUTYLAB 브라이덜 메이크업 · 성수","price":790000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
        "packages": [
         {
          "id": "essential",
@@ -10172,6 +10219,50 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     '</section>';
   }
 
+  function upcomingHTML(){
+    var up = L().upcoming;
+    if (!up || !up.cards) return '';
+    var html = '<section class="up-sec" id="homeUpcoming" aria-labelledby="upTitle">' +
+      '<div class="up-wrap">' +
+        '<header class="up-head" data-reveal>' +
+          '<p class="kicker">' + esc(up.kicker) + '</p>' +
+          '<h2 class="s-title" id="upTitle">' + splitTitle(up.title) + '</h2>' +
+          '<p class="s-lede">' + esc(up.lede) + '</p>' +
+          '<p class="up-note">' + esc(up.note) + '</p>' +
+        '</header>' +
+        '<div class="up-grid">' +
+          up.cards.map(function(c, i){
+            var pos = c.imgPos || '50% 20%';
+            var href = 'https://wa.me/821048510451?text=' + encodeURIComponent(c.wa || '');
+            var price = Number(c.price) || 0;
+            var tpl = String(c.priceTpl || 'From {p} (est.)').split('{p}');
+            var priceHTML = esc(tpl[0]) + '<span class="amt">\u20a9' + price.toLocaleString('en-US') + '</span>' + esc(tpl[1] || '');
+            return '<article class="up-card" id="up-' + esc(c.id) + '" data-reveal style="--rd:' + (i * 80) + 'ms">' +
+              '<figure class="up-media">' +
+                '<img src="' + esc(c.img) + '" alt="' + esc(c.imgAlt || '') + '" loading="lazy" style="object-position:' + esc(pos) + '">' +
+                '<span class="up-ref-tag">' + esc(up.refTag || '') + '</span>' +
+                '<figcaption class="up-refcap">' + esc(c.ref || '') + '</figcaption>' +
+              '</figure>' +
+              '<div class="up-body">' +
+                '<p class="up-meta"><span class="up-no">' + esc(c.no) + '</span><span>' + esc(c.meta) + '</span></p>' +
+                '<h3 class="up-name">' + esc(c.name) + '</h3>' +
+                '<p class="up-place">' + esc(c.place) + '</p>' +
+                '<p class="up-lede">' + esc(c.lede) + '</p>' +
+                '<ul class="up-inc">' + (c.includes || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+                '<div class="up-foot">' +
+                  '<p class="up-price">' + priceHTML + '</p>' +
+                  '<p class="up-status">' + esc(c.status) + '</p>' +
+                  '<a class="up-cta" href="' + href + '" target="_blank" rel="noopener"><span class="up-cta-t">' + esc(c.cta) + '</span><span class="up-cta-arrow" aria-hidden="true">\u2197</span></a>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+    '</section>';
+    return html;
+  }
+
   function renderHome(){
     var h = L().home;
     var u = L().ui;
@@ -10282,6 +10373,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         splitMedia(pkgImgs[i] || pkgImgs[0], altFor(pkgImgs[i], p.name)) +
       '</section>';
     });
+
+    /* 5b. Upcoming main lines — Cheongdam & Apgujeong */
+    html += upcomingHTML();
 
     /* 6. Six partner studios */
     html += openerHTML(st.label || u.navPartners, st.title || u.navPartners, st.lede || '');
