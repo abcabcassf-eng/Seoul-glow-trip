@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /guide.html
+Sitemap: https://abcabcassf-eng.github.io/Seoul-glow-trip/sitemap.xml
