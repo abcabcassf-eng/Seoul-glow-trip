@@ -10,6 +10,12 @@
 <meta name="description" content="A one-day K-beauty experience in Seoul: personal colour, hair &amp; makeup and a studio portrait with verified partner studios in Myeongdong, Seongsu and Jongno — from ₩289,000 per person.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/">
+<link rel="alternate" hreflang="en" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/">
+<link rel="alternate" hreflang="zh-Hans" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/?lang=zhtw">
+<link rel="alternate" hreflang="ja" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://abcabcassf-eng.github.io/Seoul-glow-trip/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SEOUL GLOW TRIP">
 <meta property="og:title" content="SEOUL GLOW TRIP — Personal Color, Hair &amp; Makeup &amp; Editorial Portrait in Seoul">
@@ -1979,6 +1985,41 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .up-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .up-card + .up-card{border-top:0;border-left:1px solid var(--line)}
 }
+
+/* ---------- audit-fix 2026-12-27: referral code, photo consent, past-date guard, currency note, privacy & terms modal ---------- */
+.cur-block{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%}
+.cur-block .cur-note{width:100%;margin:0;padding-top:6px;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.55;letter-spacing:.01em}
+.field-hint{font-family:var(--serif);font-size:13px;line-height:1.6;color:var(--muted);margin-top:6px}
+.consent-line{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:#FFFFFF;cursor:pointer}
+.consent-line input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:#1A1A1A;flex:0 0 auto}
+.consent-line span{font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink)}
+.rsv-warn{margin-top:12px;padding:10px 12px;border:1px solid var(--ink);background:#FFFFFF;font-family:var(--sans);font-size:12.5px;line-height:1.6;color:var(--ink)}
+.rsv-warn[hidden]{display:none}
+.rsv-btn.is-off{opacity:.38;pointer-events:none}
+.rsv-btn:disabled{opacity:.38;cursor:not-allowed}
+.rv-disclosure{font-family:var(--serif);font-size:15px;line-height:1.75;color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);max-width:76ch}
+.gv-disclosure{font-family:var(--serif);font-style:normal;font-size:12.5px;line-height:1.7;color:var(--ink-2);padding:10px 12px;border:1px solid var(--line-soft);background:#FFFFFF;margin-bottom:8px}
+.ftr-policy{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ftr-policy .ftr-dot{opacity:.5}
+.legalm{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center;background:rgba(26,26,26,.46);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:sheet-fade .26s ease}
+.legalm[hidden]{display:none}
+.legalm-panel{position:relative;width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #1A1A1A;box-shadow:0 -24px 70px rgba(26,26,26,.24);animation:sheet-rise .34s cubic-bezier(.2,.85,.25,1);outline:none}
+.legalm-top{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px var(--pad) 14px;border-bottom:1px solid var(--line)}
+.legalm-kicker{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.5;margin:0}
+.legalm-title{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.8vw,34px);line-height:1.1;letter-spacing:.005em;margin:6px 0 0}
+.legalm-updated{flex:0 0 auto;margin:0;padding:10px var(--pad);border-bottom:1px solid var(--line-soft);font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.legalm-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.legalm-intro{font-family:var(--serif);font-size:16.5px;line-height:1.8;color:var(--ink-2);margin:0 0 14px;max-width:70ch}
+.legalm-sec{padding:14px 0;border-top:1px solid var(--line-soft)}
+.legalm-sec h3{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.legalm-sec p{font-family:var(--serif);font-size:15px;line-height:1.85;color:var(--ink-2);margin:0;max-width:72ch}
+.legalm-contact{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11px;line-height:1.7;color:var(--muted);letter-spacing:.02em}
+@media (max-width:639.98px){
+  .cur-block{width:100%}
+  .legalm-panel{max-height:94vh}
+}
+:lang(zh) .legalm-sec p,:lang(ja) .legalm-sec p{letter-spacing:.02em;line-height:1.95}
+:lang(ko) .legalm-sec p{line-height:1.9}
 </style>
 <script>
 (function(){
@@ -2075,7 +2116,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     <div class="ftr-col"><h3 id="ftrDistrictsTitle"></h3><p id="ftrDistricts"></p></div>
     <div class="ftr-bottom">
       <p id="ftrBottom"></p>
-      <p class="ftr-policy"><button type="button" class="ftr-link" id="ftrPolicy" data-act="policy-go"></button></p>
+      <p class="ftr-policy"><button type="button" class="ftr-link" id="ftrPolicy" data-act="policy-go"></button><span class="ftr-dot" aria-hidden="true">·</span><button type="button" class="ftr-link" id="ftrPrivacy" data-act="legal-open" data-kind="privacy"></button><span class="ftr-dot" aria-hidden="true">·</span><button type="button" class="ftr-link" id="ftrTerms" data-act="legal-open" data-kind="terms"></button></p>
       <div class="ftr-legal" id="ftrLegal">
         <h3 id="ftrBizTitle"></h3>
         <dl class="ftr-biz">
@@ -2134,6 +2175,20 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   </div>
 </div>
 
+<div class="legalm" id="legalModal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legalm-panel" role="document" tabindex="-1">
+    <div class="legalm-top">
+      <div>
+        <p class="legalm-kicker" id="legalKicker"></p>
+        <h2 class="legalm-title" id="legalTitle"></h2>
+      </div>
+      <button type="button" class="sheet-x" data-act="legal-close" aria-label="Close">✕</button>
+    </div>
+    <p class="legalm-updated" id="legalUpdated"></p>
+    <div class="legalm-body" id="legalBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2148,6 +2203,23 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   var LANG_LABEL = { en: ['EN', 'EN'], zh: ['简中', '簡'], zhtw: ['繁中', '繁'], ja: ['日本語', '日'], ko: ['한국어', '한'] };
   var LANG_NAME = { en: 'English', zh: '简体中文', zhtw: '繁體中文', ja: '日本語', ko: '한국어' };
   var LANG_TAG = { en: 'en', zh: 'zh-Hans', zhtw: 'zh-Hant', ja: 'ja', ko: 'ko' };
+  var K_REF = 'sgt.ref';
+  var K_UTM = 'sgt.utm';
+  function langFromTag(tag){
+    var t = String(tag || '').toLowerCase().replace(/_/g, '-');
+    if (!t) return '';
+    if (t === 'en' || t.indexOf('en-') === 0) return 'en';
+    if (t === 'ko' || t.indexOf('ko-') === 0) return 'ko';
+    if (t === 'ja' || t.indexOf('ja-') === 0) return 'ja';
+    if (t === 'zhtw' || t === 'zh-hant' || t.indexOf('zh-hant') === 0 || t === 'zh-tw' || t === 'zh-hk' || t === 'zh-mo' || t.indexOf('zh-tw') === 0 || t.indexOf('zh-hk') === 0 || t.indexOf('zh-mo') === 0) return 'zhtw';
+    if (t === 'zh' || t === 'zh-hans' || t.indexOf('zh-hans') === 0 || t.indexOf('zh-cn') === 0 || t.indexOf('zh-sg') === 0 || t.indexOf('zh-') === 0) return 'zh';
+    return '';
+  }
+  function qsParam(name){
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search || '');
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); } catch (e) { return ''; }
+  }
 
   var PRICE = { essential: 289000, signature: 429000, vip: 599000 };
   var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, airport: 110000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, eorayeon: 30000 };
@@ -2209,10 +2281,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         formTitle: 'Booking request',
         packageLabel: 'Package',
         curLabel: 'Currency',
-        curNote: 'Reference estimate · billed in KRW',
+        curNote: 'Reference conversion as of 2026-12-27 · Final charge in KRW',
+        refCodeLabel: 'Creator referral / promo code (optional)',
+        refCodePh: 'e.g. SGT-XXXX',
+        refCodeHint: 'Optional — for creator or partner referrals. It is added to your booking summary so we can credit the right person.',
+        rsvRefLine: 'Referral code',
+        rsvUtmLine: 'Campaign (UTM)',
+        photoConsentLabel: 'Allow optional promotional photo use',
+        photoConsentHint: 'Optional and unchecked by default. If ticked, we may share selected photos on our website or social media with credit — you can withdraw at any time.',
+        rsvPhotoYes: 'Photo use consent: Allowed — optional promotional use',
+        rsvPhotoNo: 'Photo use consent: Not given — not used for promotion',
+        pastDateWarn: 'Please choose today or a later date — past dates cannot be sent.',
+        privacyLink: 'Privacy Policy',
+        termsLink: 'Terms of Service',
         priceFrom: 'From',
         walkK: 'On foot',
-        walkBadge: 'All stops within walking distance — every studio and add-on is 0–15 minutes on foot from its subway exit.',
+        walkBadge: 'Exact walk times by district — Jongno 0–2 min walk · Seongsu 20–26 min walk (taxi 5–8 min) · Myeongdong taxi 10–16 min.',
         addonsAlways: 'Available in every district',
         addBtn: 'Add',
         addedBtn: 'Added',
@@ -2297,7 +2381,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         bookPkg: 'Book this package',
         pkgSelect: 'Choose your package',
         pkgSelectNote: 'Switch any time — the total updates as you go.',
-        directPerk: 'Direct booking on this site — Signature and VIP include two extra retouched photos.',
+        directPerk: 'Direct booking on this site — we confirm the studio slot and quote before you pay, with one contact on WhatsApp, KakaoTalk or email.',
         pkSubEssential: 'Colour and makeup, no shoot',
         pkSubSignature: 'Colour, makeup and a shoot',
         pkSubVip: 'The full day, a private studio portrait and a shopping route',
@@ -2309,7 +2393,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayArriveD: 'Ten minutes early, a tea, and a look through the colour books before your session starts.',
         dayAfter: 'Free from {time}. Retouched images reach you within 7–14 days.',
         faqTitle: 'Questions before you book',
-        faqLede: 'The six things guests ask us most, answered plainly.',
+        faqLede: 'The questions guests ask us most, answered plainly.',
         barSel: 'Your selection',
         barBook: 'Book now',
         barAddons: '+{n} add-ons',
@@ -2331,7 +2415,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
         reqSubmit: 'Create my request',
         reqSummaryTitle: 'Your request is ready',
-        reqSummarySub: 'Send it to us on {channel}. We hold the slot for 24 hours and reply with a confirmed quote within one business day.',
+        reqSummarySub: 'Send it to us on {channel}. We hold the slot for 24 hours and reply with a confirmed quote within 2 hours (09:00–22:00 KST).',
         reqRef: 'Reference',
         reqCopy: 'Copy the request',
         reqCopied: 'Copied to the clipboard.',
@@ -2365,7 +2449,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reviews: { label: 'Reviews', title: 'What guests wrote, in their own words', lede: 'Real reviews from the Google Maps listings of the studios and ateliers we send you to, translated into your language — tap Original on any review to read it exactly as posted.' },
         locations: { label: 'Locations', title: 'Where to receive your day', lede: 'Choose a district when you book. Our confirmed partner studios are in Myeongdong, Seongsu and Jongno, and the studios in each district are a short bus or taxi ride apart.' },
         partners: { label: 'Partners', title: 'The studios, up close', lede: 'The partners behind our routes in Seongsu, Myeongdong and Jongno: the rooms, the artists and the tables we send you to. Each one is visited, agreed at the same rate for every guest, and kept on the list only while it holds our timing.' },
-        booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within one business day.' }
+        booking: { label: 'Package & Booking', title: 'Three ways to spend the day', lede: 'Pick a package, add what you like, and send the request. We reply within 2 hours (09:00–22:00 KST).' }
       },
       home: {
         label: 'Seoul · Korea',
@@ -2608,6 +2692,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         {
           q: 'When do I receive my retouched photos and digital add-ons?',
           a: 'All original unedited photos are sent digitally within 24 hours (same day to next day) via Google Drive or email. Retouched portraits take 7–14 days via Google Drive or email — exact count per package: 1–3 retouched (VIP 2). Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF is delivered within 24 hours of your session and the 15-second Reel within 48 hours.'
+        },
+        {
+          q: 'Can a companion come along or wait during my session? Can minors book?',
+          a: 'Each studio is private, so a companion can usually sit in the waiting area — some sessions allow one guest to watch or join, and others ask companions to wait outside, so we confirm this with the studio for your date when you book. Guests under 18 need a parent or guardian’s consent and, depending on the studio, a guardian present; tell us the age in your booking request and we confirm before you pay.'
+        },
+        {
+          q: 'Will my photos be used on your website or social media?',
+          a: 'Only if you say yes. Promotional or social-media use of your photos is optional and off by default — leave the “Allow optional promotional photo use” box unticked in Step 4 and your photos are used only to deliver your session. If you tick it, we may share selected photos with credit, and you can withdraw that consent at any time by WhatsApp or email.'
+        },
+        {
+          q: 'How do refunds work, and are there card or PayPal fees?',
+          a: 'If we cannot confirm your date, you pay nothing — and anything already paid is refunded in full. Cancelling more than 24 hours before your first studio appointment gives a full refund to your original payment method. We submit approved refunds within 2 business days; PayPal or your card issuer usually takes 5–10 business days to post the money, and we send the refund confirmation by email or WhatsApp. Your PayPal invoice shows the exact amount before you pay; any fee set by PayPal or your card issuer (for example a currency-conversion fee) is theirs, and we do not add a hidden surcharge.'
+        },
+        {
+          q: 'I have sensitive skin or allergies — and what about contact lenses and bare skin?',
+          a: 'Tell us in the “Anything to prepare” box when you send your request — product allergies (fragrance, preservatives, latex, metals), sensitive skin, pregnancy or recent treatments — and we check with the studio before you pay. Artists can skip or swap products where possible, or you can bring your own; whether a patch test is available depends on the studio and is confirmed at booking. For personal colour, come bare-faced or with light makeup and take out coloured contact lenses if you can — the drape test reads your natural skin tone, and hair & makeup follows straight after.'
         }
       ],
       notices: {
@@ -2688,7 +2788,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: 'A calm first day, with good coffee between studios.',
           transit: 'PARKJUN BEAUTYLAB — Konkuk University Station Exit 6, about 8 minutes on foot · STICKAROUND — Seongsu Station Exit 1, about 15 minutes on foot · EYES\'U Studio — Seongsu Station, about 5 minutes on foot.',
           course: [
-            { time: '10:00', t: 'Personal colour', d: '60 min · consultation and palette card · studio confirmed in your booking reply' },
+            { time: '10:00', t: 'Personal colour', d: '60 min · consultation and palette card · finalizing partner — confirmed upon booking' },
             { time: '11:30', t: 'Hair & makeup', d: '90 min · at PARKJUN BEAUTYLAB, 3F Dongil-ro 18-gil 11' },
             { time: '13:15', t: 'Café & lunch break', d: '75 min · a local café and a light lunch, with a short list of places' },
             { time: '14:30', t: 'Studio portrait', d: '30 min at STICKAROUND for Signature — Personal Light, 1 retouched portrait the same or next day · 60 min for VIP at EYES\'U STUDIO, 2F Yeonmujang 7-gil 10-1' }
@@ -2714,7 +2814,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: 'A heritage day around your portrait — the palace gates and hanok streets are on the same side of town.',
           transit: 'SAM STUDIO — Jonggak Station Exit 11, right in front of the exit (4F, Tongil Building, 12 Jongno 2-ga, Jongno-gu) · DASEEBOM STUDIO — about 5 minutes on foot from Jonggak Station (4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong).',
           course: [
-            { time: '11:00', t: 'Personal colour', d: '60 min · consultation and palette card · studio confirmed in your booking reply' },
+            { time: '11:00', t: 'Personal colour', d: '60 min · consultation and palette card · finalizing partner — confirmed upon booking' },
             { time: '12:30', t: 'Hair & makeup', d: '90 min · look built from your palette · studio confirmed in your booking reply' },
             { time: '14:15', t: 'Café & lunch break', d: '75 min · Insadong tea houses and the Ikseon-dong alleys on foot' },
             { time: '15:30', t: 'Profile portrait', d: '30 min · at SAM STUDIO, 4F Tongil Building, 12 Jongno 2-ga · one-to-one profile portrait, 3 retouched cuts within 3 days' }
@@ -2755,7 +2855,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       confirm: {
         label: 'Booking request',
         title: 'Thank you — we have your request.',
-        body: 'We will reply on {channel} within one business day with available studios, a confirmed quote and a payment link.',
+        body: 'We will reply on {channel} within 2 hours (09:00–22:00 KST) with available studios, a confirmed quote and a payment link.',
         ref: 'Reference',
         package: 'Package',
         date: 'Date',
@@ -2841,6 +2941,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         noteMore: 'On 24 December 2026 Google lists {total} reviews across these {n} partners. Here are the {shown} reviews each listing shows in full, word for word; tap Google Maps on any review to read the rest on the listing.',
         title: 'Verified partner ratings, and our first guest reviews',
         lede: 'Every figure below is read from Google Maps for the studio or atelier we actually send you to. We write none of them, and we do not round them up.',
+        disclosure: 'Source note: the {shown} Google reviews shown here are selected Google reviews from our verified partner studios — not yet SEOUL GLOW TRIP direct guest reviews. As reviews from our own guests accumulate, they will replace and supplement this list.',
         statLabel: 'Google reviews across {n} confirmed partners',
         colWho: 'Partner',
         colRating: 'Google rating',
@@ -2891,7 +2992,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "lede": "The studio that runs each session of your day, its address and the subway exit to walk out of — in Myeongdong, Seongsu and Jongno.",
         "tabsLabel": "Choose a district",
         "confirmed": "Confirmed partner",
-        "finalizing": "Finalizing partner in this district",
+        "finalizing": "Finalizing partner — confirmed upon booking",
         "uponBooking": "Confirmed upon booking",
         "pendingNote": "The studio for this stop in {d} is being finalised now. Its name, address, map pin and nearest subway exit are sent in your booking reply before you pay.",
         "addressK": "Address",
@@ -3324,7 +3425,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'Photographs of the studio and its sessions, supplied by DASEEBOM STUDIO for this introduction. Tap any photograph to see it larger.'
       }
       ],
-      qa: {"kicker": "Concierge Q&A · Ask anything", "title": "Ask about your day in Seoul", "lede": "Straight answers from our confirmed studio notes — payments, languages, timing, prep, pickup and more. Tap a question or type your own. Nothing is sent until you choose WhatsApp.", "placeholder": "Type your question — e.g. “How much is airport pickup?”", "ask": "Ask", "you": "You asked", "bot": "Concierge", "wa": "Ask on WhatsApp", "waHint": "Prefer a person? The same question goes to our team on WhatsApp — replies within ~2h.", "fallbackHint": "Send it to our team on WhatsApp — we reply within ~2h.", "fallback": "I don’t have a confirmed answer for that in my notes yet. Send it to our team on WhatsApp and we will reply within about 2 hours.", "note": "Every answer is written from our confirmed studio and policy notes — no guesses, no outside calls.", "chipsAria": "Frequently asked questions — tap to ask", "chips": {"booking": "How does booking & PayPal work?", "language": "Do studios speak English / Japanese / Chinese?", "group": "Can I come alone or with a friend?", "duration": "How long is each package?", "prep": "How should I prep my face and hair?", "cancel": "What if I’m late or need to cancel?", "pickup": "How much is airport pickup?", "luggage": "Can I bring luggage / what if it rains?"}, "answers": {"booking": "Send a booking request with your date, a first and second choice time, your guests, district and any add-ons. Nothing is charged on this page. We check the studio’s slot first, then reply with a confirmed quote within one business day. Once confirmed, the full amount is paid in advance in KRW or USD by card, bank transfer or PayPal (direct PayPal invoice). Your slot is held from that moment, and there is nothing to settle at the studio on the day.", "language": "Our main studios — CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES'U Studio — work in English, Chinese and Japanese. STICKAROUND (the Signature portrait in Seongsu) offers simple Japanese, with a translator as needed, and handles English and other languages through a translator app, with SEOUL GLOW TRIP assisting if a detailed explanation is needed. PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.", "group": "Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm.", "duration": "Glow Essential runs 2.5–3 hours, Seoul Glow Signature 4–5 hours, and Seoul Glow VIP Private 6–7 hours. Studio hours vary and are confirmed upon booking — the desk replies daily 09:00–22:00 KST. First studio slots run from 09:30 to 15:00 — give a first and a backup time in your request and we confirm the exact start.", "prep": "Come with bare skin or light makeup, skip coloured contact lenses if you can, and wear a white or neutral top. Arrive with clean, dry hair — no heavy wax or oil — and a button-down or wide-neck top so your hair & makeup stays intact. VIP guests shoot a private studio portrait, so bring one backup outfit in solid, neutral tones. Arrive 5–10 minutes early and wear comfortable walking shoes.", "cancel": "Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. Message us on WhatsApp, KakaoTalk or email before the 24-hour mark.", "pickup": "Private Airport Pickup is {pickup} per car — one flat rate per car (up to 3 guests, Incheon Airport → your Seoul hotel), never multiplied by guests. Add it on the Package page; final timing and any late-night surcharge are confirmed after you send your flight details.", "luggage": "We don’t arrange luggage storage ourselves — each studio is different, so message us on WhatsApp with your luggage details before booking and we will check that studio for your date. If rain or severe weather makes the day unsafe, you can choose a full reschedule or a full refund.", "price": "The three packages are Glow Essential {p_essential}, Seoul Glow Signature {p_signature} and Seoul Glow VIP Private {p_vip} per person. Add-ons are priced per person, except Private Airport Pickup, which is a flat {pickup} per car. Prices are billed in KRW; the other currencies are reference estimates only.", "district": "One day runs in one district. Myeongdong: CAN BEAUTY (personal colour) and CHUNG STUDIO (portrait). Seongsu: PARKJUN BEAUTYLAB (hair & makeup), STICKAROUND (Signature portrait) and EYES'U STUDIO (VIP portrait). Jongno · Anguk: SAM STUDIO · Jongno (profile portrait, Jonggak Station Exit 11) and DASEEBOM STUDIO (VIP hair & makeup). Stops in a district are a short walk or a 10–15 minute bus or taxi ride apart.", "photo": "All original unedited photos are sent digitally within 24 hours (same day to next day) via Google Drive or email. Retouched portraits take 7–14 days via Google Drive or email — exact count per package: 1–3 retouched (VIP 2). Signature includes one concept at your district’s partner studio (STICKAROUND in Seongsu); VIP includes the private studio portrait — 2 retouched portraits. Booking directly on this site adds two extra retouched photos to Signature and VIP. Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF arrives within 24 hours and the 15-second Reel within 48 hours.", "color": "Personal colour is a 60-minute one-to-one session: a consultant drapes the colours that suit your skin, and you keep the printed colour card plus a palette shopping list PDF for Olive Young & CHICOR.", "makeup": "K-beauty hair & makeup is 90 minutes, built around the colour palette you found that morning and set to last the day.", "addons": "Add-ons depend on your district and are priced per person, except Private Airport Pickup — one flat {pickup} per car. Examples: Shopping route ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15-Second Seoul Glow Reel ₩49,000 · Skin Spa Myeongdong facial from ₩132,000 · LEESLE norigae class ₩30,000 · Eorayeon hand-carved seal ₩30,000 · Mano Lab leather class ₩70,000. Everything available is listed on the Package page once you pick a district.", "contact": "WhatsApp or KakaoTalk +82 10-4851-0451 · email abcabcassd@naver.com · Instagram @seoulglowtrip.official. We reply within about 2 hours on WhatsApp, KakaoTalk or email, and every booking is confirmed with the studio before you pay."}},
+      qa: {"kicker": "Concierge Q&A · Ask anything", "title": "Ask about your day in Seoul", "lede": "Straight answers from our confirmed studio notes — payments, languages, timing, prep, pickup and more. Tap a question or type your own. Nothing is sent until you choose WhatsApp.", "placeholder": "Type your question — e.g. “How much is airport pickup?”", "ask": "Ask", "you": "You asked", "bot": "Concierge", "wa": "Ask on WhatsApp", "waHint": "Prefer a person? The same question goes to our team on WhatsApp — replies within ~2h.", "fallbackHint": "Send it to our team on WhatsApp — we reply within ~2h.", "fallback": "I don’t have a confirmed answer for that in my notes yet. Send it to our team on WhatsApp and we will reply within about 2 hours.", "note": "Every answer is written from our confirmed studio and policy notes — no guesses, no outside calls.", "chipsAria": "Frequently asked questions — tap to ask", "chips": {"booking": "How does booking & PayPal work?", "language": "Do studios speak English / Japanese / Chinese?", "group": "Can I come alone or with a friend?", "duration": "How long is each package?", "prep": "How should I prep my face and hair?", "cancel": "What if I’m late or need to cancel?", "pickup": "How much is airport pickup?", "luggage": "Can I bring luggage / what if it rains?"}, "answers": {"booking": "Send a booking request with your date, a first and second choice time, your guests, district and any add-ons. Nothing is charged on this page. We check the studio’s slot first, then reply with a confirmed quote within 2 hours (09:00–22:00 KST). Once confirmed, the full amount is paid in advance in KRW or USD by card, bank transfer or PayPal (direct PayPal invoice). Your slot is held from that moment, and there is nothing to settle at the studio on the day.", "language": "Our main studios — CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES'U Studio — work in English, Chinese and Japanese. STICKAROUND (the Signature portrait in Seongsu) offers simple Japanese, with a translator as needed, and handles English and other languages through a translator app, with SEOUL GLOW TRIP assisting if a detailed explanation is needed. PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.", "group": "Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm.", "duration": "Glow Essential runs 2.5–3 hours, Seoul Glow Signature 4–5 hours, and Seoul Glow VIP Private 6–7 hours. Studio hours vary and are confirmed upon booking — the desk replies daily 09:00–22:00 KST. First studio slots run from 09:30 to 15:00 — give a first and a backup time in your request and we confirm the exact start.", "prep": "Come with bare skin or light makeup, skip coloured contact lenses if you can, and wear a white or neutral top. Arrive with clean, dry hair — no heavy wax or oil — and a button-down or wide-neck top so your hair & makeup stays intact. VIP guests shoot a private studio portrait, so bring one backup outfit in solid, neutral tones. Arrive 5–10 minutes early and wear comfortable walking shoes.", "cancel": "Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. Message us on WhatsApp, KakaoTalk or email before the 24-hour mark.", "pickup": "Private Airport Pickup is {pickup} per car — one flat rate per car (up to 3 guests, Incheon Airport → your Seoul hotel), never multiplied by guests. Add it on the Package page; final timing and any late-night surcharge are confirmed after you send your flight details.", "luggage": "We don’t arrange luggage storage ourselves — each studio is different, so message us on WhatsApp with your luggage details before booking and we will check that studio for your date. If rain or severe weather makes the day unsafe, you can choose a full reschedule or a full refund.", "price": "The three packages are Glow Essential {p_essential}, Seoul Glow Signature {p_signature} and Seoul Glow VIP Private {p_vip} per person. Add-ons are priced per person, except Private Airport Pickup, which is a flat {pickup} per car. Prices are billed in KRW; the other currencies are reference estimates only.", "district": "One day runs in one district. Myeongdong: CAN BEAUTY (personal colour) and CHUNG STUDIO (portrait). Seongsu: PARKJUN BEAUTYLAB (hair & makeup), STICKAROUND (Signature portrait) and EYES'U STUDIO (VIP portrait). Jongno · Anguk: SAM STUDIO · Jongno (profile portrait, Jonggak Station Exit 11) and DASEEBOM STUDIO (VIP hair & makeup). Stops in a district are a short walk or a 10–15 minute bus or taxi ride apart.", "photo": "All original unedited photos are sent digitally within 24 hours (same day to next day) via Google Drive or email. Retouched portraits take 7–14 days via Google Drive or email — exact count per package: 1–3 retouched (VIP 2). Signature includes one concept at your district’s partner studio (STICKAROUND in Seongsu); VIP includes the private studio portrait — 2 retouched portraits. Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF arrives within 24 hours and the 15-second Reel within 48 hours.", "color": "Personal colour is a 60-minute one-to-one session: a consultant drapes the colours that suit your skin, and you keep the printed colour card plus a palette shopping list PDF for Olive Young & CHICOR.", "makeup": "K-beauty hair & makeup is 90 minutes, built around the colour palette you found that morning and set to last the day.", "addons": "Add-ons depend on your district and are priced per person, except Private Airport Pickup — one flat {pickup} per car. Examples: Shopping route ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15-Second Seoul Glow Reel ₩49,000 · Skin Spa Myeongdong facial from ₩132,000 · LEESLE norigae class ₩30,000 · Eorayeon hand-carved seal ₩30,000 · Mano Lab leather class ₩70,000. Everything available is listed on the Package page once you pick a district.", "contact": "WhatsApp or KakaoTalk +82 10-4851-0451 · email abcabcassd@naver.com · Instagram @seoulglowtrip.official. We reply within about 2 hours on WhatsApp, KakaoTalk or email, and every booking is confirmed with the studio before you pay."}},
+      legal: {"kicker": "SEOUL GLOW TRIP · Legal", "updated": "Last updated 2026-12-27", "privacy": {"title": "Privacy Policy", "intro": "SEOUL GLOW TRIP is a small booking concierge for K-beauty studio days in Seoul. This page explains, in plain words, what information we handle and what we do not.", "items": [{"h": "What we collect", "p": "When you build a booking request on this site, what you type — preferred date and times, guests, district, add-ons, reply channel and contact ID, note, an optional referral/promo code, campaign (UTM) tags from the link you arrived on, and the optional photo-use consent — stays in your own browser and is sent to us only when you press Copy, WhatsApp or Email and send the message yourself. If you message us on WhatsApp, KakaoTalk, Instagram or Naver mail, we receive what you send there."}, {"h": "How we use it", "p": "Only to check studio availability with the partner studio, send a confirmed quote and payment link, prepare and run your day, deliver your photos and aftercare notes, and keep the booking record for accounting. We do not sell your information and we do not run advertising or analytics trackers on this site."}, {"h": "Who sees it", "p": "Partner studios receive only what they need for your session — for example the date and time, guests, and any allergy or preparation notes you give us. WhatsApp (Meta), Instagram (Meta), Naver, Google Maps and PayPal are third-party services with their own privacy rules. Inside the Pickle app, the choices you save on this page stay in the mini-app storage of your own account."}, {"h": "What stays on your device", "p": "This page saves a few browser storage keys — language, reference currency, selected package, district, add-ons, referral code, campaign tag and your last request card — so your choices survive a reload. You can clear them any time from your browser settings."}, {"h": "Photos & consent", "p": "Promotional or social-media use of your photos is optional and off by default. If you allow it in Step 4, we may share selected photos with credit; you can withdraw that consent at any time by WhatsApp or email."}, {"h": "Your choices", "p": "Ask us any time to see, correct or delete the booking details we hold — email abcabcassd@naver.com or WhatsApp +82 10-4851-0451. Records of paid bookings may be kept as long as Korean tax and accounting rules require. This is a plain, lightweight policy for a small concierge service, not legal advice; if anything is unclear before you book, ask us."}], "contact": "Privacy questions: abcabcassd@naver.com · WhatsApp +82 10-4851-0451 · SEOUL GLOW TRIP (서울글로우트립), Business Registration No. 208-26-13604"}, "terms": {"title": "Terms of Service", "intro": "These are the working terms for a booking made through SEOUL GLOW TRIP (서울글로우트립), a Korean sole-proprietor concierge service (Business Registration No. 208-26-13604). They describe how our booking process works, in plain words.", "items": [{"h": "What we do", "p": "We plan and coordinate a one-day K-beauty experience in Seoul with independent partner studios — personal colour, hair & makeup, a studio portrait and optional add-ons. The partner studios deliver their own services; we handle your request, confirmation, route notes and communication."}, {"h": "Booking & payment", "p": "Nothing is charged on this website. You send a request with your date, two preferred times, guests, district and any add-ons. We check availability with the studio and reply with a confirmed quote within 2 hours (09:00–22:00 KST). If your date or studio cannot be confirmed, you pay nothing — and any payment already made is refunded in full. Once confirmed, the full amount is paid in advance in KRW by card, bank transfer or PayPal invoice. Other currencies shown on the site are reference conversions as of 2026-12-27; the final charge is in KRW."}, {"h": "Cancellation, late arrivals & refunds", "p": "Free cancellation or reschedule up to 24 hours before your first studio appointment, with a full refund to your original payment method. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. We submit approved refunds within 2 business days; PayPal or your card issuer usually takes 5–10 business days to post them."}, {"h": "Prices, fees & partner details", "p": "All prices are in Korean won and include VAT as listed. Add-ons are per person except Private Airport Pickup, which is a flat rate per car. Any fee set by PayPal or your card issuer — for example a currency-conversion fee — is shown in your PayPal invoice before you pay. Some partner slots (including personal colour in Seongsu) are marked “Finalizing partner — confirmed upon booking”; the exact studio is named in your booking reply before you pay."}, {"h": "Photos & content", "p": "Retouched-photo counts and delivery times follow the partner studio’s terms as listed on the Package page (1–3 retouched per package; VIP 2). Originals and retouched files are delivered digitally. Promotional use of your photos requires your optional consent in Step 4; without it, your photos are used only to deliver your day."}, {"h": "Your part", "p": "Please give accurate date, time and contact details, tell us about allergies, sensitive skin, pregnancy or minors so we can check with the studio, and follow the preparation notes. We may update these terms as the service changes; the date above shows the latest version."}, {"h": "Languages", "p": "These terms are written in five languages for convenience. If any wording is unclear, ask us on WhatsApp or email and we will explain before you book."}], "contact": "SEOUL GLOW TRIP (서울글로우트립) · Business Registration No. 208-26-13604 · abcabcassd@naver.com · WhatsApp +82 10-4851-0451"}},
       policy: {
         "kicker": "Booking policy",
         "title": "Cancellation, refunds & late arrivals",
@@ -3422,10 +3524,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         formTitle: '预约咨询',
         packageLabel: '套餐',
         curLabel: '货币',
-        curNote: '参考换算 · 以韩元（KRW）结算',
+        curNote: '参考换算汇率截至 2026-12-27 · 最终以韩元（KRW）结算',
+        refCodeLabel: '推荐人 / 优惠码（选填）',
+        refCodePh: '例如：SGT-XXXX',
+        refCodeHint: '选填——用于记录创作者或合作方推荐；会自动写入预约摘要，便于为对应的人记录。',
+        rsvRefLine: '推荐码',
+        rsvUtmLine: '活动来源（UTM）',
+        photoConsentLabel: '允许可选的宣传照片使用',
+        photoConsentHint: '选填，默认不勾选。勾选后，我们可能署名分享部分精选照片到网站或社交媒体；随时可以撤回。',
+        rsvPhotoYes: '照片使用同意：允许——可选宣传使用',
+        rsvPhotoNo: '照片使用同意：未同意——不用于宣传',
+        pastDateWarn: '请选择今天或之后的日期——过去的日期无法发送。',
+        privacyLink: '隐私政策',
+        termsLink: '服务条款',
         priceFrom: '起',
         walkK: '步行可达',
-        walkBadge: '所有站点都可步行到达——每个工作室与加选体验，从最近的地铁出口步行 0–15 分钟。',
+        walkBadge: '各区真实步行时间——钟路 0–2 分钟步行 · 圣水 20–26 分钟步行（打车 5–8 分钟）· 明洞打车 10–16 分钟。',
         addonsAlways: '所有街区通用',
         addBtn: '添加',
         addedBtn: '已添加',
@@ -3510,7 +3624,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         bookPkg: '选择此套餐',
         pkgSelect: '选择套餐',
         pkgSelectNote: '随时可以更换，合计数会同步更新。',
-        directPerk: '在本站直接预约——Signature 与 VIP 额外含 2 张精修照片。',
+        directPerk: '在本站直接预约——先确认工作室名额与报价，再付款；全程由同一个联系人通过 WhatsApp、KakaoTalk 或邮箱答复。',
         pkSubEssential: '色彩与妆容，不含拍摄',
         pkSubSignature: '色彩、妆容与拍摄',
         pkSubVip: '完整一天，一组棚拍肖像＋购物路线',
@@ -3522,7 +3636,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayArriveD: '提前十分钟到，先喝杯茶，翻一翻色卡册再开始。',
         dayAfter: '{time} 起自由活动。精修照片7–14 天内送到。',
         faqTitle: '预约前的常见问题',
-        faqLede: '客人问得最多的六件事，直接回答。',
+        faqLede: '客人问得最多的问题，直接回答。',
         barSel: '已选',
         barBook: '立即预约',
         barAddons: '加选 {n} 项',
@@ -3544,7 +3658,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
         reqSubmit: '生成预约请求',
         reqSummaryTitle: '请求卡已生成',
-        reqSummarySub: '请通过 {channel} 发给我们。名额保留 24 小时，我们在一个工作日内回复确认报价。',
+        reqSummarySub: '请通过 {channel} 发给我们。名额保留 24 小时，我们在 2 小时内（09:00–22:00 KST）回复确认报价。',
         reqRef: '编号',
         reqCopy: '复制请求内容',
         reqCopied: '已复制到剪贴板。',
@@ -3578,7 +3692,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reviews: { label: '评价', title: '客人们在 Google 上写下的真实评价', lede: '来自我们合作工作室与体验门店 Google 地图主页的真实评价，已翻译成你的语言——点任意评价的「原文」即可查看发布时的原话。' },
         locations: { label: '位置', title: '在哪里体验', lede: '预约时选择一个街区。目前已确认的合作工作室在明洞、圣水和钟路，同一街区内的工作室乘公交或打车一小段路即可到达。' },
         partners: { label: '合作门店', title: '合作门店，走近一点', lede: '圣水、明洞与钟路路线背后的合作工作室：我们送你去的那间房、那位老师和那张工作台。每一家都由我们亲自到访，以统一价格签约，守时守标准才会留在名单上。' },
-        booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在一个工作日内回复。' }
+        booking: { label: '套餐与预约', title: '一天，三种过法', lede: '选一个套餐，加上想要的项目，然后发送咨询。我们在 2 小时内（09:00–22:00 KST）回复。' }
       },
       home: {
         label: '韩国 · 首尔',
@@ -3821,6 +3935,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         {
           q: '精修照片和数字加选什么时候能收到？',
           a: '全部原片（未修）会在 24 小时内（当天至次日）通过 Google Drive 或邮箱发送。精修肖像需要 7–14 天，同样通过 Google Drive 或邮箱交付——每个套餐的精修张数：1–3 张（VIP 2 张）。需要冲印或加急修图？在 WhatsApp 上问我们。Lookbook PDF 在体验结束后 24 小时内交付，15 秒短片在 48 小时内交付。'
+        },
+        {
+          q: '朋友可以陪同或在现场等待吗？未成年人可以预约吗？',
+          a: '工作室都是私密的，同行者通常可以在等候区等候——有些场次允许一位同行者旁观或参与，有些则请同行者在外面等候，因此我们会在预约时向当天的工作室确认。18 岁以下需监护人同意，视工作室要求也可能需要监护人在场；请在预约请求中注明年龄，我们会在付款前确认。'
+        },
+        {
+          q: '我的照片会用在你们的网站或社交媒体上吗？',
+          a: '只有你同意才会。照片用于宣传或 SNS 是可选项目，默认关闭——第 4 步的“允许可选的宣传照片使用”不勾选，你的照片就只用于交付本次体验。如果你勾选，我们可能会署名分享部分精选照片；你随时可以通过 WhatsApp 或邮件撤回这项同意。'
+        },
+        {
+          q: '退款怎么处理？刷卡或 PayPal 有手续费吗？',
+          a: '如果无法确认你的日期，不收取任何费用——已支付的款项将全额退还。首个工作室预约开始前 24 小时以上取消，可全额退款至原支付方式。我们在 2 个工作日内提交退款；PayPal 或发卡行通常需要 5–10 个工作日入账，并会通过邮件或 WhatsApp 发送退款确认。付款前 PayPal 账单会写明准确金额；PayPal 或发卡行收取的费用（例如货币转换费）由他们设定，我们不另收隐藏费用。'
+        },
+        {
+          q: '皮肤敏感或有过敏、戴隐形眼镜、素颜——要怎么准备？',
+          a: '提交预约请求时请在“需要准备的事项”里告诉我们——产品过敏（香精、防腐剂、乳胶、金属等）、敏感肌、怀孕或近期做过医美——我们会在付款前向工作室确认。化妆师会尽量避开或更换产品，你也可以自带；是否能做皮肤测试取决于工作室，预约时确认。做个人色彩诊断请素颜或淡妆，尽量摘掉彩色隐形眼镜——色布测试需要看自然肤色；之后马上进行妆发。'
         }
       ],
       notices: {
@@ -3901,7 +4031,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: '适合想要安静的第一天、在工作室之间喝杯咖啡的人。',
           transit: 'PARKJUN BEAUTYLAB — 建大入口站 6 号出口，步行约 8 分钟 · STICKAROUND — 圣水站 1 号出口，步行约 15 分钟 · EYES\'U Studio — 圣水站，步行约 5 分钟。',
           course: [
-            { time: '10:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 具体工作室在预约回复中确认' },
+            { time: '10:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 合作方确认中 — 预约时确认' },
             { time: '11:30', t: '发型与妆容', d: '90 分钟 · PARKJUN BEAUTYLAB，东一路18街 11 3层' },
             { time: '13:15', t: '咖啡与午餐', d: '75 分钟 · 附近咖啡店与简单午餐，我们附一份清单' },
             { time: '14:30', t: '棚拍肖像', d: 'Signature 约 30 分钟 · 在 STICKAROUND（Personal Light，1 张精修当日或次日交付）· VIP 60 分钟在 EYES\'U STUDIO，延武场7街 10-1 2层' }
@@ -3927,7 +4057,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: '适合把形象照和古迹排在一天的客人——宫门与韩屋街都在同一个方向。',
           transit: 'SAM STUDIO — 钟阁站 11 号出口，出站即到（首尔 钟路区 钟路2街 12 统一大厦 4层 401号）· DASEEBOM STUDIO — 钟阁站步行约 5 分钟（钟路区 三一大路19街 6 4层，贯铁洞）。',
           course: [
-            { time: '11:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 具体工作室在预约回复中确认' },
+            { time: '11:00', t: '个人色彩', d: '60 分钟 · 诊断与色卡 · 合作方确认中 — 预约时确认' },
             { time: '12:30', t: '发型与妆容', d: '90 分钟 · 依色板打造造型 · 具体工作室在预约回复中确认' },
             { time: '14:15', t: '咖啡与午餐', d: '75 分钟 · 仁寺洞的茶馆与益善洞的小巷，步行可达' },
             { time: '15:30', t: '形象照拍摄', d: '30 分钟 · SAM STUDIO，钟路2街 12 统一大厦 4层 · 一对一形象照，3 张精修 3 天内线上交付' }
@@ -3968,7 +4098,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       confirm: {
         label: '预约咨询',
         title: '已收到你的预约，谢谢。',
-        body: '我们会通过 {channel} 在一个工作日内回复可预约的工作室、确认报价与付款链接。',
+        body: '我们会通过 {channel} 在 2 小时内（09:00–22:00 KST）回复可预约的工作室、确认报价与付款链接。',
         ref: '编号',
         package: '套餐',
         date: '日期',
@@ -4054,6 +4184,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         noteMore: '截至 2026 年 12 月 24 日，Google 上这 {n} 家门店共有 {total} 条评价。这里逐字列出各主页完整公开显示的 {shown} 条；点任意评价上的 Google 地图可查看其余评价。',
         title: '合作方真实评分，和第一批客人的评价',
         lede: '以下数字全部取自 Google 地图上我们实际安排前往的工作室与工坊。没有一条由我们撰写，也没有做任何取整。',
+        disclosure: '来源说明：这里展示的 {shown} 条 Google 评价，选自我们已核实合作工作室的 Google 评价，目前还不是 SEOUL GLOW TRIP 直接客人的评价。随着我们自己客人的评价积累，会逐步替换并补充这份列表。',
         statLabel: '{n} 家已确认合作方的 Google 评价合计',
         colWho: '合作方',
         colRating: 'Google 评分',
@@ -4104,7 +4235,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "lede": "一天里每一站由哪间工作室负责、地址在哪里、从哪个地铁口出来走几分钟——明洞、圣水与钟路。",
         "tabsLabel": "选择街区",
         "confirmed": "已确认合作工作室",
-        "finalizing": "正在敲定本区合作工作室",
+        "finalizing": "合作方确认中 — 预约时确认",
         "uponBooking": "预约确认时告知",
         "pendingNote": "{d}这一站的工作室正在签约中。工作室名称、地址、地图定位和最近的地铁出口，会在付款前随预约回复发给你。",
         "addressK": "地址",
@@ -4537,7 +4668,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室与其拍摄作品照片由 DASEEBOM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
-      qa: {"kicker": "礼宾问答 · 什么都可以问", "title": "关于你在首尔的一天，直接问", "lede": "答案全部来自已确认的工作室与政策说明——付款、语言、时长、准备、接送等。点一个问题，或直接输入你的问题。在你选择 WhatsApp 之前，不会发送任何内容。", "placeholder": "输入你的问题，例如“机场接送多少钱？”", "ask": "提问", "you": "你的问题", "bot": "礼宾", "wa": "在 WhatsApp 上询问", "waHint": "想找真人？同样的问题会通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallbackHint": "把问题通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallback": "我的笔记里还没有这个问题的确认答案。请通过 WhatsApp 发给我们的团队，我们会在约 2 小时内回复。", "note": "所有回答均依据已确认的工作室与政策说明——不猜测，不调用外部服务。", "chipsAria": "常见问题——点击即可提问", "chips": {"booking": "如何预约和用 PayPal 付款？", "language": "工作室会说英语、日语或中文吗？", "group": "可以一个人来，或和朋友一起吗？", "duration": "每个套餐多长时间？", "prep": "脸和头发要怎么准备？", "cancel": "迟到了或要取消怎么办？", "pickup": "机场接送多少钱？", "luggage": "可以带行李吗？下雨怎么办？"}, "answers": {"booking": "在这里提交预约请求：日期、第一和第二希望时间、人数、地区和加购项目。本页面不收取任何费用。我们先向工作室确认名额，并在一个工作日内回复确认报价。确认后，全额需以韩元或美元预付，支持刷卡、银行转账或 PayPal（直接发送 PayPal 账单）。名额自那一刻起为你保留，当天在工作室无需再付款。", "language": "我们的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英语、中文和日语沟通。STICKAROUND（圣水的 Signature 肖像）提供简单日语（必要时使用翻译），英语及其他语言通过翻译 App 沟通，如需详细说明 SEOUL GLOW TRIP 会协助。PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO · 钟路可用英语，DASEEBOM STUDIO 会说法语和基础英语，并配有我们的实时翻译支持。", "group": "非常欢迎一位客人单独前来——工作室都是私密的，一人预约很常见。情侣和朋友可以一起预约；根据当天工作室的容量，可接待两位、三位或更多客人，请告知你们的人数，我们会为你确认。", "duration": "Glow Essential 约 2.5–3 小时，Seoul Glow Signature 约 4–5 小时，Seoul Glow VIP Private 约 6–7 小时。各工作室营业时间不同，预约时确认——咨询每天 09:00–22:00 KST 回复。首个工作室时段为 09:30 至 15:00——请在请求中填写第一和备选时间，我们会确认确切开始时间。", "prep": "请素颜或淡妆前来，尽量摘掉彩色隐形眼镜，并穿白色或中性色上衣。头发请洗净吹干——不要抹厚重的发蜡或发油——穿衬衫领或宽领上衣，方便造型后保持发型。VIP 客人拍一组专属棚拍肖像，请多带一套纯色、中性色备用服装。请提前 5–10 分钟到达，并穿舒适的步行鞋。", "cancel": "首个工作室预约开始前 24 小时以上可免费取消或改期。24 小时内取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间相应缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。请在 24 小时前通过 WhatsApp、KakaoTalk 或邮件联系我们。", "pickup": "私人机场接送为每车 {pickup}——按车计费的固定价格（最多 3 位客人，仁川机场 → 首尔酒店），不按人数乘以倍数。请在套餐页面加购；发送航班信息后，我们会确认最终时间和可能的深夜附加费。", "luggage": "我们不代存行李——每家工作室情况不同，请在预约前通过 WhatsApp 告诉我们行李情况，我们会为你核实当天的工作室。如果下雨或恶劣天气使行程不安全，可选择全额改期或全额退款。", "price": "三个套餐为 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加购按人计价，私人机场接送除外，为每车固定 {pickup}。价格以韩元结算，其他货币仅供参考。", "district": "一天只在一个地区。明洞：CAN BEAUTY（个人色彩）和 CHUNG STUDIO（肖像）。圣水：PARKJUN BEAUTYLAB（发型与化妆）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。钟路 · 安国：SAM STUDIO · 钟路（证件照肖像，钟阁站 11 号出口）和 DASEEBOM STUDIO（VIP 发型与化妆）。同一地区内的各站步行几分钟，或乘公交、出租车 10–15 分钟。", "photo": "全部原片（未修）会在 24 小时内（当天至次日）通过 Google Drive 或邮箱发送。精修肖像需要 7–14 天，同样通过 Google Drive 或邮箱交付——每个套餐的精修张数：1–3 张（VIP 2 张）。Signature 包含所在地区合作工作室的一个概念（圣水为 STICKAROUND）；VIP 包含高级棚拍——一组专属棚拍肖像、2 张精修图。在本站直接预约，Signature 和 VIP 额外加送两张精修照片。需要冲印或加急修图？在 WhatsApp 上问我们。Lookbook PDF 在 24 小时内交付，15 秒 Reel 在 48 小时内交付。", "color": "个人色彩是 60 分钟的一对一诊断：顾问用色布找出最适合你肤色的颜色，你会带走打印的色彩卡，以及一份 Olive Young & CHICOR 购物清单 PDF。", "makeup": "韩式发型与化妆约 90 分钟，围绕你上午测出的色彩搭配来打造，并保持一整天。", "addons": "加购项目因地区而异，按人计价，私人机场接送除外——每车固定 {pickup}。例如：购物路线 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部护理 ₩132,000 起 · LEESLE 诺里开体验 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革体验 ₩70,000。选定地区后，套餐页面会列出全部可选项目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 邮箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。通过 WhatsApp、KakaoTalk 或邮件，我们约 2 小时内回复；每个预约都会先与工作室确认后再付款。"}},
+      qa: {"kicker": "礼宾问答 · 什么都可以问", "title": "关于你在首尔的一天，直接问", "lede": "答案全部来自已确认的工作室与政策说明——付款、语言、时长、准备、接送等。点一个问题，或直接输入你的问题。在你选择 WhatsApp 之前，不会发送任何内容。", "placeholder": "输入你的问题，例如“机场接送多少钱？”", "ask": "提问", "you": "你的问题", "bot": "礼宾", "wa": "在 WhatsApp 上询问", "waHint": "想找真人？同样的问题会通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallbackHint": "把问题通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallback": "我的笔记里还没有这个问题的确认答案。请通过 WhatsApp 发给我们的团队，我们会在约 2 小时内回复。", "note": "所有回答均依据已确认的工作室与政策说明——不猜测，不调用外部服务。", "chipsAria": "常见问题——点击即可提问", "chips": {"booking": "如何预约和用 PayPal 付款？", "language": "工作室会说英语、日语或中文吗？", "group": "可以一个人来，或和朋友一起吗？", "duration": "每个套餐多长时间？", "prep": "脸和头发要怎么准备？", "cancel": "迟到了或要取消怎么办？", "pickup": "机场接送多少钱？", "luggage": "可以带行李吗？下雨怎么办？"}, "answers": {"booking": "在这里提交预约请求：日期、第一和第二希望时间、人数、地区和加购项目。本页面不收取任何费用。我们先向工作室确认名额，并在 2 小时内（09:00–22:00 KST）回复确认报价。确认后，全额需以韩元或美元预付，支持刷卡、银行转账或 PayPal（直接发送 PayPal 账单）。名额自那一刻起为你保留，当天在工作室无需再付款。", "language": "我们的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英语、中文和日语沟通。STICKAROUND（圣水的 Signature 肖像）提供简单日语（必要时使用翻译），英语及其他语言通过翻译 App 沟通，如需详细说明 SEOUL GLOW TRIP 会协助。PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO · 钟路可用英语，DASEEBOM STUDIO 会说法语和基础英语，并配有我们的实时翻译支持。", "group": "非常欢迎一位客人单独前来——工作室都是私密的，一人预约很常见。情侣和朋友可以一起预约；根据当天工作室的容量，可接待两位、三位或更多客人，请告知你们的人数，我们会为你确认。", "duration": "Glow Essential 约 2.5–3 小时，Seoul Glow Signature 约 4–5 小时，Seoul Glow VIP Private 约 6–7 小时。各工作室营业时间不同，预约时确认——咨询每天 09:00–22:00 KST 回复。首个工作室时段为 09:30 至 15:00——请在请求中填写第一和备选时间，我们会确认确切开始时间。", "prep": "请素颜或淡妆前来，尽量摘掉彩色隐形眼镜，并穿白色或中性色上衣。头发请洗净吹干——不要抹厚重的发蜡或发油——穿衬衫领或宽领上衣，方便造型后保持发型。VIP 客人拍一组专属棚拍肖像，请多带一套纯色、中性色备用服装。请提前 5–10 分钟到达，并穿舒适的步行鞋。", "cancel": "首个工作室预约开始前 24 小时以上可免费取消或改期。24 小时内取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间相应缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。请在 24 小时前通过 WhatsApp、KakaoTalk 或邮件联系我们。", "pickup": "私人机场接送为每车 {pickup}——按车计费的固定价格（最多 3 位客人，仁川机场 → 首尔酒店），不按人数乘以倍数。请在套餐页面加购；发送航班信息后，我们会确认最终时间和可能的深夜附加费。", "luggage": "我们不代存行李——每家工作室情况不同，请在预约前通过 WhatsApp 告诉我们行李情况，我们会为你核实当天的工作室。如果下雨或恶劣天气使行程不安全，可选择全额改期或全额退款。", "price": "三个套餐为 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加购按人计价，私人机场接送除外，为每车固定 {pickup}。价格以韩元结算，其他货币仅供参考。", "district": "一天只在一个地区。明洞：CAN BEAUTY（个人色彩）和 CHUNG STUDIO（肖像）。圣水：PARKJUN BEAUTYLAB（发型与化妆）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。钟路 · 安国：SAM STUDIO · 钟路（证件照肖像，钟阁站 11 号出口）和 DASEEBOM STUDIO（VIP 发型与化妆）。同一地区内的各站步行几分钟，或乘公交、出租车 10–15 分钟。", "photo": "全部原片（未修）会在 24 小时内（当天至次日）通过 Google Drive 或邮箱发送。精修肖像需要 7–14 天，同样通过 Google Drive 或邮箱交付——每个套餐的精修张数：1–3 张（VIP 2 张）。Signature 包含所在地区合作工作室的一个概念（圣水为 STICKAROUND）；VIP 包含高级棚拍——一组专属棚拍肖像、2 张精修图。需要冲印或加急修图？在 WhatsApp 上问我们。Lookbook PDF 在 24 小时内交付，15 秒 Reel 在 48 小时内交付。", "color": "个人色彩是 60 分钟的一对一诊断：顾问用色布找出最适合你肤色的颜色，你会带走打印的色彩卡，以及一份 Olive Young & CHICOR 购物清单 PDF。", "makeup": "韩式发型与化妆约 90 分钟，围绕你上午测出的色彩搭配来打造，并保持一整天。", "addons": "加购项目因地区而异，按人计价，私人机场接送除外——每车固定 {pickup}。例如：购物路线 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部护理 ₩132,000 起 · LEESLE 诺里开体验 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革体验 ₩70,000。选定地区后，套餐页面会列出全部可选项目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 邮箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。通过 WhatsApp、KakaoTalk 或邮件，我们约 2 小时内回复；每个预约都会先与工作室确认后再付款。"}},
+      legal: {"kicker": "SEOUL GLOW TRIP · 法律信息", "updated": "最后更新：2026-12-27", "privacy": {"title": "隐私政策", "intro": "SEOUL GLOW TRIP 是首尔一家小型的 K-beauty 工作室一日体验预约礼宾服务。本页用直白的语言说明我们会处理哪些信息、不会做什么。", "items": [{"h": "我们收集什么", "p": "你在这个网站上填写预约请求时输入的内容——希望日期和时间、人数、地区、加购项目、回复渠道和联系方式、备注、可选的推荐/优惠码、进入本站链接中的活动（UTM）标记，以及可选的宣传照片使用同意——只保存在你自己的浏览器里，只有你按下“复制”“WhatsApp”或“Email”并亲自发送消息时，才会发给我们。如果你通过 WhatsApp、KakaoTalk、Instagram 或 Naver 邮箱联系，我们会收到你在那里发送的内容。"}, {"h": "我们如何使用", "p": "仅用于向合作工作室确认名额、发送确认报价和付款链接、安排并陪同你的行程、交付照片和护理说明，以及保存用于记账的预约记录。我们不会出售你的信息，本站不运行广告或分析追踪器。"}, {"h": "谁会看到", "p": "合作工作室只会收到完成你的场次所需的信息——例如日期和时间、人数，以及你告诉我们的过敏或准备事项。WhatsApp（Meta）、Instagram（Meta）、Naver、Google 地图和 PayPal 是第三方服务，各有自己的隐私规则。在 Pickle App 内，你在本页保存的选择会留在你自己账号的迷你应用存储中。"}, {"h": "留在你设备上的内容", "p": "本页会在浏览器存储里保留少量键值——语言、参考货币、所选套餐、地区、加购、推荐码、活动标记和上一次的请求卡——这样刷新后选择还在。你可以随时在浏览器设置中清除。"}, {"h": "照片与同意", "p": "将你的照片用于宣传或社交媒体是可选项，默认关闭。如果你在第 4 步允许，我们可能会署名分享部分精选照片；你可以随时通过 WhatsApp 或邮件撤回。"}, {"h": "你的选择", "p": "你可以随时要求查看、更正或删除我们保存的预约信息——邮箱 abcabcassd@naver.com 或 WhatsApp +82 10-4851-0451。已付款的预约记录可能会按韩国税务和会计规定保存所需期限。这是针对小型礼宾服务的简明说明，不构成法律意见；预约前如有疑问，请直接问我们。"}], "contact": "隐私咨询：abcabcassd@naver.com · WhatsApp +82 10-4851-0451 · SEOUL GLOW TRIP（서울글로우트립） · 营业执照号 208-26-13604"}, "terms": {"title": "服务条款", "intro": "本条款适用于通过 SEOUL GLOW TRIP（서울글로우트립）预约服务时的工作规则。我们是韩国的个人礼宾服务商（营业执照号 208-26-13604）。以下用直白的语言说明预约流程。", "items": [{"h": "我们做什么", "p": "我们与独立的合作工作室一起，规划和协调在首尔的一日 K-beauty 体验——个人色彩、发型与妆容、棚拍肖像和可选加购。具体服务由合作工作室提供；我们负责你的预约请求、确认、路线说明与沟通。"}, {"h": "预约与付款", "p": "本网站不收取任何费用。你发送预约请求（日期、两个希望时间、人数、地区和加购），我们向工作室确认名额，并在 2 小时内（09:00–22:00 KST）回复确认报价。如果日期或工作室无法确认，你无需支付任何费用——已支付的款项将全额退还。确认后，全款需以韩元预付，支持刷卡、银行转账或 PayPal 账单。网站上显示的其他货币是截至 2026-12-27 的参考换算，最终以韩元（KRW）结算。"}, {"h": "取消、迟到与退款", "p": "首个工作室预约开始前 24 小时以上可免费取消或改期，全额退回原支付方式。24 小时内取消、当日取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。我们会在批准后的 2 个工作日内提交退款；PayPal 或发卡行通常需要 5–10 个工作日入账。"}, {"h": "价格、手续费与合作方信息", "p": "所有价格以韩元计价，并如所列含增值税。加购按人计价，私人机场接送除外，为每车固定价。PayPal 或发卡行收取的费用（例如货币转换费）会在付款前的 PayPal 账单中列明。部分合作方位置（包括圣水的个人色彩）标注为“合作方确认中 — 预约时确认”；确切工作室会在付款前的预约回复中告知。"}, {"h": "照片与内容", "p": "精修张数和交付时间按套餐页面所列的合作工作室条款执行（每个套餐 1–3 张精修；VIP 2 张）。原片和精修文件均以数字方式交付。将你的照片用于宣传需要你在第 4 步勾选可选的同意；未勾选时，照片仅用于交付本次体验。"}, {"h": "你的配合", "p": "请提供准确的日期、时间和联系方式；如有过敏、敏感肌、怀孕或未成年人同行，请告诉我们以便向工作室确认；并请按准备事项前来。服务内容变化时我们可能更新本条款，页首日期为最新版本。"}, {"h": "语言", "p": "本条款以五种语言提供，方便阅读。如有表述不清之处，请在预约前通过 WhatsApp 或邮件询问，我们会说明。"}], "contact": "SEOUL GLOW TRIP（서울글로우트립） · 营业执照号 208-26-13604 · abcabcassd@naver.com · WhatsApp +82 10-4851-0451"}},
       policy: {
         "kicker": "预约政策",
         "title": "取消、退款与迟到规定",
@@ -4635,10 +4767,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         formTitle: '預約諮詢',
         packageLabel: '方案',
         curLabel: '貨幣',
-        curNote: '參考換算 · 以韓元（KRW）結算',
+        curNote: '參考換算匯率截至 2026-12-27 · 最終以韓元（KRW）結算',
+        refCodeLabel: '推薦人 / 優惠碼（選填）',
+        refCodePh: '例如：SGT-XXXX',
+        refCodeHint: '選填——用於記錄創作者或合作夥伴推薦；會自動寫入預約摘要，便於為對應的人記錄。',
+        rsvRefLine: '推薦碼',
+        rsvUtmLine: '活動來源（UTM）',
+        photoConsentLabel: '允許可選的宣傳照片使用',
+        photoConsentHint: '選填，預設不勾選。勾選後，我們可能署名分享部分精選照片到網站或社群媒體；隨時可以撤回。',
+        rsvPhotoYes: '照片使用同意：允許——可選宣傳使用',
+        rsvPhotoNo: '照片使用同意：未同意——不用於宣傳',
+        pastDateWarn: '請選擇今天或之後的日期——過去的日期無法傳送。',
+        privacyLink: '隱私政策',
+        termsLink: '服務條款',
         priceFrom: '起',
         walkK: '步行可達',
-        walkBadge: '所有站點都可步行抵達——每間工作室與加選體驗，從最近的地鐵出口步行 0–15 分鐘。',
+        walkBadge: '各區真實步行時間——鍾路 0–2 分鐘步行 · 聖水 20–26 分鐘步行（計程車 5–8 分鐘）· 明洞計程車 10–16 分鐘。',
         addonsAlways: '所有街區通用',
         addBtn: '加入',
         addedBtn: '已加入',
@@ -4723,7 +4867,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         bookPkg: '選擇此方案',
         pkgSelect: '選擇方案',
         pkgSelectNote: '隨時可以更換，合計數會同步更新。',
-        directPerk: '在本站直接預約——Signature 與 VIP 額外含 2 張精修照片。',
+        directPerk: '在本站直接預約——先確認工作室名額與報價，再付款；全程由同一位聯絡人透過 WhatsApp、KakaoTalk 或電子郵件回覆。',
         pkSubEssential: '色彩與妝容，不含拍攝',
         pkSubSignature: '色彩、妝容與拍攝',
         pkSubVip: '完整一天，一組棚拍形象照＋購物路線',
@@ -4735,7 +4879,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayArriveD: '提前十分鐘到，先喝杯茶，翻一翻色卡冊再開始。',
         dayAfter: '{time} 起自由活動。精修照片7–14 天內送到。',
         faqTitle: '預約前的常見問題',
-        faqLede: '客人問得最多的六件事，直接回答。',
+        faqLede: '客人問得最多的問題，直接回答。',
         barSel: '已選',
         barBook: '立即預約',
         barAddons: '加選 {n} 項',
@@ -4757,7 +4901,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
         reqSubmit: '生成預約請求',
         reqSummaryTitle: '請求卡已生成',
-        reqSummarySub: '請透過 {channel} 發給我們。名額保留 24 小時，我們在一個工作日內回覆確認報價。',
+        reqSummarySub: '請透過 {channel} 發給我們。名額保留 24 小時，我們在 2 小時內（09:00–22:00 KST）回覆確認報價。',
         reqRef: '編號',
         reqCopy: '複製請求內容',
         reqCopied: '已複製到剪貼簿。',
@@ -4791,7 +4935,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reviews: { label: '評價', title: '客人們在 Google 上寫下的真實評價', lede: '來自我們合作工作室與體驗店家的 Google 地圖頁面的真實評價，已翻譯成你的語言——點任一評價的「原文」即可查看發佈時的原話。' },
         locations: { label: '地區', title: '在哪裡體驗', lede: '預約時選擇一個街區。目前已確認的合作工作室在明洞、聖水洞和鍾路，同一街區內的工作室乘公車或計程車一小段路即可到達。' },
         partners: { label: '合作工作室', title: '合作工作室，走近一點', lede: '聖水洞、明洞與鍾路路線背後的合作工作室：我們送你去的那間房、那位老師和那張工作檯。每一家都由我們親自造訪，以統一價格簽約，守時守標準才會留在名單上。' },
-        booking: { label: '方案與預約', title: '一天，三種過法', lede: '選一個方案，加上想要的項目，然後傳送諮詢。我們在一個工作日內回覆。' }
+        booking: { label: '方案與預約', title: '一天，三種過法', lede: '選一個方案，加上想要的項目，然後傳送諮詢。我們在 2 小時內（09:00–22:00 KST）回覆。' }
       },
       home: {
         label: '韓國 · 首爾',
@@ -5034,6 +5178,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         {
           q: '精修照片和數位加選什麼時候能收到？',
           a: '全部原片（未修）會在 24 小時內（當天至隔天）透過 Google Drive 或電子郵件寄送。精修肖像需要 7–14 天，同樣透過 Google Drive 或電子郵件交付——每個方案的精修張數：1–3 張（VIP 2 張）。需要沖印或加急修圖？在 WhatsApp 上問我們。Lookbook PDF 在體驗結束後 24 小時內交付，15 秒短片在 48 小時內交付。'
+        },
+        {
+          q: '朋友可以陪同或在場等待嗎？未成年人可以預約嗎？',
+          a: '工作室都是私密的，同行者通常可以在等候區等候——有些場次允許一位同行者在旁觀看或參與，有些則請同行者在外面等候，因此我們會在預約時向當天的工作室確認。18 歲以下需監護人同意，依工作室要求也可能需要監護人在場；請在預約請求中註明年齡，我們會在付款前確認。'
+        },
+        {
+          q: '我的照片會用在你們的網站或社群媒體上嗎？',
+          a: '只有你同意才會。照片用於宣傳或 SNS 是選填項目，預設關閉——第 4 步的「允許可選的宣傳照片使用」不勾選，你的照片就只會用於交付本次體驗。如果你勾選，我們可能會署名分享部分精選照片；你隨時可以透過 WhatsApp 或電子郵件撤回這項同意。'
+        },
+        {
+          q: '退款怎麼處理？刷卡或 PayPal 有手續費嗎？',
+          a: '如果無法確認你的日期，不收任何費用——已付款項將全額退還。首個工作室預約開始前 24 小時以上取消，可全額退款至原付款方式。我們在 2 個工作天內提交退款；PayPal 或發卡銀行通常需要 5–10 個工作天入帳，並會透過電子郵件或 WhatsApp 發送退款確認。付款前 PayPal 帳單會寫明準確金額；PayPal 或發卡銀行收取的費用（例如貨幣轉換費）由他們設定，我們不另收隱藏費用。'
+        },
+        {
+          q: '皮膚敏感或有過敏、戴隱形眼鏡、素顏——要怎麼準備？',
+          a: '提交預約請求時請在「需要準備的事項」裡告訴我們——產品過敏（香精、防腐劑、乳膠、金屬等）、敏感肌、懷孕或近期做過醫美——我們會在付款前向工作室確認。化妝師會盡量避開或更換產品，你也可以自備；是否能做皮膚測試取決於工作室，預約時確認。做個人色彩診斷請素顏或淡妝，盡量摘掉彩色隱形眼鏡——色布測試需要看自然膚色；之後馬上進行妝髮。'
         }
       ],
       notices: {
@@ -5114,7 +5274,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: '適合想要安靜的第一天、在工作室之間喝杯咖啡的人。',
           transit: 'PARKJUN BEAUTYLAB — 建大入口站 6 號出口，步行約 8 分鐘 · STICKAROUND — 聖水站 1 號出口，步行約 15 分鐘 · EYES\'U Studio — 聖水站，步行約 5 分鐘。',
           course: [
-            { time: '10:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 具體工作室在預約回覆中確認' },
+            { time: '10:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 合作方確認中 — 預約時確認' },
             { time: '11:30', t: '妝髮造型', d: '90 分鐘 · PARKJUN BEAUTYLAB，東一路18街 11 3樓' },
             { time: '13:15', t: '咖啡與午餐', d: '75 分鐘 · 附近咖啡店與簡單午餐，我們附一份清單' },
             { time: '14:30', t: '棚拍形象照', d: 'Signature 約 30 分鐘 · 在 STICKAROUND（Personal Light，1 張精修當日或次日交付）· VIP 60 分鐘在 EYES\'U STUDIO，延武場7街 10-1 2樓' }
@@ -5140,7 +5300,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: '適合把形象照和古蹟排在一天的客人——宮門與韓屋街都在同一個方向。',
           transit: 'SAM STUDIO — 鍾閣站 11 號出口，出站即到（首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號）· DASEEBOM STUDIO — 鍾閣站步行約 5 分鐘（鍾路區 三一大路19街 6 4樓，貫鐵洞）。',
           course: [
-            { time: '11:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 具體工作室在預約回覆中確認' },
+            { time: '11:00', t: '個人色彩', d: '60 分鐘 · 診斷與色卡 · 合作方確認中 — 預約時確認' },
             { time: '12:30', t: '妝髮造型', d: '90 分鐘 · 依色板打造造型 · 具體工作室在預約回覆中確認' },
             { time: '14:15', t: '咖啡與午餐', d: '75 分鐘 · 仁寺洞的茶館與益善洞的小巷，步行可達' },
             { time: '15:30', t: '形象照拍攝', d: '30 分鐘 · SAM STUDIO，鍾路2街 12 統一大廈 4樓 · 一對一形象照，3 張精修 3 天內線上交付' }
@@ -5181,7 +5341,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       confirm: {
         label: '預約諮詢',
         title: '已收到你的預約，謝謝。',
-        body: '我們會透過 {channel} 在一個工作日內回覆可預約的工作室、確認報價與付款連結。',
+        body: '我們會透過 {channel} 在 2 小時內（09:00–22:00 KST）回覆可預約的工作室、確認報價與付款連結。',
         ref: '編號',
         package: '方案',
         date: '日期',
@@ -5267,6 +5427,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         noteMore: '截至 2026 年 12 月 24 日，Google 上這 {n} 家店家共有 {total} 則評價。這裡逐字列出各頁面完整公開顯示的 {shown} 則；點任一評價上的 Google 地圖即可查看其餘評價。',
         title: '合作夥伴真實評分，與第一批客人的評價',
         lede: '以下數字全部取自 Google 地圖上我們實際安排前往的工作室與工坊。沒有一則由我們撰寫，也沒有做任何取整。',
+        disclosure: '來源說明：這裡展示的 {shown} 則 Google 評價，選自我們已核實合作工作室的 Google 評價，目前還不是 SEOUL GLOW TRIP 直接旅客的評價。隨著我們自己旅客的評價累積，會逐步替換並補充這份列表。',
         statLabel: '{n} 家已確認合作夥伴的 Google 評價合計',
         colWho: '合作夥伴',
         colRating: 'Google 評分',
@@ -5317,7 +5478,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "lede": "一天裡每一站由哪間工作室負責、地址在哪裡、從哪個地鐵出口出來走幾分鐘——明洞、聖水與鍾路。",
         "tabsLabel": "選擇街區",
         "confirmed": "已確認合作工作室",
-        "finalizing": "正在敲定本區合作工作室",
+        "finalizing": "合作方確認中 — 預約時確認",
         "uponBooking": "預約確認時告知",
         "pendingNote": "{d}這一站的工作室正在簽約中。工作室名稱、地址、地圖定位與最近的地鐵出口，會在付款前隨預約回覆發給你。",
         "addressK": "地址",
@@ -5750,7 +5911,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室與其拍攝作品照片由 DASEEBOM STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
       }
       ],
-      qa: {"kicker": "禮賓問答 · 什麼都可以問", "title": "關於你在首爾的一天，直接問", "lede": "答案全部來自已確認的工作室與政策說明——付款、語言、時間、準備、接送等。點一個問題，或直接輸入你的問題。在你選擇 WhatsApp 之前，不會發送任何內容。", "placeholder": "輸入你的問題，例如「機場接送多少錢？」", "ask": "提問", "you": "你的問題", "bot": "禮賓", "wa": "在 WhatsApp 上詢問", "waHint": "想找真人？同樣的問題會透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallbackHint": "把問題透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallback": "我的筆記裡還沒有這個問題的確認答案。請透過 WhatsApp 發給我們的團隊，我們會在約 2 小時內回覆。", "note": "所有回答均依據已確認的工作室與政策說明——不猜測，不呼叫外部服務。", "chipsAria": "常見問題——點擊即可提問", "chips": {"booking": "如何預約和用 PayPal 付款？", "language": "工作室會說英語、日語或中文嗎？", "group": "可以一個人來，或和朋友一起嗎？", "duration": "每個套餐多長時間？", "prep": "臉和頭髮要怎麼準備？", "cancel": "遲到了或要取消怎麼辦？", "pickup": "機場接送多少錢？", "luggage": "可以帶行李嗎？下雨怎麼辦？"}, "answers": {"booking": "在這裡提交預約請求：日期、第一和第二希望時間、人數、地區和加購項目。本頁面不收取任何費用。我們先向工作室確認名額，並在一個工作天內回覆確認報價。確認後，全額需以韓元或美元預付，支援刷卡、銀行轉帳或 PayPal（直接發送 PayPal 帳單）。名額自那一刻起為你保留，當天在工作室無需再付款。", "language": "我們的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英語、中文和日語溝通。STICKAROUND（聖水的 Signature 肖像）提供簡單日語（必要時使用翻譯），英語及其他語言透過翻譯 App 溝通，如需詳細說明 SEOUL GLOW TRIP 會協助。PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO · 鐘路可用英語，DASEEBOM STUDIO 會說法語和基礎英語，並配有我們的即時翻譯支援。", "group": "非常歡迎一位客人單獨前來——工作室都是私密的，一人預約很常見。情侶和朋友可以一起預約；依當天工作室的容量，可接待兩位、三位或更多客人，請告知你們的人數，我們會為你確認。", "duration": "Glow Essential 約 2.5–3 小時，Seoul Glow Signature 約 4–5 小時，Seoul Glow VIP Private 約 6–7 小時。各工作室營業時間不同，預約時確認——諮詢每天 09:00–22:00 KST 回覆。首個工作室時段為 09:30 至 15:00——請在請求中填寫第一和備選時間，我們會確認確切開始時間。", "prep": "請素顏或淡妝前來，盡量摘掉彩色隱形眼鏡，並穿白色或中性色上衣。頭髮請洗淨吹乾——不要抹厚重的髮蠟或髮油——穿襯衫領或寬領上衣，方便造型後保持髮型。VIP 客人拍一組專屬棚拍形象照，請多帶一套純色、中性色備用服裝。請提前 5–10 分鐘到達，並穿舒適的步行鞋。", "cancel": "首個工作室預約開始前 24 小時以上可免費取消或改期。24 小時內取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間相應縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。請在 24 小時前透過 WhatsApp、KakaoTalk 或郵件聯絡我們。", "pickup": "私人機場接送為每車 {pickup}——按車計費的固定價格（最多 3 位客人，仁川機場 → 首爾酒店），不按人數乘以倍數。請在方案頁面加購；發送航班資訊後，我們會確認最終時間和可能的深夜附加費。", "luggage": "我們不代存行李——每家工作室情況不同，請在預約前透過 WhatsApp 告訴我們行李情況，我們會為你核實當天的工作室。如果下雨或惡劣天氣使行程不安全，可選擇全額改期或全額退款。", "price": "三個方案為 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加購按人計價，私人機場接送除外，為每車固定 {pickup}。價格以韓元結算，其他貨幣僅供參考。", "district": "一天只在一個地區。明洞：CAN BEAUTY（個人色彩）和 CHUNG STUDIO（肖像）。聖水：PARKJUN BEAUTYLAB（髮型與化妝）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。鐘路 · 安國：SAM STUDIO · 鐘路（證件照肖像，鐘閣站 11 號出口）和 DASEEBOM STUDIO（VIP 髮型與化妝）。同一地區內的各站步行幾分鐘，或乘公車、計程車 10–15 分鐘。", "photo": "全部原片（未修）會在 24 小時內（當天至隔天）透過 Google Drive 或電子郵件寄送。精修肖像需要 7–14 天，同樣透過 Google Drive 或電子郵件交付——每個方案的精修張數：1–3 張（VIP 2 張）。Signature 包含所在地區合作工作室的一個概念（聖水為 STICKAROUND）；VIP 包含高級棚拍——一組專屬棚拍形象照、2 張精修圖。在本站直接預約，Signature 和 VIP 額外加送兩張精修照片。需要沖印或加急修圖？在 WhatsApp 上問我們。Lookbook PDF 在 24 小時內交付，15 秒 Reel 在 48 小時內交付。", "color": "個人色彩是 60 分鐘的一對一診斷：顧問用色布找出最適合你膚色的顏色，你會帶走列印的色彩卡，以及一份 Olive Young & CHICOR 購物清單 PDF。", "makeup": "韓式髮型與化妝約 90 分鐘，圍繞你上午測出的色彩搭配來打造，並保持一整天。", "addons": "加購項目因地區而異，按人計價，私人機場接送除外——每車固定 {pickup}。例如：購物路線 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部護理 ₩132,000 起 · LEESLE 諾里開體驗 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革體驗 ₩70,000。選定地區後，方案頁面會列出全部可選項目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 郵箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。透過 WhatsApp、KakaoTalk 或郵件，我們約 2 小時內回覆；每個預約都會先與工作室確認後再付款。"}},
+      qa: {"kicker": "禮賓問答 · 什麼都可以問", "title": "關於你在首爾的一天，直接問", "lede": "答案全部來自已確認的工作室與政策說明——付款、語言、時間、準備、接送等。點一個問題，或直接輸入你的問題。在你選擇 WhatsApp 之前，不會發送任何內容。", "placeholder": "輸入你的問題，例如「機場接送多少錢？」", "ask": "提問", "you": "你的問題", "bot": "禮賓", "wa": "在 WhatsApp 上詢問", "waHint": "想找真人？同樣的問題會透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallbackHint": "把問題透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallback": "我的筆記裡還沒有這個問題的確認答案。請透過 WhatsApp 發給我們的團隊，我們會在約 2 小時內回覆。", "note": "所有回答均依據已確認的工作室與政策說明——不猜測，不呼叫外部服務。", "chipsAria": "常見問題——點擊即可提問", "chips": {"booking": "如何預約和用 PayPal 付款？", "language": "工作室會說英語、日語或中文嗎？", "group": "可以一個人來，或和朋友一起嗎？", "duration": "每個套餐多長時間？", "prep": "臉和頭髮要怎麼準備？", "cancel": "遲到了或要取消怎麼辦？", "pickup": "機場接送多少錢？", "luggage": "可以帶行李嗎？下雨怎麼辦？"}, "answers": {"booking": "在這裡提交預約請求：日期、第一和第二希望時間、人數、地區和加購項目。本頁面不收取任何費用。我們先向工作室確認名額，並在 2 小時內（09:00–22:00 KST）回覆確認報價。確認後，全額需以韓元或美元預付，支援刷卡、銀行轉帳或 PayPal（直接發送 PayPal 帳單）。名額自那一刻起為你保留，當天在工作室無需再付款。", "language": "我們的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英語、中文和日語溝通。STICKAROUND（聖水的 Signature 肖像）提供簡單日語（必要時使用翻譯），英語及其他語言透過翻譯 App 溝通，如需詳細說明 SEOUL GLOW TRIP 會協助。PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO · 鐘路可用英語，DASEEBOM STUDIO 會說法語和基礎英語，並配有我們的即時翻譯支援。", "group": "非常歡迎一位客人單獨前來——工作室都是私密的，一人預約很常見。情侶和朋友可以一起預約；依當天工作室的容量，可接待兩位、三位或更多客人，請告知你們的人數，我們會為你確認。", "duration": "Glow Essential 約 2.5–3 小時，Seoul Glow Signature 約 4–5 小時，Seoul Glow VIP Private 約 6–7 小時。各工作室營業時間不同，預約時確認——諮詢每天 09:00–22:00 KST 回覆。首個工作室時段為 09:30 至 15:00——請在請求中填寫第一和備選時間，我們會確認確切開始時間。", "prep": "請素顏或淡妝前來，盡量摘掉彩色隱形眼鏡，並穿白色或中性色上衣。頭髮請洗淨吹乾——不要抹厚重的髮蠟或髮油——穿襯衫領或寬領上衣，方便造型後保持髮型。VIP 客人拍一組專屬棚拍形象照，請多帶一套純色、中性色備用服裝。請提前 5–10 分鐘到達，並穿舒適的步行鞋。", "cancel": "首個工作室預約開始前 24 小時以上可免費取消或改期。24 小時內取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間相應縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。請在 24 小時前透過 WhatsApp、KakaoTalk 或郵件聯絡我們。", "pickup": "私人機場接送為每車 {pickup}——按車計費的固定價格（最多 3 位客人，仁川機場 → 首爾酒店），不按人數乘以倍數。請在方案頁面加購；發送航班資訊後，我們會確認最終時間和可能的深夜附加費。", "luggage": "我們不代存行李——每家工作室情況不同，請在預約前透過 WhatsApp 告訴我們行李情況，我們會為你核實當天的工作室。如果下雨或惡劣天氣使行程不安全，可選擇全額改期或全額退款。", "price": "三個方案為 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加購按人計價，私人機場接送除外，為每車固定 {pickup}。價格以韓元結算，其他貨幣僅供參考。", "district": "一天只在一個地區。明洞：CAN BEAUTY（個人色彩）和 CHUNG STUDIO（肖像）。聖水：PARKJUN BEAUTYLAB（髮型與化妝）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。鐘路 · 安國：SAM STUDIO · 鐘路（證件照肖像，鐘閣站 11 號出口）和 DASEEBOM STUDIO（VIP 髮型與化妝）。同一地區內的各站步行幾分鐘，或乘公車、計程車 10–15 分鐘。", "photo": "全部原片（未修）會在 24 小時內（當天至隔天）透過 Google Drive 或電子郵件寄送。精修肖像需要 7–14 天，同樣透過 Google Drive 或電子郵件交付——每個方案的精修張數：1–3 張（VIP 2 張）。Signature 包含所在地區合作工作室的一個概念（聖水為 STICKAROUND）；VIP 包含高級棚拍——一組專屬棚拍形象照、2 張精修圖。需要沖印或加急修圖？在 WhatsApp 上問我們。Lookbook PDF 在 24 小時內交付，15 秒 Reel 在 48 小時內交付。", "color": "個人色彩是 60 分鐘的一對一診斷：顧問用色布找出最適合你膚色的顏色，你會帶走列印的色彩卡，以及一份 Olive Young & CHICOR 購物清單 PDF。", "makeup": "韓式髮型與化妝約 90 分鐘，圍繞你上午測出的色彩搭配來打造，並保持一整天。", "addons": "加購項目因地區而異，按人計價，私人機場接送除外——每車固定 {pickup}。例如：購物路線 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部護理 ₩132,000 起 · LEESLE 諾里開體驗 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革體驗 ₩70,000。選定地區後，方案頁面會列出全部可選項目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 郵箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。透過 WhatsApp、KakaoTalk 或郵件，我們約 2 小時內回覆；每個預約都會先與工作室確認後再付款。"}},
+      legal: {"kicker": "SEOUL GLOW TRIP · 法律資訊", "updated": "最後更新：2026-12-27", "privacy": {"title": "隱私政策", "intro": "SEOUL GLOW TRIP 是首爾一家小型的 K-beauty 工作室一日體驗預約禮賓服務。本頁用直白的文字說明我們會處理哪些資訊、不會做什麼。", "items": [{"h": "我們收集什麼", "p": "你在這個網站填寫預約請求時輸入的內容——希望日期與時間、人數、地區、加購項目、回覆管道與聯絡方式、備註、可選的推薦／優惠碼、進入本站連結中的活動（UTM）標記，以及可選的宣傳照片使用同意——只存在你自己的瀏覽器裡，只有你按下「複製」「WhatsApp」或「Email」並親自送出訊息時，才會傳給我們。如果你透過 WhatsApp、KakaoTalk、Instagram 或 Naver 信箱聯絡，我們會收到你在那裡送出的內容。"}, {"h": "我們如何使用", "p": "僅用於向合作工作室確認名額、發送確認報價與付款連結、安排並陪同你的行程、交付照片與護理說明，以及保存用於記帳的預約紀錄。我們不會出售你的資訊，本站不運行廣告或分析追蹤器。"}, {"h": "誰會看到", "p": "合作工作室只會收到完成你的場次所需的資訊——例如日期與時間、人數，以及你告訴我們的過敏或準備事項。WhatsApp（Meta）、Instagram（Meta）、Naver、Google 地圖與 PayPal 是第三方服務，各有自己的隱私規則。在 Pickle App 內，你在本頁儲存的選擇會留在你自己帳號的迷你應用儲存空間中。"}, {"h": "留在你裝置上的內容", "p": "本頁會在瀏覽器儲存空間保留少量鍵值——語言、參考貨幣、所選方案、地區、加購、推薦碼、活動標記與上一次的請求卡——這樣重新整理後選擇還在。你可以隨時在瀏覽器設定中清除。"}, {"h": "照片與同意", "p": "將你的照片用於宣傳或社群媒體是選填項目，預設關閉。如果你在第 4 步允許，我們可能會署名分享部分精選照片；你可以隨時透過 WhatsApp 或電子郵件撤回。"}, {"h": "你的選擇", "p": "你可以隨時要求查看、更正或刪除我們保存的預約資訊——信箱 abcabcassd@naver.com 或 WhatsApp +82 10-4851-0451。已付款的預約紀錄可能會依韓國稅務與會計規定保存所需期限。這是針對小型禮賓服務的簡明說明，不構成法律意見；預約前如有疑問，請直接問我們。"}], "contact": "隱私諮詢：abcabcassd@naver.com · WhatsApp +82 10-4851-0451 · SEOUL GLOW TRIP（서울글로우트립） · 營業登記號 208-26-13604"}, "terms": {"title": "服務條款", "intro": "本條款適用於透過 SEOUL GLOW TRIP（서울글로우트립）預約服務時的工作規則。我們是韓國的個人禮賓服務商（營業登記號 208-26-13604）。以下用直白的文字說明預約流程。", "items": [{"h": "我們做什麼", "p": "我們與獨立的合作工作室一起，規劃與協調在首爾的一日 K-beauty 體驗——個人色彩、妝髮造型、棚拍形象照與可選加購。具體服務由合作工作室提供；我們負責你的預約請求、確認、路線說明與溝通。"}, {"h": "預約與付款", "p": "本網站不收取任何費用。你送出預約請求（日期、兩個希望時間、人數、地區與加購），我們向工作室確認名額，並在 2 小時內（09:00–22:00 KST）回覆確認報價。如果日期或工作室無法確認，你無需支付任何費用——已付款項將全額退還。確認後，全款需以韓元預付，支援刷卡、銀行轉帳或 PayPal 帳單。網站上顯示的其他貨幣是截至 2026-12-27 的參考換算，最終以韓元（KRW）結算。"}, {"h": "取消、遲到與退款", "p": "首個工作室預約開始前 24 小時以上可免費取消或改期，全額退回原付款方式。24 小時內取消、當日取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。我們會在批准後的 2 個工作天內提交退款；PayPal 或發卡銀行通常需要 5–10 個工作天入帳。"}, {"h": "價格、手續費與合作方資訊", "p": "所有價格以韓元計價，並如所列含營業稅。加購按人計價，私人機場接送除外，為每車固定價。PayPal 或發卡銀行收取的費用（例如貨幣轉換費）會在付款前的 PayPal 帳單中列明。部分合作方位置（包括聖水的個人色彩）標註為「合作方確認中 — 預約時確認」；確切工作室會在付款前的預約回覆中告知。"}, {"h": "照片與內容", "p": "精修張數與交付時間依方案頁面所列的合作工作室條款執行（每個方案 1–3 張精修；VIP 2 張）。原檔與精修檔案均以數位方式交付。將你的照片用於宣傳需要你在第 4 步勾選可選的同意；未勾選時，照片僅用於交付本次體驗。"}, {"h": "你的配合", "p": "請提供準確的日期、時間與聯絡方式；如有過敏、敏感肌、懷孕或未成年人同行，請告訴我們以便向工作室確認；並請依準備事項前來。服務內容變化時我們可能更新本條款，頁首日期為最新版本。"}, {"h": "語言", "p": "本條款以五種語言提供，方便閱讀。如有表述不清之處，請在預約前透過 WhatsApp 或電子郵件詢問，我們會說明。"}], "contact": "SEOUL GLOW TRIP（서울글로우트립） · 營業登記號 208-26-13604 · abcabcassd@naver.com · WhatsApp +82 10-4851-0451"}},
       policy: {
         "kicker": "預約政策",
         "title": "取消、退款與遲到規定",
@@ -5848,10 +6010,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         formTitle: '予約リ⁠ク⁠エ⁠ス⁠ト',
         packageLabel: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         curLabel: '通貨',
-        curNote: '参考目安 · お支払いは韓国ウォン（KRW）',
+        curNote: '参考換算レート：2026-12-27 時点 · 最終のお支払いは韓国ウォン（KRW）',
+        refCodeLabel: '紹介コード / プロモコード（任意）',
+        refCodePh: '例：SGT-XXXX',
+        refCodeHint: '任意——クリエイターやパートナーからの紹介を記録する欄です。予約まとめに自動で入り、紹介者への計上に使います。',
+        rsvRefLine: '紹介コード',
+        rsvUtmLine: 'キャンペーン（UTM）',
+        photoConsentLabel: '宣伝目的での写真使用を許可する（任意）',
+        photoConsentHint: '任意で、初期設定はオフです。チェックした場合、厳選した写真をクレジット付きでウェブサイトやSNSに掲載することがあります。いつでも取り消せます。',
+        rsvPhotoYes: '写真使用の同意：あり — 任意の宣伝利用を許可',
+        rsvPhotoNo: '写真使用の同意：なし — 宣伝には使いません',
+        pastDateWarn: '本日以降の日付をお選びください — 過去の日付は送信できません。',
+        privacyLink: 'プライバシーポリシー',
+        termsLink: '利用規約',
         priceFrom: '料金',
         walkK: '徒歩圏内',
-        walkBadge: 'すべての立ち寄り先は徒歩圏内——各ス⁠タ⁠ジ⁠オ・追加体験は最寄り駅の出口から徒歩0〜15分です。',
+        walkBadge: '地区ごとの実際の徒歩時間 — 鍾路 0〜2分 · 聖水 20〜26分（タクシー5〜8分）· 明洞はタクシー10〜16分。',
         addonsAlways: '全エ⁠リ⁠アで選べます',
         addBtn: '追加',
         addedBtn: '追加済み',
@@ -5936,7 +6110,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         bookPkg: 'このパ⁠ッ⁠ケ⁠ー⁠ジで予約',
         pkgSelect: 'パ⁠ッ⁠ケ⁠ー⁠ジを選ぶ',
         pkgSelectNote: 'いつでも変更できます。合計はその場で更新されます。',
-        directPerk: 'このサ⁠イ⁠トから直接ご予約の Signature・VIP には、レ⁠タ⁠ッ⁠チ済みカ⁠ッ⁠トを2枚追加してお届けします。',
+        directPerk: 'このサ⁠イ⁠トから直接ご予約——ス⁠タ⁠ジ⁠オの枠と見積もりを確認してからお支払い。WhatsApp・KakaoTalk・メ⁠ー⁠ルは同じ担当が対応します。',
         pkSubEssential: 'カ⁠ラ⁠ーとメ⁠イ⁠クのみ',
         pkSubSignature: 'カ⁠ラ⁠ー、メ⁠イ⁠ク、撮影',
         pkSubVip: '一日まるごと・貸⁠切⁠ス⁠タ⁠ジ⁠オ⁠撮⁠影＋買い物ル⁠ー⁠ト',
@@ -5948,7 +6122,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayArriveD: '10分前にお越しください。お茶を一杯、カ⁠ラ⁠ー⁠ブ⁠ッ⁠クを見ながら始めます。',
         dayAfter: '{time}以降は自由時間。レ⁠タ⁠ッ⁠チ済みの写真は7〜14日以内にお届けします。',
         faqTitle: 'ご予約前のよくある質問',
-        faqLede: 'よくいただく6つの質問に、そのままお答えします。',
+        faqLede: 'よくいただく質問に、そのままお答えします。',
         barSel: '選択中',
         barBook: '予約する',
         barAddons: '追加{n}件',
@@ -5970,7 +6144,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
         reqSubmit: 'リ⁠ク⁠エ⁠ス⁠トを作成',
         reqSummaryTitle: 'リ⁠ク⁠エ⁠ス⁠トができました',
-        reqSummarySub: '{channel} でお送りください。24時間お席を仮押さえし、一営業日以内に確定見積りをお返しします。',
+        reqSummarySub: '{channel} でお送りください。24時間お席を仮押さえし、2時間以内（09:00–22:00 KST）に確定見積りをお返しします。',
         reqRef: '受付番号',
         reqCopy: '内容をコ⁠ピ⁠ー',
         reqCopied: 'ク⁠リ⁠ッ⁠プ⁠ボ⁠ー⁠ドにコ⁠ピ⁠ーしました。',
@@ -6004,7 +6178,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reviews: { label: '口コ⁠ミ', title: 'ゲ⁠ス⁠トがGoogleに書いた、ありのままの声', lede: 'ご案内しているス⁠タ⁠ジ⁠オ・ア⁠ト⁠リ⁠エの Google マ⁠ッ⁠プの一覧に投稿された本物の口コ⁠ミです。あなたの言語に翻訳していますが、各口コ⁠ミの「原文」をタ⁠ッ⁠プすると投稿されたままの言葉で読めます。' },
         locations: { label: '場所', title: '体験する場所', lede: 'ご予約時にエ⁠リ⁠アをひとつお選びください。現在確定している提携ス⁠タ⁠ジ⁠オは明洞・聖水・鐘路にあり、同じエ⁠リ⁠ア内のス⁠タ⁠ジ⁠オはバ⁠スかタ⁠ク⁠シ⁠ーで少しの移動です。' },
         partners: { label: 'パ⁠ー⁠ト⁠ナ⁠ー', title: 'パ⁠ー⁠ト⁠ナ⁠ー、その内側', lede: '聖水・明洞・鐘路コ⁠ー⁠スの背景にある提携ス⁠タ⁠ジ⁠オ。ご案内する部屋、担当者、そしてそのテ⁠ー⁠ブ⁠ル。いずれも実際に訪ね、ゲ⁠ス⁠トごとに同じ料金で契約し、時間と基準を守るかぎりリ⁠ス⁠トに残します。' },
-        booking: { label: 'パ⁠ッ⁠ケ⁠ー⁠ジと予約', title: '一日の過ごし方、三つ', lede: 'パ⁠ッ⁠ケ⁠ー⁠ジを選び、追加項目を足して、リ⁠ク⁠エ⁠ス⁠トをお送りください。一営業日以内に返信します。' }
+        booking: { label: 'パ⁠ッ⁠ケ⁠ー⁠ジと予約', title: '一日の過ごし方、三つ', lede: 'パ⁠ッ⁠ケ⁠ー⁠ジを選び、追加項目を足して、リ⁠ク⁠エ⁠ス⁠トをお送りください。2時間以内（09:00–22:00 KST）に返信します。' }
       },
       home: {
         label: '韓国 · ソ⁠ウ⁠ル',
@@ -6247,6 +6421,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         {
           q: 'レ⁠タ⁠ッ⁠チ写真とデ⁠ジ⁠タ⁠ル⁠オ⁠プ⁠シ⁠ョンはいつ届きますか？',
           a: '全オ⁠リ⁠ジ⁠ナ⁠ル（未レ⁠タ⁠ッ⁠チ）は 24時間以内（当日〜翌日）に Google Drive またはメ⁠ー⁠ルでお送りします。レ⁠タ⁠ッ⁠チ済みポ⁠ー⁠ト⁠レ⁠ー⁠トは 7〜14日、Google Drive またはメ⁠ー⁠ルでお届けします — パ⁠ッ⁠ケ⁠ー⁠ジごとのレ⁠タ⁠ッ⁠チ枚数：1〜3枚（VIP 2枚）。プ⁠リ⁠ン⁠トやお急ぎのレ⁠タ⁠ッ⁠チをご希望の方は、WhatsApp でお問い合わせください。ル⁠ッ⁠ク⁠ブ⁠ッ⁠クPDFは体験終了から24時間以内、15秒リ⁠ー⁠ルは48時間以内にお届けします。'
+        },
+        {
+          q: '同伴の付き添い・待ち合わせはできますか？未成年は予約できますか？',
+          a: 'ス⁠タ⁠ジ⁠オは貸切制のため、同伴の方は待合スペースでお待ちいただけるのが通常です。一緒に見学・参加できる枠もあれば、同伴の方は外でお待ちいただく枠もあり、ご予約時にその日のス⁠タ⁠ジ⁠オへ確認します。18歳未満の方は保護者の同意が必要で、ス⁠タ⁠ジ⁠オによっては保護者の同伴も必要です。ご予約リクエストに年齢をご記入いただければ、お支払い前に確認します。'
+        },
+        {
+          q: '写真がウェブサイトやSNSに使われることはありますか？',
+          a: 'ご同意いただいた場合のみです。写真の宣伝・SNS利用は任意で、初期設定はオフです——ステップ 4 の「宣伝目的での写真使用を許可する（任意）」にチェックを入れなければ、写真は今回の納品のためだけに使います。チェックを入れた場合は、クレジット付きで一部の写真を掲載することがあります。同意は WhatsApp またはメ⁠ー⁠ルからいつでも取り消せます。'
+        },
+        {
+          q: '返金の手続きと、カード・PayPal の手数料は？',
+          a: '日付を確定できない場合は料金は発生せず、すでにお支払い済みの場合は全額返金します。最初のス⁠タ⁠ジ⁠オご予約の24時間前までキャンセルは全額を元のお支払い方法へ返金します。ご連絡を受けてから2営業日以内に返金手続きを行い、PayPal またはカード会社での反映には通常5〜10営業日かかります。返金確認はメ⁠ー⁠ルまたは WhatsApp でお送りします。お支払い前の PayPal 請求書に正確な金額を記載します。PayPal・カード会社が定める手数料（為替換算手数料など）は各社の定めによるもので、当社が別途の手数料を上乗せすることはありません。'
+        },
+        {
+          q: '敏感肌・アレルギー、カラコン、すっぴんについては？',
+          a: 'ご予約リクエストの「事前に知らせておくこと」に、製品アレルギー（香料・防腐剤・ラテックス・金属など）、敏感肌、妊娠中や最近の美容処置歴をご記入ください。お支払い前にス⁠タ⁠ジ⁠オへ確認します。アーティストは可能な範囲で製品を避けたり替えたりしますので、ご自身の製品をお持ちいただくこともできます。パッチテストの有無はス⁠タ⁠ジ⁠オにより異なり、ご予約時に確認します。パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーはすっぴんか薄化粧で、できればカラコンを外してお越しください——ドレープ診断は素肌の色を見るためです。そのままヘ⁠ア＆メ⁠イ⁠クに進みます。'
         }
       ],
       notices: {
@@ -6327,7 +6517,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: '静かな一日を過ごしたい方、ス⁠タ⁠ジ⁠オの合間にコ⁠ー⁠ヒ⁠ーを楽しみたい方。',
           transit: 'PARKJUN BEAUTYLAB — 建大入口駅6番出口から徒歩約8分 · STICKAROUND — 聖水駅1番出口から徒歩約15分 · EYES\'U Studio — 聖水駅から徒歩約5分。',
           course: [
-            { time: '10:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '10:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · 提携先を最終調整中 — ご予約確定時にご案内' },
             { time: '11:30', t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '90分 · PARKJUN BEAUTYLAB、東一路18キ⁠ル 11 3F' },
             { time: '13:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 近くのカ⁠フ⁠ェと軽いラ⁠ン⁠チ、お店のリ⁠ス⁠トをお渡しします' },
             { time: '14:30', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: 'Signature は STICKAROUND で30分 — Personal Light、レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までに · VIP は EYES\'U STUDIO、延武場7キ⁠ル 10-1 2F で60分' }
@@ -6353,7 +6543,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           good: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影と古宮を一日にまとめたい方に。宮殿の門も韓屋の街も同じ方向にあります。',
           transit: 'SAM STUDIO — 鐘閣駅11番出口すぐ（ソ⁠ウ⁠ル市 鐘路区 鐘路2街12 統一ビ⁠ル4階401号）· DASEEBOM STUDIO — 鐘閣駅から徒歩約5分（鐘路区 三一大路19キ⁠ル6 4階、貫鉄洞）。',
           course: [
-            { time: '11:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
+            { time: '11:00', t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: '60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド · 提携先を最終調整中 — ご予約確定時にご案内' },
             { time: '12:30', t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '90分 · 色に合わせてル⁠ッ⁠クを構成 · ス⁠タ⁠ジ⁠オは予約の返信で確定' },
             { time: '14:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 仁寺洞の茶房と益善洞の路地、歩いてすぐ' },
             { time: '15:30', t: 'プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影', d: '30分 · SAM STUDIO、鐘路2街12 統一ビ⁠ル4階 · 一対一のプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影、レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠トを3日以内にオ⁠ン⁠ラ⁠イ⁠ンで' }
@@ -6394,7 +6584,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       confirm: {
         label: '予約リ⁠ク⁠エ⁠ス⁠ト',
         title: 'リ⁠ク⁠エ⁠ス⁠トを受け付けました。',
-        body: '空きのあるス⁠タ⁠ジ⁠オ、確定したお見積り、お支払いリ⁠ン⁠クを {channel} で一営業日以内にお送りします。',
+        body: '空きのあるス⁠タ⁠ジ⁠オ、確定したお見積り、お支払いリ⁠ン⁠クを {channel} で2時間以内（09:00–22:00 KST）にお送りします。',
         ref: '受付番号',
         package: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
         date: '日付',
@@ -6480,6 +6670,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         noteMore: '2026年12月24日時点で、Google 上でこれら {n} パ⁠ー⁠ト⁠ナ⁠ーの口コ⁠ミは計 {total} 件あります。ここでは各一覧で全文公開されている {shown} 件を一言一句そのまま載せています。残りは各口コ⁠ミの Google マ⁠ッ⁠プからご覧ください。',
         title: '提携パ⁠ー⁠ト⁠ナ⁠ーの実際の評価、そして最初のゲ⁠ス⁠トの声',
         lede: '下の数字はすべて、実際にご案内しているス⁠タ⁠ジ⁠オ・工房の Google マ⁠ッ⁠プ上の評価をそのまま載せたものです。私たちが書いた口コ⁠ミはなく、四捨五入もしていません。',
+        disclosure: '出典について：ここに掲載している Google 口コ⁠ミ {shown} 件は、提携が確定したパ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オの Google 口コ⁠ミから選んだものです。SEOUL GLOW TRIP を直接ご利用いただいたゲ⁠ス⁠トの口コ⁠ミはまだなく、ゲ⁠ス⁠トの口コ⁠ミが増え次第、この一覧を置き換え・追加していきます。',
         statLabel: '確定パ⁠ー⁠ト⁠ナ⁠ー{n}店の Google ク⁠チ⁠コ⁠ミ合計',
         colWho: 'パ⁠ー⁠ト⁠ナ⁠ー',
         colRating: 'Google 評価',
@@ -6530,7 +6721,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "lede": "一日のそれぞれの時間を担当するス⁠タ⁠ジ⁠オ、住所、そして最寄り駅の出口と徒歩分数——明洞・聖水・鐘路。",
         "tabsLabel": "エ⁠リ⁠アを選ぶ",
         "confirmed": "提携確定",
-        "finalizing": "このエ⁠リ⁠アの提携先を最終調整中",
+        "finalizing": "提携先を最終調整中 — ご予約確定時にご案内",
         "uponBooking": "ご予約確定時にお知らせ",
         "pendingNote": "{d}のこの時間のス⁠タ⁠ジ⁠オは、現在契約を進めています。ス⁠タ⁠ジ⁠オ名・住所・地図ピ⁠ン・最寄り出口は、お支払い前のご予約返信でお送りします。",
         "addressK": "住所",
@@ -6963,7 +7154,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'ス⁠タ⁠ジ⁠オと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }
       ],
-      qa: {"kicker": "コンシェルジュ Q&A · なんでもご質問ください", "title": "ソウルでの一日について、その場でお答えします", "lede": "確認済みのスタジオ・ポリシー情報だけからお答えします — 支払い、言語、所要時間、準備、送迎など。質問をタップするか、自由に入力してください。WhatsApp を選ぶまで何も送信されません。", "placeholder": "質問を入力 — 例：「空港送迎はいくら？」", "ask": "質問する", "you": "ご質問", "bot": "コンシェルジュ", "wa": "WhatsApp で質問する", "waHint": "担当者と話したい方は、同じ質問が WhatsApp でチームに届きます（約2時間以内に返信）。", "fallbackHint": "WhatsApp でチームにお送りください。約2時間以内に返信します。", "fallback": "この質問の確定した回答をまだ持っていません。WhatsApp でチームにお送りいただければ、約2時間以内にご返信します。", "note": "回答は確認済みのスタジオ・ポリシー情報のみに基づきます — 推測や外部呼び出しはありません。", "chipsAria": "よくある質問 — タップして質問", "chips": {"booking": "予約とPayPalでの支払いは？", "language": "英語・日本語・中国語は通じますか？", "group": "一人でも、友人と一緒でも大丈夫？", "duration": "各パッケージの所要時間は？", "prep": "顔と髪の準備はどうすればいい？", "cancel": "遅刻・キャンセルはどうなる？", "pickup": "空港送迎の料金は？", "luggage": "荷物の持ち込みは？雨の日は？"}, "answers": {"booking": "日付、第1・第2希望の時間、人数、地区、追加オプションを入力して予約リクエストを送ってください。このページでは料金は発生しません。まずスタジオの空きを確認し、1営業日以内に確定見積もりでご返信します。確定後、全額を韓国ウォンまたは米ドルで前払い（カード・銀行振込・PayPal／直接 PayPal 請求書）いただきます。その時点で枠を確保し、当日スタジオでの支払いはありません。", "language": "主要スタジオ — CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB、EYES'U Studio — は英語・中国語・日本語に対応しています。STICKAROUND（聖水の Signature ポートレート）は簡単な日本語（必要に応じて翻訳機）で対応し、英語その他の言語は翻訳アプリで対応、詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO · 鍾路は英語対応、DASEEBOM STUDIO はフランス語と基本の英語に対応し、ライブ翻訳でサポートします。", "group": "お一人様も大歓迎です — スタジオは貸切制なので、お一人のご予約もよくあります。カップルやご友人同士も一緒に予約できます。2〜3名以上はその日のスタジオの受入人数に応じてご案内できるので、人数をお知らせいただければ確認します。", "duration": "Glow Essential は 2.5〜3時間、Seoul Glow Signature は 4〜5時間、Seoul Glow VIP Private は 6〜7時間です。スタジオの営業時間は各店異なり、ご予約時に確定します（お問い合わせは毎日 09:00–22:00 KST）。最初のスタジオ枠は 09:30〜15:00 です — リクエストで第1・第2希望時間を指定してください。正確な開始時間はこちらで確定します。", "prep": "すっぴんか薄化粧でお越しください。できればカラコンは外し、白や中性色のトップスを。髪は洗って乾かした状態で — 重いワックスやオイルはつけずに — 襟のある服や広い襟のトップスだと、ヘアメイク後も崩れにくいです。VIP の方は貸切スタジオ撮影なので、無地・中性色の着替えを1セットお持ちください。5〜10分前到着、歩きやすい靴でどうぞ。", "cancel": "最初のスタジオ予約の24時間前までは、無料でキャンセル・日程変更ができます。24時間以内のキャンセルや無連絡不参加は返金できません。15分以上の遅刻は、遅れた分だけそのセッションが短くなります。スタジオの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。24時間前までに WhatsApp・KakaoTalk・メールでご連絡ください。", "pickup": "プライベート空港送迎は1台 {pickup} — 1台あたりの定額（最大3名、仁川空港 → ソウルのホテル）で、人数分倍にはなりません。パッケージページで追加できます。フライト情報をお送りいただいた後に、最終的な時間と深夜料金の有無を確認します。", "luggage": "荷物預かりは当社では手配していません — スタジオごとに異なるため、ご予約前に WhatsApp で荷物の内容をお知らせください。その日のスタジオに確認します。雨や悪天候で一日が危険な場合は、全額日程変更または全額返金をお選びいただけます。", "price": "3つのパッケージは Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（お一人様）。追加オプションはお一人様料金ですが、プライベート空港送迎のみ1台定額 {pickup} です。料金は韓国ウォンでのお支払いとなり、他の通貨は参考目安です。", "district": "一日はひとつの地区で完結します。明洞：CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（ポートレート）。聖水：PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature ポートレート）、EYES'U STUDIO（VIP ポートレート）。鍾路・安国：SAM STUDIO · 鍾路（プロフィールポートレート、鐘閣駅11番出口）と DASEEBOM STUDIO（VIP ヘア＆メイク）。同じ地区内の移動は徒歩か、バス・タクシーで10〜15分です。", "photo": "全オリジナル（未レタッチ）は 24時間以内（当日〜翌日）に Google Drive またはメールでお送りします。レタッチ済みポートレートは 7〜14日、Google Drive またはメールでお届けします — パッケージごとのレタッチ枚数：1〜3枚（VIP 2枚）。Signature は各地区の提携スタジオでの1コンセプト（聖水は STICKAROUND）、VIP は貸切スタジオ撮影（レタッチ2枚）が含まれます。このサイトから直接ご予約の Signature と VIP には、レタッチ写真が2枚追加されます。プリントやお急ぎのレタッチをご希望の方は、WhatsApp でお問い合わせください。Lookbook PDF は24時間以内、15秒 Reel は48時間以内にお届けします。", "color": "パーソナルカラーは60分のマンツーマン診断。コンサルタントが似合う色をドレープで見つけ、印刷したカラーカードと、Olive Young & CHICOR 用のパレット買い物リスト PDF をお持ち帰りいただけます。", "makeup": "Kビューティーのヘア＆メイクは90分。その朝に見つけたカラーパレットに合わせて仕上げ、一日もつようにセットします。", "addons": "追加オプションは地区によって異なり、お一人様料金です（プライベート空港送迎のみ1台定額 {pickup}）。例：ショッピングルート ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa フェイシャル ₩132,000〜 · LEESLE ノリゲ体験 ₩30,000 · Eorayeon 手彫り印鑑 ₩30,000 · Mano Lab レザー体験 ₩70,000。地区を選ぶと、パッケージページにすべてのオプションが表示されます。", "contact": "WhatsApp または KakaoTalk +82 10-4851-0451 · メール abcabcassd@naver.com · Instagram @seoulglowtrip.official。WhatsApp・KakaoTalk・メールで約2時間以内に返信し、ご予約は必ずスタジオに確認してからお支払いいただきます。"}},
+      qa: {"kicker": "コンシェルジュ Q&A · なんでもご質問ください", "title": "ソウルでの一日について、その場でお答えします", "lede": "確認済みのスタジオ・ポリシー情報だけからお答えします — 支払い、言語、所要時間、準備、送迎など。質問をタップするか、自由に入力してください。WhatsApp を選ぶまで何も送信されません。", "placeholder": "質問を入力 — 例：「空港送迎はいくら？」", "ask": "質問する", "you": "ご質問", "bot": "コンシェルジュ", "wa": "WhatsApp で質問する", "waHint": "担当者と話したい方は、同じ質問が WhatsApp でチームに届きます（約2時間以内に返信）。", "fallbackHint": "WhatsApp でチームにお送りください。約2時間以内に返信します。", "fallback": "この質問の確定した回答をまだ持っていません。WhatsApp でチームにお送りいただければ、約2時間以内にご返信します。", "note": "回答は確認済みのスタジオ・ポリシー情報のみに基づきます — 推測や外部呼び出しはありません。", "chipsAria": "よくある質問 — タップして質問", "chips": {"booking": "予約とPayPalでの支払いは？", "language": "英語・日本語・中国語は通じますか？", "group": "一人でも、友人と一緒でも大丈夫？", "duration": "各パッケージの所要時間は？", "prep": "顔と髪の準備はどうすればいい？", "cancel": "遅刻・キャンセルはどうなる？", "pickup": "空港送迎の料金は？", "luggage": "荷物の持ち込みは？雨の日は？"}, "answers": {"booking": "日付、第1・第2希望の時間、人数、地区、追加オプションを入力して予約リクエストを送ってください。このページでは料金は発生しません。まずスタジオの空きを確認し、2時間以内（09:00–22:00 KST）に確定見積もりでご返信します。確定後、全額を韓国ウォンまたは米ドルで前払い（カード・銀行振込・PayPal／直接 PayPal 請求書）いただきます。その時点で枠を確保し、当日スタジオでの支払いはありません。", "language": "主要スタジオ — CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB、EYES'U Studio — は英語・中国語・日本語に対応しています。STICKAROUND（聖水の Signature ポートレート）は簡単な日本語（必要に応じて翻訳機）で対応し、英語その他の言語は翻訳アプリで対応、詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO · 鍾路は英語対応、DASEEBOM STUDIO はフランス語と基本の英語に対応し、ライブ翻訳でサポートします。", "group": "お一人様も大歓迎です — スタジオは貸切制なので、お一人のご予約もよくあります。カップルやご友人同士も一緒に予約できます。2〜3名以上はその日のスタジオの受入人数に応じてご案内できるので、人数をお知らせいただければ確認します。", "duration": "Glow Essential は 2.5〜3時間、Seoul Glow Signature は 4〜5時間、Seoul Glow VIP Private は 6〜7時間です。スタジオの営業時間は各店異なり、ご予約時に確定します（お問い合わせは毎日 09:00–22:00 KST）。最初のスタジオ枠は 09:30〜15:00 です — リクエストで第1・第2希望時間を指定してください。正確な開始時間はこちらで確定します。", "prep": "すっぴんか薄化粧でお越しください。できればカラコンは外し、白や中性色のトップスを。髪は洗って乾かした状態で — 重いワックスやオイルはつけずに — 襟のある服や広い襟のトップスだと、ヘアメイク後も崩れにくいです。VIP の方は貸切スタジオ撮影なので、無地・中性色の着替えを1セットお持ちください。5〜10分前到着、歩きやすい靴でどうぞ。", "cancel": "最初のスタジオ予約の24時間前までは、無料でキャンセル・日程変更ができます。24時間以内のキャンセルや無連絡不参加は返金できません。15分以上の遅刻は、遅れた分だけそのセッションが短くなります。スタジオの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。24時間前までに WhatsApp・KakaoTalk・メールでご連絡ください。", "pickup": "プライベート空港送迎は1台 {pickup} — 1台あたりの定額（最大3名、仁川空港 → ソウルのホテル）で、人数分倍にはなりません。パッケージページで追加できます。フライト情報をお送りいただいた後に、最終的な時間と深夜料金の有無を確認します。", "luggage": "荷物預かりは当社では手配していません — スタジオごとに異なるため、ご予約前に WhatsApp で荷物の内容をお知らせください。その日のスタジオに確認します。雨や悪天候で一日が危険な場合は、全額日程変更または全額返金をお選びいただけます。", "price": "3つのパッケージは Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（お一人様）。追加オプションはお一人様料金ですが、プライベート空港送迎のみ1台定額 {pickup} です。料金は韓国ウォンでのお支払いとなり、他の通貨は参考目安です。", "district": "一日はひとつの地区で完結します。明洞：CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（ポートレート）。聖水：PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature ポートレート）、EYES'U STUDIO（VIP ポートレート）。鍾路・安国：SAM STUDIO · 鍾路（プロフィールポートレート、鐘閣駅11番出口）と DASEEBOM STUDIO（VIP ヘア＆メイク）。同じ地区内の移動は徒歩か、バス・タクシーで10〜15分です。", "photo": "全オリジナル（未レタッチ）は 24時間以内（当日〜翌日）に Google Drive またはメールでお送りします。レタッチ済みポートレートは 7〜14日、Google Drive またはメールでお届けします — パッケージごとのレタッチ枚数：1〜3枚（VIP 2枚）。Signature は各地区の提携スタジオでの1コンセプト（聖水は STICKAROUND）、VIP は貸切スタジオ撮影（レタッチ2枚）が含まれます。プリントやお急ぎのレタッチをご希望の方は、WhatsApp でお問い合わせください。Lookbook PDF は24時間以内、15秒 Reel は48時間以内にお届けします。", "color": "パーソナルカラーは60分のマンツーマン診断。コンサルタントが似合う色をドレープで見つけ、印刷したカラーカードと、Olive Young & CHICOR 用のパレット買い物リスト PDF をお持ち帰りいただけます。", "makeup": "Kビューティーのヘア＆メイクは90分。その朝に見つけたカラーパレットに合わせて仕上げ、一日もつようにセットします。", "addons": "追加オプションは地区によって異なり、お一人様料金です（プライベート空港送迎のみ1台定額 {pickup}）。例：ショッピングルート ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa フェイシャル ₩132,000〜 · LEESLE ノリゲ体験 ₩30,000 · Eorayeon 手彫り印鑑 ₩30,000 · Mano Lab レザー体験 ₩70,000。地区を選ぶと、パッケージページにすべてのオプションが表示されます。", "contact": "WhatsApp または KakaoTalk +82 10-4851-0451 · メール abcabcassd@naver.com · Instagram @seoulglowtrip.official。WhatsApp・KakaoTalk・メールで約2時間以内に返信し、ご予約は必ずスタジオに確認してからお支払いいただきます。"}},
+      legal: {"kicker": "SEOUL GLOW TRIP · 法的情報", "updated": "最終更新：2026-12-27", "privacy": {"title": "プライバシーポリシー", "intro": "SEOUL GLOW TRIP は、ソウルで K-ビューティーのス⁠タ⁠ジ⁠オ体験を手配する小さな予約コンシェルジュです。このページでは、扱う情報と扱わないことをわかりやすくご説明します。", "items": [{"h": "収集する情報", "p": "このサイトで予約リクエストを作るときに入力した内容——ご希望の日付と時間、人数、エ⁠リ⁠ア、追加項目、返信先の窓口と連絡先、メモ、任意の紹介・プロモコード、訪れたリンクのキャンペーン（UTM）タグ、任意の写真使用同意——はあなたのブラウザ内に保存され、「コ⁠ピ⁠ー」「WhatsApp」「Email」を押してご自身でメッセージを送ったときだけ当方に届きます。WhatsApp、KakaoTalk、Instagram、Naver メ⁠ー⁠ルでご連絡いただいた場合は、そこに送られた内容を受け取ります。"}, {"h": "利用目的", "p": "ス⁠タ⁠ジ⁠オに空きを確認するため、確定した見積もりとお支払いリンクを送るため、当日の手配と進行、写真とアフターケアの案内の送付、そして経理上の予約記録の保存のためにのみ使います。あなたの情報を販売することはなく、このサイトで広告やアクセス解析の追跡ツールは動かしていません。"}, {"h": "見る人", "p": "提携ス⁠タ⁠ジ⁠オには、その日の施術に必要な情報だけを共有します——日時、人数、アレルギーや準備の注意点など。WhatsApp（Meta）、Instagram（Meta）、Naver、Google マ⁠ッ⁠プ、PayPal は各社のプライバシー規則を持つ第三者サービスです。Pickle アプリ内では、このページで保存した選択はあなた自身のアカウントのミニアプリ保存領域に残ります。"}, {"h": "端末に残るもの", "p": "このページは、言語、参考通貨、選択したパ⁠ッ⁠ケ⁠ー⁠ジ、エ⁠リ⁠ア、追加項目、紹介コード、キャンペーンタグ、最後のリクエストカードなど、いくつかのブラウザ保存キーを使います。再読み込みしても選択が残るようにするためです。ブラウザの設定からいつでも消せます。"}, {"h": "写真と同意", "p": "写真の宣伝・SNS利用は任意で、初期設定はオフです。ステップ 4 で許可された場合のみ、厳選した写真をクレジット付きで掲載することがあります。同意は WhatsApp またはメ⁠ー⁠ルでいつでも取り消せます。"}, {"h": "あなたの選択", "p": "当方が保有する予約情報の確認・訂正・削除は、いつでも abcabcassd@naver.com または WhatsApp +82 10-4851-0451 までご連絡ください。お支払い済みの予約記録は、韓国の税務・会計の定めに必要な期間保存することがあります。これは小さなコンシェルジュサービスのための簡潔な説明であり、法的助言ではありません。ご予約前に不明な点があればお尋ねください。"}], "contact": "プライバシーに関するお問い合わせ：abcabcassd@naver.com · WhatsApp +82 10-4851-0451 · SEOUL GLOW TRIP（서울글로우트립） · 事業者登録番号 208-26-13604"}, "terms": {"title": "利用規約", "intro": "本規約は、韓国の個人コンシェルジュ事業者 SEOUL GLOW TRIP（서울글로우트립、事業者登録番号 208-26-13604）を通じてご予約いただく際の実務的な条件です。予約の流れをわかりやすくご説明します。", "items": [{"h": "私たちがすること", "p": "独立した提携ス⁠タ⁠ジ⁠オと一緒に、ソウルでの一日 K-ビューティー体験——パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー、ヘ⁠ア＆メ⁠イ⁠ク、ス⁠タ⁠ジ⁠オ撮影、追加オプション——を企画・手配します。施術は各ス⁠タ⁠ジ⁠オが提供し、当方はリクエスト、確定、ル⁠ー⁠ト案内、連絡を担当します。"}, {"h": "予約とお支払い", "p": "このサイトでは料金は発生しません。日付、第1・第2希望時間、人数、エ⁠リ⁠ア、追加項目を送っていただければ、ス⁠タ⁠ジ⁠オに空きを確認し、2時間以内（09:00–22:00 KST）に確定した見積もりでご返信します。日付やス⁠タ⁠ジ⁠オを確定できない場合は料金は発生せず、すでにお支払い済みの場合は全額返金します。確定後は全額を韓国ウォンで前払い（カード・銀行振込・PayPal 請求書）いただきます。サイト上の他の通貨は 2026-12-27 時点の参考換算で、最終のお支払いは韓国ウォン（KRW）です。"}, {"h": "キャンセル・遅刻・返金", "p": "最初のス⁠タ⁠ジ⁠オご予約の24時間前までは無料でキャンセル・日程変更でき、全額を元のお支払い方法へ返金します。24時間以内のキャンセル・当日キャンセル・無連絡不参加は返金できません。15分以上の遅刻は遅れた分だけそのセッションが短くなります。ス⁠タ⁠ジ⁠オの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。承認後の返金は2営業日以内に手続きし、PayPal またはカード会社での反映には通常5〜10営業日かかります。"}, {"h": "料金・手数料・提携先の情報", "p": "料金はすべて韓国ウォン表示で、記載どおり付加価値税を含みます。追加項目はお一人様料金ですが、プライベート空港送迎のみ1台あたりの定額です。PayPal やカード会社が定める手数料（為替換算手数料など）は、お支払い前の PayPal 請求書に記載されます。一部の提携枠（聖水のパ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーを含む）は「提携先を最終調整中 — ご予約確定時にご案内」と表示しており、正確なス⁠タ⁠ジ⁠オ名はお支払い前のご予約返信でお知らせします。"}, {"h": "写真とコンテンツ", "p": "レ⁠タ⁠ッ⁠チ枚数と納期は、パ⁠ッ⁠ケ⁠ー⁠ジページに記載の提携ス⁠タ⁠ジ⁠オ条件に従います（パ⁠ッ⁠ケ⁠ー⁠ジごとに1〜3枚、VIP 2枚）。原稿とレ⁠タ⁠ッ⁠チ済みデータはデ⁠ジ⁠タ⁠ルでお届けします。写真の宣伝利用にはステップ 4 の任意同意が必要で、同意がない場合は当日の納品のためだけに使います。"}, {"h": "お客様にお願いすること", "p": "正確な日付・時間・連絡先をお知らせください。アレルギー、敏感肌、妊娠、未成年の同行についてはス⁠タ⁠ジ⁠オに確認するためお知らせいただき、準備のご案内に沿ってお越しください。内容の変更に応じて本規約を更新することがあり、上部の日付が最新版を示します。"}, {"h": "言語", "p": "本規約は便宜上5言語で記載しています。表現が不明な場合は、ご予約前に WhatsApp またはメ⁠ー⁠ルでお尋ねください。"}], "contact": "SEOUL GLOW TRIP（서울글로우트립） · 事業者登録番号 208-26-13604 · abcabcassd@naver.com · WhatsApp +82 10-4851-0451"}},
       policy: {
         "kicker": "予約ポ⁠リ⁠シ⁠ー",
         "title": "キ⁠ャ⁠ン⁠セ⁠ル・返金・遅刻について",
@@ -7061,10 +7253,22 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "formTitle": "예약 요청",
         "packageLabel": "패키지",
         "curLabel": "통화",
-        "curNote": "참고 환산 · 결제는 원화(KRW)",
+        "curNote": "참고 환율 2026-12-27 기준 · 최종 결제는 원화(KRW)",
+        "refCodeLabel": "추천인 / 프로모션 코드 (선택)",
+        "refCodePh": "예: SGT-XXXX",
+        "refCodeHint": "선택 — 크리에이터·파트너 추천을 기록하는 칸입니다. 예약 요약에 자동으로 들어가 해당 추천인에게 기재됩니다.",
+        "rsvRefLine": "추천 코드",
+        "rsvUtmLine": "캠페인 (UTM)",
+        "photoConsentLabel": "선택적 홍보 사진 사용 허용",
+        "photoConsentHint": "선택 사항이며 기본값은 꺼짐입니다. 체크하시면 일부 사진을 이름 표기와 함께 홈페이지나 SNS에 공유할 수 있으며, 언제든 철회할 수 있습니다.",
+        "rsvPhotoYes": "사진 사용 동의: 허용 — 선택적 홍보 사용",
+        "rsvPhotoNo": "사진 사용 동의: 미동의 — 홍보에 사용 안 함",
+        "pastDateWarn": "오늘 이후 날짜를 선택해 주세요 — 지난 날짜는 보낼 수 없습니다.",
+        "privacyLink": "개인정보 처리방침",
+        "termsLink": "이용약관",
         "priceFrom": "부터",
         "walkK": "도보",
-        "walkBadge": "모든 코스가 도보권 — 스튜디오와 추가 체험 모두 지하철 출구에서 도보 0~15분 거리입니다.",
+        "walkBadge": "지역별 실제 이동 시간 — 종로 도보 0~2분 · 성수 도보 20~26분 (택시 5~8분) · 명동 택시 10~16분.",
         "addonsAlways": "모든 지역에서 이용 가능",
         "addBtn": "추가",
         "addedBtn": "추가됨",
@@ -7149,7 +7353,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "bookPkg": "이 패키지로 예약하기",
         "pkgSelect": "패키지 선택",
         "pkgSelectNote": "언제든 바꿀 수 있으며, 합계도 바로 업데이트됩니다.",
-        "directPerk": "홈페이지에서 직접 예약하시면 Signature와 VIP에 보정 사진 2장이 추가로 포함됩니다.",
+        "directPerk": "홈페이지에서 직접 예약 — 스튜디오 자리와 견적을 확인한 뒤 결제하고, WhatsApp·카카오톡·이메일은 같은 담당자가 응대합니다.",
         "pkSubEssential": "컬러와 메이크업만, 촬영 없음",
         "pkSubSignature": "컬러, 메이크업 그리고 화보",
         "pkSubVip": "꽉 찬 하루, 프라이빗 스튜디오 화보와 쇼핑 코스",
@@ -7161,7 +7365,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "dayArriveD": "세션 시작 10분 전에 도착해 차 한 잔과 함께 컬러북을 둘러보는 시간.",
         "dayAfter": "{time}에 자유 시간. 보정 사진은 7~14일 이내에 전달됩니다.",
         "faqTitle": "예약 전에 자주 묻는 질문",
-        "faqLede": "게스트들이 가장 많이 묻는 여섯 가지를 솔직하게 답했습니다.",
+        "faqLede": "게스트들이 가장 많이 묻는 질문을 솔직하게 답했습니다.",
         "barSel": "선택 내역",
         "barBook": "지금 예약하기",
         "barAddons": "+ 추가 체험 {n}개",
@@ -7183,7 +7387,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
         "reqSubmit": "요청서 만들기",
         "reqSummaryTitle": "요청서가 준비되었습니다",
-        "reqSummarySub": "{channel}(으)로 보내 주세요. 24시간 동안 자리를 잡아 두고, 영업일 기준 1일 이내에 확정 견적으로 답변드립니다.",
+        "reqSummarySub": "{channel}(으)로 보내 주세요. 24시간 동안 자리를 잡아 두고, 2시간 이내 (09:00–22:00 KST)에 확정 견적으로 답변드립니다.",
         "reqRef": "접수 번호",
         "reqCopy": "요청서 복사",
         "reqCopied": "클립보드에 복사했습니다.",
@@ -7240,7 +7444,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "booking": {
          "label": "패키지 & 예약",
          "title": "하루를 보내는 세 가지 방법",
-         "lede": "패키지를 고르고, 원하는 체험을 더해 요청을 보내주세요. 영업일 기준 1일 이내에 답변드립니다."
+         "lede": "패키지를 고르고, 원하는 체험을 더해 요청을 보내주세요. 2시간 이내 (09:00–22:00 KST)에 답변드립니다."
         }
        },
        "home": {
@@ -7709,7 +7913,23 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         {
          "q": "보정 사진과 디지털 추가 체험은 언제 받나요?",
          "a": "원본 사진 전체(보정 전)는 24시간 이내(당일~다음 날)에 Google Drive 또는 이메일로 보내 드립니다. 보정 포트레이트는 7~14일 정도 걸리며, Google Drive 또는 이메일로 전달됩니다 — 패키지별 보정 장수: 1~3장 (VIP 2장). 인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요. 룩북 PDF는 세션 후 24시간 이내, 15초 릴은 48시간 이내에 전달됩니다."
-        }
+        },
+        {
+         "q": "동반자가 함께 오거나 기다려도 되나요? 미성년자도 예약할 수 있나요?",
+         "a": "스튜디오가 프라이빗이라 동반자는 보통 대기 공간에서 기다릴 수 있습니다. 한 분이 함께 참관하거나 합류할 수 있는 세션도 있고, 동반자는 바깥에서 기다리게 하는 세션도 있어 예약하실 때 그날 스튜디오에 확인합니다. 18세 미만은 보호자 동의가 필요하고, 스튜디오에 따라 보호자 동반이 필요할 수 있습니다. 예약 요청에 나이를 적어 주시면 결제 전에 확인해 드립니다."
+        },
+        {
+         "q": "제 사진이 홈페이지나 SNS에 올라가나요?",
+         "a": "동의하신 경우에만입니다. 홍보·SNS 사용은 선택 사항이고 기본값은 꺼짐입니다 — STEP 4의 \"선택적 홍보 사진 사용 허용\"에 체크하지 않으면 사진은 이번 체험 전달에만 사용합니다. 체크하시면 일부 사진을 이름 표기와 함께 공유할 수 있으며, 언제든 WhatsApp이나 이메일로 동의를 철회하실 수 있습니다."
+        },
+        {
+         "q": "환불은 어떻게 처리되나요? 카드·PayPal 수수료는요?",
+         "a": "날짜를 확정하지 못하면 요금은 발생하지 않고, 이미 결제하셨다면 전액 환불합니다. 첫 스튜디오 예약 24시간 전까지 취소하시면 결제하신 수단으로 전액 환불됩니다. 요청을 받은 뒤 2영업일 이내에 환불을 접수하고, PayPal이나 카드사 반영에는 보통 5~10영업일이 걸립니다. 환불 확인은 이메일이나 WhatsApp으로 보내드립니다. 결제 전에 받으시는 PayPal 인보이스에 정확한 금액이 적혀 있으며, PayPal이나 카드사가 정하는 수수료(환전 수수료 등)는 각 사 기준이고 저희가 별도의 숨은 수수료를 더하지 않습니다."
+        },
+        {
+         "q": "민감한 피부나 알레르기, 컬러렌즈, 민낯은 어떻게 준비하나요?",
+         "a": "예약 요청의 \"준비할 사항\"에 제품 알레르기(향료·방부제·라텍스·금속 등), 민감 피부, 임신 여부나 최근 시술 이력을 적어 주세요. 결제 전에 스튜디오에 확인합니다. 아티스트가 가능한 범위에서 제품을 빼거나 바꿔 드리고, 직접 쓰시는 제품을 가져오셔도 됩니다. 패치 테스트 가능 여부는 스튜디오마다 달라 예약 시 확인합니다. 퍼스널컬러는 민낯이나 옅은 메이크업으로 오시고 가능하면 컬러 렌즈를 빼 주세요 — 드레이프 진단은 자연스러운 피부색을 보는 과정입니다. 이어서 바로 헤어·메이크업을 진행합니다."
+        },
        ],
        "notices": {
         "title": "공지",
@@ -7900,7 +8120,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
            "time": "10:00",
            "t": "퍼스널컬러",
-           "d": "60분 · 상담 및 팔레트 카드 · 스튜디오는 예약 답변에서 확정"
+           "d": "60분 · 상담 및 팔레트 카드 · 파트너 확정 중 — 예약 시 확정 안내"
           },
           {
            "time": "11:30",
@@ -7965,7 +8185,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
            "time": "11:00",
            "t": "퍼스널컬러",
-           "d": "60분 · 상담 및 팔레트 카드 · 스튜디오는 예약 답변에서 확정"
+           "d": "60분 · 상담 및 팔레트 카드 · 파트너 확정 중 — 예약 시 확정 안내"
           },
           {
            "time": "12:30",
@@ -8019,7 +8239,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
        "confirm": {
         "label": "예약 요청",
         "title": "감사합니다 — 요청을 접수했습니다.",
-        "body": "영업일 기준 1일 이내에 {channel}(으)로 가능한 스튜디오, 확정 견적, 결제 링크를 보내드립니다.",
+        "body": "2시간 이내 (09:00–22:00 KST)에 {channel}(으)로 가능한 스튜디오, 확정 견적, 결제 링크를 보내드립니다.",
         "ref": "접수 번호",
         "package": "패키지",
         "date": "날짜",
@@ -8160,6 +8380,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "noteMore": "2026년 12월 24일 기준 Google에는 이 파트너 {n}곳에 걸쳐 리뷰가 {total}개 등록되어 있습니다. 아래에는 각 목록에서 전문 공개된 {shown}개의 리뷰를 한 글자도 바꾸지 않고 그대로 옮겼습니다. 각 리뷰의 Google Maps를 누르면 목록에서 나머지 리뷰를 볼 수 있습니다.",
         "title": "인증된 파트너 평점, 그리고 첫 게스트 리뷰",
         "lede": "아래의 모든 수치는 저희가 실제로 안내하는 스튜디오와 아틀리에의 Google Maps에서 그대로 읽어 온 것입니다. 직접 쓴 리뷰는 하나도 없으며, 반올림하지도 않았습니다.",
+        "disclosure": "출처 안내: 여기 표시된 Google 리뷰 {shown}개는 확정 파트너 스튜디오의 Google 리뷰 중 엄선한 것으로, 아직 SEOUL GLOW TRIP을 직접 이용하신 게스트의 리뷰는 아닙니다. 직접 이용하신 게스트의 리뷰가 쌓이면 이 목록을 대체·보완해 나갑니다.",
         "statLabel": "확정 파트너 {n}곳의 Google 리뷰",
         "colWho": "파트너",
         "colRating": "Google 평점",
@@ -8243,7 +8464,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "lede": "하루의 세션마다 진행하는 스튜디오, 주소, 그리고 나와야 할 지하철 출구 — 명동, 성수, 종로.",
         "tabsLabel": "지역 선택",
         "confirmed": "확정 파트너",
-        "finalizing": "파트너 확정 중",
+        "finalizing": "파트너 확정 중 — 예약 시 확정 안내",
         "uponBooking": "예약 확정 시 안내",
         "pendingNote": "{d}의 이 코스 스튜디오는 지금 확정을 진행 중입니다. 스튜디오 이름, 주소, 지도 핀, 가장 가까운 지하철 출구는 결제 전 예약 답변에서 보내드립니다.",
         "addressK": "주소",
@@ -8902,7 +9123,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "note": "스튜디오와 세션의 사진으로, 이 소개를 위해 DASEEBOM STUDIO에서 제공했습니다. 사진을 탭하면 크게 볼 수 있습니다."
         }
        ],
-      "qa": {"kicker": "컨시어지 Q&A · 무엇이든 물어보세요", "title": "서울에서의 하루, 바로 물어보세요", "lede": "확정된 스튜디오·정책 안내만으로 즉시 답해 드립니다 — 결제, 언어, 소요 시간, 준비물, 픽업 등. 질문을 누르거나 직접 입력하세요. WhatsApp을 선택하기 전에는 아무것도 전송되지 않습니다.", "placeholder": "질문을 입력하세요 — 예: “공항 픽업은 얼마인가요?”", "ask": "질문하기", "you": "내 질문", "bot": "컨시어지", "wa": "WhatsApp으로 질문하기", "waHint": "사람과 얘기하고 싶다면? 같은 질문이 WhatsApp으로 팀에 전달됩니다 — 약 2시간 내 답장.", "fallbackHint": "WhatsApp으로 팀에 보내 주세요 — 약 2시간 내 답장드립니다.", "fallback": "아직 이 질문에 대한 확정 답변을 제 안내에 가지고 있지 않습니다. WhatsApp으로 팀에 보내 주시면 약 2시간 내에 답장드립니다.", "note": "모든 답변은 확정된 스튜디오·정책 안내만 근거로 합니다 — 추측이나 외부 호출은 없습니다.", "chipsAria": "자주 묻는 질문 — 눌러서 질문하기", "chips": {"booking": "예약과 PayPal 결제는 어떻게 하나요?", "language": "스튜디오에서 영어·일본어·중국어가 되나요?", "group": "혼자 또는 친구와 함께 가도 되나요?", "duration": "패키지 소요 시간은 얼마나 되나요?", "prep": "얼굴과 머리는 어떻게 준비하나요?", "cancel": "늦거나 취소해야 하면 어떻게 되나요?", "pickup": "공항 픽업은 얼마인가요?", "luggage": "짐을 가져가도 되나요? 비 오면요?"}, "answers": {"booking": "날짜, 1·2순위 희망 시간, 인원, 지역, 추가 체험을 골라 예약 요청을 보내 주세요. 이 페이지에서는 어떤 결제도 일어나지 않습니다. 먼저 스튜디오 자리를 확인한 뒤 영업일 기준 1일 이내에 확정 견적으로 답변드립니다. 확정 후에는 전액을 원화 또는 미달러로 미리 결제합니다(카드·계좌이체·PayPal, PayPal 청구서 직접 발송). 그 시점부터 자리를 잡아 두며, 당일 스튜디오에서 결제할 것은 없습니다.", "language": "주요 스튜디오인 CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB, EYES'U STUDIO는 영어·중국어·일본어로 소통합니다. STICKAROUND(성수의 Signature 화보)는 간단한 일본어(필요 시 번역기)로 안내하고, 영어 및 기타 언어는 번역 앱으로 소통하며, 자세한 설명이 필요하면 SEOUL GLOW TRIP이 돕습니다. PARKJUN BEAUTYLAB은 스페인어도 가능하고, SAM STUDIO · 종로는 영어로 답하며, DASEEBOM STUDIO는 프랑스어와 기초 영어에 저희 실시간 통역 지원을 더합니다.", "group": "혼자 오셔도 얼마든지 환영합니다 — 스튜디오가 프라이빗이라 1인 예약도 흔합니다. 커플이나 친구끼리도 함께 예약할 수 있고, 2~3명 이상은 그날 스튜디오 수용 인원에 따라 가능하니 인원을 알려 주시면 확인해 드립니다.", "duration": "Glow Essential은 2.5~3시간, Seoul Glow Signature는 4~5시간, Seoul Glow VIP Private은 6~7시간입니다. 스튜디오 운영 시간은 스튜디오별로 다르며 예약 시 확정됩니다 — 문의는 매일 09:00–22:00 KST에 답장드립니다. 첫 스튜디오 시간대는 09:30~15:00이니 요청서에 1순위와 예비 시간을 골라 주시면 정확한 시작 시간을 확인해 드립니다.", "prep": "민낯이나 옅은 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 톤 상의가 좋습니다. 머리는 감아 말린 상태로(왁스·오일은 최소로) 오시고, 셔츠나 넓은 넥라인 상의면 헤어·메이크업이 유지됩니다. VIP는 프라이빗 스튜디오 화보를 찍으니 무채색·중성 톤 여벌 옷을 하나 챙겨 주세요. 5~10분 일찍 도착하고 편한 신발을 신으세요.", "cancel": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능합니다. 24시간 이내 취소와 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 시간만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 24시간 전까지 WhatsApp·카카오톡·이메일로 알려 주세요.", "pickup": "프라이빗 공항 픽업은 차량당 {pickup}입니다 — 차량 한 대 기준 정액(최대 3명, 인천공항 → 서울 호텔)으로 인원수로 곱하지 않습니다. 패키지 페이지에서 추가할 수 있고, 항공편 정보를 보내 주시면 최종 시간과 심야 추가 요금 여부를 확인해 드립니다.", "luggage": "짐 보관은 저희가 따로 맡아 드리지 않습니다 — 스튜디오마다 달라서, 예약 전에 WhatsApp으로 짐 내용을 알려 주시면 그날의 스튜디오에 확인해 드립니다. 비나 악천후로 하루가 위험하면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다.", "price": "세 패키지는 Glow Essential {p_essential}, Seoul Glow Signature {p_signature}, Seoul Glow VIP Private {p_vip}(1인 기준)입니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 결제는 원화(KRW) 기준이며 다른 통화는 참고 환산입니다.", "district": "하루 일정은 한 지역에서 진행됩니다. 명동: CAN BEAUTY(퍼스널컬러)와 CHUNG STUDIO(화보). 성수: PARKJUN BEAUTYLAB(헤어·메이크업), STICKAROUND(Signature 화보), EYES'U STUDIO(VIP 화보). 종로·안국: SAM STUDIO · 종로(프로필 화보, 종각역 11번 출구)와 DASEEBOM STUDIO(VIP 헤어·메이크업). 같은 지역 안의 이동은 도보 또는 버스·택시로 10~15분입니다.", "photo": "원본 사진 전체(보정 전)는 24시간 이내(당일~다음 날)에 Google Drive 또는 이메일로 보내 드립니다. 보정 포트레이트는 7~14일 정도 걸리며, Google Drive 또는 이메일로 전달됩니다 — 패키지별 보정 장수: 1~3장(VIP 2장). Signature는 해당 지역 파트너 스튜디오에서 1콘셉트(성수는 STICKAROUND), VIP는 프라이빗 스튜디오 화보(보정 2장)가 포함됩니다. 이 사이트에서 직접 예약하면 Signature와 VIP에 보정 사진 2장이 추가됩니다. 인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요. 룩북 PDF는 24시간, 15초 릴스는 48시간 이내에 전달됩니다.", "color": "퍼스널컬러는 60분 1:1 진단입니다. 컨설턴트가 드레이프로 피부에 맞는 색을 찾아 주고, 출력한 컬러 카드와 Olive Young & CHICOR용 팔레트 쇼핑리스트 PDF를 가져가실 수 있습니다.", "makeup": "K-뷰티 헤어·메이크업은 90분이며, 그날 오전에 찾은 컬러 팔레트에 맞춰 하루 종일 유지되도록 마무리합니다.", "addons": "추가 체험은 지역에 따라 다르고 1인당 요금이며, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 예: 쇼핑 루트 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15초 Seoul Glow Reel ₩49,000 · 명동 Skin Spa 페이셜 ₩132,000부터 · LEESLE 노리개 체험 ₩30,000 · Eorayeon 손조각 도장 ₩30,000 · Mano Lab 가죽 체험 ₩70,000. 지역을 고르면 패키지 페이지에 가능한 모든 항목이 표시됩니다.", "contact": "WhatsApp 또는 카카오톡 +82 10-4851-0451 · 이메일 abcabcassd@naver.com · 인스타그램 @seoulglowtrip.official. WhatsApp·카카오톡·이메일로 약 2시간 내에 답장드리며, 모든 예약은 스튜디오에 확인한 뒤 결제합니다."}},
+      "qa": {"kicker": "컨시어지 Q&A · 무엇이든 물어보세요", "title": "서울에서의 하루, 바로 물어보세요", "lede": "확정된 스튜디오·정책 안내만으로 즉시 답해 드립니다 — 결제, 언어, 소요 시간, 준비물, 픽업 등. 질문을 누르거나 직접 입력하세요. WhatsApp을 선택하기 전에는 아무것도 전송되지 않습니다.", "placeholder": "질문을 입력하세요 — 예: “공항 픽업은 얼마인가요?”", "ask": "질문하기", "you": "내 질문", "bot": "컨시어지", "wa": "WhatsApp으로 질문하기", "waHint": "사람과 얘기하고 싶다면? 같은 질문이 WhatsApp으로 팀에 전달됩니다 — 약 2시간 내 답장.", "fallbackHint": "WhatsApp으로 팀에 보내 주세요 — 약 2시간 내 답장드립니다.", "fallback": "아직 이 질문에 대한 확정 답변을 제 안내에 가지고 있지 않습니다. WhatsApp으로 팀에 보내 주시면 약 2시간 내에 답장드립니다.", "note": "모든 답변은 확정된 스튜디오·정책 안내만 근거로 합니다 — 추측이나 외부 호출은 없습니다.", "chipsAria": "자주 묻는 질문 — 눌러서 질문하기", "chips": {"booking": "예약과 PayPal 결제는 어떻게 하나요?", "language": "스튜디오에서 영어·일본어·중국어가 되나요?", "group": "혼자 또는 친구와 함께 가도 되나요?", "duration": "패키지 소요 시간은 얼마나 되나요?", "prep": "얼굴과 머리는 어떻게 준비하나요?", "cancel": "늦거나 취소해야 하면 어떻게 되나요?", "pickup": "공항 픽업은 얼마인가요?", "luggage": "짐을 가져가도 되나요? 비 오면요?"}, "answers": {"booking": "날짜, 1·2순위 희망 시간, 인원, 지역, 추가 체험을 골라 예약 요청을 보내 주세요. 이 페이지에서는 어떤 결제도 일어나지 않습니다. 먼저 스튜디오 자리를 확인한 뒤 2시간 이내 (09:00–22:00 KST)에 확정 견적으로 답변드립니다. 확정 후에는 전액을 원화 또는 미달러로 미리 결제합니다(카드·계좌이체·PayPal, PayPal 청구서 직접 발송). 그 시점부터 자리를 잡아 두며, 당일 스튜디오에서 결제할 것은 없습니다.", "language": "주요 스튜디오인 CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB, EYES'U STUDIO는 영어·중국어·일본어로 소통합니다. STICKAROUND(성수의 Signature 화보)는 간단한 일본어(필요 시 번역기)로 안내하고, 영어 및 기타 언어는 번역 앱으로 소통하며, 자세한 설명이 필요하면 SEOUL GLOW TRIP이 돕습니다. PARKJUN BEAUTYLAB은 스페인어도 가능하고, SAM STUDIO · 종로는 영어로 답하며, DASEEBOM STUDIO는 프랑스어와 기초 영어에 저희 실시간 통역 지원을 더합니다.", "group": "혼자 오셔도 얼마든지 환영합니다 — 스튜디오가 프라이빗이라 1인 예약도 흔합니다. 커플이나 친구끼리도 함께 예약할 수 있고, 2~3명 이상은 그날 스튜디오 수용 인원에 따라 가능하니 인원을 알려 주시면 확인해 드립니다.", "duration": "Glow Essential은 2.5~3시간, Seoul Glow Signature는 4~5시간, Seoul Glow VIP Private은 6~7시간입니다. 스튜디오 운영 시간은 스튜디오별로 다르며 예약 시 확정됩니다 — 문의는 매일 09:00–22:00 KST에 답장드립니다. 첫 스튜디오 시간대는 09:30~15:00이니 요청서에 1순위와 예비 시간을 골라 주시면 정확한 시작 시간을 확인해 드립니다.", "prep": "민낯이나 옅은 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 톤 상의가 좋습니다. 머리는 감아 말린 상태로(왁스·오일은 최소로) 오시고, 셔츠나 넓은 넥라인 상의면 헤어·메이크업이 유지됩니다. VIP는 프라이빗 스튜디오 화보를 찍으니 무채색·중성 톤 여벌 옷을 하나 챙겨 주세요. 5~10분 일찍 도착하고 편한 신발을 신으세요.", "cancel": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능합니다. 24시간 이내 취소와 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 시간만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 24시간 전까지 WhatsApp·카카오톡·이메일로 알려 주세요.", "pickup": "프라이빗 공항 픽업은 차량당 {pickup}입니다 — 차량 한 대 기준 정액(최대 3명, 인천공항 → 서울 호텔)으로 인원수로 곱하지 않습니다. 패키지 페이지에서 추가할 수 있고, 항공편 정보를 보내 주시면 최종 시간과 심야 추가 요금 여부를 확인해 드립니다.", "luggage": "짐 보관은 저희가 따로 맡아 드리지 않습니다 — 스튜디오마다 달라서, 예약 전에 WhatsApp으로 짐 내용을 알려 주시면 그날의 스튜디오에 확인해 드립니다. 비나 악천후로 하루가 위험하면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다.", "price": "세 패키지는 Glow Essential {p_essential}, Seoul Glow Signature {p_signature}, Seoul Glow VIP Private {p_vip}(1인 기준)입니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 결제는 원화(KRW) 기준이며 다른 통화는 참고 환산입니다.", "district": "하루 일정은 한 지역에서 진행됩니다. 명동: CAN BEAUTY(퍼스널컬러)와 CHUNG STUDIO(화보). 성수: PARKJUN BEAUTYLAB(헤어·메이크업), STICKAROUND(Signature 화보), EYES'U STUDIO(VIP 화보). 종로·안국: SAM STUDIO · 종로(프로필 화보, 종각역 11번 출구)와 DASEEBOM STUDIO(VIP 헤어·메이크업). 같은 지역 안의 이동은 도보 또는 버스·택시로 10~15분입니다.", "photo": "원본 사진 전체(보정 전)는 24시간 이내(당일~다음 날)에 Google Drive 또는 이메일로 보내 드립니다. 보정 포트레이트는 7~14일 정도 걸리며, Google Drive 또는 이메일로 전달됩니다 — 패키지별 보정 장수: 1~3장(VIP 2장). Signature는 해당 지역 파트너 스튜디오에서 1콘셉트(성수는 STICKAROUND), VIP는 프라이빗 스튜디오 화보(보정 2장)가 포함됩니다.  인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요. 룩북 PDF는 24시간, 15초 릴스는 48시간 이내에 전달됩니다.", "color": "퍼스널컬러는 60분 1:1 진단입니다. 컨설턴트가 드레이프로 피부에 맞는 색을 찾아 주고, 출력한 컬러 카드와 Olive Young & CHICOR용 팔레트 쇼핑리스트 PDF를 가져가실 수 있습니다.", "makeup": "K-뷰티 헤어·메이크업은 90분이며, 그날 오전에 찾은 컬러 팔레트에 맞춰 하루 종일 유지되도록 마무리합니다.", "addons": "추가 체험은 지역에 따라 다르고 1인당 요금이며, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 예: 쇼핑 루트 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15초 Seoul Glow Reel ₩49,000 · 명동 Skin Spa 페이셜 ₩132,000부터 · LEESLE 노리개 체험 ₩30,000 · Eorayeon 손조각 도장 ₩30,000 · Mano Lab 가죽 체험 ₩70,000. 지역을 고르면 패키지 페이지에 가능한 모든 항목이 표시됩니다.", "contact": "WhatsApp 또는 카카오톡 +82 10-4851-0451 · 이메일 abcabcassd@naver.com · 인스타그램 @seoulglowtrip.official. WhatsApp·카카오톡·이메일로 약 2시간 내에 답장드리며, 모든 예약은 스튜디오에 확인한 뒤 결제합니다."}},
+       "legal": {"kicker": "SEOUL GLOW TRIP · 약관 정보", "updated": "최종 업데이트: 2026-12-27", "privacy": {"title": "개인정보 처리방침", "intro": "SEOUL GLOW TRIP은 서울에서 K-뷰티 스튜디오 하루 체험을 예약해 드리는 작은 예약 컨시어지입니다. 이 페이지는 저희가 어떤 정보를 다루고 무엇을 하지 않는지 쉬운 말로 설명합니다.", "items": [{"h": "수집하는 정보", "p": "이 사이트에서 예약 요청을 만들 때 입력하신 내용 — 희망 날짜와 시간, 인원, 지역, 추가 체험, 답변 받을 곳과 연락처, 메모, 선택 입력인 추천·프로모션 코드, 유입 링크의 캠페인(UTM) 태그, 선택 사항인 사진 사용 동의 — 은 고객님의 브라우저 안에만 저장되며, \"복사\", WhatsApp, Email을 눌러 직접 메시지를 보내실 때만 저희에게 전달됩니다. WhatsApp, 카카오톡, 인스타그램, 네이버 메일로 연락하시면 그곳에서 보내신 내용을 받습니다."}, {"h": "이용 목적", "p": "스튜디오 자리 확인, 확정 견적과 결제 링크 발송, 당일 일정 준비와 진행, 사진과 애프터케어 안내 전달, 그리고 회계를 위한 예약 기록 보관에만 사용합니다. 고객 정보를 판매하지 않으며, 이 사이트에는 광고·분석 추적 도구가 없습니다."}, {"h": "열람하는 곳", "p": "파트너 스튜디오에는 그날 세션에 필요한 정보만 공유합니다 — 날짜와 시간, 인원, 알레르기나 준비 사항 등. WhatsApp(Meta), Instagram(Meta), Naver, Google Maps, PayPal은 각자의 개인정보 규칙을 가진 외부 서비스입니다. Pickle 앱 안에서는 이 페이지에서 저장한 선택이 고객님 계정의 미니앱 저장소에 남습니다."}, {"h": "기기에 남는 것", "p": "이 페이지는 언어, 참고 통화, 선택한 패키지, 지역, 추가 체험, 추천 코드, 캠페인 태그, 마지막 요청 카드 등 몇 가지 브라우저 저장 키를 사용해 새로고침해도 선택이 유지되게 합니다. 브라우저 설정에서 언제든 지울 수 있습니다."}, {"h": "사진과 동의", "p": "사진의 홍보·SNS 사용은 선택 사항이며 기본값은 꺼짐입니다. STEP 4에서 허용하신 경우에만 일부 사진을 이름 표기와 함께 공유할 수 있고, WhatsApp이나 이메일로 언제든 동의를 철회할 수 있습니다."}, {"h": "고객님의 선택", "p": "저희가 보관한 예약 정보의 열람·정정·삭제를 언제든 abcabcassd@naver.com 또는 WhatsApp +82 10-4851-0451로 요청하실 수 있습니다. 결제가 완료된 예약 기록은 한국 세법·회계 기준에 필요한 기간 동안 보관할 수 있습니다. 이는 작은 컨시어지 서비스를 위한 간결한 안내이며 법률 자문이 아닙니다. 예약 전에 궁금한 점이 있으면 문의해 주세요."}], "contact": "개인정보 문의: abcabcassd@naver.com · WhatsApp +82 10-4851-0451 · SEOUL GLOW TRIP(서울글로우트립) · 사업자등록번호 208-26-13604"}, "terms": {"title": "이용약관", "intro": "이 약관은 한국 개인 컨시어지 사업자 SEOUL GLOW TRIP(서울글로우트립, 사업자등록번호 208-26-13604)을 통해 예약하실 때 적용되는 실무 조건입니다. 예약 절차를 쉬운 말로 설명합니다.", "items": [{"h": "저희가 하는 일", "p": "독립 파트너 스튜디오와 함께 서울에서의 하루 K-뷰티 체험 — 퍼스널컬러, 헤어 & 메이크업, 스튜디오 화보, 추가 체험 — 을 기획하고 조율합니다. 시술은 각 파트너 스튜디오가 제공하고, 저희는 요청 접수, 확정, 동선 안내, 소통을 담당합니다."}, {"h": "예약과 결제", "p": "이 웹사이트에서는 어떤 결제도 이루어지지 않습니다. 날짜, 1·2순위 시간, 인원, 지역, 추가 체험을 담아 요청을 보내시면 스튜디오에 자리를 확인하고 2시간 이내 (09:00–22:00 KST)에 확정 견적으로 답변드립니다. 날짜나 스튜디오를 확정하지 못하면 요금은 발생하지 않으며, 이미 결제하신 경우 전액 환불합니다. 확정 후에는 전액을 원화로 미리 결제합니다(카드·계좌이체·PayPal 인보이스). 사이트에 표시된 다른 통화는 2026-12-27 기준 참고 환산이며 최종 결제는 원화(KRW)입니다."}, {"h": "취소·지각·환불", "p": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능하고, 전액을 결제하신 수단으로 환불합니다. 24시간 이내 취소, 당일 취소, 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 승인된 환불은 2영업일 이내에 접수하고, PayPal이나 카드사 반영에는 보통 5~10영업일이 걸립니다."}, {"h": "가격·수수료·파트너 정보", "p": "모든 가격은 원화이며 표시대로 부가세가 포함되어 있습니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액입니다. PayPal이나 카드사가 정하는 수수료(환전 수수료 등)는 결제 전에 받으시는 PayPal 인보이스에 적힙니다. 일부 파트너 자리(성수 퍼스널컬러 포함)는 \"파트너 확정 중 — 예약 시 확정 안내\"로 표시되며, 정확한 스튜디오는 결제 전 예약 답변에서 알려드립니다."}, {"h": "사진과 콘텐츠", "p": "보정 장수와 전달 일정은 패키지 페이지에 적힌 파트너 스튜디오 조건을 따릅니다(패키지별 1~3장, VIP 2장). 원본과 보정 파일은 모두 디지털로 전달됩니다. 사진의 홍보 사용에는 STEP 4의 선택 동의가 필요하며, 동의하지 않으시면 그날의 전달 목적으로만 사용합니다."}, {"h": "고객님께 부탁드리는 것", "p": "정확한 날짜·시간·연락처를 알려 주시고, 알레르기·민감 피부·임신·미성년 동반 여부는 스튜디오 확인을 위해 알려 주시고, 준비 안내에 따라 와 주세요. 서비스 변경에 따라 약관을 업데이트할 수 있으며, 위 날짜가 최신 버전을 나타냅니다."}, {"h": "언어", "p": "이 약관은 편의를 위해 다섯 언어로 제공됩니다. 표현이 불명확하면 예약 전에 WhatsApp이나 이메일로 문의해 주세요."}], "contact": "SEOUL GLOW TRIP(서울글로우트립) · 사업자등록번호 208-26-13604 · abcabcassd@naver.com · WhatsApp +82 10-4851-0451"}},
        "policy": {
          "kicker": "예약 규정",
          "title": "취소·환불·지각 규정",
@@ -9215,9 +9437,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     jumpPolicy: false,
     sheet: false,
     addonDetail: null,
-    reel: false
+    reel: false,
+    legal: null,
+    ref: '',
+    utm: { source: '', campaign: '' }
   };
-  var draft = { date: '', time1: '', time2: '', guests: '1', district: 'Seongsu', channel: 'WhatsApp', contact: '', note: '' };
+  var draft = { date: '', time1: '', time2: '', guests: '1', district: 'Seongsu', channel: 'WhatsApp', contact: '', note: '', photoOk: false };
   var TIME_SLOTS = ['09:30', '10:00', '10:30', '11:00', '13:00', '14:00', '15:00'];
   function timeOptionsHTML(selected, blankLabel){
     var h = '<option value=""' + (!selected ? ' selected' : '') + '>' + esc(blankLabel) + '</option>';
@@ -9315,6 +9540,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function curNoteHTML(){
     return '<p class="cur-note">' + esc(ui('curNote')) + '</p>';
   }
+  /* switcher + crisp hairline note right under it (reference conversion date · final charge in KRW) */
+  function curSwBlockHTML(){
+    return '<div class="cur-block">' + curSwHTML() + '<p class="cur-note">' + esc(ui('curNote')) + '</p></div>';
+  }
   function fill(str, obj){
     return String(str).replace(/\{(\w+)\}/g, function(m, k){
       return (obj && obj[k] != null) ? obj[k] : m;
@@ -9351,8 +9580,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     } catch (e) { return v; }
   }
   function todayIso(){
-    var now = new Date();
-    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var now = new Date(new Date().getTime() + 9 * 3600 * 1000);
+      return now.toISOString().slice(0, 10);
+    }
   }
   function latestNotice(){
     var items = L().notices.items;
@@ -9436,6 +9669,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     setText('#ftrBizTelL', u.bizTelL);
     setText('#ftrBizTel', u.bizTel);
     setText('#ftrPolicy', (L().policy || {}).linkLabel || '');
+    setText('#ftrPrivacy', u.privacyLink || 'Privacy Policy');
+    setText('#ftrTerms', u.termsLink || 'Terms of Service');
     renderTrust();
   }
 
@@ -9866,13 +10101,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     return '<section class="cmp-sec" id="homeCompare">' +
       '<div class="cmp-wrap">' +
         '<header class="cmp-head">' +
-          '<div class="cmp-tool"><p class="kicker">' + esc(cmp.kicker) + '</p>' + curSwHTML() + '</div>' +
+          '<div class="cmp-tool"><p class="kicker">' + esc(cmp.kicker) + '</p>' + curSwBlockHTML() + '</div>' +
           '<h2 class="s-title">' + splitTitle(cmp.title) + '</h2>' +
           '<p class="s-lede">' + esc(cmp.lede) + '</p>' +
         '</header>' +
         '<div class="cmp-scroll"><table class="cmp"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
         '<p class="cmp-note">' + esc(cmp.note) + '</p>' +
-        curNoteHTML() +
       '</div>' +
     '</section>';
   }
@@ -10197,6 +10431,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           rows +
         '</div>' +
         '<p class="rv-source">' + esc(rv.source) + '</p>' +
+        (rv.disclosure ? '<p class="rv-disclosure">' + esc(fill(rv.disclosure, { shown: GV_REVIEWS.length })) + '</p>' : '') +
         '<p class="rv-more"><button type="button" class="u-link" data-act="nav" data-view="reviews">' + esc(u.rvReadAll) + ' <span aria-hidden="true">→</span></button></p>' +
         '<div class="rv-soon" id="homeGuestReviews">' +
           '<div class="rv-slot">' +
@@ -10598,6 +10833,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           (list.length ? list.map(function(r){ return reviewCardHTML(rvT, r, !!state.rvOrig[r.id], !!state.rvOpen[r.id]); }).join('') : '<p class="gv-empty">—</p>') +
         '</div>' +
         '<div class="gv-notes">' +
+          (rvT.disclosure ? '<p class="gv-note gv-disclosure">' + esc(fill(rvT.disclosure, { shown: GV_REVIEWS.length })) + '</p>' : '') +
           (rvT.note ? '<p class="gv-note">' + esc(rvT.note) + '</p>' : '') +
           (rvT.noteMore ? '<p class="gv-note">' + esc(fill(rvT.noteMore, { n: REVIEW_ROWS.length, total: totalStr, shown: GV_REVIEWS.length })) + '</p>' : '') +
         '</div>' +
@@ -10863,7 +11099,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         name: open ? (rd.confirming || 'Confirming') : (en.name || ''),
         open: open,
         tier: tierTag,
-        sub: open ? (vd.finalizing || '') : (en.subway || ''),
+        sub: open ? (vd.uponBooking || rd.confirming || '') : (en.subway || ''),
         map: open ? '' : (en.map || '')
       };
     });
@@ -11119,7 +11355,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var u = L().ui;
     var t = totalFor(draft.guests);
     return '<aside class="qp" id="qp">' +
-      '<div class="tool-row qp-top"><p class="label">' + esc(u.barSel) + '</p>' + curSwHTML() + '</div>' +
+      '<div class="tool-row qp-top"><p class="label">' + esc(u.barSel) + '</p>' + curSwBlockHTML() + '</div>' +
       '<h2 class="qp-name">' + esc(currentPkg().name) + '</h2>' +
       '<p class="qp-amt">' + fmtCurHTML(t.total) + ' <span>≈ ' + esc(altMoney(t.total)) + '</span></p>' +
       '<p class="qp-sub">' + esc(unitLabel(t)) + ' · ' + esc(currentPkg().hours) + '</p>' +
@@ -11244,6 +11480,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       f.channel + ': ' + rec.channel + ' · ' + rec.contact
     );
     if (rec.note) lines.push(f.note + ': ' + rec.note);
+    lines.push(rec.photoOk ? u.rsvPhotoYes : u.rsvPhotoNo);
+    if (rec.refCode) lines.push(u.rsvRefLine + ': ' + rec.refCode);
+    if (rec.utm && (rec.utm.source || rec.utm.campaign)) {
+      var bits = [];
+      if (rec.utm.source) bits.push('utm_source=' + rec.utm.source);
+      if (rec.utm.campaign) bits.push('utm_campaign=' + rec.utm.campaign);
+      lines.push(u.rsvUtmLine + ': ' + bits.join(' · '));
+    }
     return lines.join('\n');
   }
 
@@ -11271,6 +11515,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             cRow(f.guests, guestLabel(rec.guests)) +
             cRow(f.district, districtLabel(rec.district)) +
             cRow(u.reqAddons, addonText) +
+            (rec.refCode ? cRow(u.rsvRefLine, rec.refCode, true) : '') +
             cRow(u.reqTotal, moneyDualText(rec.total)) +
             (rec.note ? cRow(L().confirm.note, rec.note) : '') +
           '</div>' +
@@ -11470,12 +11715,15 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       contact: draft.contact,
       addons: checkedAddons(),
       note: draft.note,
+      photoOk: !!draft.photoOk,
+      refCode: state.ref,
+      utm: { source: state.utm.source, campaign: state.utm.campaign },
       createdAt: new Date().toISOString()
     };
 
     state.confirm = rec;
     try { localStorage.setItem('sgt.lastRequest', JSON.stringify(rec)); } catch (e) {}
-    draft = { date: '', time1: '', time2: '', guests: rec.guests, district: rec.district, channel: rec.channel, contact: '', note: '' };
+    draft = { date: '', time1: '', time2: '', guests: rec.guests, district: rec.district, channel: rec.channel, contact: '', note: '', photoOk: false };
     renderSheet();
     var host = document.getElementById('sheet');
     var panel = host ? host.querySelector('.sheet-panel') : null;
@@ -11763,10 +12011,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     out.push(u.reqAddons + ': ' + (adds.length ? adds.map(function(id){
       return addonName(id) + ' (' + moneyText(ADDON_PRICE[id]) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + ')';
     }).join(', ') : u.noneSelected));
-    if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date));
+    if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date) + (draft.date < todayIso() ? ' — ' + u.pastDateWarn : ''));
     out.push(u.reqTime1 + ': ' + (draft.time1 || u.rsvFlex));
     if (draft.time2) out.push(u.reqTime2 + ': ' + draft.time2);
     if (draft.note) out.push((u.rsvNote || f.note || 'Note') + ': ' + String(draft.note).replace(/\s*\n\s*/g, ' / '));
+    out.push(draft.photoOk ? u.rsvPhotoYes : u.rsvPhotoNo);
+    if (state.ref) out.push(u.rsvRefLine + ': ' + state.ref);
+    var utmBits = [];
+    if (state.utm.source) utmBits.push('utm_source=' + state.utm.source);
+    if (state.utm.campaign) utmBits.push('utm_campaign=' + state.utm.campaign);
+    if (utmBits.length) out.push(u.rsvUtmLine + ': ' + utmBits.join(' · '));
     out.push('');
     out.push(u.reqTotal + ': ' + moneyDualText(t.total));
     out.push('· ' + pk.name + ' — ' + fmtMoney(PRICE[state.pkg]) + ' × ' + guestLabel(t.guests) + ' = ' + fmtMoney(PRICE[state.pkg] * t.guests));
@@ -11790,10 +12044,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var msg = rsvMessage();
     var msgNote = draft.note || '';
     return '<section class="rsv" id="rsvSec">' +
-      '<div class="tool-row"><p class="eyebrow">' + esc(u.rsvKicker) + '</p>' + curSwHTML() + '</div>' +
+      '<div class="tool-row"><p class="eyebrow">' + esc(u.rsvKicker) + '</p>' + curSwBlockHTML() + '</div>' +
       '<h2 class="sec-title">' + esc(u.rsvTitle) + '</h2>' +
       '<p class="bk-note">' + esc(u.rsvLede) + '</p>' +
-      curNoteHTML() +
       '<div class="rsv-fields">' +
         '<fieldset class="field"><legend class="field-label">' + esc(u.reqGuests) + '</legend>' +
           '<div class="chips">' + [1, 2, 3, 4].map(function(n){
@@ -11808,9 +12061,15 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           '<div class="field"><label class="field-label" for="rsvTime2">' + esc(u.reqTime2) + '</label>' +
             '<select class="time-select" id="rsvTime2" name="rsvTime2">' + timeOptionsHTML(draft.time2, u.rsvNone) + '</select></div>' +
         '</div>' +
+        '<div class="field"><label class="field-label" for="refCodeInput">' + esc(u.refCodeLabel) + '</label>' +
+          '<input type="text" id="refCodeInput" name="refCode" autocomplete="off" maxlength="40" value="' + esc(state.ref) + '" placeholder="' + esc(u.refCodePh) + '">' +
+          '<p class="field-hint">' + esc(u.refCodeHint) + '</p></div>' +
+        '<div class="field"><label class="consent-line"><input type="checkbox" id="rsvPhotoConsent" name="photoConsent"' + (draft.photoOk ? ' checked' : '') + '><span>' + esc(u.photoConsentLabel) + '</span></label>' +
+          '<p class="field-hint">' + esc(u.photoConsentHint) + '</p></div>' +
         '<div class="field"><label class="field-label" for="rsvNote">' + esc(f.note || u.rsvNote) + '</label>' +
           '<textarea id="rsvNote" name="rsvNote" rows="2" placeholder="' + esc(f.notePh || '') + '">' + esc(msgNote) + '</textarea></div>' +
       '</div>' +
+      '<p class="rsv-warn" id="rsvWarn" role="alert" hidden></p>' +
       '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
       '<p class="rsv-hint" id="rsvPayNote">' + esc(u.rsvPayNote) + '</p>' +
       '<p class="rsv-policy"><button type="button" class="u-link" id="rsvPolicy" data-act="policy-go">' + esc((L().policy || {}).linkLabel || '') + ' <span aria-hidden="true">→</span></button></p>' +
@@ -11824,6 +12083,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function syncRsvInputs(){
     var radios = document.querySelectorAll('input[name="rsvGuests"]');
     for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === String(draft.guests));
+    var rc = document.getElementById('refCodeInput');
+    if (rc && rc.value !== state.ref) rc.value = state.ref;
+    var pc = document.getElementById('rsvPhotoConsent');
+    if (pc) pc.checked = !!draft.photoOk;
     syncTimeInputs();
   }
   function syncTimeInputs(){
@@ -11841,12 +12104,25 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var u = L().ui;
     var msg = rsvMessage();
     pre.textContent = msg;
+    var bad = !!draft.date && draft.date < todayIso();
+    var warn = document.getElementById('rsvWarn');
+    if (warn) { warn.hidden = !bad; warn.textContent = bad ? (u.pastDateWarn || '') : ''; }
     var wa = document.getElementById('rsvWa');
-    if (wa) wa.setAttribute('href', rsvWaHref(msg));
+    if (wa) {
+      if (bad) { wa.removeAttribute('href'); wa.classList.add('is-off'); wa.setAttribute('aria-disabled', 'true'); }
+      else { wa.setAttribute('href', rsvWaHref(msg)); wa.classList.remove('is-off'); wa.removeAttribute('aria-disabled'); }
+    }
     var ml = document.getElementById('rsvMail');
-    if (ml) ml.setAttribute('href', rsvMailHref(msg));
+    if (ml) {
+      if (bad) { ml.removeAttribute('href'); ml.classList.add('is-off'); ml.setAttribute('aria-disabled', 'true'); }
+      else { ml.setAttribute('href', rsvMailHref(msg)); ml.classList.remove('is-off'); ml.removeAttribute('aria-disabled'); }
+    }
     var cp = document.getElementById('rsvCopy');
-    if (cp && !cp.classList.contains('is-done')) cp.textContent = u.rsvCopy;
+    if (cp) {
+      cp.disabled = bad;
+      cp.classList.toggle('is-off', bad);
+      if (!cp.classList.contains('is-done')) cp.textContent = u.rsvCopy;
+    }
   }
   function rsvCopied(){
     var btn = document.getElementById('rsvCopy');
@@ -11860,6 +12136,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     }, 2200);
   }
   function rsvCopy(){
+    if (draft.date && draft.date < todayIso()) { toast(L().ui.pastDateWarn || ''); return; }
     var msg = rsvMessage();
     var fallback = function(){
       var ok = false;
@@ -11894,12 +12171,11 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         '<div class="bk-main">' +
           districtStepHTML() +
           '<section class="step-pkg">' +
-            '<div class="tool-row"><p class="eyebrow">' + esc(u.stepPkgKicker) + '</p>' + curSwHTML() + '</div>' +
+            '<div class="tool-row"><p class="eyebrow">' + esc(u.stepPkgKicker) + '</p>' + curSwBlockHTML() + '</div>' +
             '<h2 class="sec-title">' + esc(u.pkgSelect) + '</h2>' +
             '<p class="bk-note">' + esc(u.pkgSelectNote) + '</p>' +
             '<p class="bk-note bk-perk">' + esc(u.directPerk) + '</p>' +
             pkgSelectHTML() +
-            curNoteHTML() +
           '</section>' +
           '<article class="pkg-card-detail" style="margin-top:20px">' +
             '<p class="label">' + esc(u.includesTitle) + '</p>' +
@@ -12508,6 +12784,54 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     document.documentElement.classList.remove('reel-open');
   }
 
+  /* ---------- Privacy Policy & Terms of Service modal (5 languages, L().legal) ---------- */
+  function legalDocHTML(kind){
+    var lg = L().legal || {};
+    var doc = lg[kind];
+    if (!doc) return '';
+    var h = '<p class="legalm-intro">' + esc(doc.intro || '') + '</p>';
+    h += (doc.items || []).map(function(it){
+      return '<section class="legalm-sec"><h3>' + esc(it.h || '') + '</h3><p>' + esc(it.p || '') + '</p></section>';
+    }).join('');
+    if (doc.contact) h += '<p class="legalm-contact">' + esc(doc.contact) + '</p>';
+    return h;
+  }
+  function openLegal(kind){
+    var lg = L().legal || {};
+    var doc = lg[kind];
+    if (!doc) return;
+    state.legal = kind;
+    var k = document.getElementById('legalKicker');
+    var t = document.getElementById('legalTitle');
+    var up = document.getElementById('legalUpdated');
+    var b = document.getElementById('legalBody');
+    var x = document.querySelector('#legalModal .sheet-x');
+    if (k) k.textContent = lg.kicker || '';
+    if (t) t.textContent = doc.title || '';
+    if (up) up.textContent = lg.updated || '';
+    if (b) b.innerHTML = legalDocHTML(kind);
+    if (x) x.setAttribute('aria-label', L().ui.close || 'Close');
+    var host = document.getElementById('legalModal');
+    if (!host) return;
+    lastFocus = document.activeElement;
+    host.hidden = false;
+    document.documentElement.classList.add('legal-open');
+    window.setTimeout(function(){
+      var p = host.querySelector('.legalm-panel');
+      if (p) { try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); } }
+    }, 30);
+  }
+  function closeLegal(){
+    if (!state.legal) return;
+    state.legal = null;
+    var host = document.getElementById('legalModal');
+    if (host) host.hidden = true;
+    document.documentElement.classList.remove('legal-open');
+    if (lastFocus && lastFocus.focus && document.body.contains(lastFocus)) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
   /* ---------- language ---------- */
   function setCurrency(code){
     if (CURRENCIES.indexOf(code) === -1) return;
@@ -12527,12 +12851,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     if (state.sheet && !state.confirm) syncDraft();
     state.lang = next;
     try { sessionStorage.setItem(K_LANG, next); } catch (e) {}
+    try { localStorage.setItem(K_LANG, next); } catch (e) {}
     renderChrome();
     showView();
     if (state.lb > -1) paintLb();
     if (state.sheet) renderSheet();
     if (state.addonDetail) renderAddonDetail();
     if (state.reel) { paintReelHead(); paintReelFoot(); }
+    if (state.legal) openLegal(state.legal);
   }
 
   /* ---------- toast ---------- */
@@ -12548,6 +12874,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   /* ---------- events ---------- */
   document.addEventListener('click', function(e){
     var t = e.target;
+    if (state.legal && t && t.id === 'legalModal') { closeLegal(); return; }
     if (state.reel && t && t.id === 'reelModal') { closeReel(); return; }
     if (state.addonDetail && t && t.id === 'addonDetail') { closeAddonDetail(); return; }
     if (state.sheet && t && t.id === 'sheet') { closeSheet(); return; }
@@ -12608,6 +12935,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (act === 'venue-district') { setDistrict(t.getAttribute('data-district')); snapPress(t); }
     else if (act === 'venue-scroll') { venueScroll(); }
     else if (act === 'policy-go') { state.jumpPolicy = true; go('home'); }
+    else if (act === 'legal-open') { openLegal(t.getAttribute('data-kind')); }
+    else if (act === 'legal-close') { closeLegal(); }
     else if (act === 'rsv-copy') { rsvCopy(); }
     else if (act === 'route-stop') { routeGo(t); }
     else if (act === 'open-book') { openSheet(); }
@@ -12616,7 +12945,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (act === 'req-submit') { submitRequest(); }
     else if (act === 'req-edit') {
       var prev = state.confirm;
-      if (prev) draft = { date: prev.date, time1: prev.time1 || '', time2: prev.time2 || '', guests: prev.guests, district: prev.district, channel: prev.channel, contact: prev.contact, note: prev.note || '' };
+      if (prev) draft = { date: prev.date, time1: prev.time1 || '', time2: prev.time2 || '', guests: prev.guests, district: prev.district, channel: prev.channel, contact: prev.contact, note: prev.note || '', photoOk: !!prev.photoOk };
       state.confirm = null;
       renderSheet();
     }
@@ -12642,6 +12971,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
     else if (name === 'time1' || name === 'rsvTime1') { draft.time1 = el.value; syncTimeInputs(); syncRsvUI(); }
     else if (name === 'time2' || name === 'rsvTime2') { draft.time2 = el.value; syncTimeInputs(); syncRsvUI(); }
+    else if (name === 'photoConsent') { draft.photoOk = !!el.checked; syncRsvUI(); }
   });
 
   document.addEventListener('input', function(e){
@@ -12652,10 +12982,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (name === 'note') draft.note = el.value;
     else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
     else if (name === 'rsvNote') { draft.note = el.value; syncRsvUI(); }
+    else if (name === 'refCode') { state.ref = String(el.value || '').trim().slice(0, 40); try { sessionStorage.setItem(K_REF, state.ref); } catch (err) {} syncRsvUI(); }
   });
 
   document.addEventListener('keydown', function(e){
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-act') === 'route-stop') { e.preventDefault(); routeGo(e.target); return; }
+    if (e.key === 'Escape' && state.legal) { closeLegal(); return; }
     if (e.key === 'Escape' && state.reel) { closeReel(); return; }
     if (e.key === 'Escape' && state.addonDetail) { closeAddonDetail(); return; }
     if (e.key === 'Escape' && state.sheet) { closeSheet(); return; }
@@ -12667,10 +12999,36 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   });
 
   /* ---------- start ---------- */
-  try {
-    var savedLang = sessionStorage.getItem(K_LANG);
-    if (savedLang && C[savedLang]) state.lang = savedLang;
-  } catch (e) {}
+  /* language: ?lang= > localStorage preference > session > first-visit navigator.language > EN */
+  (function initLangAndRef(){
+    var qLangCode = langFromTag(qsParam('lang'));
+    var savedLocal = '', savedSess = '';
+    try { savedLocal = localStorage.getItem(K_LANG) || ''; savedSess = sessionStorage.getItem(K_LANG) || ''; } catch (e) {}
+    if (qLangCode) {
+      state.lang = qLangCode;
+      try { localStorage.setItem(K_LANG, qLangCode); sessionStorage.setItem(K_LANG, qLangCode); } catch (e) {}
+    } else if (savedLocal && C[savedLocal]) {
+      state.lang = savedLocal;
+    } else if (savedSess && C[savedSess]) {
+      state.lang = savedSess;
+    } else {
+      var nav = '';
+      try { nav = (navigator.languages && navigator.languages[0]) || navigator.language || ''; } catch (e) {}
+      state.lang = langFromTag(nav) || 'en';
+      try { sessionStorage.setItem(K_LANG, state.lang); } catch (e) {}
+    }
+    /* referral / promo code + UTM — read from the link you arrived on, kept lightly in sessionStorage */
+    var qRef = (qsParam('ref') || qsParam('code') || '').slice(0, 40);
+    var qUs = qsParam('utm_source').slice(0, 80);
+    var qUc = qsParam('utm_campaign').slice(0, 80);
+    try {
+      if (qRef) sessionStorage.setItem(K_REF, qRef);
+      if (qUs || qUc) sessionStorage.setItem(K_UTM, JSON.stringify({ source: qUs, campaign: qUc }));
+      state.ref = String(sessionStorage.getItem(K_REF) || '').slice(0, 40);
+      var su = JSON.parse(sessionStorage.getItem(K_UTM) || 'null');
+      if (su && typeof su === 'object') state.utm = { source: String(su.source || '').slice(0, 80), campaign: String(su.campaign || '').slice(0, 80) };
+    } catch (e) {}
+  })();
   try {
     var savedCur = localStorage.getItem(K_CUR);
     if (savedCur && CURRENCIES.indexOf(savedCur) !== -1) state.cur = savedCur;
