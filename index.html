@@ -1730,6 +1730,24 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .vd-card.is-hit::after{animation:none}
   .vd-route *{transition:none !important}
 }
+/* --- Locations · honest transit & taxi tips (slim hairline note under the route map) --- */
+.vr-tips{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.vr-tips-k{margin:0;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.7;color:var(--muted)}
+.vr-tips-main{margin:4px 0 0;font-family:var(--serif);font-size:16.5px;line-height:1.55;letter-spacing:.005em;color:var(--ink);overflow-wrap:break-word}
+.vr-tips-app{margin:7px 0 0;font-family:var(--serif);font-size:14.5px;line-height:1.65;letter-spacing:.005em;color:var(--ink-2);overflow-wrap:break-word}
+.vr-tips-note{margin:5px 0 0;font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.65;letter-spacing:.005em;color:var(--muted);overflow-wrap:break-word}
+:lang(zh) .vr-tips-main,:lang(ja) .vr-tips-main{font-size:15.5px;letter-spacing:.02em;line-height:1.75}
+:lang(zh) .vr-tips-app,:lang(ja) .vr-tips-app{letter-spacing:.02em;line-height:1.8}
+:lang(zh) .vr-tips-note,:lang(ja) .vr-tips-note,:lang(ko) .vr-tips-note{font-style:normal;letter-spacing:.02em}
+:lang(ko) .vr-tips-note{letter-spacing:-.003em}
+:lang(zh) .vr-tips-k,:lang(ja) .vr-tips-k,:lang(ko) .vr-tips-k{font-weight:400;letter-spacing:.1em}
+@media (min-width:900px){
+  .vr-tips{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(24px,3vw,48px);row-gap:4px;align-items:baseline}
+  .vr-tips-k{grid-column:1 / -1}
+  .vr-tips-main{grid-column:1;margin-top:2px}
+  .vr-tips-app{grid-column:2;margin-top:2px}
+  .vr-tips-note{grid-column:1 / -1;margin-top:2px}
+}
 
 /* --- Package · live booking summary (Copy · WhatsApp · Email) --- */
 .rsv{margin-top:clamp(30px,4vw,46px);padding-top:20px;border-top:1px solid var(--line)}
@@ -1785,6 +1803,30 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .prep-item:nth-child(2){border-top:0}
   .prep-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .prep-foot{padding:15px 24px 17px}
+}
+/* --- Home · Photo delivery timeline (slim 1px hairline card below What to bring) --- */
+.dlv{margin-top:clamp(26px,3.4vw,42px)}
+.dlv-head .kicker{margin:0}
+.dlv-title{font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.9vw,27px);line-height:1.3;letter-spacing:.005em;color:var(--ink);margin:6px 0 0}
+.dlv-card{margin-top:14px;border:1px solid var(--line);background:#FFFFFF}
+.dlv-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:3px;padding:15px 16px 17px;border-top:1px solid var(--line-soft);min-width:0}
+.dlv-th{display:none}
+.dlv-card .dlv-row:nth-child(2){border-top:0}
+.dlv-k{font-family:var(--serif);font-weight:400;font-size:16.5px;line-height:1.4;letter-spacing:.005em;color:var(--ink-2);min-width:0;overflow-wrap:break-word}
+.dlv-v{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.6vw,23px);line-height:1.3;color:var(--ink);min-width:0;overflow-wrap:break-word}
+.dlv-v em{display:block;font-style:italic;font-weight:300;font-size:14px;line-height:1.55;letter-spacing:.005em;color:var(--muted);margin-top:2px}
+.dlv-h{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.7;color:var(--muted)}
+.dlv-note{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.7;color:var(--muted)}
+:lang(zh) .dlv-title,:lang(ja) .dlv-title{letter-spacing:.04em;line-height:1.4}
+:lang(zh) .dlv-k,:lang(ja) .dlv-k,:lang(zh) .dlv-v,:lang(ja) .dlv-v{letter-spacing:.03em;line-height:1.45}
+:lang(zh) .dlv-v em,:lang(ja) .dlv-v em,:lang(zh) .dlv-note,:lang(ja) .dlv-note,:lang(ko) .dlv-v em,:lang(ko) .dlv-note{font-style:normal;letter-spacing:.02em}
+:lang(ko) .dlv-title{letter-spacing:-.015em;line-height:1.36}
+:lang(ko) .dlv-v em{letter-spacing:0}
+@media (min-width:760px){
+  .dlv-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.8fr);column-gap:24px;align-items:baseline;padding:18px 24px 20px}
+  .dlv-th{display:grid;padding:11px 24px;border-top:0;border-bottom:1px solid var(--line)}
+  .dlv-th .dlv-k,.dlv-th .dlv-v,.dlv-th .dlv-h{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
+  .dlv-v em{font-size:15px}
 }
 @media (prefers-reduced-motion: reduce){.rsv-btn{transition:none}.rsv-btn:active{transform:none}}
 /* ---------- Korean (한국어) typography rhythm ----------
@@ -2180,7 +2222,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         locSeongsu: 'Seongsu',
         locJongno: 'Jongno · Anguk',
         locMyeongdong: 'Myeongdong',
-        hours: 'Studios 10:00–19:00, closed Mondays',
+        hours: 'Studio hours vary · confirmed upon booking (Desk daily 09:00–22:00 KST)',
         hoursNote: 'Seoul time (KST) · bookings two weeks ahead',
         districtsLine: 'Myeongdong · Seongsu · Jongno · Anguk',
         locationsSoon: 'Jongno · Anguk is our third district — SAM STUDIO · Jongno, right at Jonggak Station Exit 11, takes the profile portrait there.',
@@ -2223,7 +2265,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayLede: 'Every package follows the same four stops in one district. Each route is built around the partners we have confirmed in Myeongdong, Seongsu and Jongno, and the studios in each district are a short bus or taxi ride apart.',
         dayArriveT: 'Arrival & welcome',
         dayArriveD: 'Ten minutes early, a tea, and a look through the colour books before your session starts.',
-        dayAfter: 'Free from {time}. Retouched images reach you within five days.',
+        dayAfter: 'Free from {time}. Retouched images reach you within 7–14 days.',
         faqTitle: 'Questions before you book',
         faqLede: 'The six things guests ask us most, answered plainly.',
         barSel: 'Your selection',
@@ -2487,6 +2529,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         note: 'Your booking confirmation lists the exact address, subway exit and map pin for every stop.'
       },
+      delivery: {
+        kicker: 'Photo delivery',
+        title: 'When your photos arrive',
+        colItem: 'Photo',
+        colWhen: 'Delivered',
+        colHow: 'How',
+        rows: [
+          { k: 'All original unedited photos', v: 'Within 24 h', sub: 'same day – next day', how: 'Google Drive / Email' },
+          { k: 'Retouched portraits', v: '7–14 days', sub: 'exact count per package: 2–10 retouched', how: 'Google Drive / Email' }
+        ],
+        note: 'Need prints or express retouching? Ask on WhatsApp.'
+      },
       faq: [
         {
           q: 'Where do we meet, and how do I get between stops?',
@@ -2510,7 +2564,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         {
           q: 'When do I receive my retouched photos and digital add-ons?',
-          a: 'The Lookbook PDF is delivered within 24 hours of your session and the 15-second Reel within 48 hours. Studio-retouched portrait files follow each studio’s own delivery schedule, which is written in your booking confirmation.'
+          a: 'All original unedited photos are sent digitally within 24 hours (same day to next day) via Google Drive or email. Retouched portraits take 7–14 days via Google Drive or email — exact count per package: 2–10 retouched. Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF is delivered within 24 hours of your session and the 15-second Reel within 48 hours.'
         }
       ],
       notices: {
@@ -2596,7 +2650,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '13:15', t: 'Café & lunch break', d: '75 min · a local café and a light lunch, with a short list of places' },
             { time: '14:30', t: 'Studio portrait', d: '30 min at STICKAROUND for Signature — Personal Light, 1 retouched portrait the same or next day · 60 min for VIP at EYES\'U STUDIO, 2F Yeonmujang 7-gil 10-1' }
           ],
-          note: 'PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.'
+          note: 'PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio — about 20 minutes on foot, 13 by bus or 5–8 min by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 5–8 min by taxi.'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '명동', img: 'can-beauty-salon.jpg',
@@ -2609,7 +2663,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '14:15', t: 'Café & lunch break', d: '75 min · department store floors and Olive Young on the same street' },
             { time: '15:30', t: 'Studio portrait', d: '60 min · at CHUNG STUDIO, Dongho-ro 20-gil 6 · Signature and VIP' }
           ],
-          note: 'CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.'
+          note: 'CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 10–16 min by taxi.'
         },
         {
           id: 'Jongno', name: 'Jongno · Anguk', kr: '종로·안국', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
@@ -2682,7 +2736,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
             t: 'Only studios we have sat in',
             d: 'Each partner was visited, consulted and signed to a fixed slot at the same rate for every guest. Today the confirmed studios sit in Myeongdong — CAN BEAUTY for personal colour, Chung Studio for portraits — in Seongsu, PARKJUN BEAUTYLAB for hair & makeup, STICKAROUND for the Signature portrait and EYES\'U Studio for the VIP portrait, and in Jongno, SAM STUDIO · Jongno for profile portraits and DASEEBOM STUDIO for VIP hair & makeup with a profile portrait.',
-            n: 'In Seongsu, PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio (about 20 minutes on foot or 14 by taxi) and 1.7 km from STICKAROUND (about 26 minutes on foot or 15 by taxi). In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11 and DASEEBOM STUDIO is five minutes from Jonggak Station. Your route note gives the exact move for the day.'
+            n: 'In Seongsu, PARKJUN BEAUTYLAB is 1.3 km from EYES\'U Studio (about 20 minutes on foot or 5–8 min by taxi) and 1.7 km from STICKAROUND (about 26 minutes on foot or 5–8 min by taxi). In Myeongdong, CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 10–16 min by taxi. In Jongno, SAM STUDIO is right at Jonggak Station Exit 11 and DASEEBOM STUDIO is five minutes from Jonggak Station. Your route note gives the exact move for the day.'
           },
           {
             t: 'One person in your language, a message away',
@@ -2704,11 +2758,11 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { k: 'Retouched images', v: ['', '1–3', '10'] },
           { k: 'Every original frame', v: ['', '', 'all'] },
           { k: 'Shopping route, self-guided', v: ['', '', '2 h'] },
-          { k: 'Private cloud link', v: ['', '5 days', '5 days'] }
+          { k: 'Private cloud link', v: ['', '7–14 days', '7–14 days'] }
         ],
         note: 'Files arrive unwatermarked, in full resolution. The colour card is printed at the desk and photographed for you, so it survives the flight home.',
         detailTitle: 'What you take home from this package',
-        noteShort: 'Retouched files and the colour card reach you by private link within five days. No address to remember, nothing posted.',
+        noteShort: 'Retouched files and the colour card reach you by private link within 7–14 days. No address to remember, nothing posted.',
         detail: {
           essential: [
             'Personal colour card, printed at the desk — your palette, three drapes to the best fit, the lipstick shades on the back',
@@ -2718,12 +2772,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           signature: [
             'Personal colour card, printed, and the palette shopping list as a PDF',
             'A K-idol, Cheongdam-salon finish, then a one-concept studio portrait — 1 retouched portrait at STICKAROUND in Seongsu (same or next day), 2 at Chung Studio in Myeongdong, 3 at SAM STUDIO in Jongno',
-            'Private cloud link within five days, full resolution, unwatermarked'
+            'Private cloud link within 7–14 days, full resolution, unwatermarked'
           ],
           vip: [
             'Personal colour card, printed, and a 2-hour self-guided shopping route through Olive Young & CHICOR with your list',
             'A K-idol, Cheongdam-salon finish, then two concepts in the premium studio — 10 retouched and every original',
-            'Private cloud link within five days, full resolution, unwatermarked'
+            'Private cloud link within 7–14 days, full resolution, unwatermarked'
           ]
         }
       },
@@ -2820,6 +2874,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Jongno": "Jongno"
         },
         "route": {
+          "tips": {
+              "kicker": "Transit & taxi",
+              "districts": {
+                "Jongno": "Shortest walk — 0–2 min beside Jonggak Stn. Exits 11 & 12 · VIP: same studio, same room",
+                "Seongsu": "20–26 min on foot, or 5–8 min by taxi (≈ ₩5,000–7,000) — recommended in winter or with heels",
+                "Myeongdong": "2.8 km (CAN BEAUTY ↔ CHUNG STUDIO) — 10–16 min by taxi (≈ ₩6,000–8,000) or 14 min by bus"
+              },
+              "app": "Kakao T or Uber works easily — ask us on WhatsApp and we'll help call your ride!",
+              "note": "Final studio pins & transit instructions arrive 48h prior via WhatsApp."
+          },
           "start": "Subway exit",
           "confirming": "Confirming",
           "stopAria": "Stop {n} — {name}. Jump to the studio card.",
@@ -2841,7 +2905,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         "districts": {
           "Seongsu": {
-            "between": "PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.",
+            "between": "PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 5–8 min by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 5–8 min by taxi.",
             "slots": [
               {
                 "role": "pc",
@@ -2889,7 +2953,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             ]
           },
           "Myeongdong": {
-            "between": "CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.",
+            "between": "CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 10–16 min by taxi.",
             "slots": [
               {
                 "role": "pc",
@@ -3217,7 +3281,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'Photographs of the studio and its sessions, supplied by DASEEBOM STUDIO for this introduction. Tap any photograph to see it larger.'
       }
       ],
-      qa: {"kicker": "Concierge Q&A · Ask anything", "title": "Ask about your day in Seoul", "lede": "Straight answers from our confirmed studio notes — payments, languages, timing, prep, pickup and more. Tap a question or type your own. Nothing is sent until you choose WhatsApp.", "placeholder": "Type your question — e.g. “How much is airport pickup?”", "ask": "Ask", "you": "You asked", "bot": "Concierge", "wa": "Ask on WhatsApp", "waHint": "Prefer a person? The same question goes to our team on WhatsApp — replies within ~2h.", "fallbackHint": "Send it to our team on WhatsApp — we reply within ~2h.", "fallback": "I don’t have a confirmed answer for that in my notes yet. Send it to our team on WhatsApp and we will reply within about 2 hours.", "note": "Every answer is written from our confirmed studio and policy notes — no guesses, no outside calls.", "chipsAria": "Frequently asked questions — tap to ask", "chips": {"booking": "How does booking & PayPal work?", "language": "Do studios speak English / Japanese / Chinese?", "group": "Can I come alone or with a friend?", "duration": "How long is each package?", "prep": "How should I prep my face and hair?", "cancel": "What if I’m late or need to cancel?", "pickup": "How much is airport pickup?", "luggage": "Can I bring luggage / what if it rains?"}, "answers": {"booking": "Send a booking request with your date, a first and second choice time, your guests, district and any add-ons. Nothing is charged on this page. We check the studio’s slot first, then reply with a confirmed quote within one business day. Once confirmed, the full amount is paid in advance in KRW or USD by card, bank transfer or PayPal (direct PayPal invoice). Your slot is held from that moment, and there is nothing to settle at the studio on the day.", "language": "Our main studios — CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES'U Studio — work in English, Chinese and Japanese. STICKAROUND (the Signature portrait in Seongsu) offers simple Japanese, with a translator as needed, and handles English and other languages through a translator app, with SEOUL GLOW TRIP assisting if a detailed explanation is needed. PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.", "group": "Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm.", "duration": "Glow Essential runs 2.5–3 hours, Seoul Glow Signature 4–5 hours, and Seoul Glow VIP Private 6–7 hours. Studios are open 10:00–19:00 and closed on Mondays. First studio slots run from 09:30 to 15:00 — give a first and a backup time in your request and we confirm the exact start.", "prep": "Come with bare skin or light makeup, skip coloured contact lenses if you can, and wear a white or neutral top. Arrive with clean, dry hair — no heavy wax or oil — and a button-down or wide-neck top so your hair & makeup stays intact. VIP guests shoot two concepts, so bring one backup outfit in solid, neutral tones. Arrive 5–10 minutes early and wear comfortable walking shoes.", "cancel": "Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. Message us on WhatsApp, KakaoTalk or email before the 24-hour mark.", "pickup": "Private Airport Pickup is {pickup} per car — one flat rate per car (up to 3 guests, Incheon Airport → your Seoul hotel), never multiplied by guests. Add it on the Package page; final timing and any late-night surcharge are confirmed after you send your flight details.", "luggage": "We don’t arrange luggage storage ourselves — each studio is different, so message us on WhatsApp with your luggage details before booking and we will check that studio for your date. If rain or severe weather makes the day unsafe, you can choose a full reschedule or a full refund.", "price": "The three packages are Glow Essential {p_essential}, Seoul Glow Signature {p_signature} and Seoul Glow VIP Private {p_vip} per person. Add-ons are priced per person, except Private Airport Pickup, which is a flat {pickup} per car. Prices are billed in KRW; the other currencies are reference estimates only.", "district": "One day runs in one district. Myeongdong: CAN BEAUTY (personal colour) and CHUNG STUDIO (portrait). Seongsu: PARKJUN BEAUTYLAB (hair & makeup), STICKAROUND (Signature portrait) and EYES'U STUDIO (VIP portrait). Jongno · Anguk: SAM STUDIO · Jongno (profile portrait, Jonggak Station Exit 11) and DASEEBOM STUDIO (VIP hair & makeup). Stops in a district are a short walk or a 10–15 minute bus or taxi ride apart.", "photo": "Studio portraits are retouched and delivered online; each studio’s delivery schedule is written in your booking confirmation. Signature includes one concept at your district’s partner studio (STICKAROUND in Seongsu); VIP includes the premium upgrade — two concepts, 10 retouched images and all originals. Booking directly on this site adds two extra retouched photos to Signature and VIP. The Lookbook PDF arrives within 24 hours and the 15-second Reel within 48 hours.", "color": "Personal colour is a 60-minute one-to-one session: a consultant drapes the colours that suit your skin, and you keep the printed colour card plus a palette shopping list PDF for Olive Young & CHICOR.", "makeup": "K-beauty hair & makeup is 90 minutes, built around the colour palette you found that morning and set to last the day.", "addons": "Add-ons depend on your district and are priced per person, except Private Airport Pickup — one flat {pickup} per car. Examples: Shopping route ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15-Second Seoul Glow Reel ₩49,000 · Skin Spa Myeongdong facial from ₩132,000 · LEESLE norigae class ₩30,000 · Eorayeon hand-carved seal ₩30,000 · Mano Lab leather class ₩70,000. Everything available is listed on the Package page once you pick a district.", "contact": "WhatsApp or KakaoTalk +82 10-4851-0451 · email abcabcassd@naver.com · Instagram @seoulglowtrip.official. We reply within about 2 hours on WhatsApp, KakaoTalk or email, and every booking is confirmed with the studio before you pay."}},
+      qa: {"kicker": "Concierge Q&A · Ask anything", "title": "Ask about your day in Seoul", "lede": "Straight answers from our confirmed studio notes — payments, languages, timing, prep, pickup and more. Tap a question or type your own. Nothing is sent until you choose WhatsApp.", "placeholder": "Type your question — e.g. “How much is airport pickup?”", "ask": "Ask", "you": "You asked", "bot": "Concierge", "wa": "Ask on WhatsApp", "waHint": "Prefer a person? The same question goes to our team on WhatsApp — replies within ~2h.", "fallbackHint": "Send it to our team on WhatsApp — we reply within ~2h.", "fallback": "I don’t have a confirmed answer for that in my notes yet. Send it to our team on WhatsApp and we will reply within about 2 hours.", "note": "Every answer is written from our confirmed studio and policy notes — no guesses, no outside calls.", "chipsAria": "Frequently asked questions — tap to ask", "chips": {"booking": "How does booking & PayPal work?", "language": "Do studios speak English / Japanese / Chinese?", "group": "Can I come alone or with a friend?", "duration": "How long is each package?", "prep": "How should I prep my face and hair?", "cancel": "What if I’m late or need to cancel?", "pickup": "How much is airport pickup?", "luggage": "Can I bring luggage / what if it rains?"}, "answers": {"booking": "Send a booking request with your date, a first and second choice time, your guests, district and any add-ons. Nothing is charged on this page. We check the studio’s slot first, then reply with a confirmed quote within one business day. Once confirmed, the full amount is paid in advance in KRW or USD by card, bank transfer or PayPal (direct PayPal invoice). Your slot is held from that moment, and there is nothing to settle at the studio on the day.", "language": "Our main studios — CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES'U Studio — work in English, Chinese and Japanese. STICKAROUND (the Signature portrait in Seongsu) offers simple Japanese, with a translator as needed, and handles English and other languages through a translator app, with SEOUL GLOW TRIP assisting if a detailed explanation is needed. PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.", "group": "Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm.", "duration": "Glow Essential runs 2.5–3 hours, Seoul Glow Signature 4–5 hours, and Seoul Glow VIP Private 6–7 hours. Studio hours vary and are confirmed upon booking — the desk replies daily 09:00–22:00 KST. First studio slots run from 09:30 to 15:00 — give a first and a backup time in your request and we confirm the exact start.", "prep": "Come with bare skin or light makeup, skip coloured contact lenses if you can, and wear a white or neutral top. Arrive with clean, dry hair — no heavy wax or oil — and a button-down or wide-neck top so your hair & makeup stays intact. VIP guests shoot two concepts, so bring one backup outfit in solid, neutral tones. Arrive 5–10 minutes early and wear comfortable walking shoes.", "cancel": "Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. Message us on WhatsApp, KakaoTalk or email before the 24-hour mark.", "pickup": "Private Airport Pickup is {pickup} per car — one flat rate per car (up to 3 guests, Incheon Airport → your Seoul hotel), never multiplied by guests. Add it on the Package page; final timing and any late-night surcharge are confirmed after you send your flight details.", "luggage": "We don’t arrange luggage storage ourselves — each studio is different, so message us on WhatsApp with your luggage details before booking and we will check that studio for your date. If rain or severe weather makes the day unsafe, you can choose a full reschedule or a full refund.", "price": "The three packages are Glow Essential {p_essential}, Seoul Glow Signature {p_signature} and Seoul Glow VIP Private {p_vip} per person. Add-ons are priced per person, except Private Airport Pickup, which is a flat {pickup} per car. Prices are billed in KRW; the other currencies are reference estimates only.", "district": "One day runs in one district. Myeongdong: CAN BEAUTY (personal colour) and CHUNG STUDIO (portrait). Seongsu: PARKJUN BEAUTYLAB (hair & makeup), STICKAROUND (Signature portrait) and EYES'U STUDIO (VIP portrait). Jongno · Anguk: SAM STUDIO · Jongno (profile portrait, Jonggak Station Exit 11) and DASEEBOM STUDIO (VIP hair & makeup). Stops in a district are a short walk or a 10–15 minute bus or taxi ride apart.", "photo": "All original unedited photos are sent digitally within 24 hours (same day to next day) via Google Drive or email. Retouched portraits take 7–14 days via Google Drive or email — exact count per package: 2–10 retouched. Signature includes one concept at your district’s partner studio (STICKAROUND in Seongsu); VIP includes the premium upgrade — two concepts, 10 retouched images and all originals. Booking directly on this site adds two extra retouched photos to Signature and VIP. Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF arrives within 24 hours and the 15-second Reel within 48 hours.", "color": "Personal colour is a 60-minute one-to-one session: a consultant drapes the colours that suit your skin, and you keep the printed colour card plus a palette shopping list PDF for Olive Young & CHICOR.", "makeup": "K-beauty hair & makeup is 90 minutes, built around the colour palette you found that morning and set to last the day.", "addons": "Add-ons depend on your district and are priced per person, except Private Airport Pickup — one flat {pickup} per car. Examples: Shopping route ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15-Second Seoul Glow Reel ₩49,000 · Skin Spa Myeongdong facial from ₩132,000 · LEESLE norigae class ₩30,000 · Eorayeon hand-carved seal ₩30,000 · Mano Lab leather class ₩70,000. Everything available is listed on the Package page once you pick a district.", "contact": "WhatsApp or KakaoTalk +82 10-4851-0451 · email abcabcassd@naver.com · Instagram @seoulglowtrip.official. We reply within about 2 hours on WhatsApp, KakaoTalk or email, and every booking is confirmed with the studio before you pay."}},
       policy: {
         "kicker": "Booking policy",
         "title": "Cancellation, refunds & late arrivals",
@@ -3370,7 +3434,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         locSeongsu: '圣水',
         locJongno: '钟路·安国',
         locMyeongdong: '明洞',
-        hours: '工作室 10:00–19:00，周一休息',
+        hours: '各工作室营业时间不同 · 预约时确认（咨询每天 09:00–22:00 KST）',
         hoursNote: '首尔时间（KST）· 可提前两周预约',
         districtsLine: '明洞 · 圣水 · 钟路 · 安国',
         locationsSoon: '钟路·安国是我们的第三个街区——位于钟阁站 11 号出口旁的 SAM STUDIO · Jongno 负责这里的形象照拍摄。',
@@ -3413,7 +3477,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayLede: '每种套餐都在同一街区走完同样四站。路线围绕我们在明洞、圣水和钟路已确认的合作工作室安排，同一街区内的工作室乘公交或打车一小段路即可到达。',
         dayArriveT: '到店与迎接',
         dayArriveD: '提前十分钟到，先喝杯茶，翻一翻色卡册再开始。',
-        dayAfter: '{time} 起自由活动。精修照片五天内送到。',
+        dayAfter: '{time} 起自由活动。精修照片7–14 天内送到。',
         faqTitle: '预约前的常见问题',
         faqLede: '客人问得最多的六件事，直接回答。',
         barSel: '已选',
@@ -3520,7 +3584,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           includes: [
             'Seoul Glow Signature 全部内容',
             'Olive Young 与 K-beauty 购物路线 · 2 小时，含配色购物清单与地图定位',
-            '高级摄影棚升级 · 两组概念、10 张精修、全部原片，五天内云端交付',
+            '高级摄影棚升级 · 两组概念、10 张精修、全部原片，7–14 天内云端交付',
             '全天多语言消息指引 · 英语、中文或日语',
             '优先预约，并提供酒店用的工作室信息卡（地址、地图定位与地铁出口）'
           ]
@@ -3677,6 +3741,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         note: '预约确认信里会写明每一站的详细地址、地铁出口与地图定位。'
       },
+      delivery: {
+        kicker: '照片交付',
+        title: '照片什么时候到你手里',
+        colItem: '照片',
+        colWhen: '交付时间',
+        colHow: '方式',
+        rows: [
+          { k: '全部原片（未修）', v: '24 小时内', sub: '当天至次日', how: 'Google Drive / 邮箱' },
+          { k: '精修肖像', v: '7–14 天', sub: '每个套餐的精修张数：2–10 张', how: 'Google Drive / 邮箱' }
+        ],
+        note: '需要冲印或加急修图？在 WhatsApp 上问我们。'
+      },
       faq: [
         {
           q: '在哪里集合？各环节之间怎么过去？',
@@ -3700,7 +3776,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         {
           q: '精修照片和数字加选什么时候能收到？',
-          a: 'Lookbook PDF 在体验结束后 24 小时内交付，15 秒短片在 48 小时内交付。工作室精修照片按各工作室的交付时间表发送，具体时间写在你的预约确认信息中。'
+          a: '全部原片（未修）会在 24 小时内（当天至次日）通过 Google Drive 或邮箱发送。精修肖像需要 7–14 天，同样通过 Google Drive 或邮箱交付——每个套餐的精修张数：2–10 张。需要冲印或加急修图？在 WhatsApp 上问我们。Lookbook PDF 在体验结束后 24 小时内交付，15 秒短片在 48 小时内交付。'
         }
       ],
       notices: {
@@ -3786,7 +3862,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '13:15', t: '咖啡与午餐', d: '75 分钟 · 附近咖啡店与简单午餐，我们附一份清单' },
             { time: '14:30', t: '棚拍肖像', d: 'Signature 约 30 分钟 · 在 STICKAROUND（Personal Light，1 张精修当日或次日交付）· VIP 60 分钟在 EYES\'U STUDIO，延武场7街 10-1 2层' }
           ],
-          note: 'PARKJUN BEAUTYLAB 与 EYES\'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。'
+          note: 'PARKJUN BEAUTYLAB 与 EYES\'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 5–8 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 5–8 分钟。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -3799,7 +3875,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '14:15', t: '咖啡与午餐', d: '75 分钟 · 附近百货商场与 Olive Young 就在同一条街上' },
             { time: '15:30', t: '棚拍肖像', d: '60 分钟 · CHUNG STUDIO，东湖路20街 6 · Signature 与 VIP' }
           ],
-          note: 'CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。'
+          note: 'CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 10–16 分钟。'
         },
         {
           id: 'Jongno', name: 'Jongno · Anguk', kr: '钟路·安国', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
@@ -3872,7 +3948,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
             t: '每一家工作室，我们亲自坐过',
             d: '每一家合作店我们都去过、做过咨询，再以统一时段、统一价格签约。目前确认的门店在明洞——个人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在圣水——发型与妆容在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO；在钟路——形象照在 SAM STUDIO · Jongno，VIP 妆发与形象照在 DASEEBOM STUDIO。',
-            n: '圣水：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行约 20 分钟，打车约 14 分钟），距 STICKAROUND 1.7 公里（步行约 26 分钟，打车约 15 分钟）；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 距钟阁站步行约五分钟。当天每一段怎么走，都会写进你的路线说明。'
+            n: '圣水：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行约 20 分钟，打车约 5–8 分钟），距 STICKAROUND 1.7 公里（步行约 26 分钟，打车约 5–8 分钟）；明洞的 CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里，公交约 14 分钟，打车约 10–16 分钟；钟路的 SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 距钟阁站步行约五分钟。当天每一段怎么走，都会写进你的路线说明。'
           },
           {
             t: '用你的语言，从第一条消息到最后',
@@ -3894,11 +3970,11 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { k: '精修照片', v: ['', '1–3 张', '10 张'] },
           { k: '全部原片', v: ['', '', '全部'] },
           { k: '自助购物路线', v: ['', '', '2 小时'] },
-          { k: '私人云端链接', v: ['', '5 天内', '5 天内'] }
+          { k: '私人云端链接', v: ['', '7–14 天内', '7–14 天内'] }
         ],
         note: '文件以原尺寸、无水印的私人链接发送。色彩卡在店里打印，我们再拍一张给你，带回国也不会丢。',
         detailTitle: '这个套餐你会带走',
-        noteShort: '精修文件与色彩卡会在五天内通过私人链接送达，不需要你留一个记得住的收件地址。',
+        noteShort: '精修文件与色彩卡会在7–14 天内通过私人链接送达，不需要你留一个记得住的收件地址。',
         detail: {
           essential: [
             '个人色彩诊断卡，现场打印——色板、最适合你的三块布料，背面写下的口红颜色',
@@ -3908,12 +3984,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           signature: [
             '个人色彩诊断卡（打印）与配色购物清单（PDF）',
             'K-idol、清潭洞沙龙风格的妆发，接着一个概念的棚拍肖像——圣水 STICKAROUND 1 张精修（当日或次日），明洞 CHUNG STUDIO 2 张，钟路 SAM STUDIO 3 张',
-            '五天内发送私人云端链接，原尺寸、无水印'
+            '7–14 天内发送私人云端链接，原尺寸、无水印'
           ],
           vip: [
             '个人色彩诊断卡，以及带着清单逛的两小时 Olive Young / CHICOR 购物路线',
             'K-idol、清潭洞沙龙风格的妆发，高级摄影棚两组概念——10 张精修与全部原片',
-            '五天内发送私人云端链接，原尺寸、无水印'
+            '7–14 天内发送私人云端链接，原尺寸、无水印'
           ]
         }
       },
@@ -4010,6 +4086,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Jongno": "钟路"
         },
         "route": {
+          "tips": {
+              "kicker": "交通与打车",
+              "districts": {
+                "Jongno": "步行最短——钟阁站 11、12 号出口旁 0–2 分钟 · VIP：同一间工作室",
+                "Seongsu": "步行 20–26 分钟，或打车 5–8 分钟（约 ₩5,000–7,000）——冬天或穿高跟鞋时推荐打车",
+                "Myeongdong": "2.8 公里（CAN BEAUTY ↔ CHUNG STUDIO）——打车 10–16 分钟（约 ₩6,000–8,000）或公交 14 分钟"
+              },
+              "app": "用 Kakao T 或 Uber 都很方便——在 WhatsApp 上问我们，我们帮你叫车！",
+              "note": "最终的工作室定位与交通指引会在 48 小时前通过 WhatsApp 发给你。"
+          },
           "start": "地铁出口",
           "confirming": "确认中",
           "stopAria": "第 {n} 站 — {name}。跳到工作室卡片。",
@@ -4031,7 +4117,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         "districts": {
           "Seongsu": {
-            "between": "PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。",
+            "between": "PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 5–8 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 5–8 分钟。",
             "slots": [
               {
                 "role": "pc",
@@ -4079,7 +4165,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             ]
           },
           "Myeongdong": {
-            "between": "CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。",
+            "between": "CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 10–16 分钟。",
             "slots": [
               {
                 "role": "pc",
@@ -4407,7 +4493,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室与其拍摄作品照片由 DASEEBOM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
-      qa: {"kicker": "礼宾问答 · 什么都可以问", "title": "关于你在首尔的一天，直接问", "lede": "答案全部来自已确认的工作室与政策说明——付款、语言、时长、准备、接送等。点一个问题，或直接输入你的问题。在你选择 WhatsApp 之前，不会发送任何内容。", "placeholder": "输入你的问题，例如“机场接送多少钱？”", "ask": "提问", "you": "你的问题", "bot": "礼宾", "wa": "在 WhatsApp 上询问", "waHint": "想找真人？同样的问题会通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallbackHint": "把问题通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallback": "我的笔记里还没有这个问题的确认答案。请通过 WhatsApp 发给我们的团队，我们会在约 2 小时内回复。", "note": "所有回答均依据已确认的工作室与政策说明——不猜测，不调用外部服务。", "chipsAria": "常见问题——点击即可提问", "chips": {"booking": "如何预约和用 PayPal 付款？", "language": "工作室会说英语、日语或中文吗？", "group": "可以一个人来，或和朋友一起吗？", "duration": "每个套餐多长时间？", "prep": "脸和头发要怎么准备？", "cancel": "迟到了或要取消怎么办？", "pickup": "机场接送多少钱？", "luggage": "可以带行李吗？下雨怎么办？"}, "answers": {"booking": "在这里提交预约请求：日期、第一和第二希望时间、人数、地区和加购项目。本页面不收取任何费用。我们先向工作室确认名额，并在一个工作日内回复确认报价。确认后，全额需以韩元或美元预付，支持刷卡、银行转账或 PayPal（直接发送 PayPal 账单）。名额自那一刻起为你保留，当天在工作室无需再付款。", "language": "我们的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英语、中文和日语沟通。STICKAROUND（圣水的 Signature 肖像）提供简单日语（必要时使用翻译），英语及其他语言通过翻译 App 沟通，如需详细说明 SEOUL GLOW TRIP 会协助。PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO · 钟路可用英语，DASEEBOM STUDIO 会说法语和基础英语，并配有我们的实时翻译支持。", "group": "非常欢迎一位客人单独前来——工作室都是私密的，一人预约很常见。情侣和朋友可以一起预约；根据当天工作室的容量，可接待两位、三位或更多客人，请告知你们的人数，我们会为你确认。", "duration": "Glow Essential 约 2.5–3 小时，Seoul Glow Signature 约 4–5 小时，Seoul Glow VIP Private 约 6–7 小时。工作室营业时间 10:00–19:00，周一休息。首个工作室时段为 09:30 至 15:00——请在请求中填写第一和备选时间，我们会确认确切开始时间。", "prep": "请素颜或淡妆前来，尽量摘掉彩色隐形眼镜，并穿白色或中性色上衣。头发请洗净吹干——不要抹厚重的发蜡或发油——穿衬衫领或宽领上衣，方便造型后保持发型。VIP 客人拍摄两个概念，请多带一套纯色、中性色备用服装。请提前 5–10 分钟到达，并穿舒适的步行鞋。", "cancel": "首个工作室预约开始前 24 小时以上可免费取消或改期。24 小时内取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间相应缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。请在 24 小时前通过 WhatsApp、KakaoTalk 或邮件联系我们。", "pickup": "私人机场接送为每车 {pickup}——按车计费的固定价格（最多 3 位客人，仁川机场 → 首尔酒店），不按人数乘以倍数。请在套餐页面加购；发送航班信息后，我们会确认最终时间和可能的深夜附加费。", "luggage": "我们不代存行李——每家工作室情况不同，请在预约前通过 WhatsApp 告诉我们行李情况，我们会为你核实当天的工作室。如果下雨或恶劣天气使行程不安全，可选择全额改期或全额退款。", "price": "三个套餐为 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加购按人计价，私人机场接送除外，为每车固定 {pickup}。价格以韩元结算，其他货币仅供参考。", "district": "一天只在一个地区。明洞：CAN BEAUTY（个人色彩）和 CHUNG STUDIO（肖像）。圣水：PARKJUN BEAUTYLAB（发型与化妆）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。钟路 · 安国：SAM STUDIO · 钟路（证件照肖像，钟阁站 11 号出口）和 DASEEBOM STUDIO（VIP 发型与化妆）。同一地区内的各站步行几分钟，或乘公交、出租车 10–15 分钟。", "photo": "工作室肖像会精修后在线交付，各工作室的具体交付时间写在预约确认里。Signature 包含所在地区合作工作室的一个概念（圣水为 STICKAROUND）；VIP 包含高级升级——两个概念、10 张精修图和全部原片。在本站直接预约，Signature 和 VIP 额外加送两张精修照片。Lookbook PDF 在 24 小时内交付，15 秒 Reel 在 48 小时内交付。", "color": "个人色彩是 60 分钟的一对一诊断：顾问用色布找出最适合你肤色的颜色，你会带走打印的色彩卡，以及一份 Olive Young & CHICOR 购物清单 PDF。", "makeup": "韩式发型与化妆约 90 分钟，围绕你上午测出的色彩搭配来打造，并保持一整天。", "addons": "加购项目因地区而异，按人计价，私人机场接送除外——每车固定 {pickup}。例如：购物路线 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部护理 ₩132,000 起 · LEESLE 诺里开体验 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革体验 ₩70,000。选定地区后，套餐页面会列出全部可选项目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 邮箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。通过 WhatsApp、KakaoTalk 或邮件，我们约 2 小时内回复；每个预约都会先与工作室确认后再付款。"}},
+      qa: {"kicker": "礼宾问答 · 什么都可以问", "title": "关于你在首尔的一天，直接问", "lede": "答案全部来自已确认的工作室与政策说明——付款、语言、时长、准备、接送等。点一个问题，或直接输入你的问题。在你选择 WhatsApp 之前，不会发送任何内容。", "placeholder": "输入你的问题，例如“机场接送多少钱？”", "ask": "提问", "you": "你的问题", "bot": "礼宾", "wa": "在 WhatsApp 上询问", "waHint": "想找真人？同样的问题会通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallbackHint": "把问题通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallback": "我的笔记里还没有这个问题的确认答案。请通过 WhatsApp 发给我们的团队，我们会在约 2 小时内回复。", "note": "所有回答均依据已确认的工作室与政策说明——不猜测，不调用外部服务。", "chipsAria": "常见问题——点击即可提问", "chips": {"booking": "如何预约和用 PayPal 付款？", "language": "工作室会说英语、日语或中文吗？", "group": "可以一个人来，或和朋友一起吗？", "duration": "每个套餐多长时间？", "prep": "脸和头发要怎么准备？", "cancel": "迟到了或要取消怎么办？", "pickup": "机场接送多少钱？", "luggage": "可以带行李吗？下雨怎么办？"}, "answers": {"booking": "在这里提交预约请求：日期、第一和第二希望时间、人数、地区和加购项目。本页面不收取任何费用。我们先向工作室确认名额，并在一个工作日内回复确认报价。确认后，全额需以韩元或美元预付，支持刷卡、银行转账或 PayPal（直接发送 PayPal 账单）。名额自那一刻起为你保留，当天在工作室无需再付款。", "language": "我们的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英语、中文和日语沟通。STICKAROUND（圣水的 Signature 肖像）提供简单日语（必要时使用翻译），英语及其他语言通过翻译 App 沟通，如需详细说明 SEOUL GLOW TRIP 会协助。PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO · 钟路可用英语，DASEEBOM STUDIO 会说法语和基础英语，并配有我们的实时翻译支持。", "group": "非常欢迎一位客人单独前来——工作室都是私密的，一人预约很常见。情侣和朋友可以一起预约；根据当天工作室的容量，可接待两位、三位或更多客人，请告知你们的人数，我们会为你确认。", "duration": "Glow Essential 约 2.5–3 小时，Seoul Glow Signature 约 4–5 小时，Seoul Glow VIP Private 约 6–7 小时。各工作室营业时间不同，预约时确认——咨询每天 09:00–22:00 KST 回复。首个工作室时段为 09:30 至 15:00——请在请求中填写第一和备选时间，我们会确认确切开始时间。", "prep": "请素颜或淡妆前来，尽量摘掉彩色隐形眼镜，并穿白色或中性色上衣。头发请洗净吹干——不要抹厚重的发蜡或发油——穿衬衫领或宽领上衣，方便造型后保持发型。VIP 客人拍摄两个概念，请多带一套纯色、中性色备用服装。请提前 5–10 分钟到达，并穿舒适的步行鞋。", "cancel": "首个工作室预约开始前 24 小时以上可免费取消或改期。24 小时内取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间相应缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。请在 24 小时前通过 WhatsApp、KakaoTalk 或邮件联系我们。", "pickup": "私人机场接送为每车 {pickup}——按车计费的固定价格（最多 3 位客人，仁川机场 → 首尔酒店），不按人数乘以倍数。请在套餐页面加购；发送航班信息后，我们会确认最终时间和可能的深夜附加费。", "luggage": "我们不代存行李——每家工作室情况不同，请在预约前通过 WhatsApp 告诉我们行李情况，我们会为你核实当天的工作室。如果下雨或恶劣天气使行程不安全，可选择全额改期或全额退款。", "price": "三个套餐为 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加购按人计价，私人机场接送除外，为每车固定 {pickup}。价格以韩元结算，其他货币仅供参考。", "district": "一天只在一个地区。明洞：CAN BEAUTY（个人色彩）和 CHUNG STUDIO（肖像）。圣水：PARKJUN BEAUTYLAB（发型与化妆）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。钟路 · 安国：SAM STUDIO · 钟路（证件照肖像，钟阁站 11 号出口）和 DASEEBOM STUDIO（VIP 发型与化妆）。同一地区内的各站步行几分钟，或乘公交、出租车 10–15 分钟。", "photo": "全部原片（未修）会在 24 小时内（当天至次日）通过 Google Drive 或邮箱发送。精修肖像需要 7–14 天，同样通过 Google Drive 或邮箱交付——每个套餐的精修张数：2–10 张。Signature 包含所在地区合作工作室的一个概念（圣水为 STICKAROUND）；VIP 包含高级升级——两个概念、10 张精修图和全部原片。在本站直接预约，Signature 和 VIP 额外加送两张精修照片。需要冲印或加急修图？在 WhatsApp 上问我们。Lookbook PDF 在 24 小时内交付，15 秒 Reel 在 48 小时内交付。", "color": "个人色彩是 60 分钟的一对一诊断：顾问用色布找出最适合你肤色的颜色，你会带走打印的色彩卡，以及一份 Olive Young & CHICOR 购物清单 PDF。", "makeup": "韩式发型与化妆约 90 分钟，围绕你上午测出的色彩搭配来打造，并保持一整天。", "addons": "加购项目因地区而异，按人计价，私人机场接送除外——每车固定 {pickup}。例如：购物路线 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部护理 ₩132,000 起 · LEESLE 诺里开体验 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革体验 ₩70,000。选定地区后，套餐页面会列出全部可选项目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 邮箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。通过 WhatsApp、KakaoTalk 或邮件，我们约 2 小时内回复；每个预约都会先与工作室确认后再付款。"}},
       policy: {
         "kicker": "预约政策",
         "title": "取消、退款与迟到规定",
@@ -4560,7 +4646,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         locSeongsu: '聖水洞',
         locJongno: '鍾路·安國',
         locMyeongdong: '明洞',
-        hours: '工作室 10:00–19:00，週一休息',
+        hours: '各工作室營業時間不同 · 預約時確認（諮詢每天 09:00–22:00 KST）',
         hoursNote: '首爾時間（KST）· 可提前兩週預約',
         districtsLine: '明洞 · 聖水洞 · 鍾路 · 安國',
         locationsSoon: '鍾路·安國是我們的第三個街區——位於鍾閣站 11 號出口旁的 SAM STUDIO · Jongno 負責這裡的形象照拍攝。',
@@ -4603,7 +4689,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayLede: '每種方案都在同一街區走完同樣四站。路線圍繞我們在明洞、聖水洞和鍾路已確認的合作工作室安排，同一街區內的工作室乘公車或計程車一小段路即可到達。',
         dayArriveT: '到店與迎接',
         dayArriveD: '提前十分鐘到，先喝杯茶，翻一翻色卡冊再開始。',
-        dayAfter: '{time} 起自由活動。精修照片五天內送到。',
+        dayAfter: '{time} 起自由活動。精修照片7–14 天內送到。',
         faqTitle: '預約前的常見問題',
         faqLede: '客人問得最多的六件事，直接回答。',
         barSel: '已選',
@@ -4710,7 +4796,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           includes: [
             'Seoul Glow Signature 全部內容',
             'Olive Young 與 K-beauty 購物路線 · 2 小時，含配色購物清單與地圖定位',
-            '精緻攝影棚升級 · 兩組概念、10 張精修、全部原檔，五天內雲端交付',
+            '精緻攝影棚升級 · 兩組概念、10 張精修、全部原檔，7–14 天內雲端交付',
             '全天多語言訊息指引 · 英語、中文或日語',
             '優先預約，並提供飯店用的工作室資訊卡（地址、地圖定位與地鐵出口）'
           ]
@@ -4867,6 +4953,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         note: '預約確認信裡會寫明每一站的詳細地址、地鐵出口與地圖定位。'
       },
+      delivery: {
+        kicker: '照片交付',
+        title: '照片什麼時候到你手裡',
+        colItem: '照片',
+        colWhen: '交付時間',
+        colHow: '方式',
+        rows: [
+          { k: '全部原片（未修）', v: '24 小時內', sub: '當天至隔天', how: 'Google Drive / 電子郵件' },
+          { k: '精修肖像', v: '7–14 天', sub: '每個方案的精修張數：2–10 張', how: 'Google Drive / 電子郵件' }
+        ],
+        note: '需要沖印或加急修圖？在 WhatsApp 上問我們。'
+      },
       faq: [
         {
           q: '在哪裡集合？各環節之間怎麼過去？',
@@ -4890,7 +4988,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         {
           q: '精修照片和數位加選什麼時候能收到？',
-          a: 'Lookbook PDF 在體驗結束後 24 小時內交付，15 秒短片在 48 小時內交付。工作室精修照片依各工作室的交付時間表發送，具體時間寫在你的預約確認資訊中。'
+          a: '全部原片（未修）會在 24 小時內（當天至隔天）透過 Google Drive 或電子郵件寄送。精修肖像需要 7–14 天，同樣透過 Google Drive 或電子郵件交付——每個方案的精修張數：2–10 張。需要沖印或加急修圖？在 WhatsApp 上問我們。Lookbook PDF 在體驗結束後 24 小時內交付，15 秒短片在 48 小時內交付。'
         }
       ],
       notices: {
@@ -4976,7 +5074,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '13:15', t: '咖啡與午餐', d: '75 分鐘 · 附近咖啡店與簡單午餐，我們附一份清單' },
             { time: '14:30', t: '棚拍形象照', d: 'Signature 約 30 分鐘 · 在 STICKAROUND（Personal Light，1 張精修當日或次日交付）· VIP 60 分鐘在 EYES\'U STUDIO，延武場7街 10-1 2樓' }
           ],
-          note: 'PARKJUN BEAUTYLAB 與 EYES\'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。'
+          note: 'PARKJUN BEAUTYLAB 與 EYES\'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 5–8 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 5–8 分鐘。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -4989,7 +5087,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '14:15', t: '咖啡與午餐', d: '75 分鐘 · 附近百貨商場與 Olive Young 就在同一條街上' },
             { time: '15:30', t: '棚拍形象照', d: '60 分鐘 · CHUNG STUDIO，東湖路20街 6 · Signature 與 VIP' }
           ],
-          note: 'CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。'
+          note: 'CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 10–16 分鐘。'
         },
         {
           id: 'Jongno', name: 'Jongno · Anguk', kr: '鍾路·安國', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
@@ -5062,7 +5160,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
             t: '每一家工作室，我們親自坐過',
             d: '每一家合作店我們都去過、做過諮詢，再以統一時段、統一價格簽約。目前確認的工作室在明洞——個人色彩在 CAN BEAUTY，棚拍在 CHUNG STUDIO；在聖水洞——妝髮造型在 PARKJUN BEAUTYLAB，Signature 棚拍在 STICKAROUND，VIP 棚拍在 EYES\'U STUDIO；在鍾路——形象照在 SAM STUDIO · Jongno，VIP 妝髮與形象照在 DASEEBOM STUDIO。',
-            n: '聖水洞：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行約 20 分鐘，計程車約 14 分鐘），距 STICKAROUND 1.7 公里（步行約 26 分鐘，計程車約 15 分鐘）；明洞的 CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里，公車約 14 分鐘，計程車約 16 分鐘；鍾路的 SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 距鍾閣站步行約五分鐘。當天每一段怎麼走，都會寫進你的路線說明。'
+            n: '聖水洞：PARKJUN BEAUTYLAB 距 EYES\'U STUDIO 1.3 公里（步行約 20 分鐘，計程車約 5–8 分鐘），距 STICKAROUND 1.7 公里（步行約 26 分鐘，計程車約 5–8 分鐘）；明洞的 CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里，公車約 14 分鐘，計程車約 10–16 分鐘；鍾路的 SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 距鍾閣站步行約五分鐘。當天每一段怎麼走，都會寫進你的路線說明。'
           },
           {
             t: '用你的語言，從第一條訊息到最後',
@@ -5084,11 +5182,11 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { k: '精修照片', v: ['', '1–3 張', '10 張'] },
           { k: '全部原檔', v: ['', '', '全部'] },
           { k: '自助購物路線', v: ['', '', '2 小時'] },
-          { k: '私人雲端連結', v: ['', '5 天內', '5 天內'] }
+          { k: '私人雲端連結', v: ['', '7–14 天內', '7–14 天內'] }
         ],
         note: '檔案以原尺寸、無水印的私人連結傳送。色彩卡在店裡列印，我們再拍一張給你，帶回國也不會丟。',
         detailTitle: '這個方案你會帶走',
-        noteShort: '精修檔案與色彩卡會在五天內透過私人連結送達，不需要你留一個記得住的收件地址。',
+        noteShort: '精修檔案與色彩卡會在7–14 天內透過私人連結送達，不需要你留一個記得住的收件地址。',
         detail: {
           essential: [
             '個人色彩診斷卡，現場列印——色板、最適合你的三塊布料，背面寫下的口紅顏色',
@@ -5098,12 +5196,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           signature: [
             '個人色彩診斷卡（列印）與配色購物清單（PDF）',
             'K-idol、清潭洞沙龍風格的妝髮，接著一個概念的棚拍形象照——聖水洞 STICKAROUND 1 張精修（當日或次日），明洞 CHUNG STUDIO 2 張，鍾路 SAM STUDIO 3 張',
-            '五天內傳送私人雲端連結，原尺寸、無水印'
+            '7–14 天內傳送私人雲端連結，原尺寸、無水印'
           ],
           vip: [
             '個人色彩診斷卡，以及帶著清單逛的兩小時 Olive Young / CHICOR 購物路線',
             'K-idol、清潭洞沙龍風格的妝髮，精緻攝影棚兩組概念——10 張精修與全部原檔',
-            '五天內傳送私人雲端連結，原尺寸、無水印'
+            '7–14 天內傳送私人雲端連結，原尺寸、無水印'
           ]
         }
       },
@@ -5200,6 +5298,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Jongno": "鍾路"
         },
         "route": {
+          "tips": {
+              "kicker": "交通與計程車",
+              "districts": {
+                "Jongno": "步行最短——鐘閣站 11、12 號出口旁 0–2 分鐘 · VIP：同一間工作室、同一個房間",
+                "Seongsu": "步行 20–26 分鐘，或計程車 5–8 分鐘（約 ₩5,000–7,000）——冬天或穿高跟鞋時推薦搭計程車",
+                "Myeongdong": "2.8 公里（CAN BEAUTY ↔ CHUNG STUDIO）——計程車 10–16 分鐘（約 ₩6,000–8,000）或公車 14 分鐘"
+              },
+              "app": "用 Kakao T 或 Uber 都很方便——在 WhatsApp 上問我們，我們幫你叫車！",
+              "note": "最後的工作室定位與交通指引會在 48 小時前透過 WhatsApp 傳給你。"
+          },
           "start": "地鐵出口",
           "confirming": "確認中",
           "stopAria": "第 {n} 站 — {name}。跳到工作室卡片。",
@@ -5221,7 +5329,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         "districts": {
           "Seongsu": {
-            "between": "PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。",
+            "between": "PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 5–8 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 5–8 分鐘。",
             "slots": [
               {
                 "role": "pc",
@@ -5269,7 +5377,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             ]
           },
           "Myeongdong": {
-            "between": "CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。",
+            "between": "CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 10–16 分鐘。",
             "slots": [
               {
                 "role": "pc",
@@ -5597,7 +5705,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室與其拍攝作品照片由 DASEEBOM STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
       }
       ],
-      qa: {"kicker": "禮賓問答 · 什麼都可以問", "title": "關於你在首爾的一天，直接問", "lede": "答案全部來自已確認的工作室與政策說明——付款、語言、時間、準備、接送等。點一個問題，或直接輸入你的問題。在你選擇 WhatsApp 之前，不會發送任何內容。", "placeholder": "輸入你的問題，例如「機場接送多少錢？」", "ask": "提問", "you": "你的問題", "bot": "禮賓", "wa": "在 WhatsApp 上詢問", "waHint": "想找真人？同樣的問題會透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallbackHint": "把問題透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallback": "我的筆記裡還沒有這個問題的確認答案。請透過 WhatsApp 發給我們的團隊，我們會在約 2 小時內回覆。", "note": "所有回答均依據已確認的工作室與政策說明——不猜測，不呼叫外部服務。", "chipsAria": "常見問題——點擊即可提問", "chips": {"booking": "如何預約和用 PayPal 付款？", "language": "工作室會說英語、日語或中文嗎？", "group": "可以一個人來，或和朋友一起嗎？", "duration": "每個套餐多長時間？", "prep": "臉和頭髮要怎麼準備？", "cancel": "遲到了或要取消怎麼辦？", "pickup": "機場接送多少錢？", "luggage": "可以帶行李嗎？下雨怎麼辦？"}, "answers": {"booking": "在這裡提交預約請求：日期、第一和第二希望時間、人數、地區和加購項目。本頁面不收取任何費用。我們先向工作室確認名額，並在一個工作天內回覆確認報價。確認後，全額需以韓元或美元預付，支援刷卡、銀行轉帳或 PayPal（直接發送 PayPal 帳單）。名額自那一刻起為你保留，當天在工作室無需再付款。", "language": "我們的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英語、中文和日語溝通。STICKAROUND（聖水的 Signature 肖像）提供簡單日語（必要時使用翻譯），英語及其他語言透過翻譯 App 溝通，如需詳細說明 SEOUL GLOW TRIP 會協助。PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO · 鐘路可用英語，DASEEBOM STUDIO 會說法語和基礎英語，並配有我們的即時翻譯支援。", "group": "非常歡迎一位客人單獨前來——工作室都是私密的，一人預約很常見。情侶和朋友可以一起預約；依當天工作室的容量，可接待兩位、三位或更多客人，請告知你們的人數，我們會為你確認。", "duration": "Glow Essential 約 2.5–3 小時，Seoul Glow Signature 約 4–5 小時，Seoul Glow VIP Private 約 6–7 小時。工作室營業時間 10:00–19:00，週一休息。首個工作室時段為 09:30 至 15:00——請在請求中填寫第一和備選時間，我們會確認確切開始時間。", "prep": "請素顏或淡妝前來，盡量摘掉彩色隱形眼鏡，並穿白色或中性色上衣。頭髮請洗淨吹乾——不要抹厚重的髮蠟或髮油——穿襯衫領或寬領上衣，方便造型後保持髮型。VIP 客人拍攝兩個概念，請多帶一套純色、中性色備用服裝。請提前 5–10 分鐘到達，並穿舒適的步行鞋。", "cancel": "首個工作室預約開始前 24 小時以上可免費取消或改期。24 小時內取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間相應縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。請在 24 小時前透過 WhatsApp、KakaoTalk 或郵件聯絡我們。", "pickup": "私人機場接送為每車 {pickup}——按車計費的固定價格（最多 3 位客人，仁川機場 → 首爾酒店），不按人數乘以倍數。請在方案頁面加購；發送航班資訊後，我們會確認最終時間和可能的深夜附加費。", "luggage": "我們不代存行李——每家工作室情況不同，請在預約前透過 WhatsApp 告訴我們行李情況，我們會為你核實當天的工作室。如果下雨或惡劣天氣使行程不安全，可選擇全額改期或全額退款。", "price": "三個方案為 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加購按人計價，私人機場接送除外，為每車固定 {pickup}。價格以韓元結算，其他貨幣僅供參考。", "district": "一天只在一個地區。明洞：CAN BEAUTY（個人色彩）和 CHUNG STUDIO（肖像）。聖水：PARKJUN BEAUTYLAB（髮型與化妝）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。鐘路 · 安國：SAM STUDIO · 鐘路（證件照肖像，鐘閣站 11 號出口）和 DASEEBOM STUDIO（VIP 髮型與化妝）。同一地區內的各站步行幾分鐘，或乘公車、計程車 10–15 分鐘。", "photo": "工作室肖像會精修後線上交付，各工作室的具體交付時間寫在預約確認裡。Signature 包含所在地區合作工作室的一個概念（聖水為 STICKAROUND）；VIP 包含高級升級——兩個概念、10 張精修圖和全部原片。在本站直接預約，Signature 和 VIP 額外加送兩張精修照片。Lookbook PDF 在 24 小時內交付，15 秒 Reel 在 48 小時內交付。", "color": "個人色彩是 60 分鐘的一對一診斷：顧問用色布找出最適合你膚色的顏色，你會帶走列印的色彩卡，以及一份 Olive Young & CHICOR 購物清單 PDF。", "makeup": "韓式髮型與化妝約 90 分鐘，圍繞你上午測出的色彩搭配來打造，並保持一整天。", "addons": "加購項目因地區而異，按人計價，私人機場接送除外——每車固定 {pickup}。例如：購物路線 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部護理 ₩132,000 起 · LEESLE 諾里開體驗 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革體驗 ₩70,000。選定地區後，方案頁面會列出全部可選項目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 郵箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。透過 WhatsApp、KakaoTalk 或郵件，我們約 2 小時內回覆；每個預約都會先與工作室確認後再付款。"}},
+      qa: {"kicker": "禮賓問答 · 什麼都可以問", "title": "關於你在首爾的一天，直接問", "lede": "答案全部來自已確認的工作室與政策說明——付款、語言、時間、準備、接送等。點一個問題，或直接輸入你的問題。在你選擇 WhatsApp 之前，不會發送任何內容。", "placeholder": "輸入你的問題，例如「機場接送多少錢？」", "ask": "提問", "you": "你的問題", "bot": "禮賓", "wa": "在 WhatsApp 上詢問", "waHint": "想找真人？同樣的問題會透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallbackHint": "把問題透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallback": "我的筆記裡還沒有這個問題的確認答案。請透過 WhatsApp 發給我們的團隊，我們會在約 2 小時內回覆。", "note": "所有回答均依據已確認的工作室與政策說明——不猜測，不呼叫外部服務。", "chipsAria": "常見問題——點擊即可提問", "chips": {"booking": "如何預約和用 PayPal 付款？", "language": "工作室會說英語、日語或中文嗎？", "group": "可以一個人來，或和朋友一起嗎？", "duration": "每個套餐多長時間？", "prep": "臉和頭髮要怎麼準備？", "cancel": "遲到了或要取消怎麼辦？", "pickup": "機場接送多少錢？", "luggage": "可以帶行李嗎？下雨怎麼辦？"}, "answers": {"booking": "在這裡提交預約請求：日期、第一和第二希望時間、人數、地區和加購項目。本頁面不收取任何費用。我們先向工作室確認名額，並在一個工作天內回覆確認報價。確認後，全額需以韓元或美元預付，支援刷卡、銀行轉帳或 PayPal（直接發送 PayPal 帳單）。名額自那一刻起為你保留，當天在工作室無需再付款。", "language": "我們的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英語、中文和日語溝通。STICKAROUND（聖水的 Signature 肖像）提供簡單日語（必要時使用翻譯），英語及其他語言透過翻譯 App 溝通，如需詳細說明 SEOUL GLOW TRIP 會協助。PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO · 鐘路可用英語，DASEEBOM STUDIO 會說法語和基礎英語，並配有我們的即時翻譯支援。", "group": "非常歡迎一位客人單獨前來——工作室都是私密的，一人預約很常見。情侶和朋友可以一起預約；依當天工作室的容量，可接待兩位、三位或更多客人，請告知你們的人數，我們會為你確認。", "duration": "Glow Essential 約 2.5–3 小時，Seoul Glow Signature 約 4–5 小時，Seoul Glow VIP Private 約 6–7 小時。各工作室營業時間不同，預約時確認——諮詢每天 09:00–22:00 KST 回覆。首個工作室時段為 09:30 至 15:00——請在請求中填寫第一和備選時間，我們會確認確切開始時間。", "prep": "請素顏或淡妝前來，盡量摘掉彩色隱形眼鏡，並穿白色或中性色上衣。頭髮請洗淨吹乾——不要抹厚重的髮蠟或髮油——穿襯衫領或寬領上衣，方便造型後保持髮型。VIP 客人拍攝兩個概念，請多帶一套純色、中性色備用服裝。請提前 5–10 分鐘到達，並穿舒適的步行鞋。", "cancel": "首個工作室預約開始前 24 小時以上可免費取消或改期。24 小時內取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間相應縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。請在 24 小時前透過 WhatsApp、KakaoTalk 或郵件聯絡我們。", "pickup": "私人機場接送為每車 {pickup}——按車計費的固定價格（最多 3 位客人，仁川機場 → 首爾酒店），不按人數乘以倍數。請在方案頁面加購；發送航班資訊後，我們會確認最終時間和可能的深夜附加費。", "luggage": "我們不代存行李——每家工作室情況不同，請在預約前透過 WhatsApp 告訴我們行李情況，我們會為你核實當天的工作室。如果下雨或惡劣天氣使行程不安全，可選擇全額改期或全額退款。", "price": "三個方案為 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加購按人計價，私人機場接送除外，為每車固定 {pickup}。價格以韓元結算，其他貨幣僅供參考。", "district": "一天只在一個地區。明洞：CAN BEAUTY（個人色彩）和 CHUNG STUDIO（肖像）。聖水：PARKJUN BEAUTYLAB（髮型與化妝）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。鐘路 · 安國：SAM STUDIO · 鐘路（證件照肖像，鐘閣站 11 號出口）和 DASEEBOM STUDIO（VIP 髮型與化妝）。同一地區內的各站步行幾分鐘，或乘公車、計程車 10–15 分鐘。", "photo": "全部原片（未修）會在 24 小時內（當天至隔天）透過 Google Drive 或電子郵件寄送。精修肖像需要 7–14 天，同樣透過 Google Drive 或電子郵件交付——每個方案的精修張數：2–10 張。Signature 包含所在地區合作工作室的一個概念（聖水為 STICKAROUND）；VIP 包含高級升級——兩個概念、10 張精修圖和全部原片。在本站直接預約，Signature 和 VIP 額外加送兩張精修照片。需要沖印或加急修圖？在 WhatsApp 上問我們。Lookbook PDF 在 24 小時內交付，15 秒 Reel 在 48 小時內交付。", "color": "個人色彩是 60 分鐘的一對一診斷：顧問用色布找出最適合你膚色的顏色，你會帶走列印的色彩卡，以及一份 Olive Young & CHICOR 購物清單 PDF。", "makeup": "韓式髮型與化妝約 90 分鐘，圍繞你上午測出的色彩搭配來打造，並保持一整天。", "addons": "加購項目因地區而異，按人計價，私人機場接送除外——每車固定 {pickup}。例如：購物路線 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部護理 ₩132,000 起 · LEESLE 諾里開體驗 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革體驗 ₩70,000。選定地區後，方案頁面會列出全部可選項目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 郵箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。透過 WhatsApp、KakaoTalk 或郵件，我們約 2 小時內回覆；每個預約都會先與工作室確認後再付款。"}},
       policy: {
         "kicker": "預約政策",
         "title": "取消、退款與遲到規定",
@@ -5750,7 +5858,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         locSeongsu: '聖水',
         locJongno: '鐘路・安国',
         locMyeongdong: '明洞',
-        hours: 'ス⁠タ⁠ジ⁠オ 10:00–19:00／月曜定休',
+        hours: 'ス⁠タ⁠ジ⁠オごとに営業時間は異なります · ご予約時に確定（お問い合わせは毎日 09:00–22:00 KST）',
         hoursNote: 'ソ⁠ウ⁠ル時間（KST）· 二週間前から予約可能',
         districtsLine: '明洞 · 聖水 · 鐘路 · 安国',
         locationsSoon: '鐘路・安国は三つ目のエ⁠リ⁠ア。鐘閣駅11番出口すぐの SAM STUDIO · Jongno がプ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を担当します。',
@@ -5793,7 +5901,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         dayLede: 'どのパ⁠ッ⁠ケ⁠ー⁠ジも同じエ⁠リ⁠アで同じ四か所を巡ります。ル⁠ー⁠トは明洞・聖水・鐘路で確定しているパ⁠ー⁠ト⁠ナ⁠ーを中心に組み、同じエ⁠リ⁠ア内のス⁠タ⁠ジ⁠オ間はバ⁠スかタ⁠ク⁠シ⁠ーで少しの移動です。',
         dayArriveT: '到着とご案内',
         dayArriveD: '10分前にお越しください。お茶を一杯、カ⁠ラ⁠ー⁠ブ⁠ッ⁠クを見ながら始めます。',
-        dayAfter: '{time}以降は自由時間。レ⁠タ⁠ッ⁠チ済みの写真は五日以内にお届けします。',
+        dayAfter: '{time}以降は自由時間。レ⁠タ⁠ッ⁠チ済みの写真は7〜14日以内にお届けします。',
         faqTitle: 'ご予約前のよくある質問',
         faqLede: 'よくいただく6つの質問に、そのままお答えします。',
         barSel: '選択中',
@@ -5900,7 +6008,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           includes: [
             'Seoul Glow Signature のすべて',
             'Olive Young と K-ビ⁠ュ⁠ー⁠テ⁠ィ⁠ーの買い物ル⁠ー⁠ト · 2時間（色に合う買い物リ⁠ス⁠トと地図ピ⁠ン付き）',
-            'プ⁠レ⁠ミ⁠ア⁠ム⁠ス⁠タ⁠ジ⁠オへのア⁠ッ⁠プ⁠グ⁠レ⁠ー⁠ド · 2コ⁠ン⁠セ⁠プ⁠ト、レ⁠タ⁠ッ⁠チ10カ⁠ッ⁠ト、全デ⁠ー⁠タ、5日以内にリ⁠ン⁠クで',
+            'プ⁠レ⁠ミ⁠ア⁠ム⁠ス⁠タ⁠ジ⁠オへのア⁠ッ⁠プ⁠グ⁠レ⁠ー⁠ド · 2コ⁠ン⁠セ⁠プ⁠ト、レ⁠タ⁠ッ⁠チ10カ⁠ッ⁠ト、全デ⁠ー⁠タ、7〜14日以内にリ⁠ン⁠クで',
             '終日メ⁠ッ⁠セ⁠ー⁠ジで多言語サ⁠ポ⁠ー⁠ト — 英語・中国語・日本語',
             '優先予約と、ホ⁠テ⁠ル用のス⁠タ⁠ジ⁠オ案内カ⁠ー⁠ド（住所・地図ピ⁠ン・最寄り駅出口）'
           ]
@@ -6057,6 +6165,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         note: 'ご予約確定の際に、各ス⁠タ⁠ジ⁠オの正確な住所・最寄り出口・地図ピ⁠ンをお送りします。'
       },
+      delivery: {
+        kicker: '写真のお届け',
+        title: '写真が届くまで',
+        colItem: '写真',
+        colWhen: 'お届け',
+        colHow: '形式',
+        rows: [
+          { k: '全オ⁠リ⁠ジ⁠ナ⁠ル（未レ⁠タ⁠ッ⁠チ）', v: '24時間以内', sub: '当日〜翌日', how: 'Google Drive / メ⁠ー⁠ル' },
+          { k: 'レ⁠タ⁠ッ⁠チ済みポ⁠ー⁠ト⁠レ⁠ー⁠ト', v: '7〜14日', sub: 'パ⁠ッ⁠ケ⁠ー⁠ジごとのレ⁠タ⁠ッ⁠チ枚数：2〜10枚', how: 'Google Drive / メ⁠ー⁠ル' }
+        ],
+        note: 'プ⁠リ⁠ン⁠トやお急ぎのレ⁠タ⁠ッ⁠チをご希望の方は、WhatsApp でお問い合わせください。'
+      },
       faq: [
         {
           q: '集合場所と、立ち寄り先の移動は？',
@@ -6080,7 +6200,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         {
           q: 'レ⁠タ⁠ッ⁠チ写真とデ⁠ジ⁠タ⁠ル⁠オ⁠プ⁠シ⁠ョンはいつ届きますか？',
-          a: 'ル⁠ッ⁠ク⁠ブ⁠ッ⁠クPDFは体験終了から24時間以内、15秒リ⁠ー⁠ルは48時間以内にお届けします。ス⁠タ⁠ジ⁠オのレ⁠タ⁠ッ⁠チ写真は各ス⁠タ⁠ジ⁠オの納品ス⁠ケ⁠ジ⁠ュ⁠ー⁠ルに沿ってお届けし、その時期はご予約の確定連絡に記載します。'
+          a: '全オ⁠リ⁠ジ⁠ナ⁠ル（未レ⁠タ⁠ッ⁠チ）は 24時間以内（当日〜翌日）に Google Drive またはメ⁠ー⁠ルでお送りします。レ⁠タ⁠ッ⁠チ済みポ⁠ー⁠ト⁠レ⁠ー⁠トは 7〜14日、Google Drive またはメ⁠ー⁠ルでお届けします — パ⁠ッ⁠ケ⁠ー⁠ジごとのレ⁠タ⁠ッ⁠チ枚数：2〜10枚。プ⁠リ⁠ン⁠トやお急ぎのレ⁠タ⁠ッ⁠チをご希望の方は、WhatsApp でお問い合わせください。ル⁠ッ⁠ク⁠ブ⁠ッ⁠クPDFは体験終了から24時間以内、15秒リ⁠ー⁠ルは48時間以内にお届けします。'
         }
       ],
       notices: {
@@ -6166,7 +6286,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '13:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 近くのカ⁠フ⁠ェと軽いラ⁠ン⁠チ、お店のリ⁠ス⁠トをお渡しします' },
             { time: '14:30', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: 'Signature は STICKAROUND で30分 — Personal Light、レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までに · VIP は EYES\'U STUDIO、延武場7キ⁠ル 10-1 2F で60分' }
           ],
-          note: 'PARKJUN BEAUTYLAB は EYES\'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約15分）です。'
+          note: 'PARKJUN BEAUTYLAB は EYES\'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約5〜8分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約5〜8分）です。'
         },
         {
           id: 'Myeongdong', name: 'Myeongdong', kr: '明洞', img: 'can-beauty-salon.jpg',
@@ -6179,7 +6299,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             { time: '14:15', t: 'カ⁠フ⁠ェとラ⁠ン⁠チ', d: '75分 · 近くの百貨店とOlive Youngは同じ通りにあります' },
             { time: '15:30', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: '60分 · CHUNG STUDIO、東湖路20キ⁠ル 6 · Signature と VIP' }
           ],
-          note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約16分です。'
+          note: 'CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約10〜16分です。'
         },
         {
           id: 'Jongno', name: 'Jongno · Anguk', kr: '鐘路・安国', img: 'sam-studio-portrait-6.jpg', pos: '50% 12%',
@@ -6252,7 +6372,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           {
             t: 'すべてのス⁠タ⁠ジ⁠オに、実際に座ってきました',
             d: '提携先は一軒ずつ訪ね、カ⁠ウ⁠ン⁠セ⁠リ⁠ン⁠グを受け、同じ時間枠・同じ料金で契約しています。現在確定しているのは、明洞が CAN BEAUTY（パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー）と CHUNG STUDIO（撮影）、聖水が PARKJUN BEAUTYLAB（ヘ⁠ア＆メ⁠イ⁠ク）、STICKAROUND（Signature 撮影）と EYES\'U STUDIO（VIP 撮影）、そして鐘路が SAM STUDIO · Jongno（プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）と DASEEBOM STUDIO（VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影）です。',
-            n: '聖水は PARKJUN BEAUTYLAB から EYES\'U STUDIO まで 1.3km（徒歩約20分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、タ⁠ク⁠シ⁠ー約15分）。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バ⁠ス約14分またはタ⁠ク⁠シ⁠ー約16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ル⁠ー⁠トのご案内にすべて記載します。'
+            n: '聖水は PARKJUN BEAUTYLAB から EYES\'U STUDIO まで 1.3km（徒歩約20分、タ⁠ク⁠シ⁠ー約5〜8分）、STICKAROUND まで 1.7km（徒歩約26分、タ⁠ク⁠シ⁠ー約5〜8分）。明洞の CAN BEAUTY と CHUNG STUDIO は 2.8km、バ⁠ス約14分またはタ⁠ク⁠シ⁠ー約10〜16分です。鐘路の SAM STUDIO は鐘閣駅11番出口すぐ、DASEEBOM STUDIO は鐘閣駅から徒歩約5分。当日の移動は、ル⁠ー⁠トのご案内にすべて記載します。'
           },
           {
             t: 'あなたの言葉で、最初のメ⁠ッ⁠セ⁠ー⁠ジから最後まで',
@@ -6274,11 +6394,11 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { k: 'レ⁠タ⁠ッ⁠チ済みカ⁠ッ⁠ト', v: ['', '1〜3', '10'] },
           { k: 'オ⁠リ⁠ジ⁠ナ⁠ル全カ⁠ッ⁠ト', v: ['', '', '全カ⁠ッ⁠ト'] },
           { k: '自分で回る買い物ル⁠ー⁠ト', v: ['', '', '2時間'] },
-          { k: 'プ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠ク', v: ['', '5日以内', '5日以内'] }
+          { k: 'プ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠ク', v: ['', '7〜14日以内', '7〜14日以内'] }
         ],
         note: 'デ⁠ー⁠タはフルサイズ・透かしなしのリ⁠ン⁠クでお送りします。カ⁠ラ⁠ー⁠カ⁠ー⁠ドは店頭で印刷し、写真にも残すので、帰りの飛行機で折れても大丈夫です。',
         detailTitle: 'このパ⁠ッ⁠ケ⁠ー⁠ジで持ち帰るもの',
-        noteShort: 'レ⁠タ⁠ッ⁠チ⁠デ⁠ー⁠タとカ⁠ラ⁠ー⁠カ⁠ー⁠ドは5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで届きます。覚えておかなければいけない住所はありません。',
+        noteShort: 'レ⁠タ⁠ッ⁠チ⁠デ⁠ー⁠タとカ⁠ラ⁠ー⁠カ⁠ー⁠ドは7〜14日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで届きます。覚えておかなければいけない住所はありません。',
         detail: {
           essential: [
             'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ド（店頭で印刷）— あなたの色、いちばん似合う三枚のド⁠レ⁠ー⁠プ、裏に書いたリ⁠ッ⁠プの色番',
@@ -6288,12 +6408,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           signature: [
             'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ド（印刷）と買い物リ⁠ス⁠ト（PDF）',
             'Kア⁠イ⁠ド⁠ル、清潭洞サ⁠ロ⁠ン仕上げのヘ⁠ア＆メ⁠イ⁠ク、そしてコ⁠ン⁠セ⁠プ⁠ト1つのス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト — 聖水 STICKAROUND はレ⁠タ⁠ッ⁠チ1カ⁠ッ⁠ト（当日または翌日）、明洞 CHUNG STUDIO は2カ⁠ッ⁠ト、鐘路 SAM STUDIO は3カ⁠ッ⁠ト',
-            '5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
+            '7〜14日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
           ],
           vip: [
             'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ーカ⁠ー⁠ドと、リ⁠ス⁠トを持って回る2時間の Olive Young / CHICOR 買い物ル⁠ー⁠ト',
             'Kア⁠イ⁠ド⁠ル、清潭洞サ⁠ロ⁠ン仕上げのヘ⁠ア＆メ⁠イ⁠ク、プ⁠レ⁠ミ⁠ア⁠ム⁠ス⁠タ⁠ジ⁠オで2コ⁠ン⁠セ⁠プ⁠ト — レ⁠タ⁠ッ⁠チ10カ⁠ッ⁠トとオ⁠リ⁠ジ⁠ナ⁠ル全カ⁠ッ⁠ト',
-            '5日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
+            '7〜14日以内にプ⁠ラ⁠イ⁠ベ⁠ー⁠ト⁠リ⁠ン⁠クで、フルサイズ・透かしなし'
           ]
         }
       },
@@ -6390,6 +6510,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Jongno": "鐘路"
         },
         "route": {
+          "tips": {
+              "kicker": "移動・タ⁠ク⁠シ⁠ー",
+              "districts": {
+                "Jongno": "徒歩が最短 — 鐘閣駅11・12番出口すぐ、0〜2分 · VIPは同じス⁠タ⁠ジ⁠オ・同じ部屋",
+                "Seongsu": "徒歩20〜26分、またはタ⁠ク⁠シ⁠ー5〜8分（約₩5,000〜7,000）— 冬やヒ⁠ー⁠ルの日はタ⁠ク⁠シ⁠ーがおすすめ",
+                "Myeongdong": "2.8km（CAN BEAUTY ↔ CHUNG STUDIO）— タ⁠ク⁠シ⁠ー10〜16分（約₩6,000〜8,000）、またはバ⁠ス14分"
+              },
+              "app": "Kakao T や Uber なら簡単に呼べます — WhatsApp でお知らせいただければ、こちらで呼び出しをお手伝いします！",
+              "note": "ス⁠タ⁠ジ⁠オの最終ピ⁠ンと移動案内は、48時間前に WhatsApp でお送りします。"
+          },
           "start": "駅の出口",
           "confirming": "確認中",
           "stopAria": "第{n}ス⁠タ⁠ジ⁠オ — {name}。詳細へ移動。",
@@ -6411,7 +6541,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         "districts": {
           "Seongsu": {
-            "between": "PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約15分）です。",
+            "between": "PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約5〜8分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約5〜8分）です。",
             "slots": [
               {
                 "role": "pc",
@@ -6459,7 +6589,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             ]
           },
           "Myeongdong": {
-            "between": "CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約16分です。",
+            "between": "CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約10〜16分です。",
             "slots": [
               {
                 "role": "pc",
@@ -6787,7 +6917,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'ス⁠タ⁠ジ⁠オと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }
       ],
-      qa: {"kicker": "コンシェルジュ Q&A · なんでもご質問ください", "title": "ソウルでの一日について、その場でお答えします", "lede": "確認済みのスタジオ・ポリシー情報だけからお答えします — 支払い、言語、所要時間、準備、送迎など。質問をタップするか、自由に入力してください。WhatsApp を選ぶまで何も送信されません。", "placeholder": "質問を入力 — 例：「空港送迎はいくら？」", "ask": "質問する", "you": "ご質問", "bot": "コンシェルジュ", "wa": "WhatsApp で質問する", "waHint": "担当者と話したい方は、同じ質問が WhatsApp でチームに届きます（約2時間以内に返信）。", "fallbackHint": "WhatsApp でチームにお送りください。約2時間以内に返信します。", "fallback": "この質問の確定した回答をまだ持っていません。WhatsApp でチームにお送りいただければ、約2時間以内にご返信します。", "note": "回答は確認済みのスタジオ・ポリシー情報のみに基づきます — 推測や外部呼び出しはありません。", "chipsAria": "よくある質問 — タップして質問", "chips": {"booking": "予約とPayPalでの支払いは？", "language": "英語・日本語・中国語は通じますか？", "group": "一人でも、友人と一緒でも大丈夫？", "duration": "各パッケージの所要時間は？", "prep": "顔と髪の準備はどうすればいい？", "cancel": "遅刻・キャンセルはどうなる？", "pickup": "空港送迎の料金は？", "luggage": "荷物の持ち込みは？雨の日は？"}, "answers": {"booking": "日付、第1・第2希望の時間、人数、地区、追加オプションを入力して予約リクエストを送ってください。このページでは料金は発生しません。まずスタジオの空きを確認し、1営業日以内に確定見積もりでご返信します。確定後、全額を韓国ウォンまたは米ドルで前払い（カード・銀行振込・PayPal／直接 PayPal 請求書）いただきます。その時点で枠を確保し、当日スタジオでの支払いはありません。", "language": "主要スタジオ — CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB、EYES'U Studio — は英語・中国語・日本語に対応しています。STICKAROUND（聖水の Signature ポートレート）は簡単な日本語（必要に応じて翻訳機）で対応し、英語その他の言語は翻訳アプリで対応、詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO · 鍾路は英語対応、DASEEBOM STUDIO はフランス語と基本の英語に対応し、ライブ翻訳でサポートします。", "group": "お一人様も大歓迎です — スタジオは貸切制なので、お一人のご予約もよくあります。カップルやご友人同士も一緒に予約できます。2〜3名以上はその日のスタジオの受入人数に応じてご案内できるので、人数をお知らせいただければ確認します。", "duration": "Glow Essential は 2.5〜3時間、Seoul Glow Signature は 4〜5時間、Seoul Glow VIP Private は 6〜7時間です。スタジオは 10:00–19:00（月曜定休）。最初のスタジオ枠は 09:30〜15:00 です — リクエストで第1・第2希望時間を指定してください。正確な開始時間はこちらで確定します。", "prep": "すっぴんか薄化粧でお越しください。できればカラコンは外し、白や中性色のトップスを。髪は洗って乾かした状態で — 重いワックスやオイルはつけずに — 襟のある服や広い襟のトップスだと、ヘアメイク後も崩れにくいです。VIP の方は2コンセプト撮影なので、無地・中性色の着替えを1セットお持ちください。5〜10分前到着、歩きやすい靴でどうぞ。", "cancel": "最初のスタジオ予約の24時間前までは、無料でキャンセル・日程変更ができます。24時間以内のキャンセルや無連絡不参加は返金できません。15分以上の遅刻は、遅れた分だけそのセッションが短くなります。スタジオの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。24時間前までに WhatsApp・KakaoTalk・メールでご連絡ください。", "pickup": "プライベート空港送迎は1台 {pickup} — 1台あたりの定額（最大3名、仁川空港 → ソウルのホテル）で、人数分倍にはなりません。パッケージページで追加できます。フライト情報をお送りいただいた後に、最終的な時間と深夜料金の有無を確認します。", "luggage": "荷物預かりは当社では手配していません — スタジオごとに異なるため、ご予約前に WhatsApp で荷物の内容をお知らせください。その日のスタジオに確認します。雨や悪天候で一日が危険な場合は、全額日程変更または全額返金をお選びいただけます。", "price": "3つのパッケージは Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（お一人様）。追加オプションはお一人様料金ですが、プライベート空港送迎のみ1台定額 {pickup} です。料金は韓国ウォンでのお支払いとなり、他の通貨は参考目安です。", "district": "一日はひとつの地区で完結します。明洞：CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（ポートレート）。聖水：PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature ポートレート）、EYES'U STUDIO（VIP ポートレート）。鍾路・安国：SAM STUDIO · 鍾路（プロフィールポートレート、鐘閣駅11番出口）と DASEEBOM STUDIO（VIP ヘア＆メイク）。同じ地区内の移動は徒歩か、バス・タクシーで10〜15分です。", "photo": "スタジオのポートレートはレタッチ後オンラインでお届けし、各スタジオのお届け時期は予約確認書に記載します。Signature は各地区の提携スタジオでの1コンセプト（聖水は STICKAROUND）、VIP はプレミアムアップグレード（2コンセプト、レタッチ10枚、オリジナル全データ）が含まれます。このサイトから直接ご予約の Signature と VIP には、レタッチ写真が2枚追加されます。Lookbook PDF は24時間以内、15秒 Reel は48時間以内にお届けします。", "color": "パーソナルカラーは60分のマンツーマン診断。コンサルタントが似合う色をドレープで見つけ、印刷したカラーカードと、Olive Young & CHICOR 用のパレット買い物リスト PDF をお持ち帰りいただけます。", "makeup": "Kビューティーのヘア＆メイクは90分。その朝に見つけたカラーパレットに合わせて仕上げ、一日もつようにセットします。", "addons": "追加オプションは地区によって異なり、お一人様料金です（プライベート空港送迎のみ1台定額 {pickup}）。例：ショッピングルート ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa フェイシャル ₩132,000〜 · LEESLE ノリゲ体験 ₩30,000 · Eorayeon 手彫り印鑑 ₩30,000 · Mano Lab レザー体験 ₩70,000。地区を選ぶと、パッケージページにすべてのオプションが表示されます。", "contact": "WhatsApp または KakaoTalk +82 10-4851-0451 · メール abcabcassd@naver.com · Instagram @seoulglowtrip.official。WhatsApp・KakaoTalk・メールで約2時間以内に返信し、ご予約は必ずスタジオに確認してからお支払いいただきます。"}},
+      qa: {"kicker": "コンシェルジュ Q&A · なんでもご質問ください", "title": "ソウルでの一日について、その場でお答えします", "lede": "確認済みのスタジオ・ポリシー情報だけからお答えします — 支払い、言語、所要時間、準備、送迎など。質問をタップするか、自由に入力してください。WhatsApp を選ぶまで何も送信されません。", "placeholder": "質問を入力 — 例：「空港送迎はいくら？」", "ask": "質問する", "you": "ご質問", "bot": "コンシェルジュ", "wa": "WhatsApp で質問する", "waHint": "担当者と話したい方は、同じ質問が WhatsApp でチームに届きます（約2時間以内に返信）。", "fallbackHint": "WhatsApp でチームにお送りください。約2時間以内に返信します。", "fallback": "この質問の確定した回答をまだ持っていません。WhatsApp でチームにお送りいただければ、約2時間以内にご返信します。", "note": "回答は確認済みのスタジオ・ポリシー情報のみに基づきます — 推測や外部呼び出しはありません。", "chipsAria": "よくある質問 — タップして質問", "chips": {"booking": "予約とPayPalでの支払いは？", "language": "英語・日本語・中国語は通じますか？", "group": "一人でも、友人と一緒でも大丈夫？", "duration": "各パッケージの所要時間は？", "prep": "顔と髪の準備はどうすればいい？", "cancel": "遅刻・キャンセルはどうなる？", "pickup": "空港送迎の料金は？", "luggage": "荷物の持ち込みは？雨の日は？"}, "answers": {"booking": "日付、第1・第2希望の時間、人数、地区、追加オプションを入力して予約リクエストを送ってください。このページでは料金は発生しません。まずスタジオの空きを確認し、1営業日以内に確定見積もりでご返信します。確定後、全額を韓国ウォンまたは米ドルで前払い（カード・銀行振込・PayPal／直接 PayPal 請求書）いただきます。その時点で枠を確保し、当日スタジオでの支払いはありません。", "language": "主要スタジオ — CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB、EYES'U Studio — は英語・中国語・日本語に対応しています。STICKAROUND（聖水の Signature ポートレート）は簡単な日本語（必要に応じて翻訳機）で対応し、英語その他の言語は翻訳アプリで対応、詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO · 鍾路は英語対応、DASEEBOM STUDIO はフランス語と基本の英語に対応し、ライブ翻訳でサポートします。", "group": "お一人様も大歓迎です — スタジオは貸切制なので、お一人のご予約もよくあります。カップルやご友人同士も一緒に予約できます。2〜3名以上はその日のスタジオの受入人数に応じてご案内できるので、人数をお知らせいただければ確認します。", "duration": "Glow Essential は 2.5〜3時間、Seoul Glow Signature は 4〜5時間、Seoul Glow VIP Private は 6〜7時間です。スタジオの営業時間は各店異なり、ご予約時に確定します（お問い合わせは毎日 09:00–22:00 KST）。最初のスタジオ枠は 09:30〜15:00 です — リクエストで第1・第2希望時間を指定してください。正確な開始時間はこちらで確定します。", "prep": "すっぴんか薄化粧でお越しください。できればカラコンは外し、白や中性色のトップスを。髪は洗って乾かした状態で — 重いワックスやオイルはつけずに — 襟のある服や広い襟のトップスだと、ヘアメイク後も崩れにくいです。VIP の方は2コンセプト撮影なので、無地・中性色の着替えを1セットお持ちください。5〜10分前到着、歩きやすい靴でどうぞ。", "cancel": "最初のスタジオ予約の24時間前までは、無料でキャンセル・日程変更ができます。24時間以内のキャンセルや無連絡不参加は返金できません。15分以上の遅刻は、遅れた分だけそのセッションが短くなります。スタジオの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。24時間前までに WhatsApp・KakaoTalk・メールでご連絡ください。", "pickup": "プライベート空港送迎は1台 {pickup} — 1台あたりの定額（最大3名、仁川空港 → ソウルのホテル）で、人数分倍にはなりません。パッケージページで追加できます。フライト情報をお送りいただいた後に、最終的な時間と深夜料金の有無を確認します。", "luggage": "荷物預かりは当社では手配していません — スタジオごとに異なるため、ご予約前に WhatsApp で荷物の内容をお知らせください。その日のスタジオに確認します。雨や悪天候で一日が危険な場合は、全額日程変更または全額返金をお選びいただけます。", "price": "3つのパッケージは Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（お一人様）。追加オプションはお一人様料金ですが、プライベート空港送迎のみ1台定額 {pickup} です。料金は韓国ウォンでのお支払いとなり、他の通貨は参考目安です。", "district": "一日はひとつの地区で完結します。明洞：CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（ポートレート）。聖水：PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature ポートレート）、EYES'U STUDIO（VIP ポートレート）。鍾路・安国：SAM STUDIO · 鍾路（プロフィールポートレート、鐘閣駅11番出口）と DASEEBOM STUDIO（VIP ヘア＆メイク）。同じ地区内の移動は徒歩か、バス・タクシーで10〜15分です。", "photo": "全オリジナル（未レタッチ）は 24時間以内（当日〜翌日）に Google Drive またはメールでお送りします。レタッチ済みポートレートは 7〜14日、Google Drive またはメールでお届けします — パッケージごとのレタッチ枚数：2〜10枚。Signature は各地区の提携スタジオでの1コンセプト（聖水は STICKAROUND）、VIP はプレミアムアップグレード（2コンセプト、レタッチ10枚、オリジナル全データ）が含まれます。このサイトから直接ご予約の Signature と VIP には、レタッチ写真が2枚追加されます。プリントやお急ぎのレタッチをご希望の方は、WhatsApp でお問い合わせください。Lookbook PDF は24時間以内、15秒 Reel は48時間以内にお届けします。", "color": "パーソナルカラーは60分のマンツーマン診断。コンサルタントが似合う色をドレープで見つけ、印刷したカラーカードと、Olive Young & CHICOR 用のパレット買い物リスト PDF をお持ち帰りいただけます。", "makeup": "Kビューティーのヘア＆メイクは90分。その朝に見つけたカラーパレットに合わせて仕上げ、一日もつようにセットします。", "addons": "追加オプションは地区によって異なり、お一人様料金です（プライベート空港送迎のみ1台定額 {pickup}）。例：ショッピングルート ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa フェイシャル ₩132,000〜 · LEESLE ノリゲ体験 ₩30,000 · Eorayeon 手彫り印鑑 ₩30,000 · Mano Lab レザー体験 ₩70,000。地区を選ぶと、パッケージページにすべてのオプションが表示されます。", "contact": "WhatsApp または KakaoTalk +82 10-4851-0451 · メール abcabcassd@naver.com · Instagram @seoulglowtrip.official。WhatsApp・KakaoTalk・メールで約2時間以内に返信し、ご予約は必ずスタジオに確認してからお支払いいただきます。"}},
       policy: {
         "kicker": "予約ポ⁠リ⁠シ⁠ー",
         "title": "キ⁠ャ⁠ン⁠セ⁠ル・返金・遅刻について",
@@ -6940,7 +7070,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "locSeongsu": "성수",
         "locJongno": "종로 · 안국",
         "locMyeongdong": "명동",
-        "hours": "스튜디오 10:00–19:00 · 월요일 휴무",
+        "hours": "스튜디오별 운영시간 상이 · 예약 시 확정 (문의 매일 09:00–22:00 KST)",
         "hoursNote": "한국 시간(KST) 기준 · 2주 전 예약",
         "districtsLine": "명동 · 성수 · 종로 · 안국",
         "locationsSoon": "종로 · 안국은 세 번째 지역입니다 — 종각역 11번 출구 바로 앞 SAM STUDIO · 종로에서 프로필 사진을 촬영합니다.",
@@ -6983,7 +7113,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "dayLede": "모든 패키지는 한 지역에서 같은 네 개의 코스를 따릅니다. 명동, 성수, 종로에서 확정된 파트너사를 중심으로 짜인 동선이며, 각 지역의 스튜디오는 버스나 택시로 짧게 이동할 수 있는 거리에 있습니다.",
         "dayArriveT": "도착 & 웰컴",
         "dayArriveD": "세션 시작 10분 전에 도착해 차 한 잔과 함께 컬러북을 둘러보는 시간.",
-        "dayAfter": "{time}에 자유 시간. 보정 사진은 5일 이내에 전달됩니다.",
+        "dayAfter": "{time}에 자유 시간. 보정 사진은 7~14일 이내에 전달됩니다.",
         "faqTitle": "예약 전에 자주 묻는 질문",
         "faqLede": "게스트들이 가장 많이 묻는 여섯 가지를 솔직하게 답했습니다.",
         "barSel": "선택 내역",
@@ -7496,6 +7626,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         "note": "예약 확정 안내에 각 코스의 정확한 주소, 지하철 출구, 지도 핀이 정리되어 있습니다."
        },
+       "delivery": {
+         "kicker": "사진 전달",
+         "title": "사진은 언제 받나요",
+         "colItem": "사진",
+         "colWhen": "전달",
+         "colHow": "방식",
+         "rows": [
+           {"k": "원본 사진 전체(보정 전)", "v": "24시간 이내", "sub": "당일~다음 날", "how": "Google Drive / 이메일"},
+           {"k": "보정 포트레이트", "v": "7~14일", "sub": "패키지별 보정 장수: 2~10장", "how": "Google Drive / 이메일"}
+         ],
+         "note": "인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요."
+       },
        "faq": [
         {
          "q": "어디서 만나고, 코스 사이는 어떻게 이동하나요?",
@@ -7519,7 +7661,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         {
          "q": "보정 사진과 디지털 추가 체험은 언제 받나요?",
-         "a": "룩북 PDF는 세션 후 24시간 이내, 15초 릴은 48시간 이내에 전달됩니다. 스튜디오 보정 화보 파일은 각 스튜디오의 자체 전달 일정에 따르며, 예약 확정 안내에 명시되어 있습니다."
+         "a": "원본 사진 전체(보정 전)는 24시간 이내(당일~다음 날)에 Google Drive 또는 이메일로 보내 드립니다. 보정 포트레이트는 7~14일 정도 걸리며, Google Drive 또는 이메일로 전달됩니다 — 패키지별 보정 장수: 2~10장. 인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요. 룩북 PDF는 세션 후 24시간 이내, 15초 릴은 48시간 이내에 전달됩니다."
         }
        ],
        "notices": {
@@ -7729,7 +7871,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
            "d": "Signature는 STICKAROUND에서 30분 — Personal Light, 보정 화보 1장 당일 또는 다음 날 전달 · VIP는 EYES'U STUDIO에서 60분, 연무장7가길 10-1 2층"
           }
          ],
-         "note": "PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 14분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 15분입니다."
+         "note": "PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 5~8분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 5~8분입니다."
         },
         {
          "id": "Myeongdong",
@@ -7761,7 +7903,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
            "d": "60분 · 청스튜디오, 동호로20길 6 · Signature 및 VIP"
           }
          ],
-         "note": "CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 16분."
+         "note": "CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 10~16분."
         },
         {
          "id": "Jongno",
@@ -7854,7 +7996,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          {
           "t": "직접 앉아 본 스튜디오만",
           "d": "모든 파트너를 직접 방문하고 상담해, 게스트 누구에게나 같은 요율로 정해진 시간을 합의했습니다. 현재 확정된 스튜디오는 명동의 CAN BEAUTY(퍼스널컬러)와 청스튜디오(화보), 성수의 PARKJUN BEAUTYLAB(헤어 & 메이크업) · STICKAROUND(시그니처 화보) · EYES'U Studio(VIP 화보), 그리고 종로의 SAM STUDIO · 종로(프로필 사진)와 DASEEBOM STUDIO(프로필 촬영 포함 VIP 헤어 & 메이크업)입니다.",
-          "n": "성수에서는 PARKJUN BEAUTYLAB이 EYES'U Studio에서 1.3km(도보 약 20분 또는 택시 14분), STICKAROUND에서 1.7km(도보 약 26분 또는 택시 15분)입니다. 명동에서는 CAN BEAUTY와 청스튜디오가 2.8km 떨어져 — 버스 약 14분 또는 택시 약 16분입니다. 종로에서는 SAM STUDIO가 종각역 11번 출구 바로 앞, DASEEBOM STUDIO가 종각역에서 5분 거리입니다. 당일의 정확한 이동은 동선 안내에 담아 드립니다."
+          "n": "성수에서는 PARKJUN BEAUTYLAB이 EYES'U Studio에서 1.3km(도보 약 20분 또는 택시 5~8분), STICKAROUND에서 1.7km(도보 약 26분 또는 택시 5~8분)입니다. 명동에서는 CAN BEAUTY와 청스튜디오가 2.8km 떨어져 — 버스 약 14분 또는 택시 약 10~16분입니다. 종로에서는 SAM STUDIO가 종각역 11번 출구 바로 앞, DASEEBOM STUDIO가 종각역에서 5분 거리입니다. 당일의 정확한 이동은 동선 안내에 담아 드립니다."
          },
          {
           "t": "같은 언어로, 한 사람이 메시지 가까이에",
@@ -7929,14 +8071,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "k": "프라이빗 클라우드 링크",
           "v": [
            "",
-           "5일",
-           "5일"
+           "7~14일",
+           "7~14일"
           ]
          }
         ],
         "note": "파일은 워터마크 없이 원본 해상도로 전달됩니다. 컬러 카드는 데스크에서 인쇄하고 사진으로도 남겨 드려, 귀국길 비행에도 무사히 함께합니다.",
         "detailTitle": "이 패키지에서 가져가는 것",
-        "noteShort": "보정 파일과 컬러 카드는 5일 이내에 프라이빗 링크로 전달됩니다. 기억할 주소도, 우편물도 없습니다.",
+        "noteShort": "보정 파일과 컬러 카드는 7~14일 이내에 프라이빗 링크로 전달됩니다. 기억할 주소도, 우편물도 없습니다.",
         "detail": {
          "essential": [
           "데스크에서 인쇄한 퍼스널컬러 카드 — 나의 팔레트, 가장 잘 맞는 드레이프 세 가지, 뒷면의 립스틱 컬러",
@@ -7946,12 +8088,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "signature": [
           "인쇄된 퍼스널컬러 카드, 그리고 팔레트 쇼핑 리스트 PDF",
           "K-아이돌, 청담 살롱 마무리 후 컨셉 1가지 스튜디오 화보 — 성수 STICKAROUND에서 보정 1장(당일 또는 다음 날), 명동 청스튜디오에서 2장, 종로 SAM STUDIO에서 3장",
-          "5일 이내 프라이빗 클라우드 링크, 원본 해상도, 워터마크 없음"
+          "7~14일 이내 프라이빗 클라우드 링크, 원본 해상도, 워터마크 없음"
          ],
          "vip": [
           "인쇄된 퍼스널컬러 카드, 그리고 리스트와 함께하는 올리브영 & CHICOR 2시간 자유 쇼핑 코스",
           "K-아이돌, 청담 살롱 마무리 후 프리미엄 스튜디오에서 컨셉 두 가지 — 보정 10장과 원본 전체",
-          "5일 이내 프라이빗 클라우드 링크, 원본 해상도, 워터마크 없음"
+          "7~14일 이내 프라이빗 클라우드 링크, 원본 해상도, 워터마크 없음"
          ]
         }
        },
@@ -8080,6 +8222,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "Jongno": "종로"
         },
         "route": {
+         "tips": {
+             "kicker": "이동 · 택시",
+             "districts": {
+               "Jongno": "도보 최단 — 종각역 11·12번 출구 바로 옆, 0~2분 · VIP는 같은 스튜디오·같은 방",
+               "Seongsu": "도보 20~26분 또는 택시 5~8분(약 ₩5,000~7,000) — 겨울이나 굽 있는 신발에는 택시 추천",
+               "Myeongdong": "2.8km(CAN BEAUTY ↔ CHUNG STUDIO) — 택시 10~16분(약 ₩6,000~8,000) 또는 버스 14분"
+             },
+             "app": "Kakao T 나 Uber 로 쉽게 부를 수 있어요 — WhatsApp 으로 알려 주시면 저희가 호출을 도와드립니다!",
+             "note": "최종 스튜디오 위치 핀과 이동 안내는 48시간 전에 WhatsApp으로 보내 드립니다."
+         },
          "start": "지하철 출구",
          "confirming": "확정 중",
          "stopAria": "{n}번 코스 — {name}. 스튜디오 카드로 이동합니다.",
@@ -8101,7 +8253,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         },
         "districts": {
          "Seongsu": {
-          "between": "PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 14분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 15분입니다.",
+          "between": "PARKJUN BEAUTYLAB은 EYES'U Studio에서 1.3km — 도보 약 20분, 버스 13분 또는 택시 5~8분 — STICKAROUND에서 1.7km — 도보 약 26분, 버스 24분 또는 택시 5~8분입니다.",
           "slots": [
            {
             "role": "pc",
@@ -8149,7 +8301,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           ]
          },
          "Myeongdong": {
-          "between": "CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 16분.",
+          "between": "CAN BEAUTY와 청스튜디오는 2.8km 떨어져 있습니다 — 버스 약 14분 또는 택시 약 10~16분.",
           "slots": [
            {
             "role": "pc",
@@ -8703,7 +8855,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "note": "스튜디오와 세션의 사진으로, 이 소개를 위해 DASEEBOM STUDIO에서 제공했습니다. 사진을 탭하면 크게 볼 수 있습니다."
         }
        ],
-      "qa": {"kicker": "컨시어지 Q&A · 무엇이든 물어보세요", "title": "서울에서의 하루, 바로 물어보세요", "lede": "확정된 스튜디오·정책 안내만으로 즉시 답해 드립니다 — 결제, 언어, 소요 시간, 준비물, 픽업 등. 질문을 누르거나 직접 입력하세요. WhatsApp을 선택하기 전에는 아무것도 전송되지 않습니다.", "placeholder": "질문을 입력하세요 — 예: “공항 픽업은 얼마인가요?”", "ask": "질문하기", "you": "내 질문", "bot": "컨시어지", "wa": "WhatsApp으로 질문하기", "waHint": "사람과 얘기하고 싶다면? 같은 질문이 WhatsApp으로 팀에 전달됩니다 — 약 2시간 내 답장.", "fallbackHint": "WhatsApp으로 팀에 보내 주세요 — 약 2시간 내 답장드립니다.", "fallback": "아직 이 질문에 대한 확정 답변을 제 안내에 가지고 있지 않습니다. WhatsApp으로 팀에 보내 주시면 약 2시간 내에 답장드립니다.", "note": "모든 답변은 확정된 스튜디오·정책 안내만 근거로 합니다 — 추측이나 외부 호출은 없습니다.", "chipsAria": "자주 묻는 질문 — 눌러서 질문하기", "chips": {"booking": "예약과 PayPal 결제는 어떻게 하나요?", "language": "스튜디오에서 영어·일본어·중국어가 되나요?", "group": "혼자 또는 친구와 함께 가도 되나요?", "duration": "패키지 소요 시간은 얼마나 되나요?", "prep": "얼굴과 머리는 어떻게 준비하나요?", "cancel": "늦거나 취소해야 하면 어떻게 되나요?", "pickup": "공항 픽업은 얼마인가요?", "luggage": "짐을 가져가도 되나요? 비 오면요?"}, "answers": {"booking": "날짜, 1·2순위 희망 시간, 인원, 지역, 추가 체험을 골라 예약 요청을 보내 주세요. 이 페이지에서는 어떤 결제도 일어나지 않습니다. 먼저 스튜디오 자리를 확인한 뒤 영업일 기준 1일 이내에 확정 견적으로 답변드립니다. 확정 후에는 전액을 원화 또는 미달러로 미리 결제합니다(카드·계좌이체·PayPal, PayPal 청구서 직접 발송). 그 시점부터 자리를 잡아 두며, 당일 스튜디오에서 결제할 것은 없습니다.", "language": "주요 스튜디오인 CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB, EYES'U STUDIO는 영어·중국어·일본어로 소통합니다. STICKAROUND(성수의 Signature 화보)는 간단한 일본어(필요 시 번역기)로 안내하고, 영어 및 기타 언어는 번역 앱으로 소통하며, 자세한 설명이 필요하면 SEOUL GLOW TRIP이 돕습니다. PARKJUN BEAUTYLAB은 스페인어도 가능하고, SAM STUDIO · 종로는 영어로 답하며, DASEEBOM STUDIO는 프랑스어와 기초 영어에 저희 실시간 통역 지원을 더합니다.", "group": "혼자 오셔도 얼마든지 환영합니다 — 스튜디오가 프라이빗이라 1인 예약도 흔합니다. 커플이나 친구끼리도 함께 예약할 수 있고, 2~3명 이상은 그날 스튜디오 수용 인원에 따라 가능하니 인원을 알려 주시면 확인해 드립니다.", "duration": "Glow Essential은 2.5~3시간, Seoul Glow Signature는 4~5시간, Seoul Glow VIP Private은 6~7시간입니다. 스튜디오 운영 시간은 10:00–19:00, 월요일 휴무입니다. 첫 스튜디오 시간대는 09:30~15:00이니 요청서에 1순위와 예비 시간을 골라 주시면 정확한 시작 시간을 확인해 드립니다.", "prep": "민낯이나 옅은 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 톤 상의가 좋습니다. 머리는 감아 말린 상태로(왁스·오일은 최소로) 오시고, 셔츠나 넓은 넥라인 상의면 헤어·메이크업이 유지됩니다. VIP는 두 가지 컨셉을 찍으니 무채색·중성 톤 여벌 옷을 하나 챙겨 주세요. 5~10분 일찍 도착하고 편한 신발을 신으세요.", "cancel": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능합니다. 24시간 이내 취소와 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 시간만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 24시간 전까지 WhatsApp·카카오톡·이메일로 알려 주세요.", "pickup": "프라이빗 공항 픽업은 차량당 {pickup}입니다 — 차량 한 대 기준 정액(최대 3명, 인천공항 → 서울 호텔)으로 인원수로 곱하지 않습니다. 패키지 페이지에서 추가할 수 있고, 항공편 정보를 보내 주시면 최종 시간과 심야 추가 요금 여부를 확인해 드립니다.", "luggage": "짐 보관은 저희가 따로 맡아 드리지 않습니다 — 스튜디오마다 달라서, 예약 전에 WhatsApp으로 짐 내용을 알려 주시면 그날의 스튜디오에 확인해 드립니다. 비나 악천후로 하루가 위험하면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다.", "price": "세 패키지는 Glow Essential {p_essential}, Seoul Glow Signature {p_signature}, Seoul Glow VIP Private {p_vip}(1인 기준)입니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 결제는 원화(KRW) 기준이며 다른 통화는 참고 환산입니다.", "district": "하루 일정은 한 지역에서 진행됩니다. 명동: CAN BEAUTY(퍼스널컬러)와 CHUNG STUDIO(화보). 성수: PARKJUN BEAUTYLAB(헤어·메이크업), STICKAROUND(Signature 화보), EYES'U STUDIO(VIP 화보). 종로·안국: SAM STUDIO · 종로(프로필 화보, 종각역 11번 출구)와 DASEEBOM STUDIO(VIP 헤어·메이크업). 같은 지역 안의 이동은 도보 또는 버스·택시로 10~15분입니다.", "photo": "스튜디오 화보는 보정 후 온라인으로 전달되고, 스튜디오별 전달 일정은 예약 확정 안내에 적혀 있습니다. Signature는 해당 지역 파트너 스튜디오에서 1콘셉트(성수는 STICKAROUND), VIP는 프리미엄 업그레이드(2콘셉트·보정 10장·원본 전체)가 포함됩니다. 이 사이트에서 직접 예약하면 Signature와 VIP에 보정 사진 2장이 추가됩니다. 룩북 PDF는 24시간, 15초 릴스는 48시간 이내에 전달됩니다.", "color": "퍼스널컬러는 60분 1:1 진단입니다. 컨설턴트가 드레이프로 피부에 맞는 색을 찾아 주고, 출력한 컬러 카드와 Olive Young & CHICOR용 팔레트 쇼핑리스트 PDF를 가져가실 수 있습니다.", "makeup": "K-뷰티 헤어·메이크업은 90분이며, 그날 오전에 찾은 컬러 팔레트에 맞춰 하루 종일 유지되도록 마무리합니다.", "addons": "추가 체험은 지역에 따라 다르고 1인당 요금이며, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 예: 쇼핑 루트 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15초 Seoul Glow Reel ₩49,000 · 명동 Skin Spa 페이셜 ₩132,000부터 · LEESLE 노리개 체험 ₩30,000 · Eorayeon 손조각 도장 ₩30,000 · Mano Lab 가죽 체험 ₩70,000. 지역을 고르면 패키지 페이지에 가능한 모든 항목이 표시됩니다.", "contact": "WhatsApp 또는 카카오톡 +82 10-4851-0451 · 이메일 abcabcassd@naver.com · 인스타그램 @seoulglowtrip.official. WhatsApp·카카오톡·이메일로 약 2시간 내에 답장드리며, 모든 예약은 스튜디오에 확인한 뒤 결제합니다."}},
+      "qa": {"kicker": "컨시어지 Q&A · 무엇이든 물어보세요", "title": "서울에서의 하루, 바로 물어보세요", "lede": "확정된 스튜디오·정책 안내만으로 즉시 답해 드립니다 — 결제, 언어, 소요 시간, 준비물, 픽업 등. 질문을 누르거나 직접 입력하세요. WhatsApp을 선택하기 전에는 아무것도 전송되지 않습니다.", "placeholder": "질문을 입력하세요 — 예: “공항 픽업은 얼마인가요?”", "ask": "질문하기", "you": "내 질문", "bot": "컨시어지", "wa": "WhatsApp으로 질문하기", "waHint": "사람과 얘기하고 싶다면? 같은 질문이 WhatsApp으로 팀에 전달됩니다 — 약 2시간 내 답장.", "fallbackHint": "WhatsApp으로 팀에 보내 주세요 — 약 2시간 내 답장드립니다.", "fallback": "아직 이 질문에 대한 확정 답변을 제 안내에 가지고 있지 않습니다. WhatsApp으로 팀에 보내 주시면 약 2시간 내에 답장드립니다.", "note": "모든 답변은 확정된 스튜디오·정책 안내만 근거로 합니다 — 추측이나 외부 호출은 없습니다.", "chipsAria": "자주 묻는 질문 — 눌러서 질문하기", "chips": {"booking": "예약과 PayPal 결제는 어떻게 하나요?", "language": "스튜디오에서 영어·일본어·중국어가 되나요?", "group": "혼자 또는 친구와 함께 가도 되나요?", "duration": "패키지 소요 시간은 얼마나 되나요?", "prep": "얼굴과 머리는 어떻게 준비하나요?", "cancel": "늦거나 취소해야 하면 어떻게 되나요?", "pickup": "공항 픽업은 얼마인가요?", "luggage": "짐을 가져가도 되나요? 비 오면요?"}, "answers": {"booking": "날짜, 1·2순위 희망 시간, 인원, 지역, 추가 체험을 골라 예약 요청을 보내 주세요. 이 페이지에서는 어떤 결제도 일어나지 않습니다. 먼저 스튜디오 자리를 확인한 뒤 영업일 기준 1일 이내에 확정 견적으로 답변드립니다. 확정 후에는 전액을 원화 또는 미달러로 미리 결제합니다(카드·계좌이체·PayPal, PayPal 청구서 직접 발송). 그 시점부터 자리를 잡아 두며, 당일 스튜디오에서 결제할 것은 없습니다.", "language": "주요 스튜디오인 CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB, EYES'U STUDIO는 영어·중국어·일본어로 소통합니다. STICKAROUND(성수의 Signature 화보)는 간단한 일본어(필요 시 번역기)로 안내하고, 영어 및 기타 언어는 번역 앱으로 소통하며, 자세한 설명이 필요하면 SEOUL GLOW TRIP이 돕습니다. PARKJUN BEAUTYLAB은 스페인어도 가능하고, SAM STUDIO · 종로는 영어로 답하며, DASEEBOM STUDIO는 프랑스어와 기초 영어에 저희 실시간 통역 지원을 더합니다.", "group": "혼자 오셔도 얼마든지 환영합니다 — 스튜디오가 프라이빗이라 1인 예약도 흔합니다. 커플이나 친구끼리도 함께 예약할 수 있고, 2~3명 이상은 그날 스튜디오 수용 인원에 따라 가능하니 인원을 알려 주시면 확인해 드립니다.", "duration": "Glow Essential은 2.5~3시간, Seoul Glow Signature는 4~5시간, Seoul Glow VIP Private은 6~7시간입니다. 스튜디오 운영 시간은 스튜디오별로 다르며 예약 시 확정됩니다 — 문의는 매일 09:00–22:00 KST에 답장드립니다. 첫 스튜디오 시간대는 09:30~15:00이니 요청서에 1순위와 예비 시간을 골라 주시면 정확한 시작 시간을 확인해 드립니다.", "prep": "민낯이나 옅은 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 톤 상의가 좋습니다. 머리는 감아 말린 상태로(왁스·오일은 최소로) 오시고, 셔츠나 넓은 넥라인 상의면 헤어·메이크업이 유지됩니다. VIP는 두 가지 컨셉을 찍으니 무채색·중성 톤 여벌 옷을 하나 챙겨 주세요. 5~10분 일찍 도착하고 편한 신발을 신으세요.", "cancel": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능합니다. 24시간 이내 취소와 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 시간만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 24시간 전까지 WhatsApp·카카오톡·이메일로 알려 주세요.", "pickup": "프라이빗 공항 픽업은 차량당 {pickup}입니다 — 차량 한 대 기준 정액(최대 3명, 인천공항 → 서울 호텔)으로 인원수로 곱하지 않습니다. 패키지 페이지에서 추가할 수 있고, 항공편 정보를 보내 주시면 최종 시간과 심야 추가 요금 여부를 확인해 드립니다.", "luggage": "짐 보관은 저희가 따로 맡아 드리지 않습니다 — 스튜디오마다 달라서, 예약 전에 WhatsApp으로 짐 내용을 알려 주시면 그날의 스튜디오에 확인해 드립니다. 비나 악천후로 하루가 위험하면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다.", "price": "세 패키지는 Glow Essential {p_essential}, Seoul Glow Signature {p_signature}, Seoul Glow VIP Private {p_vip}(1인 기준)입니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 결제는 원화(KRW) 기준이며 다른 통화는 참고 환산입니다.", "district": "하루 일정은 한 지역에서 진행됩니다. 명동: CAN BEAUTY(퍼스널컬러)와 CHUNG STUDIO(화보). 성수: PARKJUN BEAUTYLAB(헤어·메이크업), STICKAROUND(Signature 화보), EYES'U STUDIO(VIP 화보). 종로·안국: SAM STUDIO · 종로(프로필 화보, 종각역 11번 출구)와 DASEEBOM STUDIO(VIP 헤어·메이크업). 같은 지역 안의 이동은 도보 또는 버스·택시로 10~15분입니다.", "photo": "원본 사진 전체(보정 전)는 24시간 이내(당일~다음 날)에 Google Drive 또는 이메일로 보내 드립니다. 보정 포트레이트는 7~14일 정도 걸리며, Google Drive 또는 이메일로 전달됩니다 — 패키지별 보정 장수: 2~10장. Signature는 해당 지역 파트너 스튜디오에서 1콘셉트(성수는 STICKAROUND), VIP는 프리미엄 업그레이드(2콘셉트·보정 10장·원본 전체)가 포함됩니다. 이 사이트에서 직접 예약하면 Signature와 VIP에 보정 사진 2장이 추가됩니다. 인화나 빠른 보정이 필요하신가요? WhatsApp으로 문의해 주세요. 룩북 PDF는 24시간, 15초 릴스는 48시간 이내에 전달됩니다.", "color": "퍼스널컬러는 60분 1:1 진단입니다. 컨설턴트가 드레이프로 피부에 맞는 색을 찾아 주고, 출력한 컬러 카드와 Olive Young & CHICOR용 팔레트 쇼핑리스트 PDF를 가져가실 수 있습니다.", "makeup": "K-뷰티 헤어·메이크업은 90분이며, 그날 오전에 찾은 컬러 팔레트에 맞춰 하루 종일 유지되도록 마무리합니다.", "addons": "추가 체험은 지역에 따라 다르고 1인당 요금이며, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 예: 쇼핑 루트 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15초 Seoul Glow Reel ₩49,000 · 명동 Skin Spa 페이셜 ₩132,000부터 · LEESLE 노리개 체험 ₩30,000 · Eorayeon 손조각 도장 ₩30,000 · Mano Lab 가죽 체험 ₩70,000. 지역을 고르면 패키지 페이지에 가능한 모든 항목이 표시됩니다.", "contact": "WhatsApp 또는 카카오톡 +82 10-4851-0451 · 이메일 abcabcassd@naver.com · 인스타그램 @seoulglowtrip.official. WhatsApp·카카오톡·이메일로 약 2시간 내에 답장드리며, 모든 예약은 스튜디오에 확인한 뒤 결제합니다."}},
        "policy": {
          "kicker": "예약 규정",
          "title": "취소·환불·지각 규정",
@@ -9704,6 +9856,30 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     '</section>';
   }
 
+  /* ---------- Home · photo delivery timeline (slim 1px hairline card, right below What to bring) ----------
+     Facts only: all original unedited photos within 24 h (same day – next day); retouched portraits
+     7–14 days; both via Google Drive / Email. No express fee is stated here — prints or express
+     retouching are asked on WhatsApp. Copy lives in L().delivery (5 languages). */
+  function deliveryHTML(){
+    var dl = L().delivery;
+    if (!dl) return '';
+    var rows = (dl.rows || []).map(function(r){
+      return '<div class="dlv-row">' +
+        '<span class="dlv-k">' + esc(r.k) + '</span>' +
+        '<span class="dlv-v">' + esc(r.v) + (r.sub ? '<em>' + esc(r.sub) + '</em>' : '') + '</span>' +
+        '<span class="dlv-h">' + esc(r.how || '') + '</span>' +
+      '</div>';
+    }).join('');
+    return '<div class="dlv" id="homeDelivery">' +
+      '<div class="dlv-head"><p class="kicker">' + esc(dl.kicker) + '</p><h3 class="dlv-title">' + splitTitle(dl.title) + '</h3></div>' +
+      '<div class="dlv-card">' +
+        '<div class="dlv-row dlv-th"><span class="dlv-k">' + esc(dl.colItem) + '</span><span class="dlv-v">' + esc(dl.colWhen) + '</span><span class="dlv-h">' + esc(dl.colHow) + '</span></div>' +
+        rows +
+      '</div>' +
+      (dl.note ? '<p class="dlv-note">' + esc(dl.note) + '</p>' : '') +
+    '</div>';
+  }
+
   function prepHTML(){
     var pr = L().prep;
     if (!pr) return '';
@@ -9723,6 +9899,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           }).join('') + '</ol>' +
           (pr.note ? '<p class="prep-foot">' + esc(pr.note) + '</p>' : '') +
         '</div>' +
+        deliveryHTML() +
       '</div>' +
     '</section>';
   }
@@ -10699,9 +10876,20 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var vd = D.vd;
     var pkgTier = state.pkg === 'vip' ? 'vip' : (state.pkg === 'signature' ? 'signature' : '');
     var tierK = pkgTier ? ((vd.tier && vd.tier[pkgTier]) || pkgTier) : '';
+    /* Honest district transit & taxi tips, right below the route map (L().venueDetail.route.tips). */
+    var tp = (vd.route && vd.route.tips) || null;
+    var tipsHTML = '';
+    if (tp && tp.districts && tp.districts[district]) {
+      tipsHTML = '<div class="vr-tips" id="routeTips">' +
+        '<p class="vr-tips-k">' + esc(tp.kicker || '') + '</p>' +
+        '<p class="vr-tips-main">' + esc(tp.districts[district]) + '</p>' +
+        (tp.app ? '<p class="vr-tips-app">' + esc(tp.app) + '</p>' : '') +
+        (tp.note ? '<p class="vr-tips-note">' + esc(tp.note) + '</p>' : '') +
+      '</div>';
+    }
     return '<div class="vd-route" id="venueRoute" data-district="' + esc(district) + '" data-tier="' + esc(D.tier) + '">' +
       '<div class="vd-route-head"><span class="vd-route-k">' + esc(ui('route')) + '</span><span class="vd-route-d">' + esc(districtLabel(district) + (tierK ? ' · ' + tierK : '')) + '</span></div>' +
-      vrSvgTall(D) + vrSvgWide(D) +
+      vrSvgTall(D) + vrSvgWide(D) + tipsHTML +
     '</div>';
   }
   function routeGo(el){
