@@ -1603,6 +1603,111 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 :lang(zh) .vp-alt,:lang(ja) .vp-alt{letter-spacing:.04em}
 :lang(zh) .vp-open-s,:lang(ja) .vp-open-s{line-height:1.8}
 @media (prefers-reduced-motion: reduce){.vp .vp-card{animation:none}.vp-shot img,.vp-map span[aria-hidden]{transition:none}}
+
+/* ============================================================
+   2026-12-26 · FINAL POLISH — route mini-map · booking summary · what to bring
+   pure white · 1px hairlines · Cormorant Garamond / Pretendard · 4 languages
+   ============================================================ */
+/* --- Jongno 02 Hair & Makeup (DASEEBOM for every tier): discreet tier note --- */
+.vd-signote{font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.6;letter-spacing:.005em;color:var(--muted);margin:8px 0 0;max-width:46ch}
+:lang(zh) .vd-signote,:lang(ja) .vd-signote{font-style:normal;letter-spacing:.03em;line-height:1.75}
+.vp-note{margin:7px 0 0;padding-top:7px;border-top:1px solid var(--line-soft);font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.55;letter-spacing:.005em;color:var(--muted);overflow-wrap:break-word}
+:lang(zh) .vp-note,:lang(ja) .vp-note{font-style:normal;letter-spacing:.03em;line-height:1.7}
+
+/* --- Locations · district route mini-map (1px hairline SVG) --- */
+.vd-route{padding:18px 0 14px}
+.vd-route-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.vd-route-k{font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.7;color:var(--muted)}
+.vd-route-d{font-family:var(--serif);font-style:italic;font-weight:300;font-size:17px;line-height:1.3;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.vr{display:block;width:100%;height:auto;overflow:visible}
+.vr-tall{max-width:440px}
+.vr-wide{display:none}
+.vr-line{stroke:var(--ink);stroke-width:1;fill:none}
+.vr-line.is-tbd{stroke:var(--muted);stroke-dasharray:2 5;stroke-linecap:round}
+.vr-ring{fill:#FFFFFF;stroke:var(--ink);stroke-width:1}
+.vr-ring.is-open{stroke:var(--muted);stroke-dasharray:3 3}
+.vr-dot{fill:var(--ink)}
+.vr-stop{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vr-hit{fill:transparent}
+.vr-no{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0;fill:var(--muted)}
+.vr-role{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink)}
+.vr-tag{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted)}
+.vr-name{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.01em;text-transform:uppercase;fill:var(--ink)}
+.vr-name.is-pend{font-style:italic;font-weight:300;font-size:19px;text-transform:none;letter-spacing:.005em;fill:var(--ink-2)}
+.vr-sub{font-family:var(--sans);font-size:12.5px;letter-spacing:.005em;fill:var(--ink-2)}
+.vr-sub.is-pend{font-size:11px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
+.vr-map{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;fill:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.vr-mapl rect{fill:transparent}
+.vr-mapl:hover .vr-map,.vr-mapl:focus-visible .vr-map{fill:var(--muted)}
+.vr-seg{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.06em;fill:var(--muted)}
+.vr-arr{fill:var(--ink)}
+.vr-start{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;fill:var(--muted)}
+.vr-stop:hover .vr-name,.vr-stop:focus-visible .vr-name{text-decoration:underline;text-underline-offset:4px}
+.vr-stop:focus-visible{outline:none}
+.vr-stop:focus-visible .vr-ring{stroke-width:2}
+:lang(zh) .vr-role,:lang(ja) .vr-role,:lang(zh) .vr-tag,:lang(ja) .vr-tag,:lang(zh) .vr-start,:lang(ja) .vr-start,:lang(zh) .vr-sub.is-pend,:lang(ja) .vr-sub.is-pend{font-weight:400;letter-spacing:.1em}
+:lang(zh) .vr-sub,:lang(ja) .vr-sub{font-size:12px;letter-spacing:.02em}
+:lang(zh) .vr-name.is-pend,:lang(ja) .vr-name.is-pend{font-style:normal;letter-spacing:.04em}
+@media (min-width:900px){
+  .vr-tall{display:none}
+  .vr-wide{display:block}
+}
+.vd-card.is-hit{animation:vrhit 1.7s cubic-bezier(.22,.61,.36,1) both}
+@keyframes vrhit{0%{background:var(--wash);box-shadow:inset 0 0 0 1px var(--ink)}55%{background:var(--wash);box-shadow:inset 0 0 0 1px var(--ink)}100%{background:transparent;box-shadow:inset 0 0 0 1px transparent}}
+@media (prefers-reduced-motion: reduce){
+  .vd-card.is-hit{animation:none;box-shadow:inset 0 0 0 1px var(--ink);background:var(--wash)}
+  .vd-route *{transition:none !important}
+}
+
+/* --- Package · live booking summary (Copy · WhatsApp · Email) --- */
+.rsv{margin-top:clamp(30px,4vw,46px);padding-top:20px;border-top:1px solid var(--line)}
+.rsv .sec-title{margin-top:6px}
+.rsv-fields{display:grid;gap:16px;margin-top:20px}
+.rsv-card{margin-top:20px;border:1px solid var(--line);background:#FFFFFF}
+.rsv-text{margin:0;padding:18px 16px;font-family:var(--sans);font-size:12.5px;line-height:1.85;letter-spacing:.005em;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+:lang(zh) .rsv-text,:lang(ja) .rsv-text{letter-spacing:.01em;line-height:1.9}
+.rsv-acts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.rsv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--ink);background:#FFFFFF;color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;text-align:center;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+.rsv-btn:hover,.rsv-btn:focus-visible{background:var(--wash)}
+.rsv-btn:active{transform:scale(.992)}
+.rsv-wa{background:var(--ink);color:#FFFFFF}
+.rsv-wa:hover,.rsv-wa:focus-visible{background:#333333;color:#FFFFFF}
+.rsv-copy.is-done{background:var(--wash);border-color:var(--ink)}
+.rsv-copy.is-done::before{content:"";width:6px;height:3px;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(-45deg);margin-top:-2px}
+.rsv-hint{font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.7;color:var(--muted);margin-top:10px}
+:lang(zh) .rsv-btn,:lang(ja) .rsv-btn{font-weight:400;letter-spacing:.08em}
+@media (min-width:560px){
+  .rsv-acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rsv-btn{padding:0 10px;font-size:10.5px;letter-spacing:.1em}
+}
+
+/* --- Home · Before you arrive (What to bring & dress code) --- */
+.prep-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) var(--pad) clamp(60px,7.4vw,108px)}
+.prep-wrap{max-width:1180px;margin:0 auto}
+.prep-head .s-title{margin-top:12px}
+.prep-head .s-lede{max-width:56ch}
+.prep-card{margin-top:clamp(22px,3vw,36px);border:1px solid var(--line);background:#FFFFFF}
+.prep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr}
+.prep-item{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:18px 16px 20px;border-top:1px solid var(--line-soft);min-width:0}
+.prep-item:first-child{border-top:0}
+.prep-no{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--muted)}
+.prep-body{min-width:0}
+.prep-t{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,24px);line-height:1.28;letter-spacing:.005em;color:var(--ink)}
+.prep-d{font-family:var(--serif);font-size:15.5px;line-height:1.8;color:var(--muted);margin-top:4px;overflow-wrap:break-word}
+.prep-foot{margin:0;padding:14px 16px 16px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.7;color:var(--muted)}
+:lang(zh) .prep-t,:lang(ja) .prep-t{letter-spacing:.04em;line-height:1.36}
+:lang(zh) .prep-d,:lang(ja) .prep-d{font-size:15px;letter-spacing:.02em;line-height:1.9}
+:lang(zh) .prep-foot,:lang(ja) .prep-foot{font-style:normal;letter-spacing:.02em}
+:lang(zh) .prep-no,:lang(ja) .prep-no{font-style:normal}
+@media (min-width:760px){
+  .prep-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prep-item{padding:22px 24px 24px}
+  .prep-item:nth-child(even){border-left:1px solid var(--line-soft)}
+  .prep-item:nth-child(2){border-top:0}
+  .prep-item:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .prep-foot{padding:15px 24px 17px}
+}
+@media (prefers-reduced-motion: reduce){.rsv-btn{transition:none}.rsv-btn:active{transform:none}}
 </style>
 <script>
 (function(){
@@ -1956,7 +2061,19 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqReady: 'Your request card is ready.',
         reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — abcabcassd@naver.com — Instagram @seoulglowtrip.official',
         waCta: 'Chat on WhatsApp',
-        bookOnWa: 'Available to book on WhatsApp'
+        bookOnWa: 'Available to book on WhatsApp',
+        rsvKicker: 'Step 4 · Summary',
+        rsvTitle: 'Your booking summary, ready to send',
+        rsvLede: 'Built from the choices above. Set a date or a note and it updates — then copy it, or send it to us on WhatsApp or email.',
+        rsvCopy: 'Copy booking summary',
+        rsvCopied: 'Copied ✓',
+        rsvWa: 'Send via WhatsApp',
+        rsvMail: 'Send via Email',
+        rsvHead: 'SEOUL GLOW TRIP — Booking summary',
+        rsvNote: 'Note',
+        rsvMailSubj: 'Booking request — SEOUL GLOW TRIP',
+        rsvUsdNote: 'US dollars are approximate, at ₩1,400 = US$1.',
+        rsvCopyFail: 'Copy is blocked here — select the summary above and copy it.'
       },
       pages: {
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
@@ -2157,6 +2274,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: 'Optional', t: 'Seoul add-ons', d: 'Round out the day with a hand-carved name seal, a leather craft piece, a skincare spa, a traditional natural-dyeing session, a lookbook PDF or a 15-second reel.' }
         ],
         preview: { kicker: 'Add-on preview · Jongno / Dongmyo', title: 'Traditional natural indigo dyeing', d: 'A one-hour indigo-dyeing session at Hanulmulbit Traditional Natural Dyeing Lab (하늘물빛), five minutes on foot from Dongmyo Station Exit 2. Tie and dye a scarf or a T-shirt by hand, with Korean and English guidance.', status: 'By inquiry · opening soon', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: 'A hand-dyed indigo scarf with a white resist pattern held up in the sun.', cap: 'Hand-tied and dyed in natural indigo — 하늘물빛 전통천연염색연구소.' }
+      },
+      prep: {
+        kicker: 'Before you arrive',
+        title: 'What to bring, and how to dress.',
+        lede: 'Four small things that make the day run smoothly — from the first colour drape to the last portrait.',
+        items: [
+          { t: 'Personal colour', d: 'Come with bare skin or light makeup, and take out coloured contact lenses if you can. A white or neutral top shows your skin tone most clearly.' },
+          { t: 'Hair & makeup', d: 'Arrive with clean, dry hair — no heavy wax or oil. A button-down or wide-neck top slips off easily, so your styling stays intact.' },
+          { t: 'Studio portrait', d: 'VIP guests shoot two concepts, so bring one backup outfit. Solid, neutral tones photograph best; loud patterns take the focus off you.' },
+          { t: 'Timing & transit', d: 'Arrive 5–10 minutes early for a calm start. Wear comfortable walking shoes — the stops are a short walk or ride apart.' }
+        ],
+        note: 'Your booking confirmation lists the exact address, subway exit and map pin for every stop.'
       },
       faq: [
         {
@@ -2490,6 +2619,26 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Myeongdong": "Myeongdong",
           "Jongno": "Jongno"
         },
+        "route": {
+          "start": "Subway exit",
+          "confirming": "Confirming",
+          "stopAria": "Stop {n} — {name}. Jump to the studio card.",
+          "mapAria": "{name} — open in Google Maps",
+          "seg": {
+            "Seongsu": {
+              "sig": "About 26 min on foot",
+              "vip": "About 20 min on foot"
+            },
+            "Myeongdong": {
+              "sig": "About 14 min by bus",
+              "vip": "About 14 min by bus"
+            },
+            "Jongno": {
+              "sig": "Jonggak Stn. · Exits 11 & 12",
+              "vip": "Same studio · same room"
+            }
+          }
+        },
         "districts": {
           "Seongsu": {
             "between": "PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.",
@@ -2583,7 +2732,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
                 "entries": [
                   {
                     "tier": "signature",
-                    "state": "open"
+                    "name": "DASEEBOM STUDIO",
+                    "place": "Jongno · Jonggak",
+                    "img": "daseebom-hero.jpg",
+                    "session": "Hair & makeup in Jongno · Signature slot confirmed upon booking",
+                    "address": "4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul",
+                    "subway": "Jonggak Stn. Exit 12 · about 5 min on foot",
+                    "map": "https://maps.google.com/?cid=11602505469021259500",
+                    "note": "Included in VIP · Signature studio confirmed on booking"
                   },
                   {
                     "tier": "vip",
@@ -3024,7 +3180,19 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqReady: '请求卡已生成。',
         reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — 邮箱 abcabcassd@naver.com — Instagram @seoulglowtrip.official',
         waCta: '通过 WhatsApp 咨询',
-        bookOnWa: '可通过 WhatsApp 预约'
+        bookOnWa: '可通过 WhatsApp 预约',
+        rsvKicker: '第 4 步 · 摘要',
+        rsvTitle: '你的预约摘要，可直接发送',
+        rsvLede: '根据上面的选择即时生成。填上日期或备注就会更新——复制它，或通过 WhatsApp、邮件发给我们。',
+        rsvCopy: '复制预约摘要',
+        rsvCopied: '已复制 ✓',
+        rsvWa: '通过 WhatsApp 发送',
+        rsvMail: '通过邮件发送',
+        rsvHead: 'SEOUL GLOW TRIP — 预约摘要',
+        rsvNote: '备注',
+        rsvMailSubj: '预约申请 — SEOUL GLOW TRIP',
+        rsvUsdNote: '美元为近似值，按 ₩1,400 = US$1 换算。',
+        rsvCopyFail: '这里无法自动复制——请选中上面的摘要手动复制。'
       },
       pages: {
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
@@ -3225,6 +3393,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '可选', t: '首尔加选体验', d: '可加选手工刻制的姓名印章、皮具手作、皮肤护理 SPA、传统天然蓝染体验、Lookbook PDF 或 15 秒短片。' }
         ],
         preview: { kicker: '加选预览 · 钟路 / 东庙', title: '传统天然蓝染体验', d: '位于东庙前站 2 号出口步行 5 分钟的 Hanulmulbit（하늘물빛）传统天然染色研究所，体验约 1 小时的手工靛蓝染色。可选围巾或 T 恤，现场有韩语和英语指导。', status: '预约咨询 · 即将开放', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '在阳光下展开的一块手染靛蓝围巾，带有白色防染花纹。', cap: '手工扎结、天然靛蓝染色——하늘물빛 전통천연염색연구소。' }
+      },
+      prep: {
+        kicker: '来店之前',
+        title: '需要带什么，怎么穿。',
+        lede: '四件小事，让这一天从第一块色布到最后一组肖像都顺顺利利。',
+        items: [
+          { t: '个人色彩', d: '素颜或淡妆最佳，如方便请摘掉彩色隐形眼镜。白色或中性色上衣，最能看清肤色。' },
+          { t: '发型与妆容', d: '头发洗净、吹干，不要抹厚重的发蜡或发油。衬衫或宽领上衣更方便穿脱，妆发不易弄乱。' },
+          { t: '棚拍肖像', d: 'VIP 客人拍两个概念，可多带一套备用衣服。纯色、中性色最上镜；张扬的图案会抢走焦点。' },
+          { t: '时间与交通', d: '提前 5–10 分钟到店，从容开始。穿舒适的步行鞋——各站之间步行或短途车程即可到达。' }
+        ],
+        note: '预约确认信里会写明每一站的详细地址、地铁出口与地图定位。'
       },
       faq: [
         {
@@ -3558,6 +3738,26 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Myeongdong": "明洞",
           "Jongno": "钟路"
         },
+        "route": {
+          "start": "地铁出口",
+          "confirming": "确认中",
+          "stopAria": "第 {n} 站 — {name}。跳到工作室卡片。",
+          "mapAria": "{name} — 在 Google 地图中打开",
+          "seg": {
+            "Seongsu": {
+              "sig": "步行约 26 分钟",
+              "vip": "步行约 20 分钟"
+            },
+            "Myeongdong": {
+              "sig": "公交约 14 分钟",
+              "vip": "公交约 14 分钟"
+            },
+            "Jongno": {
+              "sig": "钟阁站 · 11、12 号出口",
+              "vip": "同一间工作室"
+            }
+          }
+        },
         "districts": {
           "Seongsu": {
             "between": "PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。",
@@ -3651,7 +3851,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
                 "entries": [
                   {
                     "tier": "signature",
-                    "state": "open"
+                    "name": "DASEEBOM STUDIO",
+                    "place": "钟路·钟阁",
+                    "img": "daseebom-hero.jpg",
+                    "session": "钟路的发型与妆容 · Signature 档期于预约确认时告知",
+                    "address": "首尔 钟路区 三一大路19街 6 4层（贯铁洞）",
+                    "subway": "钟阁站 12 号出口 · 步行约 5 分钟",
+                    "map": "https://maps.google.com/?cid=11602505469021259500",
+                    "note": "含于 VIP · Signature 妆发于预约确认时告知"
                   },
                   {
                     "tier": "vip",
@@ -4092,7 +4299,19 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqReady: '請求卡已生成。',
         reqContactNote: 'WhatsApp · KakaoTalk +82 10-4851-0451 — 電子郵件 abcabcassd@naver.com — Instagram @seoulglowtrip.official',
         waCta: '透過 WhatsApp 諮詢',
-        bookOnWa: '可透過 WhatsApp 預約'
+        bookOnWa: '可透過 WhatsApp 預約',
+        rsvKicker: '第 4 步 · 摘要',
+        rsvTitle: '你的預約摘要，可直接傳送',
+        rsvLede: '依上面的選擇即時生成。填上日期或備註就會更新——複製它，或透過 WhatsApp、郵件寄給我們。',
+        rsvCopy: '複製預約摘要',
+        rsvCopied: '已複製 ✓',
+        rsvWa: '透過 WhatsApp 傳送',
+        rsvMail: '透過郵件寄出',
+        rsvHead: 'SEOUL GLOW TRIP — 預約摘要',
+        rsvNote: '備註',
+        rsvMailSubj: '預約申請 — SEOUL GLOW TRIP',
+        rsvUsdNote: '美元為近似值，按 ₩1,400 = US$1 換算。',
+        rsvCopyFail: '這裡無法自動複製——請選取上面的摘要手動複製。'
       },
       pages: {
         notice: { label: '公告', title: '來店之前', lede: '開放日程、預約規定，以及到店前需要準備的事項。' },
@@ -4293,6 +4512,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '可選', t: '首爾加選體驗', d: '可加選手刻姓名的印章、皮件手作、肌膚護理 SPA、傳統天然藍染體驗、Lookbook PDF 或 15 秒短片。' }
         ],
         preview: { kicker: '加選預覽 · 鍾路 / 東廟', title: '傳統天然藍染體驗', d: '位於東廟前站 2 號出口步行 5 分鐘的 Hanulmulbit（하늘물빛）傳統天然染色研究所，體驗約 1 小時的手工靛藍染色。可選圍巾或 T 恤，現場有韓語和英語指導。', status: '預約諮詢 · 即將開放', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '在陽光下展開的一塊手染靛藍圍巾，帶有白色防染花紋。', cap: '手工紮結、天然靛藍染色——하늘물빛 전통천연염색연구소。' }
+      },
+      prep: {
+        kicker: '來店之前',
+        title: '需要帶什麼，怎麼穿。',
+        lede: '四件小事，讓這一天從第一塊色布到最後一組形象照都順順利利。',
+        items: [
+          { t: '個人色彩', d: '素顏或淡妝最佳，如方便請摘下彩色隱形眼鏡。白色或中性色上衣，最能看清膚色。' },
+          { t: '妝髮造型', d: '頭髮洗淨、吹乾，不要抹厚重的髮蠟或髮油。襯衫或寬領上衣更方便穿脫，妝髮不易弄亂。' },
+          { t: '棚拍形象照', d: 'VIP 客人拍兩個概念，可多帶一套備用衣物。純色、中性色最上鏡；搶眼的圖案會搶走焦點。' },
+          { t: '時間與交通', d: '提前 5–10 分鐘到店，從容開始。穿舒適的步行鞋——各站之間步行或短程車程即可到達。' }
+        ],
+        note: '預約確認信裡會寫明每一站的詳細地址、地鐵出口與地圖定位。'
       },
       faq: [
         {
@@ -4626,6 +4857,26 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Myeongdong": "明洞",
           "Jongno": "鍾路"
         },
+        "route": {
+          "start": "地鐵出口",
+          "confirming": "確認中",
+          "stopAria": "第 {n} 站 — {name}。跳到工作室卡片。",
+          "mapAria": "{name} — 在 Google 地圖中開啟",
+          "seg": {
+            "Seongsu": {
+              "sig": "步行約 26 分鐘",
+              "vip": "步行約 20 分鐘"
+            },
+            "Myeongdong": {
+              "sig": "公車約 14 分鐘",
+              "vip": "公車約 14 分鐘"
+            },
+            "Jongno": {
+              "sig": "鍾閣站 · 11、12 號出口",
+              "vip": "同一間工作室"
+            }
+          }
+        },
         "districts": {
           "Seongsu": {
             "between": "PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。",
@@ -4719,7 +4970,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
                 "entries": [
                   {
                     "tier": "signature",
-                    "state": "open"
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鍾路·鍾閣",
+                    "img": "daseebom-hero.jpg",
+                    "session": "鍾路的妝髮造型 · Signature 檔期於預約確認時告知",
+                    "address": "首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）",
+                    "subway": "鍾閣站 12 號出口 · 步行約 5 分鐘",
+                    "map": "https://maps.google.com/?cid=11602505469021259500",
+                    "note": "含於 VIP · Signature 妝髮於預約確認時告知"
                   },
                   {
                     "tier": "vip",
@@ -5160,7 +5418,19 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqReady: 'リ⁠ク⁠エ⁠ス⁠ト⁠カ⁠ー⁠ドができました。',
         reqContactNote: 'WhatsApp・KakaoTalk +82 10-4851-0451 — メ⁠ー⁠ル abcabcassd@naver.com — Instagram @seoulglowtrip.official',
         waCta: 'WhatsAppで相談',
-        bookOnWa: 'WhatsApp でご予約いただけます'
+        bookOnWa: 'WhatsApp でご予約いただけます',
+        rsvKicker: 'ス⁠テ⁠ッ⁠プ4 · まとめ',
+        rsvTitle: '予約内容のまとめ、すぐに送れます',
+        rsvLede: '上の選択からその場で組み立てます。日付やメモを入れると内容も更新——コ⁠ピ⁠ーするか、WhatsApp・メ⁠ー⁠ルでお送りください。',
+        rsvCopy: '予約内容をコ⁠ピ⁠ー',
+        rsvCopied: 'コ⁠ピ⁠ーしました ✓',
+        rsvWa: 'WhatsApp で送る',
+        rsvMail: 'メ⁠ー⁠ルで送る',
+        rsvHead: 'SEOUL GLOW TRIP — 予約内容のまとめ',
+        rsvNote: 'メ⁠モ',
+        rsvMailSubj: 'ご予約リ⁠ク⁠エ⁠ス⁠ト — SEOUL GLOW TRIP',
+        rsvUsdNote: '米ド⁠ルは概算です（₩1,400 = US$1）。',
+        rsvCopyFail: 'ここでは自動コ⁠ピ⁠ーが使えません。上のまとめを選んでコ⁠ピ⁠ーしてください。'
       },
       pages: {
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オ⁠ー⁠プ⁠ン日程、予約規定、ご来店前のご準備について。' },
@@ -5361,6 +5631,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: 'オ⁠プ⁠シ⁠ョ⁠ン', t: 'ソ⁠ウ⁠ル 追加体験', d: '手彫りの名前印鑑、レ⁠ザ⁠ー工芸、ス⁠キ⁠ン⁠ケ⁠ア⁠ス⁠パ、伝統的な天然藍染め、ル⁠ッ⁠ク⁠ブ⁠ッ⁠クPDF、15秒リ⁠ー⁠ルを一日に加えられます。' }
         ],
         preview: { kicker: 'オ⁠プ⁠シ⁠ョ⁠ン プ⁠レ⁠ビ⁠ュ⁠ー · 鐘路 / 東廟', title: '伝統の天然藍染め', d: '東廟前駅2番出口から徒歩5分のHanulmulbit（하늘물빛）伝統天然染色研究所での藍染め体験。ス⁠カ⁠ー⁠フかTシ⁠ャ⁠ツを約1時間で手染めでき、韓国語と英語で案内します。', status: 'お問い合わせ · 近日受付開始', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '陽の光の下で広げた、白い防染模様の入った手染めの藍のス⁠カ⁠ー⁠フ。', cap: '手で絞って染める、天然藍——하늘물빛 전통천연염색연구소。' }
+      },
+      prep: {
+        kicker: 'ご来店前に',
+        title: '持ち物とド⁠レ⁠ス⁠コ⁠ー⁠ド。',
+        lede: '最初のド⁠レ⁠ー⁠プから最後の撮影まで、一日をスムーズに過ごすための四つの小さなポイントです。',
+        items: [
+          { t: 'パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー', d: 'すっぴんか薄いメ⁠イ⁠クでお越しください。カ⁠ラ⁠ー⁠コ⁠ン⁠タ⁠ク⁠トは、可能なら外していただくと肌色がよくわかります。白かニュート⁠ラ⁠ル⁠カ⁠ラ⁠ーのト⁠ッ⁠プ⁠スが最も肌色を映します。' },
+          { t: 'ヘ⁠ア＆メ⁠イ⁠ク', d: '髪は洗った状態で乾かしてからお越しください。重いワ⁠ッ⁠ク⁠スやオ⁠イ⁠ルは避けてください。ボ⁠タ⁠ン⁠ダ⁠ウ⁠ンや広い襟元のト⁠ッ⁠プ⁠スなら着替えやすく、整えたヘ⁠ア＆メ⁠イ⁠クも崩れにくいです。' },
+          { t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: 'VIP の方は二つのコ⁠ン⁠セ⁠プ⁠トを撮るので、着替えを一着お持ちください。無地のニュート⁠ラ⁠ル⁠カ⁠ラ⁠ーが一番写りやすく、派手な柄は顔から目をそらします。' },
+          { t: '時間と移動', d: '5〜10分前に到着すると、落ち着いて始められます。歩きやすい靴でお越しください。各ス⁠タ⁠ジ⁠オ間は徒歩か短い移動で回れます。' }
+        ],
+        note: 'ご予約確定の際に、各ス⁠タ⁠ジ⁠オの正確な住所・最寄り出口・地図ピ⁠ンをお送りします。'
       },
       faq: [
         {
@@ -5694,6 +5976,26 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           "Myeongdong": "明洞",
           "Jongno": "鐘路"
         },
+        "route": {
+          "start": "駅の出口",
+          "confirming": "確認中",
+          "stopAria": "第{n}ス⁠タ⁠ジ⁠オ — {name}。詳細へ移動。",
+          "mapAria": "{name} — Google マ⁠ッ⁠プで開く",
+          "seg": {
+            "Seongsu": {
+              "sig": "徒歩約26分",
+              "vip": "徒歩約20分"
+            },
+            "Myeongdong": {
+              "sig": "バ⁠ス約14分",
+              "vip": "バ⁠ス約14分"
+            },
+            "Jongno": {
+              "sig": "鐘閣駅 · 11・12番出口",
+              "vip": "同じス⁠タ⁠ジ⁠オ"
+            }
+          }
+        },
         "districts": {
           "Seongsu": {
             "between": "PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約15分）です。",
@@ -5787,7 +6089,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
                 "entries": [
                   {
                     "tier": "signature",
-                    "state": "open"
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鐘路・鐘閣",
+                    "img": "daseebom-hero.jpg",
+                    "session": "鐘路のヘ⁠ア＆メ⁠イ⁠ク · Signature の枠はご予約確定時にお知らせ",
+                    "address": "ソ⁠ウ⁠ル市 鐘路区 三一大路19キ⁠ル 6 4階（貫鉄洞）",
+                    "subway": "鐘閣駅12番出口から徒歩約5分",
+                    "map": "https://maps.google.com/?cid=11602505469021259500",
+                    "note": "VIP に含む · Signature のヘ⁠ア＆メ⁠イ⁠クはご予約確定時にお知らせ"
                   },
                   {
                     "tier": "vip",
@@ -6951,6 +7260,29 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     '</section>';
   }
 
+  function prepHTML(){
+    var pr = L().prep;
+    if (!pr) return '';
+    return '<section class="prep-sec" id="homePrep">' +
+      '<div class="prep-wrap">' +
+        '<div class="prep-head">' +
+          '<p class="kicker">' + esc(pr.kicker) + '</p>' +
+          '<h2 class="s-title">' + splitTitle(pr.title) + '</h2>' +
+          '<p class="s-lede">' + esc(pr.lede) + '</p>' +
+        '</div>' +
+        '<div class="prep-card">' +
+          '<ol class="prep-list">' + (pr.items || []).map(function(it, i){
+            return '<li class="prep-item" data-reveal style="--rd:' + (i * 60) + 'ms">' +
+              '<span class="prep-no" aria-hidden="true">' + ('0' + (i + 1)) + '</span>' +
+              '<div class="prep-body"><h3 class="prep-t">' + esc(it.t) + '</h3><p class="prep-d">' + esc(it.d) + '</p></div>' +
+            '</li>';
+          }).join('') + '</ol>' +
+          (pr.note ? '<p class="prep-foot">' + esc(pr.note) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
   /* ---------- verified partner ratings & guest reviews ----------
      Each row is a Google Maps rating pulled for the exact partner studio / atelier on 2026-12-24.
      Do not add a row without a live, matching Google Maps listing (same name and address). */
@@ -7183,6 +7515,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
     /* 7. FAQ */
     html += faqHTML();
+
+    /* 8. Before you arrive — what to bring & dress code */
+    html += prepHTML();
 
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
@@ -7417,10 +7752,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function venueEntryHTML(vd, district, en){
     var isOpen = en.state === 'open';
     var tier = en.tier ? ((vd.tier && vd.tier[en.tier]) || en.tier) : '';
-    var showBadge = isOpen || !tier;
+    var tierNote = en.note || '';
+    /* A tier entry that shares the already confirmed studio (Jongno hair & makeup:
+       DASEEBOM STUDIO for every tier) carries a note instead of a tier label, so the
+       label never claims the studio is the Signature pick. */
+    var showBadge = isOpen || !tier || !!tierNote;
+    var badge = '<span class="vd-badge' + (isOpen ? ' is-pending' : '') + '">' + esc(isOpen ? vd.finalizing : vd.confirmed) + '</span>';
     var h = '';
-    if (tier) h += '<p class="vd-tier">' + esc(tier) + '</p>';
-    if (showBadge) h += '<span class="vd-badge' + (isOpen ? ' is-pending' : '') + '">' + esc(isOpen ? vd.finalizing : vd.confirmed) + '</span>';
+    if (tierNote) h += badge + '<p class="vd-signote">' + esc(tierNote) + '</p>';
+    else {
+      if (tier) h += '<p class="vd-tier">' + esc(tier) + '</p>';
+      if (showBadge) h += badge;
+    }
     if (isOpen) {
       h += '<p class="vd-name is-pending">' + esc(vd.uponBooking) + '</p>' +
         '<p class="vd-note">' + esc(fill(vd.pendingNote, { d: districtLabel(district) })) + '</p>';
@@ -7481,9 +7824,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       var p = venuePreviewPick(sl, tier);
       var en = p.en || {};
       var isOpen = en.state === 'open';
-      var tierTag = (p.tier && showTier) ? '<span class="vp-tier">' + esc((vd.tier && vd.tier[p.tier]) || p.tier) + '</span>' : '';
+      var tierTag = (p.tier && showTier && !en.note) ? '<span class="vp-tier">' + esc((vd.tier && vd.tier[p.tier]) || p.tier) + '</span>' : '';
       var alt = '';
-      if (p.other) {
+      if (p.other && p.other.name !== en.name) {
         var ot = (vd.tier && vd.tier[p.other.tier]) || p.other.tier || '';
         var on = p.other.state === 'open' ? vd.uponBooking : p.other.name;
         alt = '<p class="vp-alt"><span class="vp-alt-k">' + esc(ot) + '</span> ' + esc(on) + '</p>';
@@ -7511,6 +7854,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             '<p class="vp-name">' + esc(en.name) + '</p>' +
             (en.subway ? '<p class="vp-sub"><span class="vp-sub-k">' + esc(vd.subwayK) + '</span> ' + esc(en.subway) + '</p>' : '') +
             (en.map ? '<a class="vp-map" href="' + esc(en.map) + '" target="_blank" rel="noopener" aria-label="' + esc(en.name + ' — ' + vd.mapCta) + '">' + esc(vd.mapCta) + ' <span aria-hidden="true">↗</span></a>' : '') +
+            (en.note ? '<p class="vp-note">' + esc(en.note) + '</p>' : '') +
             alt +
           '</div>' +
         '</div>' +
@@ -7549,9 +7893,210 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         '<p class="vd-lede">' + esc(vd.lede) + '</p>' +
       '</div></div>' +
       '<div class="vd-tabs" role="group" aria-label="' + esc(vd.tabsLabel) + '">' + tabs + '</div>' +
+      venueRouteHTML(id) +
       '<div class="vd-grid">' + cards + '</div>' +
       (d.between ? '<div class="vd-between"><span class="vd-between-k">' + esc(vd.betweenK) + '</span><p>' + esc(d.between) + '</p></div>' : '') +
     '</section>';
+  }
+  /* ---------- Locations · district route mini-map (1px hairline SVG) ----------
+     Subway exit → 01 Personal colour → 02 Hair & makeup → 03 Editorial portrait.
+     Every label comes from the verified L().venueDetail data of the district (subway exit +
+     walk minutes, studio name, Google Maps cid); open slots are hollow dashed circles
+     labelled "Confirming". A confirmed leg carries the verified walking / bus minutes from
+     venueDetail.route.seg. Tapping a stop scrolls to its venue card and highlights it. */
+  var routeHitT = null;
+  function vrEstW(s, size){
+    var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c === 0x2060) continue;
+      if (c >= 0x2E80 || (c >= 0x1100 && c <= 0x11FF)) w += 1;
+      else if (c === 0x00B7) w += 0.6;
+      else w += 0.55;
+    }
+    return w * size;
+  }
+  function vrWrap(text, maxW, size){
+    text = String(text || '').trim();
+    if (!text) return [];
+    if (vrEstW(text, size) <= maxW) return [text];
+    var out = [];
+    if (text.indexOf(' · ') > -1) {
+      var parts = text.split(' · '), cur = '';
+      for (var i = 0; i < parts.length; i++) {
+        var nxt = cur ? cur + ' · ' + parts[i] : parts[i];
+        if (cur && vrEstW(nxt, size) > maxW) { out.push(cur); cur = parts[i]; }
+        else cur = nxt;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+    if (text.indexOf(' ') > -1) {
+      var words = text.split(' '), line = '';
+      for (var j = 0; j < words.length; j++) {
+        var cand = line ? line + ' ' + words[j] : words[j];
+        if (line && vrEstW(cand, size) > maxW) { out.push(line); line = words[j]; }
+        else line = cand;
+      }
+      if (line) out.push(line);
+      return out;
+    }
+    var ln = '', acc = 0;
+    for (var k = 0; k < text.length; k++) {
+      var ch = text.charAt(k), cw = vrEstW(ch, size);
+      if (acc + cw > maxW && ln) { out.push(ln); ln = ''; acc = 0; }
+      ln += ch; acc += cw;
+    }
+    if (ln) out.push(ln);
+    return out;
+  }
+  function vrModel(district){
+    var vd = L().venueDetail;
+    if (!vd || !vd.districts || !vd.districts[district]) return null;
+    var d = vd.districts[district];
+    var rd = vd.route || {};
+    var tier = state.pkg === 'vip' ? 'vip' : 'signature';
+    var showTier = state.pkg === 'vip' || state.pkg === 'signature';
+    var stops = (d.slots || []).map(function(sl, si){
+      var p = venuePreviewPick(sl, tier);
+      var en = p.en || {};
+      var open = en.state === 'open';
+      var tierTag = (!open && sl.state === 'tiers' && showTier && !en.note) ? ((vd.tier && vd.tier[p.tier]) || p.tier) : '';
+      return {
+        no: '0' + (si + 1),
+        role: (vd.slots && vd.slots[sl.role]) || '',
+        name: open ? (rd.confirming || 'Confirming') : (en.name || ''),
+        open: open,
+        tier: tierTag,
+        sub: open ? (vd.finalizing || '') : (en.subway || ''),
+        map: open ? '' : (en.map || '')
+      };
+    });
+    var segRaw = (rd.seg && rd.seg[district]) || {};
+    var seg = segRaw[tier === 'vip' ? 'vip' : 'sig'] || '';
+    return { vd: vd, rd: rd, stops: stops, seg: seg, tier: tier };
+  }
+  function vrAria(D){
+    var parts = [D.rd.start || 'Subway exit'];
+    D.stops.forEach(function(st){ parts.push(st.no + ' ' + st.role + ' (' + st.name + ')'); });
+    return parts.join(' → ');
+  }
+  function vrStopOpenTag(D, st){
+    return '<g class="vr-stop' + (st.open ? ' is-open' : '') + '" data-act="route-stop" data-slot="' + st.no + '" role="button" tabindex="0" aria-label="' + esc(fill(D.rd.stopAria || '{n} {name}', { n: st.no, name: st.name })) + '">';
+  }
+  function vrSvgWide(D){
+    var W = 1000, railY = 54, sx = 42;
+    var cx = [258, 540, 822], maxW = 262;
+    var out = '', xs = [sx, cx[0], cx[1], cx[2]];
+    for (var k = 0; k < 3; k++) {
+      var a = xs[k], b = xs[k + 1];
+      var ra = k === 0 ? 8 : 11, rb = 11;
+      var openLeg = (k > 0 && D.stops[k - 1].open) || (D.stops[k] && D.stops[k].open);
+      out += '<line class="vr-line' + (openLeg ? ' is-tbd' : '') + '" x1="' + (a + ra) + '" y1="' + railY + '" x2="' + (b - rb) + '" y2="' + railY + '"/>';
+      if (k === 2 && !openLeg && D.seg) {
+        out += '<text class="vr-seg" x="' + Math.round((a + b) / 2) + '" y="' + (railY - 14) + '" text-anchor="middle">' + esc(D.seg) + '</text>';
+      }
+    }
+    out += '<circle class="vr-ring" cx="' + sx + '" cy="' + railY + '" r="5"/><circle class="vr-dot" cx="' + sx + '" cy="' + railY + '" r="2"/>' +
+      '<text class="vr-start" x="' + sx + '" y="' + (railY + 30) + '" text-anchor="middle">' + esc(D.rd.start || 'Subway exit') + '</text>';
+    var bottom = railY + 30;
+    for (var i = 0; i < 3; i++) {
+      var st = D.stops[i], x = cx[i];
+      var roleY = railY + 32, nameY = railY + 60, ly = railY + 83;
+      var lines = vrWrap(st.sub, maxW, st.open ? 11 : 12.5);
+      var lastY = ly + Math.max(0, lines.length - 1) * 17;
+      var mapY = lastY + 23;
+      var btm = st.map ? mapY : lastY;
+      if (btm > bottom) bottom = btm;
+      var g = '<rect class="vr-hit" x="' + (x - 148) + '" y="' + (railY - 28) + '" width="296" height="' + (lastY + 12 - (railY - 28)) + '"/>';
+      g += st.open
+        ? '<circle class="vr-ring is-open" cx="' + x + '" cy="' + railY + '" r="8"/>'
+        : '<circle class="vr-ring" cx="' + x + '" cy="' + railY + '" r="8"/><circle class="vr-dot" cx="' + x + '" cy="' + railY + '" r="3"/>';
+      g += '<text class="vr-role" x="' + x + '" y="' + roleY + '" text-anchor="middle"><tspan class="vr-no">' + st.no + '</tspan><tspan dx="7">' + esc(st.role) + '</tspan>' +
+        (st.tier ? '<tspan class="vr-tag" dx="6">· ' + esc(st.tier) + '</tspan>' : '') + '</text>';
+      g += '<text class="vr-name' + (st.open ? ' is-pend' : '') + '" x="' + x + '" y="' + nameY + '" text-anchor="middle">' + esc(st.name) + '</text>';
+      for (var li = 0; li < lines.length; li++) {
+        g += '<text class="vr-sub' + (st.open ? ' is-pend' : '') + '" x="' + x + '" y="' + (ly + li * 17) + '" text-anchor="middle">' + esc(lines[li]) + '</text>';
+      }
+      out += vrStopOpenTag(D, st) + g + '</g>';
+      if (st.map) {
+        out += '<a class="vr-mapl" href="' + esc(st.map) + '" target="_blank" rel="noopener" aria-label="' + esc(fill(D.rd.mapAria || '{name}', { name: st.name })) + '">' +
+          '<rect x="' + (x - 70) + '" y="' + (mapY - 17) + '" width="140" height="30"/>' +
+          '<text class="vr-map" x="' + x + '" y="' + mapY + '" text-anchor="middle">Google Maps ↗</text></a>';
+      }
+    }
+    var H = bottom + 22;
+    return '<svg class="vr vr-wide" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="' + esc(vrAria(D)) + '">' + out + '</svg>';
+  }
+  function vrSvgTall(D){
+    var W = 350, rx = 20, tx = 42, maxW = W - tx - 8;
+    var out = '', sy = 18;
+    out += '<circle class="vr-ring" cx="' + rx + '" cy="' + sy + '" r="5"/><circle class="vr-dot" cx="' + rx + '" cy="' + sy + '" r="2"/>' +
+      '<text class="vr-start" x="' + tx + '" y="' + (sy + 4) + '">' + esc(D.rd.start || 'Subway exit') + '</text>';
+    var prev = { y: sy, r: 5, open: false, bottom: sy + 10 };
+    var cy = sy + 42;
+    for (var i = 0; i < 3; i++) {
+      var st = D.stops[i];
+      var openLeg = prev.open || st.open;
+      out += '<line class="vr-line' + (openLeg ? ' is-tbd' : '') + '" x1="' + rx + '" y1="' + (prev.y + prev.r + 3) + '" x2="' + rx + '" y2="' + (cy - 11) + '"/>';
+      if (i === 2 && !openLeg && D.seg) {
+        out += '<text class="vr-seg" x="' + (tx - 2) + '" y="' + (prev.bottom + 20) + '"><tspan class="vr-arr">↓</tspan> ' + esc(D.seg) + '</text>';
+      }
+      var lines = vrWrap(st.sub, maxW, st.open ? 11 : 12.5);
+      var ly = cy + 52;
+      var lastY = ly + Math.max(0, lines.length - 1) * 17;
+      var mapY = lastY + 23;
+      var btm = st.map ? mapY : lastY;
+      var g = '<rect class="vr-hit" x="0" y="' + (cy - 15) + '" width="' + W + '" height="' + (lastY + 12 - (cy - 15)) + '"/>';
+      g += st.open
+        ? '<circle class="vr-ring is-open" cx="' + rx + '" cy="' + cy + '" r="8"/>'
+        : '<circle class="vr-ring" cx="' + rx + '" cy="' + cy + '" r="8"/><circle class="vr-dot" cx="' + rx + '" cy="' + cy + '" r="3"/>';
+      g += '<text class="vr-role" x="' + tx + '" y="' + (cy + 4) + '"><tspan class="vr-no">' + st.no + '</tspan><tspan dx="7">' + esc(st.role) + '</tspan>' +
+        (st.tier ? '<tspan class="vr-tag" dx="6">· ' + esc(st.tier) + '</tspan>' : '') + '</text>';
+      g += '<text class="vr-name' + (st.open ? ' is-pend' : '') + '" x="' + tx + '" y="' + (cy + 32) + '">' + esc(st.name) + '</text>';
+      for (var li = 0; li < lines.length; li++) {
+        g += '<text class="vr-sub' + (st.open ? ' is-pend' : '') + '" x="' + tx + '" y="' + (ly + li * 17) + '">' + esc(lines[li]) + '</text>';
+      }
+      out += vrStopOpenTag(D, st) + g + '</g>';
+      if (st.map) {
+        out += '<a class="vr-mapl" href="' + esc(st.map) + '" target="_blank" rel="noopener" aria-label="' + esc(fill(D.rd.mapAria || '{name}', { name: st.name })) + '">' +
+          '<rect x="' + (tx - 8) + '" y="' + (mapY - 18) + '" width="180" height="34"/>' +
+          '<text class="vr-map" x="' + tx + '" y="' + mapY + '">Google Maps ↗</text></a>';
+      }
+      prev = { y: cy, r: 8, open: st.open, bottom: btm };
+      cy = btm + (i === 1 ? 54 : 40);
+    }
+    var H = prev.bottom + 20;
+    return '<svg class="vr vr-tall" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMin meet" role="group" aria-label="' + esc(vrAria(D)) + '">' + out + '</svg>';
+  }
+  function venueRouteHTML(district){
+    var D = vrModel(district);
+    if (!D) return '';
+    var vd = D.vd;
+    var pkgTier = state.pkg === 'vip' ? 'vip' : (state.pkg === 'signature' ? 'signature' : '');
+    var tierK = pkgTier ? ((vd.tier && vd.tier[pkgTier]) || pkgTier) : '';
+    return '<div class="vd-route" id="venueRoute" data-district="' + esc(district) + '" data-tier="' + esc(D.tier) + '">' +
+      '<div class="vd-route-head"><span class="vd-route-k">' + esc(ui('route')) + '</span><span class="vd-route-d">' + esc(districtLabel(district) + (tierK ? ' · ' + tierK : '')) + '</span></div>' +
+      vrSvgTall(D) + vrSvgWide(D) +
+    '</div>';
+  }
+  function routeGo(el){
+    if (!el) return;
+    var slot = el.getAttribute('data-slot');
+    var card = document.querySelector('#venueDetail .vd-card[data-slot="' + slot + '"]');
+    if (!card) return;
+    var hd = document.querySelector('.hdr');
+    var off = (hd ? hd.offsetHeight : 86) + 18;
+    var top = card.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    top = Math.max(0, Math.round(top));
+    try { window.scrollTo({ top: top, behavior: prefersReduced() ? 'auto' : 'smooth' }); }
+    catch (e) { window.scrollTo(0, top); }
+    var cards = document.querySelectorAll('#venueDetail .vd-card');
+    for (var i = 0; i < cards.length; i++) cards[i].classList.remove('is-hit');
+    void card.offsetWidth;
+    card.classList.add('is-hit');
+    clearTimeout(routeHitT);
+    routeHitT = setTimeout(function(){ card.classList.remove('is-hit'); }, 1800);
   }
   function refreshVenueUI(){
     var slotEl = document.getElementById('pkgVenuePreviewSlot');
@@ -7911,6 +8456,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var ps = document.getElementById('pkgStudioSlot');
     if (ps) ps.innerHTML = studioNoteHTML();
     updateSheetQuote();
+    syncRsvInputs();
+    syncRsvUI();
     numPop(document.querySelector('#qp .qp-amt'), 'qp');
     numPop(document.querySelector('#qbar .qbar-amt'), 'qbar');
     numPop(document.querySelector('.pkg-card-detail .pkg-amount'), 'pkg');
@@ -8254,6 +8801,129 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     '</section>';
   }
 
+  /* ---------- Package · live booking summary (copy · WhatsApp · Email) ----------
+     Assembled in the guest's language from the exact live choices: package, guest count,
+     district, add-ons (ADDON_FLAT.airport = one flat ₩110,000 per car, never multiplied by
+     guests), preferred date / note and the calculated total. The fields below write into
+     the same draft the request sheet uses, so both stay in step. */
+  var RSV_WA = '821048510451';
+  var RSV_MAIL = 'abcabcassd@naver.com';
+  var rsvCopyT = null;
+  function rsvMessage(){
+    var u = L().ui;
+    var f = L().form || {};
+    var t = totalFor(draft.guests);
+    var pk = currentPkg();
+    var adds = checkedAddons();
+    var out = [];
+    out.push(u.rsvHead || 'SEOUL GLOW TRIP — Booking summary');
+    out.push('');
+    out.push(u.reqPkg + ': ' + pk.name + ' · ' + fmtMoney(PRICE[state.pkg]) + ' (≈ ' + usdFor(PRICE[state.pkg]) + ') ' + u.perPerson);
+    out.push(u.reqGuests + ': ' + guestLabel(t.guests));
+    out.push(u.reqDistrict + ': ' + districtLabel(draft.district));
+    out.push(u.reqAddons + ': ' + (adds.length ? adds.map(function(id){
+      return addonName(id) + ' (' + fmtMoney(ADDON_PRICE[id]) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + ')';
+    }).join(', ') : u.noneSelected));
+    if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date));
+    if (draft.note) out.push((u.rsvNote || f.note || 'Note') + ': ' + String(draft.note).replace(/\s*\n\s*/g, ' / '));
+    out.push('');
+    out.push(u.reqTotal + ': ' + fmtMoney(t.total) + ' (≈ ' + usdFor(t.total) + ')');
+    out.push('· ' + pk.name + ' — ' + fmtMoney(PRICE[state.pkg]) + ' × ' + guestLabel(t.guests) + ' = ' + fmtMoney(PRICE[state.pkg] * t.guests));
+    adds.forEach(function(id){
+      var price = ADDON_PRICE[id] || 0;
+      if (ADDON_FLAT[id]) out.push('· ' + addonName(id) + ' — ' + fmtMoney(price) + ' ' + u.flatNote);
+      else out.push('· ' + addonName(id) + ' — ' + fmtMoney(price) + ' × ' + guestLabel(t.guests) + ' = ' + fmtMoney(price * t.guests));
+    });
+    out.push('');
+    out.push(u.rsvUsdNote || '');
+    return out.join('\n');
+  }
+  function rsvWaHref(msg){ return 'https://wa.me/' + RSV_WA + '?text=' + encodeURIComponent(msg); }
+  function rsvMailHref(msg){
+    var u = L().ui;
+    return 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(u.rsvMailSubj || 'Booking request — SEOUL GLOW TRIP') + '&body=' + encodeURIComponent(msg);
+  }
+  function rsvHTML(){
+    var u = L().ui;
+    var f = L().form || {};
+    var msg = rsvMessage();
+    var msgNote = draft.note || '';
+    return '<section class="rsv" id="rsvSec">' +
+      '<p class="eyebrow">' + esc(u.rsvKicker) + '</p>' +
+      '<h2 class="sec-title">' + esc(u.rsvTitle) + '</h2>' +
+      '<p class="bk-note">' + esc(u.rsvLede) + '</p>' +
+      '<div class="rsv-fields">' +
+        '<fieldset class="field"><legend class="field-label">' + esc(u.reqGuests) + '</legend>' +
+          '<div class="chips">' + [1, 2, 3, 4].map(function(n){
+            var on = String(n) === String(draft.guests);
+            return '<label class="chip"><input type="radio" name="rsvGuests" value="' + n + '"' + (on ? ' checked' : '') + '><span>' + n + '</span></label>';
+          }).join('') + '</div></fieldset>' +
+        '<div class="field"><label class="field-label" for="rsvDate">' + esc(u.reqDate) + '</label>' +
+          '<input type="date" id="rsvDate" name="rsvDate" value="' + esc(draft.date) + '"></div>' +
+        '<div class="field"><label class="field-label" for="rsvNote">' + esc(f.note || u.rsvNote) + '</label>' +
+          '<textarea id="rsvNote" name="rsvNote" rows="2" placeholder="' + esc(f.notePh || '') + '">' + esc(msgNote) + '</textarea></div>' +
+      '</div>' +
+      '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
+      '<div class="rsv-acts">' +
+        '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
+        '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
+        '<a class="rsv-btn rsv-mail" id="rsvMail" href="' + esc(rsvMailHref(msg)) + '">' + esc(u.rsvMail) + ' <span aria-hidden="true">↗</span></a>' +
+      '</div>' +
+    '</section>';
+  }
+  function syncRsvInputs(){
+    var radios = document.querySelectorAll('input[name="rsvGuests"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === String(draft.guests));
+  }
+  function syncRsvUI(){
+    var pre = document.getElementById('rsvText');
+    if (!pre) return;
+    var u = L().ui;
+    var msg = rsvMessage();
+    pre.textContent = msg;
+    var wa = document.getElementById('rsvWa');
+    if (wa) wa.setAttribute('href', rsvWaHref(msg));
+    var ml = document.getElementById('rsvMail');
+    if (ml) ml.setAttribute('href', rsvMailHref(msg));
+    var cp = document.getElementById('rsvCopy');
+    if (cp && !cp.classList.contains('is-done')) cp.textContent = u.rsvCopy;
+  }
+  function rsvCopied(){
+    var btn = document.getElementById('rsvCopy');
+    if (!btn) return;
+    btn.textContent = L().ui.rsvCopied || 'Copied ✓';
+    btn.classList.add('is-done');
+    clearTimeout(rsvCopyT);
+    rsvCopyT = setTimeout(function(){
+      var b = document.getElementById('rsvCopy');
+      if (b) { b.classList.remove('is-done'); b.textContent = L().ui.rsvCopy; }
+    }, 2200);
+  }
+  function rsvCopy(){
+    var msg = rsvMessage();
+    var fallback = function(){
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, msg.length); } catch (e) {}
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) rsvCopied(); else toast(L().ui.rsvCopyFail || 'Copy is blocked here.');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(rsvCopied, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
   function renderBooking(){
     var p = L().pages.booking;
     var u = L().ui;
@@ -8289,12 +8959,15 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           '<section class="pay"><p class="label">' + esc(u.paymentTitle) + '</p><ul>' +
             L().pay.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') +
           '</ul></section>' +
+          rsvHTML() +
         '</div>' +
         '<div class="bk-side">' + quotePanelHTML() + '</div>' +
       '</div>' +
       leaveHTML() +
     '</div>';
     $('#view-booking').innerHTML = html;
+    var rsvD = document.getElementById('rsvDate');
+    if (rsvD) rsvD.min = todayIso();
   }
 
   /* ---------- selection ---------- */
@@ -8874,6 +9547,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   /* ---------- language ---------- */
   function setLang(next){
     if (!C[next] || next === state.lang) return;
+    if (rsvCopyT) { clearTimeout(rsvCopyT); rsvCopyT = null; }
     if (state.sheet && !state.confirm) syncDraft();
     state.lang = next;
     try { sessionStorage.setItem(K_LANG, next); } catch (e) {}
@@ -8955,6 +9629,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     }
     else if (act === 'venue-district') { setDistrict(t.getAttribute('data-district')); snapPress(t); }
     else if (act === 'venue-scroll') { venueScroll(); }
+    else if (act === 'rsv-copy') { rsvCopy(); }
+    else if (act === 'route-stop') { routeGo(t); }
     else if (act === 'open-book') { openSheet(); }
     else if (act === 'close-sheet') { closeSheet(); }
     else if (act === 'sheet-addon') { toggleAddon(t.getAttribute('data-id')); }
@@ -8971,10 +9647,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var el = e.target;
     var name = el && el.name;
     if (!name || state.confirm) return;
-    if (name === 'guests') { draft.guests = el.value; syncQuoteAll(); }
+    if (name === 'guests' || name === 'rsvGuests') { draft.guests = el.value; syncQuoteAll(); }
     else if (name === 'district') { setDistrict(el.value); }
     else if (name === 'channel') { draft.channel = el.value; applyContactField(); }
-    else if (name === 'date') { draft.date = el.value; }
+    else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
   });
 
   document.addEventListener('input', function(e){
@@ -8983,10 +9659,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     if (!name) return;
     if (name === 'contact') draft.contact = el.value.trim();
     else if (name === 'note') draft.note = el.value;
-    else if (name === 'date') draft.date = el.value;
+    else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
+    else if (name === 'rsvNote') { draft.note = el.value; syncRsvUI(); }
   });
 
   document.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-act') === 'route-stop') { e.preventDefault(); routeGo(e.target); return; }
     if (e.key === 'Escape' && state.reel) { closeReel(); return; }
     if (e.key === 'Escape' && state.addonDetail) { closeAddonDetail(); return; }
     if (e.key === 'Escape' && state.sheet) { closeSheet(); return; }
