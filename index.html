@@ -1667,6 +1667,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 .rsv{margin-top:clamp(30px,4vw,46px);padding-top:20px;border-top:1px solid var(--line)}
 .rsv .sec-title{margin-top:6px}
 .rsv-fields{display:grid;gap:16px;margin-top:20px}
+.time-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.sheet .time-pair{margin-top:20px}
+.sheet .time-pair .field{margin-top:0}
+.time-select{width:100%;min-height:48px;padding:10px 42px 10px 13px;border:1px solid var(--line);border-radius:0;background:#FFFFFF;font-family:var(--sans);font-size:15px;color:var(--ink);letter-spacing:.01em;line-height:1.4;-webkit-appearance:none;appearance:none;cursor:pointer;transition:box-shadow .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231A1A1A' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:10px 6px}
+.time-select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--ink)}
+.time-select option{color:var(--ink);background:#FFFFFF}
 .rsv-card{margin-top:20px;border:1px solid var(--line);background:#FFFFFF}
 .rsv-text{margin:0;padding:18px 16px;font-family:var(--sans);font-size:12.5px;line-height:1.85;letter-spacing:.005em;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 :lang(zh) .rsv-text,:lang(ja) .rsv-text{letter-spacing:.01em;line-height:1.9}
@@ -1678,8 +1684,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 .rsv-wa:hover,.rsv-wa:focus-visible{background:#333333;color:#FFFFFF}
 .rsv-copy.is-done{background:var(--wash);border-color:var(--ink)}
 .rsv-hint{font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.7;color:var(--muted);margin-top:10px}
+:lang(zh) .rsv-hint,:lang(ja) .rsv-hint{font-style:normal;letter-spacing:.02em;line-height:1.8}
 :lang(zh) .rsv-btn,:lang(ja) .rsv-btn{font-weight:400;letter-spacing:.08em}
 @media (min-width:560px){
+  .time-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
   .rsv-acts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rsv-btn{padding:0 10px;font-size:10.5px;letter-spacing:.1em}
 }
@@ -2046,6 +2054,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqAddons: 'Add-ons',
         reqAddonsHint: 'optional, per person',
         reqDate: 'Preferred date',
+        reqTime1: 'Preferred time · 1st choice',
+        reqTime2: 'Backup time · 2nd choice',
         reqGuests: 'Guests',
         reqDistrict: 'District',
         reqChannel: 'Reply on',
@@ -2076,7 +2086,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvNote: 'Note',
         rsvMailSubj: 'Booking request — SEOUL GLOW TRIP',
         rsvUsdNote: 'US dollars are approximate, at ₩1,400 = US$1.',
-        rsvCopyFail: 'Copy is blocked here — select the summary above and copy it.'
+        rsvCopyFail: 'Copy is blocked here — select the summary above and copy it.',
+        rsvFlex: 'Flexible',
+        rsvNone: 'None',
+        rsvPayNote: 'We confirm studio availability with each partner first, then send your PayPal payment link.'
       },
       pages: {
         notice: { label: 'Notice', title: 'Before you come', lede: 'Opening schedules, booking policy and what to bring to your visit.' },
@@ -3165,6 +3178,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqAddons: '加选项目',
         reqAddonsHint: '可选，按每人计价',
         reqDate: '希望日期',
+        reqTime1: '希望时间 · 第一选择',
+        reqTime2: '备选时间 · 第二选择',
         reqGuests: '人数',
         reqDistrict: '街区',
         reqChannel: '回复渠道',
@@ -3195,7 +3210,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvNote: '备注',
         rsvMailSubj: '预约申请 — SEOUL GLOW TRIP',
         rsvUsdNote: '美元为近似值，按 ₩1,400 = US$1 换算。',
-        rsvCopyFail: '这里无法自动复制——请选中上面的摘要手动复制。'
+        rsvCopyFail: '这里无法自动复制——请选中上面的摘要手动复制。',
+        rsvFlex: '时间灵活',
+        rsvNone: '无',
+        rsvPayNote: '我们会先向各合作工作室确认档期，再发送 PayPal 付款链接。'
       },
       pages: {
         notice: { label: '公告', title: '来店之前', lede: '开放日程、预约规定，以及到店前需要准备的事项。' },
@@ -4284,6 +4302,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqAddons: '加選項目',
         reqAddonsHint: '可選，按每人計價',
         reqDate: '希望日期',
+        reqTime1: '希望時間 · 第一選擇',
+        reqTime2: '備選時間 · 第二選擇',
         reqGuests: '人數',
         reqDistrict: '街區',
         reqChannel: '回覆管道',
@@ -4314,7 +4334,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvNote: '備註',
         rsvMailSubj: '預約申請 — SEOUL GLOW TRIP',
         rsvUsdNote: '美元為近似值，按 ₩1,400 = US$1 換算。',
-        rsvCopyFail: '這裡無法自動複製——請選取上面的摘要手動複製。'
+        rsvCopyFail: '這裡無法自動複製——請選取上面的摘要手動複製。',
+        rsvFlex: '時間彈性',
+        rsvNone: '無',
+        rsvPayNote: '我們會先向各合作工作室確認檔期，再寄送 PayPal 付款連結。'
       },
       pages: {
         notice: { label: '公告', title: '來店之前', lede: '開放日程、預約規定，以及到店前需要準備的事項。' },
@@ -5403,6 +5426,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqAddons: '追加項目',
         reqAddonsHint: '任意・1名ごと',
         reqDate: 'ご希望の日付',
+        reqTime1: 'ご希望の時間 · 第1希望',
+        reqTime2: '予備の時間 · 第2希望',
         reqGuests: '人数',
         reqDistrict: 'エ⁠リ⁠ア',
         reqChannel: '返信方法',
@@ -5433,7 +5458,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvNote: 'メ⁠モ',
         rsvMailSubj: 'ご予約リ⁠ク⁠エ⁠ス⁠ト — SEOUL GLOW TRIP',
         rsvUsdNote: '米ド⁠ルは概算です（₩1,400 = US$1）。',
-        rsvCopyFail: 'ここでは自動コ⁠ピ⁠ーが使えません。上のまとめを選んでコ⁠ピ⁠ーしてください。'
+        rsvCopyFail: 'ここでは自動コ⁠ピ⁠ーが使えません。上のまとめを選んでコ⁠ピ⁠ーしてください。',
+        rsvFlex: '指定なし',
+        rsvNone: 'なし',
+        rsvPayNote: '各提携ス⁠タ⁠ジ⁠オの空きを先に確認してから、PayPal のお支払いリ⁠ン⁠クをお送りします。'
       },
       pages: {
         notice: { label: 'お知らせ', title: 'ご来店前に', lede: 'オ⁠ー⁠プ⁠ン日程、予約規定、ご来店前のご準備について。' },
@@ -6627,7 +6655,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     addonDetail: null,
     reel: false
   };
-  var draft = { date: '', guests: '1', district: 'Seongsu', channel: 'WhatsApp', contact: '', note: '' };
+  var draft = { date: '', time1: '', time2: '', guests: '1', district: 'Seongsu', channel: 'WhatsApp', contact: '', note: '' };
+  var TIME_SLOTS = ['09:30', '10:00', '10:30', '11:00', '13:00', '14:00', '15:00'];
+  function timeOptionsHTML(selected, blankLabel){
+    var h = '<option value=""' + (!selected ? ' selected' : '') + '>' + esc(blankLabel) + '</option>';
+    for (var i = 0; i < TIME_SLOTS.length; i++) {
+      var v = TIME_SLOTS[i];
+      h += '<option value="' + v + '"' + (v === selected ? ' selected' : '') + '>' + v + '</option>';
+    }
+    return h;
+  }
   var lastFocus = null;
 
   /* ---------- helpers ---------- */
@@ -8257,6 +8294,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           '<input type="date" id="fDate" name="date" value="' + esc(draft.date) + '">' +
           '<p class="field-error" id="errDate" hidden></p>' +
         '</div>' +
+        '<div class="time-pair">' +
+          '<div class="field">' +
+            '<label class="field-label" for="fTime1">' + esc(u.reqTime1) + '</label>' +
+            '<select class="time-select" id="fTime1" name="time1">' + timeOptionsHTML(draft.time1, u.rsvFlex) + '</select>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label class="field-label" for="fTime2">' + esc(u.reqTime2) + '</label>' +
+            '<select class="time-select" id="fTime2" name="time2">' + timeOptionsHTML(draft.time2, u.rsvNone) + '</select>' +
+          '</div>' +
+        '</div>' +
         '<fieldset class="field">' +
           '<legend class="field-label">' + esc(u.reqGuests) + '</legend>' +
           '<div class="chips">' +
@@ -8311,12 +8358,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       u.reqRef + ': ' + rec.ref,
       u.reqPkg + ': ' + pkgById(rec.pkg).name + ' (' + fmtMoney(PRICE[rec.pkg]) + ')',
       u.reqDate + ': ' + rec.date,
+      u.reqTime1 + ': ' + (rec.time1 || u.rsvFlex)
+    ];
+    if (rec.time2) lines.push(u.reqTime2 + ': ' + rec.time2);
+    lines.push(
       u.reqGuests + ': ' + guestLabel(rec.guests),
       u.reqDistrict + ': ' + districtLabel(rec.district),
       u.reqAddons + ': ' + (rec.addons.length ? rec.addons.map(addonName).join(', ') : u.noneSelected),
       u.reqTotal + ': ' + fmtMoney(rec.total) + ' (≈ ' + usdFor(rec.total) + ')',
       f.channel + ': ' + rec.channel + ' · ' + rec.contact
-    ];
+    );
     if (rec.note) lines.push(f.note + ': ' + rec.note);
     return lines.join('\n');
   }
@@ -8340,6 +8391,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             cRow(u.reqRef, rec.ref, true) +
             cRow(u.reqPkg, pk.name + ' · ' + fmtMoney(PRICE[rec.pkg])) +
             cRow(f.date, fmtDate(rec.date)) +
+            cRow(String(u.reqTime1).split(' · ')[0], rec.time1 || u.rsvFlex) +
+            (rec.time2 ? cRow(String(u.reqTime2).split(' · ')[0], rec.time2) : '') +
             cRow(f.guests, guestLabel(rec.guests)) +
             cRow(f.district, districtLabel(rec.district)) +
             cRow(u.reqAddons, addonText) +
@@ -8379,6 +8432,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       if (slot && send) {
         send.hidden = false;
         slot.appendChild(send);
+        var waReq = send.querySelector('.send-link[data-ch="WhatsApp"]');
+        if (waReq) waReq.setAttribute('href', 'https://wa.me/' + RSV_WA + '?text=' + encodeURIComponent(reqPlainText(state.confirm)));
         var links = send.querySelectorAll('.send-link');
         for (var i = 0; i < links.length; i++) {
           links[i].classList.toggle('is-match', links[i].getAttribute('data-ch') === state.confirm.channel);
@@ -8434,6 +8489,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function syncDraft(){
     var d = document.getElementById('fDate');
     if (d) draft.date = d.value;
+    var t1 = document.getElementById('fTime1');
+    if (t1) draft.time1 = t1.value;
+    var t2 = document.getElementById('fTime2');
+    if (t2) draft.time2 = t2.value;
     var c = document.getElementById('fContact');
     if (c) draft.contact = c.value.trim();
     var n = document.getElementById('fNote');
@@ -8528,6 +8587,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       pkg: state.pkg,
       total: t.total,
       date: draft.date,
+      time1: draft.time1,
+      time2: draft.time2,
       district: draft.district,
       guests: draft.guests,
       channel: draft.channel,
@@ -8539,7 +8600,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
     state.confirm = rec;
     try { localStorage.setItem('sgt.lastRequest', JSON.stringify(rec)); } catch (e) {}
-    draft = { date: '', guests: rec.guests, district: rec.district, channel: rec.channel, contact: '', note: '' };
+    draft = { date: '', time1: '', time2: '', guests: rec.guests, district: rec.district, channel: rec.channel, contact: '', note: '' };
     renderSheet();
     var host = document.getElementById('sheet');
     var panel = host ? host.querySelector('.sheet-panel') : null;
@@ -8828,6 +8889,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       return addonName(id) + ' (' + fmtMoney(ADDON_PRICE[id]) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + ')';
     }).join(', ') : u.noneSelected));
     if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date));
+    out.push(u.reqTime1 + ': ' + (draft.time1 || u.rsvFlex));
+    if (draft.time2) out.push(u.reqTime2 + ': ' + draft.time2);
     if (draft.note) out.push((u.rsvNote || f.note || 'Note') + ': ' + String(draft.note).replace(/\s*\n\s*/g, ' / '));
     out.push('');
     out.push(u.reqTotal + ': ' + fmtMoney(t.total) + ' (≈ ' + usdFor(t.total) + ')');
@@ -8863,10 +8926,17 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           }).join('') + '</div></fieldset>' +
         '<div class="field"><label class="field-label" for="rsvDate">' + esc(u.reqDate) + '</label>' +
           '<input type="date" id="rsvDate" name="rsvDate" value="' + esc(draft.date) + '"></div>' +
+        '<div class="time-pair">' +
+          '<div class="field"><label class="field-label" for="rsvTime1">' + esc(u.reqTime1) + '</label>' +
+            '<select class="time-select" id="rsvTime1" name="rsvTime1">' + timeOptionsHTML(draft.time1, u.rsvFlex) + '</select></div>' +
+          '<div class="field"><label class="field-label" for="rsvTime2">' + esc(u.reqTime2) + '</label>' +
+            '<select class="time-select" id="rsvTime2" name="rsvTime2">' + timeOptionsHTML(draft.time2, u.rsvNone) + '</select></div>' +
+        '</div>' +
         '<div class="field"><label class="field-label" for="rsvNote">' + esc(f.note || u.rsvNote) + '</label>' +
           '<textarea id="rsvNote" name="rsvNote" rows="2" placeholder="' + esc(f.notePh || '') + '">' + esc(msgNote) + '</textarea></div>' +
       '</div>' +
       '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
+      '<p class="rsv-hint" id="rsvPayNote">' + esc(u.rsvPayNote) + '</p>' +
       '<div class="rsv-acts">' +
         '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
         '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
@@ -8877,6 +8947,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function syncRsvInputs(){
     var radios = document.querySelectorAll('input[name="rsvGuests"]');
     for (var i = 0; i < radios.length; i++) radios[i].checked = (radios[i].value === String(draft.guests));
+    syncTimeInputs();
+  }
+  function syncTimeInputs(){
+    var pairs = [['rsvTime1', 'fTime1', draft.time1], ['rsvTime2', 'fTime2', draft.time2]];
+    for (var i = 0; i < pairs.length; i++) {
+      for (var j = 0; j < 2; j++) {
+        var el = document.getElementById(pairs[i][j]);
+        if (el && el.value !== pairs[i][2]) el.value = pairs[i][2];
+      }
+    }
   }
   function syncRsvUI(){
     var pre = document.getElementById('rsvText');
@@ -9640,7 +9720,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (act === 'req-submit') { submitRequest(); }
     else if (act === 'req-edit') {
       var prev = state.confirm;
-      if (prev) draft = { date: prev.date, guests: prev.guests, district: prev.district, channel: prev.channel, contact: prev.contact, note: prev.note || '' };
+      if (prev) draft = { date: prev.date, time1: prev.time1 || '', time2: prev.time2 || '', guests: prev.guests, district: prev.district, channel: prev.channel, contact: prev.contact, note: prev.note || '' };
       state.confirm = null;
       renderSheet();
     }
@@ -9654,6 +9734,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (name === 'district') { setDistrict(el.value); }
     else if (name === 'channel') { draft.channel = el.value; applyContactField(); }
     else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
+    else if (name === 'time1' || name === 'rsvTime1') { draft.time1 = el.value; syncTimeInputs(); syncRsvUI(); }
+    else if (name === 'time2' || name === 'rsvTime2') { draft.time2 = el.value; syncTimeInputs(); syncRsvUI(); }
   });
 
   document.addEventListener('input', function(e){
