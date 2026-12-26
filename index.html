@@ -1447,6 +1447,82 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
   .lb.lb-in,.lb.lb-in .lb-stage img{animation:none}
 }
 
+/* ============================================================
+   2026-12-26 · WHERE YOU GO — venue detail matrix (Home timeline hint, Locations, Package)
+   pure white · 1px hairlines · Cormorant Garamond / Pretendard
+   ============================================================ */
+.tl-loc{display:block;margin-top:11px;padding-top:8px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
+.tl-loc-k{display:inline;color:var(--muted);margin-right:8px}
+.tl-loc-pills{display:inline}
+.tl-pill{display:inline-flex;align-items:center;min-height:36px;padding:0 3px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--line-soft);transition:border-color .2s,color .2s}
+.tl-pill:hover,.tl-pill:focus-visible{border-bottom-color:var(--ink)}
+.tl-loc-sep{color:#B8B3AB;margin:0 1px}
+.tl-loc-go{color:var(--ink);font-style:normal;margin-left:4px}
+
+.vd{margin-top:clamp(28px,3.6vw,46px);padding-top:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+.vd-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px}
+.vd-title{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.1;letter-spacing:.005em;margin-top:8px;text-wrap:balance}
+.vd-lede{font-family:var(--serif);font-size:16px;line-height:1.8;color:var(--muted);margin-top:10px;max-width:56ch}
+.vd-tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-top:16px;border-bottom:1px solid var(--line-soft)}
+.vd-tabs::-webkit-scrollbar{display:none}
+.vd-tab{min-height:44px;padding:0;margin-bottom:-1px;border-bottom:1px solid transparent;background:transparent;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .2s,border-color .2s}
+.vd-tab:hover{color:var(--ink)}
+.vd-tab.is-on{color:var(--ink);border-bottom-color:var(--ink)}
+.vd-grid{display:grid;grid-template-columns:1fr;margin-top:0;border-top:1px solid var(--line-soft)}
+.vd-card{min-width:0;padding:22px 0 26px;border-top:1px solid var(--line-soft)}
+.vd-card:first-child{border-top:0}
+.vd-top{display:flex;align-items:baseline;gap:12px}
+.vd-no{flex:0 0 auto;font-family:var(--serif);font-style:italic;font-weight:300;font-size:27px;line-height:1;letter-spacing:.03em;color:var(--muted)}
+.vd-role{margin:0;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;color:var(--ink)}
+.vd-entry{margin-top:14px}
+.vd-entry + .vd-entry{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.vd-tier{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.vd-badge{display:inline-flex;align-items:center;gap:7px;padding:3px 8px 2px;border:1px solid var(--ink);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.65;color:var(--ink)}
+.vd-badge::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.vd-badge.is-pending{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.vd-badge.is-pending::before{background:transparent;border:1px solid var(--muted)}
+.vd-name{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.12;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);margin-top:10px;overflow-wrap:break-word}
+.vd-place{display:block;font-style:italic;font-weight:300;font-size:15px;letter-spacing:.02em;line-height:1.5;color:var(--muted);text-transform:none;margin-top:3px}
+.vd-name.is-pending{font-style:italic;font-weight:300;text-transform:none;font-size:clamp(20px,1.7vw,25px);color:var(--ink-2)}
+.vd-session{font-family:var(--serif);font-size:14.5px;line-height:1.65;color:var(--muted);margin-top:5px}
+.vd-shot{margin:14px 0 0;background:var(--wash);aspect-ratio:16/10;overflow:hidden}
+.vd-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.vd-shot:hover img{transform:scale(1.03)}
+.vd-facts{margin:14px 0 0;padding:0}
+.vd-fact{padding:8px 0;border-top:1px solid var(--line-soft)}
+.vd-fact dt{font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
+.vd-fact dd{margin:2px 0 0;font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--ink-2);overflow-wrap:break-word}
+.vd-map{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:2px;padding:0;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);transition:color .2s,border-color .2s;overflow-wrap:break-word}
+.vd-map:hover{color:var(--muted);border-color:var(--muted)}
+.vd-map span[aria-hidden]{font-style:normal;display:inline-block;transition:transform .25s}
+.vd-map:hover span[aria-hidden]{transform:translate(2px,-2px)}
+.vd-note{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--muted);margin-top:8px;max-width:42ch}
+.vd-between{display:grid;gap:4px;margin-top:0;padding:15px 0 0;border-top:1px solid var(--line)}
+.vd-between-k{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.vd-between p{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--ink-2);max-width:92ch}
+@media (min-width:860px){
+  .vd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vd-card{padding:24px clamp(18px,2.4vw,34px) 28px;border-top:0;border-left:1px solid var(--line-soft)}
+  .vd-card:first-child{border-left:0;padding-left:0}
+  .vd-card:last-child{padding-right:0}
+  .vd-between{grid-template-columns:160px minmax(0,1fr);gap:6px 26px}
+}
+@media (max-width:639.98px){
+  .vd-name{font-size:22px}
+  .tl-pill{min-height:34px}
+}
+.dist-hint{margin-top:12px}
+.vd-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 0 4px;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);transition:color .2s,border-color .2s}
+.vd-jump:hover{color:var(--muted);border-color:var(--muted)}
+
+/* CJK rhythm for the venue detail matrix */
+:lang(zh) .vd-role,:lang(ja) .vd-role,:lang(zh) .vd-tier,:lang(ja) .vd-tier,:lang(zh) .vd-badge,:lang(ja) .vd-badge,:lang(zh) .vd-between-k,:lang(ja) .vd-between-k,:lang(zh) .vd-fact dt,:lang(ja) .vd-fact dt,:lang(zh) .vd-map,:lang(ja) .vd-map,:lang(zh) .vd-jump,:lang(ja) .vd-jump,:lang(zh) .tl-loc,:lang(ja) .tl-loc{font-weight:400;letter-spacing:.12em}
+:lang(zh) .vd-title,:lang(ja) .vd-title{letter-spacing:.05em;line-height:1.36}
+:lang(zh) .vd-lede,:lang(ja) .vd-lede,:lang(zh) .vd-session,:lang(ja) .vd-session,:lang(zh) .vd-note,:lang(ja) .vd-note,:lang(zh) .vd-between p,:lang(ja) .vd-between p,:lang(zh) .vd-fact dd,:lang(ja) .vd-fact dd{letter-spacing:.02em;line-height:1.9}
+:lang(zh) .vd-name,:lang(ja) .vd-name{letter-spacing:.04em;line-height:1.3;text-transform:none}
+:lang(zh) .vd-name.is-pending,:lang(ja) .vd-name.is-pending{font-style:normal}
+:lang(zh) .vd-place,:lang(ja) .vd-place{font-style:normal;letter-spacing:.06em}
+@media (prefers-reduced-motion: reduce){.vd-shot img{transition:none}.vd-map span[aria-hidden]{transition:none}}
 </style>
 <script>
 (function(){
@@ -2302,6 +2378,173 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         Seongsu: { signature: 'STICKAROUND — Personal Light · one concept, about 30 min · 1 retouched portrait, online the same or next day · extra originals paid on-site', vip: 'EYES\'U STUDIO — private concept portrait · 2F, 10-1 Yeonmujang 7-gil · about 5 min on foot from Seongsu Station' },
         Myeongdong: { signature: 'CHUNG STUDIO — private studio portrait · 60 min · 2 retouched portraits', vip: 'CHUNG STUDIO — private studio portrait · 6 Dongho-ro 20-gil · about 8 min on foot from Dongguk University Station' },
         Jongno: { signature: 'SAM STUDIO — 1:1 profile portrait · 30 min · 3 retouched cuts, online within 3 days', vip: 'DASEEBOM STUDIO — VIP hair & makeup and profile portrait in the same room · 4F Hyemi Building, 6 Samil-daero 19-gil' }
+      },
+      venueDetail: {
+        "kicker": "Where you go",
+        "title": "Where each stop takes place",
+        "lede": "The studio that runs each session of your day, its address and the subway exit to walk out of — in Myeongdong, Seongsu and Jongno.",
+        "tabsLabel": "Choose a district",
+        "confirmed": "Confirmed partner",
+        "finalizing": "Finalizing partner in this district",
+        "uponBooking": "Confirmed upon booking",
+        "pendingNote": "The studio for this stop in {d} is being finalised now. Its name, address, map pin and nearest subway exit are sent in your booking reply before you pay.",
+        "addressK": "Address",
+        "subwayK": "Subway",
+        "hoursK": "Hours",
+        "mapCta": "Open in Google Maps",
+        "betweenK": "Between stops",
+        "tlWhere": "Where it takes place",
+        "pillAria": "See the {d} venue details",
+        "seeVenues": "Where each stop takes place",
+        "slots": {
+          "pc": "Personal colour",
+          "hm": "Hair & makeup",
+          "pt": "Editorial portrait"
+        },
+        "tier": {
+          "signature": "Signature",
+          "vip": "VIP"
+        },
+        "short": {
+          "Seongsu": "Seongsu",
+          "Myeongdong": "Myeongdong",
+          "Jongno": "Jongno"
+        },
+        "districts": {
+          "Seongsu": {
+            "between": "PARKJUN BEAUTYLAB is 1.3 km from EYES'U Studio — about 20 minutes on foot, 13 by bus or 14 by taxi — and 1.7 km from STICKAROUND — about 26 minutes on foot, 24 by bus or 15 by taxi.",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "confirmed",
+                "name": "PARKJUN BEAUTYLAB",
+                "place": "Seongsu Perfume",
+                "img": "parkjun-seongsu-hero.jpg",
+                "session": "90 min · blow-dry and setting, full makeup",
+                "address": "3F, Woori Building, 11 Dongil-ro 18-gil, Gwangjin-gu, Seoul",
+                "subway": "Konkuk University Stn. Exit 6 · about 8 min on foot",
+                "hours": "Sun–Thu 10:00–20:00 · Fri–Sat 10:00–22:00",
+                "map": "https://maps.google.com/?cid=9064706031473903940"
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "STICKAROUND",
+                    "place": "Seongsu",
+                    "img": "stickaround-grid-2.jpg",
+                    "session": "Personal Light · one concept, about 30 min · 1 retouched portrait online the same or next day",
+                    "address": "B1, 13-1 Seongdeokjeong 5-gil, Seongdong-gu, Seoul",
+                    "subway": "Seongsu Stn. Exit 1 · about 15 min on foot",
+                    "hours": "Daily 11:00–19:00",
+                    "map": "https://maps.google.com/?cid=1336695346191452578"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "EYES'U STUDIO",
+                    "place": "Seongsu",
+                    "img": "eyesu-studio-hero.jpg",
+                    "session": "Private studio portrait · 60 min · 2 retouched portraits, all originals and a 4×6 frame the same day",
+                    "address": "2F, 10-1 Yeonmujang 7-gil, Seongdong-gu, Seoul",
+                    "subway": "Seongsu Stn. · about 5 min on foot",
+                    "map": "https://maps.google.com/?cid=16206331130730822168"
+                  }
+                ]
+              }
+            ]
+          },
+          "Myeongdong": {
+            "between": "CAN BEAUTY and Chung Studio are 2.8 km apart — about 14 minutes by bus or 16 by taxi.",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "confirmed",
+                "name": "CAN BEAUTY",
+                "place": "Myeongdong",
+                "img": "can-beauty-mirror.jpg",
+                "session": "60 min · consultation and palette card",
+                "address": "6F, 57 Myeongdong 2-gil, Jung-gu, Seoul",
+                "subway": "Myeongdong Stn. Exit 5 · about 4 min on foot",
+                "map": "https://maps.google.com/?cid=3688616342974746090"
+              },
+              {
+                "role": "hm",
+                "state": "open"
+              },
+              {
+                "role": "pt",
+                "state": "confirmed",
+                "name": "CHUNG STUDIO",
+                "place": "Myeongdong",
+                "img": "chung-studio-hero.jpg",
+                "session": "Signature & VIP · 60 min private shoot · 2 retouched portraits",
+                "address": "6 Dongho-ro 20-gil, Jung-gu, Seoul",
+                "subway": "Dongguk University Stn. · about 8 min on foot",
+                "map": "https://maps.google.com/?cid=1791274627320178491"
+              }
+            ]
+          },
+          "Jongno": {
+            "between": "Both studios sit beside Jonggak Station — SAM STUDIO right at Exit 11 and DASEEBOM STUDIO about 5 minutes on foot from Exit 12.",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "state": "open"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "Jongno · Jonggak",
+                    "img": "daseebom-hero.jpg",
+                    "session": "VIP hair & makeup and portrait in the same room",
+                    "address": "4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul",
+                    "subway": "Jonggak Stn. Exit 12 · about 5 min on foot",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "SAM STUDIO",
+                    "place": "Jongno · Anguk",
+                    "img": "sam-studio-hero.jpg",
+                    "session": "1:1 profile portrait · 30 min · 3 retouched cuts within 3 days",
+                    "address": "4F 401, Tongil Building, 12 Jongno 2-ga, Jongno-gu, Seoul",
+                    "subway": "Jonggak Stn. Exit 11 · right in front of the exit",
+                    "map": "https://maps.google.com/?cid=6860326294434908903"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "Jongno · Jonggak",
+                    "session": "VIP hair & makeup and profile portrait in the same room",
+                    "address": "4F, Hyemi Building, 6 Samil-daero 19-gil, Gwancheol-dong, Jongno-gu, Seoul",
+                    "subway": "Jonggak Stn. Exit 12 · about 5 min on foot",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       },
       partners: [{
         id: 'can-beauty',
@@ -3204,6 +3447,173 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         Myeongdong: { signature: 'CHUNG STUDIO — 包场棚拍肖像 · 60 分钟 · 2 张精修', vip: 'CHUNG STUDIO — 包场棚拍肖像 · 东湖路20街 6 · 从东国大学站步行约 8 分钟' },
         Jongno: { signature: 'SAM STUDIO — 1:1 形象照 · 30 分钟 · 3 张精修，3 天内线上交付', vip: 'DASEEBOM STUDIO — VIP 妆发与形象照在同一间工作室完成 · 三一大路19街 6 4层' }
       },
+      venueDetail: {
+        "kicker": "去哪里",
+        "title": "三站，各在哪间工作室",
+        "lede": "一天里每一站由哪间工作室负责、地址在哪里、从哪个地铁口出来走几分钟——明洞、圣水与钟路。",
+        "tabsLabel": "选择街区",
+        "confirmed": "已确认合作工作室",
+        "finalizing": "正在敲定本区合作工作室",
+        "uponBooking": "预约确认时告知",
+        "pendingNote": "{d}这一站的工作室正在签约中。工作室名称、地址、地图定位和最近的地铁出口，会在付款前随预约回复发给你。",
+        "addressK": "地址",
+        "subwayK": "地铁",
+        "hoursK": "营业时间",
+        "mapCta": "在 Google 地图中打开",
+        "betweenK": "两站之间",
+        "tlWhere": "体验地点",
+        "pillAria": "查看{d}的体验地点",
+        "seeVenues": "每一站在哪里体验",
+        "slots": {
+          "pc": "个人色彩",
+          "hm": "发型与妆容",
+          "pt": "棚拍肖像"
+        },
+        "tier": {
+          "signature": "Signature",
+          "vip": "VIP"
+        },
+        "short": {
+          "Seongsu": "圣水",
+          "Myeongdong": "明洞",
+          "Jongno": "钟路"
+        },
+        "districts": {
+          "Seongsu": {
+            "between": "PARKJUN BEAUTYLAB 与 EYES'U Studio 相距 1.3 公里——步行约 20 分钟，公交约 13 分钟，打车约 14 分钟；与 STICKAROUND 相距 1.7 公里——步行约 26 分钟，公交约 24 分钟，打车约 15 分钟。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "confirmed",
+                "name": "PARKJUN BEAUTYLAB",
+                "place": "圣水香氛店",
+                "img": "parkjun-seongsu-hero.jpg",
+                "session": "90 分钟 · 吹整造型与完整妆容",
+                "address": "首尔 广津区 东一路18街 11 友利大厦3层",
+                "subway": "建大入口站 6 号出口 · 步行约 8 分钟",
+                "hours": "周日至周四 10:00–20:00 · 周五、周六 10:00–22:00",
+                "map": "https://maps.google.com/?cid=9064706031473903940"
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "STICKAROUND",
+                    "place": "圣水",
+                    "img": "stickaround-grid-2.jpg",
+                    "session": "Personal Light · 一个概念，约 30 分钟 · 1 张精修，当日或次日线上交付",
+                    "address": "首尔 城东区 圣德亭5街 13-1 地下一层",
+                    "subway": "圣水站 1 号出口 · 步行约 15 分钟",
+                    "hours": "每天 11:00–19:00",
+                    "map": "https://maps.google.com/?cid=1336695346191452578"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "EYES'U STUDIO",
+                    "place": "圣水",
+                    "img": "eyesu-studio-hero.jpg",
+                    "session": "专属棚拍肖像 · 60 分钟 · 2 张精修、全部原片与 4×6 相框当日交付",
+                    "address": "首尔 城东区 延武场7街 10-1 2层",
+                    "subway": "圣水站 · 步行约 5 分钟",
+                    "map": "https://maps.google.com/?cid=16206331130730822168"
+                  }
+                ]
+              }
+            ]
+          },
+          "Myeongdong": {
+            "between": "CAN BEAUTY 与 CHUNG STUDIO 相距 2.8 公里——公交约 14 分钟，打车约 16 分钟。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "confirmed",
+                "name": "CAN BEAUTY",
+                "place": "明洞",
+                "img": "can-beauty-mirror.jpg",
+                "session": "60 分钟 · 诊断与色卡",
+                "address": "首尔 中区 明洞2街 57号 6层",
+                "subway": "明洞站 5 号出口 · 步行约 4 分钟",
+                "map": "https://maps.google.com/?cid=3688616342974746090"
+              },
+              {
+                "role": "hm",
+                "state": "open"
+              },
+              {
+                "role": "pt",
+                "state": "confirmed",
+                "name": "CHUNG STUDIO",
+                "place": "明洞",
+                "img": "chung-studio-hero.jpg",
+                "session": "Signature 与 VIP · 60 分钟包场棚拍 · 2 张精修",
+                "address": "首尔 中区 东湖路20街 6",
+                "subway": "东国大学站 · 步行约 8 分钟",
+                "map": "https://maps.google.com/?cid=1791274627320178491"
+              }
+            ]
+          },
+          "Jongno": {
+            "between": "SAM STUDIO 就在钟阁站 11 号出口旁，DASEEBOM STUDIO 从钟阁站 12 号出口步行约 5 分钟——两间都在钟阁站旁。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "state": "open"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "钟路·钟阁",
+                    "img": "daseebom-hero.jpg",
+                    "session": "VIP 妆发与形象照在同一间工作室完成",
+                    "address": "首尔 钟路区 三一大路19街 6 4层（贯铁洞）",
+                    "subway": "钟阁站 12 号出口 · 步行约 5 分钟",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "SAM STUDIO",
+                    "place": "钟路·安国",
+                    "img": "sam-studio-hero.jpg",
+                    "session": "1:1 形象照 · 30 分钟 · 3 张精修，3 天内线上交付",
+                    "address": "首尔 钟路区 钟路2街 12 统一大厦 4层 401号",
+                    "subway": "钟阁站 11 号出口 · 出站即到",
+                    "map": "https://maps.google.com/?cid=6860326294434908903"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "钟路·钟阁",
+                    "session": "VIP 妆发与形象照在同一间工作室完成",
+                    "address": "首尔 钟路区 三一大路19街 6 4层（贯铁洞）",
+                    "subway": "钟阁站 12 号出口 · 步行约 5 分钟",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
       partners: [{
         id: 'can-beauty',
         label: '合作工作室',
@@ -4104,6 +4514,173 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         Seongsu: { signature: 'STICKAROUND — Personal Light · 一個概念，約 30 分鐘 · 1 張精修，當日或次日線上交付 · 額外原檔店內另付', vip: 'EYES\'U STUDIO — 專屬概念棚拍 · 延武場7街 10-1 2樓 · 從聖水站步行約 5 分鐘' },
         Myeongdong: { signature: 'CHUNG STUDIO — 包場棚拍形象照 · 60 分鐘 · 2 張精修', vip: 'CHUNG STUDIO — 包場棚拍形象照 · 東湖路20街 6 · 從東國大學站步行約 8 分鐘' },
         Jongno: { signature: 'SAM STUDIO — 1:1 形象照 · 30 分鐘 · 3 張精修，3 天內線上交付', vip: 'DASEEBOM STUDIO — VIP 妝髮與形象照在同一間工作室完成 · 三一大路19街 6 4樓' }
+      },
+      venueDetail: {
+        "kicker": "去哪裡",
+        "title": "三站，各在哪間工作室",
+        "lede": "一天裡每一站由哪間工作室負責、地址在哪裡、從哪個地鐵出口出來走幾分鐘——明洞、聖水與鍾路。",
+        "tabsLabel": "選擇街區",
+        "confirmed": "已確認合作工作室",
+        "finalizing": "正在敲定本區合作工作室",
+        "uponBooking": "預約確認時告知",
+        "pendingNote": "{d}這一站的工作室正在簽約中。工作室名稱、地址、地圖定位與最近的地鐵出口，會在付款前隨預約回覆發給你。",
+        "addressK": "地址",
+        "subwayK": "地鐵",
+        "hoursK": "營業時間",
+        "mapCta": "在 Google 地圖中開啟",
+        "betweenK": "兩站之間",
+        "tlWhere": "體驗地點",
+        "pillAria": "查看{d}的體驗地點",
+        "seeVenues": "每一站在哪裡體驗",
+        "slots": {
+          "pc": "個人色彩",
+          "hm": "妝髮造型",
+          "pt": "棚拍形象照"
+        },
+        "tier": {
+          "signature": "Signature",
+          "vip": "VIP"
+        },
+        "short": {
+          "Seongsu": "聖水",
+          "Myeongdong": "明洞",
+          "Jongno": "鍾路"
+        },
+        "districts": {
+          "Seongsu": {
+            "between": "PARKJUN BEAUTYLAB 與 EYES'U Studio 相距 1.3 公里——步行約 20 分鐘，公車約 13 分鐘，計程車約 14 分鐘；與 STICKAROUND 相距 1.7 公里——步行約 26 分鐘，公車約 24 分鐘，計程車約 15 分鐘。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "confirmed",
+                "name": "PARKJUN BEAUTYLAB",
+                "place": "聖水香氛店",
+                "img": "parkjun-seongsu-hero.jpg",
+                "session": "90 分鐘 · 吹整造型與完整妝容",
+                "address": "首爾 廣津區 東一路18街 11 友利大廈3樓",
+                "subway": "建大入口站 6 號出口 · 步行約 8 分鐘",
+                "hours": "週日至週四 10:00–20:00 · 週五、週六 10:00–22:00",
+                "map": "https://maps.google.com/?cid=9064706031473903940"
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "STICKAROUND",
+                    "place": "聖水洞",
+                    "img": "stickaround-grid-2.jpg",
+                    "session": "Personal Light · 一個概念，約 30 分鐘 · 1 張精修，當日或次日線上交付",
+                    "address": "首爾 城東區 聖德亭5街 13-1 地下一樓",
+                    "subway": "聖水站 1 號出口 · 步行約 15 分鐘",
+                    "hours": "每天 11:00–19:00",
+                    "map": "https://maps.google.com/?cid=1336695346191452578"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "EYES'U STUDIO",
+                    "place": "聖水洞",
+                    "img": "eyesu-studio-hero.jpg",
+                    "session": "專屬棚拍肖像 · 60 分鐘 · 2 張精修、全部原檔與 4×6 相框當日交付",
+                    "address": "首爾 城東區 延武場7街 10-1 2樓",
+                    "subway": "聖水站 · 步行約 5 分鐘",
+                    "map": "https://maps.google.com/?cid=16206331130730822168"
+                  }
+                ]
+              }
+            ]
+          },
+          "Myeongdong": {
+            "between": "CAN BEAUTY 與 CHUNG STUDIO 相距 2.8 公里——公車約 14 分鐘，計程車約 16 分鐘。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "confirmed",
+                "name": "CAN BEAUTY",
+                "place": "明洞",
+                "img": "can-beauty-mirror.jpg",
+                "session": "60 分鐘 · 診斷與色卡",
+                "address": "首爾 中區 明洞2街 57號 6樓",
+                "subway": "明洞站 5 號出口 · 步行約 4 分鐘",
+                "map": "https://maps.google.com/?cid=3688616342974746090"
+              },
+              {
+                "role": "hm",
+                "state": "open"
+              },
+              {
+                "role": "pt",
+                "state": "confirmed",
+                "name": "CHUNG STUDIO",
+                "place": "明洞",
+                "img": "chung-studio-hero.jpg",
+                "session": "Signature 與 VIP · 60 分鐘包場棚拍 · 2 張精修",
+                "address": "首爾 中區 東湖路20街 6",
+                "subway": "東國大學站 · 步行約 8 分鐘",
+                "map": "https://maps.google.com/?cid=1791274627320178491"
+              }
+            ]
+          },
+          "Jongno": {
+            "between": "SAM STUDIO 就在鍾閣站 11 號出口旁，DASEEBOM STUDIO 從鍾閣站 12 號出口步行約 5 分鐘——兩間都在鍾閣站旁。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "state": "open"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鍾路·鍾閣",
+                    "img": "daseebom-hero.jpg",
+                    "session": "VIP 妝髮與形象照在同一間工作室完成",
+                    "address": "首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）",
+                    "subway": "鍾閣站 12 號出口 · 步行約 5 分鐘",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "SAM STUDIO",
+                    "place": "鍾路·安國",
+                    "img": "sam-studio-hero.jpg",
+                    "session": "1:1 形象照 · 30 分鐘 · 3 張精修，3 天內線上交付",
+                    "address": "首爾 鍾路區 鍾路2街 12 統一大廈 4樓 401號",
+                    "subway": "鍾閣站 11 號出口 · 出站即到",
+                    "map": "https://maps.google.com/?cid=6860326294434908903"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鍾路·鍾閣",
+                    "session": "VIP 妝髮與形象照在同一間工作室完成",
+                    "address": "首爾 鍾路區 三一大路19街 6 4樓（貫鐵洞）",
+                    "subway": "鍾閣站 12 號出口 · 步行約 5 分鐘",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              }
+            ]
+          }
+        }
       },
       partners: [{
         id: 'can-beauty',
@@ -5006,6 +5583,173 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         Myeongdong: { signature: 'CHUNG STUDIO — 貸切ス⁠タ⁠ジ⁠オ撮影 · 60分 · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト', vip: 'CHUNG STUDIO — 貸切ス⁠タ⁠ジ⁠オ撮影 · 東湖路20キ⁠ル 6 · 東国大学駅から徒歩約8分' },
         Jongno: { signature: 'SAM STUDIO — 1:1 プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 30分 · レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠ト、3日以内にオ⁠ン⁠ラ⁠イ⁠ンで', vip: 'DASEEBOM STUDIO — VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を同じ部屋で · 三一大路19キ⁠ル6 4階' }
       },
+      venueDetail: {
+        "kicker": "行き先",
+        "title": "三つの時間、三つの場所",
+        "lede": "一日のそれぞれの時間を担当するス⁠タ⁠ジ⁠オ、住所、そして最寄り駅の出口と徒歩分数——明洞・聖水・鐘路。",
+        "tabsLabel": "エ⁠リ⁠アを選ぶ",
+        "confirmed": "提携確定",
+        "finalizing": "このエ⁠リ⁠アの提携先を最終調整中",
+        "uponBooking": "ご予約確定時にお知らせ",
+        "pendingNote": "{d}のこの時間のス⁠タ⁠ジ⁠オは、現在契約を進めています。ス⁠タ⁠ジ⁠オ名・住所・地図ピ⁠ン・最寄り出口は、お支払い前のご予約返信でお送りします。",
+        "addressK": "住所",
+        "subwayK": "最寄り駅",
+        "hoursK": "営業時間",
+        "mapCta": "Google マ⁠ッ⁠プで開く",
+        "betweenK": "移動",
+        "tlWhere": "体験する場所",
+        "pillAria": "{d}の会場詳細を見る",
+        "seeVenues": "各時間の場所を見る",
+        "slots": {
+          "pc": "パ⁠ー⁠ソ⁠ナ⁠ル⁠カ⁠ラ⁠ー",
+          "hm": "ヘ⁠ア＆メ⁠イ⁠ク",
+          "pt": "ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト"
+        },
+        "tier": {
+          "signature": "Signature",
+          "vip": "VIP"
+        },
+        "short": {
+          "Seongsu": "聖水",
+          "Myeongdong": "明洞",
+          "Jongno": "鐘路"
+        },
+        "districts": {
+          "Seongsu": {
+            "between": "PARKJUN BEAUTYLAB は EYES'U Studio まで 1.3km（徒歩約20分、バ⁠ス約13分、タ⁠ク⁠シ⁠ー約14分）、STICKAROUND まで 1.7km（徒歩約26分、バ⁠ス約24分、タ⁠ク⁠シ⁠ー約15分）です。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "confirmed",
+                "name": "PARKJUN BEAUTYLAB",
+                "place": "聖水パ⁠フ⁠ュ⁠ー⁠ム店",
+                "img": "parkjun-seongsu-hero.jpg",
+                "session": "90分 · ブ⁠ロ⁠ー・セ⁠ッ⁠テ⁠ィ⁠ン⁠グとフ⁠ル⁠メ⁠イ⁠ク",
+                "address": "ソ⁠ウ⁠ル市 広津区 東一路18キ⁠ル 11 友利ビ⁠ル3階",
+                "subway": "建大入口駅6番出口から徒歩約8分",
+                "hours": "日〜木 10:00–20:00 · 金・土 10:00–22:00",
+                "map": "https://maps.google.com/?cid=9064706031473903940"
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "STICKAROUND",
+                    "place": "聖水",
+                    "img": "stickaround-grid-2.jpg",
+                    "session": "Personal Light · コ⁠ン⁠セ⁠プ⁠ト1つ、約30分 · レ⁠タ⁠ッ⁠チ1カ⁠ッ⁠トを当日または翌日までに",
+                    "address": "ソ⁠ウ⁠ル市 城東区 聖德亭5キ⁠ル 13-1 地下1階",
+                    "subway": "聖水駅1番出口から徒歩約15分",
+                    "hours": "毎日 11:00–19:00",
+                    "map": "https://maps.google.com/?cid=1336695346191452578"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "EYES'U STUDIO",
+                    "place": "聖水",
+                    "img": "eyesu-studio-hero.jpg",
+                    "session": "貸切ス⁠タ⁠ジ⁠オ撮影 · 60分 · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト、全オ⁠リ⁠ジ⁠ナ⁠ルと4×6フ⁠レ⁠ー⁠ムを当日お渡し",
+                    "address": "ソ⁠ウ⁠ル市 城東区 延武場7キ⁠ル 10-1 2階",
+                    "subway": "聖水駅から徒歩約5分",
+                    "map": "https://maps.google.com/?cid=16206331130730822168"
+                  }
+                ]
+              }
+            ]
+          },
+          "Myeongdong": {
+            "between": "CAN BEAUTY と CHUNG STUDIO は 2.8km — バ⁠ス約14分、タ⁠ク⁠シ⁠ー約16分です。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "confirmed",
+                "name": "CAN BEAUTY",
+                "place": "明洞",
+                "img": "can-beauty-mirror.jpg",
+                "session": "60分 · 診断とカ⁠ラ⁠ー⁠カ⁠ー⁠ド",
+                "address": "ソ⁠ウ⁠ル市 中区 明洞2キ⁠ル 57、6階",
+                "subway": "明洞駅5番出口から徒歩約4分",
+                "map": "https://maps.google.com/?cid=3688616342974746090"
+              },
+              {
+                "role": "hm",
+                "state": "open"
+              },
+              {
+                "role": "pt",
+                "state": "confirmed",
+                "name": "CHUNG STUDIO",
+                "place": "明洞",
+                "img": "chung-studio-hero.jpg",
+                "session": "Signature・VIP · 貸切ス⁠タ⁠ジ⁠オ撮影 60分 · レ⁠タ⁠ッ⁠チ2カ⁠ッ⁠ト",
+                "address": "ソ⁠ウ⁠ル市 中区 東湖路20キ⁠ル 6",
+                "subway": "東国大学駅から徒歩約8分",
+                "map": "https://maps.google.com/?cid=1791274627320178491"
+              }
+            ]
+          },
+          "Jongno": {
+            "between": "SAM STUDIO は鐘閣駅11番出口のすぐ前、DASEEBOM STUDIO は鐘閣駅12番出口から徒歩約5分 — どちらも鐘閣駅のそばです。",
+            "slots": [
+              {
+                "role": "pc",
+                "state": "open"
+              },
+              {
+                "role": "hm",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "state": "open"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鐘路・鐘閣",
+                    "img": "daseebom-hero.jpg",
+                    "session": "VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を同じ部屋で",
+                    "address": "ソ⁠ウ⁠ル市 鐘路区 三一大路19キ⁠ル 6 4階（貫鉄洞）",
+                    "subway": "鐘閣駅12番出口から徒歩約5分",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              },
+              {
+                "role": "pt",
+                "state": "tiers",
+                "entries": [
+                  {
+                    "tier": "signature",
+                    "name": "SAM STUDIO",
+                    "place": "鐘路・安国",
+                    "img": "sam-studio-hero.jpg",
+                    "session": "1:1 プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影 · 30分 · レ⁠タ⁠ッ⁠チ3カ⁠ッ⁠ト、3日以内にオ⁠ン⁠ラ⁠イ⁠ンで",
+                    "address": "ソ⁠ウ⁠ル市 鐘路区 鐘路2街12 統一ビ⁠ル4階401号",
+                    "subway": "鐘閣駅11番出口すぐ",
+                    "map": "https://maps.google.com/?cid=6860326294434908903"
+                  },
+                  {
+                    "tier": "vip",
+                    "name": "DASEEBOM STUDIO",
+                    "place": "鐘路・鐘閣",
+                    "session": "VIP ヘ⁠ア＆メ⁠イ⁠ク＋プ⁠ロ⁠フ⁠ィ⁠ー⁠ル撮影を同じ部屋で",
+                    "address": "ソ⁠ウ⁠ル市 鐘路区 三一大路19キ⁠ル 6 4階（貫鉄洞）",
+                    "subway": "鐘閣駅12番出口から徒歩約5分",
+                    "map": "https://maps.google.com/?cid=11602505469021259500"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
       partners: [{
         id: 'can-beauty',
         label: 'パ⁠ー⁠ト⁠ナ⁠ー⁠ス⁠タ⁠ジ⁠オ',
@@ -5486,6 +6230,7 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
     lbSingle: null,
     confirm: null,
     dayTab: 'Seongsu',
+    jumpVenue: false,
     sheet: false,
     addonDetail: null,
     reel: false
@@ -5997,12 +6742,26 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         for (var ai = 0; ai < adList.length; ai++) { if (adList[ai].img === img && adList[ai].alt) { alt = adList[ai].alt; break; } }
       }
       if (img && !alt) alt = im[1] || '';
+      /* Steps 02–04: a compact muted location line — district pills jump to that district's venue details */
+      var locLine = '';
+      if (i >= 1 && i <= 3) {
+        var vdV = L().venueDetail;
+        if (vdV) {
+          locLine = '<p class="tl-loc"><span class="tl-loc-k">' + esc(vdV.tlWhere) + '</span>' +
+            '<span class="tl-loc-pills">' + (L().locations || []).map(function(loc, li){
+              var nm = (vdV.short && vdV.short[loc.id]) || districtLabel(loc.id);
+              return (li ? '<span class="tl-loc-sep" aria-hidden="true">·</span>' : '') +
+                '<button type="button" class="tl-pill" data-act="venue-go" data-district="' + esc(loc.id) + '" aria-label="' + esc(fill(vdV.pillAria, { d: districtLabel(loc.id) })) + '">' + esc(nm) + '</button>';
+            }).join('') + '<span class="tl-loc-go" aria-hidden="true">→</span></span></p>';
+        }
+      }
       return '<li class="tl-item" data-reveal style="--rd:' + (i * 80) + 'ms">' +
         '<span class="tl-no" aria-hidden="true">' + ('0' + (i + 1)) + '</span>' +
         '<div class="tl-copy">' +
           '<p class="tl-meta">' + esc(s.m) + '</p>' +
           '<h3 class="tl-title">' + esc(s.t) + '</h3>' +
           '<p class="tl-desc">' + esc(s.d) + '</p>' +
+          locLine +
         '</div>' +
         (img ? '<figure class="tl-shot"><img src="' + esc(img) + '" alt="' + esc(alt) + '" style="object-position:' + (HOME_POS[img] || '50% 50%') + '" loading="lazy"></figure>' : '') +
       '</li>';
@@ -6570,11 +7329,85 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
     renderReviews();
   }
 
+  /* ---------- venue detail matrix — "Where you go" (Locations + Package) ----------
+     Data: L().venueDetail (4 languages). Confirmed facts come from the partner data above
+     (facts, locations transit/note, reassure.meet, studioNote) and the PARKJUN / STICKAROUND
+     hours. Open slots never name a studio: "Finalizing partner in this district" /
+     "Confirmed upon booking". */
+  function venueEntryHTML(vd, district, en){
+    var isOpen = en.state === 'open';
+    var tier = en.tier ? ((vd.tier && vd.tier[en.tier]) || en.tier) : '';
+    var showBadge = isOpen || !tier;
+    var h = '';
+    if (tier) h += '<p class="vd-tier">' + esc(tier) + '</p>';
+    if (showBadge) h += '<span class="vd-badge' + (isOpen ? ' is-pending' : '') + '">' + esc(isOpen ? vd.finalizing : vd.confirmed) + '</span>';
+    if (isOpen) {
+      h += '<p class="vd-name is-pending">' + esc(vd.uponBooking) + '</p>' +
+        '<p class="vd-note">' + esc(fill(vd.pendingNote, { d: districtLabel(district) })) + '</p>';
+      return '<div class="vd-entry' + (tier ? ' is-tier' : '') + '" data-state="open">' + h + '</div>';
+    }
+    h += '<p class="vd-name">' + esc(en.name) + (en.place ? '<span class="vd-place">' + esc(en.place) + '</span>' : '') + '</p>' +
+      (en.session ? '<p class="vd-session">' + esc(en.session) + '</p>' : '') +
+      (en.img ? '<figure class="vd-shot"><img src="' + esc(en.img) + '" alt="' + esc(altFor(en.img, en.name)) + '" loading="lazy"></figure>' : '') +
+      '<dl class="vd-facts">' +
+        (en.address ? '<div class="vd-fact"><dt>' + esc(vd.addressK) + '</dt><dd>' + esc(en.address) + '</dd></div>' : '') +
+        (en.subway ? '<div class="vd-fact"><dt>' + esc(vd.subwayK) + '</dt><dd>' + esc(en.subway) + '</dd></div>' : '') +
+        (en.hours ? '<div class="vd-fact"><dt>' + esc(vd.hoursK) + '</dt><dd>' + esc(en.hours) + '</dd></div>' : '') +
+      '</dl>' +
+      (en.map ? '<a class="vd-map" href="' + esc(en.map) + '" target="_blank" rel="noopener" aria-label="' + esc(en.name + ' — ' + vd.mapCta) + '">' + esc(vd.mapCta) + ' <span aria-hidden="true">↗</span></a>' : '');
+    return '<div class="vd-entry' + (tier ? ' is-tier' : '') + '" data-state="confirmed">' + h + '</div>';
+  }
+  function venueDetailHTML(district, mode){
+    var vd = L().venueDetail;
+    if (!vd || !vd.districts) return '';
+    var ids = (L().locations || []).map(function(l){ return l.id; });
+    var id = ids.indexOf(district) > -1 ? district : ids[0];
+    var d = vd.districts[id] || {};
+    var isPkg = mode === 'booking';
+    var tabs = ids.map(function(x){
+      var on = x === id;
+      return '<button type="button" class="vd-tab' + (on ? ' is-on' : '') + '" data-act="' + (isPkg ? 'venue-district' : 'daytab') + '" data-id="' + esc(x) + '" data-district="' + esc(x) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(districtLabel(x)) + '</button>';
+    }).join('');
+    var cards = (d.slots || []).map(function(sl, si){
+      var no = '0' + (si + 1);
+      var entries = sl.state === 'tiers' ? (sl.entries || []) : [sl];
+      var role = (vd.slots && vd.slots[sl.role]) || '';
+      return '<article class="vd-card" data-slot="' + no + '">' +
+        '<header class="vd-top"><span class="vd-no" aria-hidden="true">' + no + '</span><h3 class="vd-role">' + esc(role) + '</h3></header>' +
+        entries.map(function(en){ return venueEntryHTML(vd, id, en); }).join('') +
+      '</article>';
+    }).join('');
+    var sid = isPkg ? 'venueDetailPkg' : 'venueDetail';
+    return '<section class="vd' + (isPkg ? ' vd-pkg' : '') + '" id="' + sid + '" data-district="' + esc(id) + '" data-mode="' + esc(mode) + '" aria-labelledby="vdTitle-' + mode + '">' +
+      '<div class="vd-head"><div>' +
+        '<p class="eyebrow">' + esc(vd.kicker) + '</p>' +
+        '<h2 class="vd-title" id="vdTitle-' + mode + '">' + splitTitle(vd.title) + '</h2>' +
+        '<p class="vd-lede">' + esc(vd.lede) + '</p>' +
+      '</div></div>' +
+      '<div class="vd-tabs" role="group" aria-label="' + esc(vd.tabsLabel) + '">' + tabs + '</div>' +
+      '<div class="vd-grid">' + cards + '</div>' +
+      (d.between ? '<div class="vd-between"><span class="vd-between-k">' + esc(vd.betweenK) + '</span><p>' + esc(d.between) + '</p></div>' : '') +
+    '</section>';
+  }
+  function refreshVenueUI(){
+    var slotEl = document.getElementById('venueDetailSlot');
+    if (slotEl) slotEl.innerHTML = venueDetailHTML(draft.district, 'booking');
+  }
+  function venueScroll(){
+    var el = document.getElementById(state.view === 'booking' ? 'venueDetailPkg' : 'venueDetail');
+    if (!el) return;
+    var hd = document.querySelector('.hdr');
+    var off = (hd ? hd.offsetHeight : 86) + 12;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+    window.scrollTo(0, Math.max(0, Math.round(top)));
+  }
+
   function renderLocations(){
     var p = L().pages.locations;
     var u = L().ui;
     var html = pageHead(p.label, p.title, p.lede) + '<div class="wrap">' +
       dayHTML() +
+      venueDetailHTML(state.dayTab, 'locations') +
       L().locations.map(function(loc, i){
         return '<article class="loc" id="loc-' + esc(loc.id) + '">' +
           '<figure class="loc-img"><img src="' + esc(loc.img) + '" alt="' + esc(loc.name) + '"' + (loc.pos ? ' style="object-position:' + esc(loc.pos) + '"' : '') + ' loading="lazy"></figure>' +
@@ -7249,6 +8082,7 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
           '</button>';
         }).join('') +
       '</div>' +
+      (L().venueDetail ? '<p class="dist-hint"><button type="button" class="vd-jump" data-act="venue-scroll">' + esc(L().venueDetail.seeVenues) + ' <span aria-hidden="true">↓</span></button></p>' : '') +
     '</section>';
   }
 
@@ -7290,6 +8124,7 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
         '</div>' +
         '<div class="bk-side">' + quotePanelHTML() + '</div>' +
       '</div>' +
+      '<div id="venueDetailSlot">' + venueDetailHTML(draft.district, 'booking') + '</div>' +
       leaveHTML() +
     '</div>';
     $('#view-booking').innerHTML = html;
@@ -7305,6 +8140,7 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
     if (mbox) mbox.innerHTML = sheetAddonsHTML();
     if (state.addonDetail) renderAddonDetail();
     if (state.reel) paintReelFoot();
+    refreshVenueUI();
     syncQuoteAll();
   }
 
@@ -7613,7 +8449,12 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
     state.view = view;
     renderNav();
     showView();
-    window.scrollTo(0, 0);
+    if (state.jumpVenue) {
+      state.jumpVenue = false;
+      venueScroll();
+    } else {
+      window.scrollTo(0, 0);
+    }
     renderBar();
     syncProg();
     syncTimeline();
@@ -7928,6 +8769,14 @@ html.js-reveal [data-reveal].is-in{opacity:1;transform:none}
       state.dayTab = t.getAttribute('data-id');
       renderLocations();
     }
+    else if (act === 'venue-go') {
+      var vdD = t.getAttribute('data-district');
+      if (vdD === 'Seongsu' || vdD === 'Myeongdong' || vdD === 'Jongno') state.dayTab = vdD;
+      state.jumpVenue = true;
+      go('locations');
+    }
+    else if (act === 'venue-district') { setDistrict(t.getAttribute('data-district')); snapPress(t); }
+    else if (act === 'venue-scroll') { venueScroll(); }
     else if (act === 'open-book') { openSheet(); }
     else if (act === 'close-sheet') { closeSheet(); }
     else if (act === 'sheet-addon') { toggleAddon(t.getAttribute('data-id')); }
