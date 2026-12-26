@@ -1827,6 +1827,74 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   :lang(ko) .tl-desc{letter-spacing:-.005em;line-height:1.78}
   :lang(ko) .tl-title{line-height:1.34}
 }
+
+/* ---------- reference currency switcher (KRW / USD / JPY / TWD / CNY) · estimate billed in KRW ---------- */
+.cur-sw{display:inline-flex;flex-wrap:nowrap;align-items:stretch;border:1px solid var(--line);background:#FFFFFF;max-width:100%}
+.cur-sw-lab{display:inline-flex;align-items:center;padding:0 9px;border-right:1px solid var(--line-soft);font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap}
+.cur-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 8px;border-right:1px solid var(--line-soft);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.06em;color:var(--muted);line-height:1;white-space:nowrap;transition:color .2s,background .2s}
+.cur-btn:last-child{border-right:0}
+.cur-btn:hover{color:var(--ink)}
+.cur-btn.is-on{background:var(--ink);color:#FFFFFF}
+.tool-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.tool-row .kicker,.tool-row .eyebrow{margin:0}
+.qp-top{margin-bottom:2px}
+.cmp-tool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.cur-note{font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.65;color:var(--muted);margin-top:10px}
+.cur-note.is-step{margin-top:8px}
+@media (max-width:639.98px){
+  .cur-sw-lab{display:none}
+  .cur-sw{width:100%}
+  .cur-btn{flex:1 1 0;min-height:38px;padding:0 8px;font-size:10px}
+  .tool-row,.cmp-tool{align-items:flex-start;flex-direction:column}
+  .cur-note{font-size:13px}
+}
+
+/* ---------- home · AI concierge Q&A (client-side, grounded in confirmed site facts) ---------- */
+.qa-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) var(--pad) clamp(60px,7.4vw,108px)}
+.qa-wrap{max-width:1180px;margin:0 auto}
+.qa-head .s-title{margin-top:12px}
+.qa-head .s-lede{max-width:58ch}
+.qa-card{margin-top:clamp(22px,3vw,36px);border:1px solid var(--line);background:#FFFFFF;min-width:0}
+.qa-chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 14px}
+.qa-chip{display:inline-flex;align-items:center;min-height:40px;max-width:100%;padding:7px 13px;border:1px solid var(--line-soft);background:#FFFFFF;font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.015em;line-height:1.4;color:var(--ink);text-align:left;transition:border-color .2s,background .2s,color .2s}
+.qa-chip:hover{border-color:var(--line);background:var(--wash)}
+.qa-chip.is-on{border-color:var(--line);background:var(--ink);color:#FFFFFF}
+.qa-form{display:flex;align-items:stretch;gap:10px;margin:0 16px;padding:14px 0 16px;border-top:1px solid var(--line-soft)}
+.qa-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qa-input{flex:1 1 auto;min-width:0;width:100%;height:46px;padding:0 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-family:var(--serif);font-size:18px;line-height:1.4;color:var(--ink);-webkit-appearance:none;appearance:none}
+.qa-input::placeholder{color:#9C968E;font-style:italic}
+.qa-input:focus{outline:none;box-shadow:inset 0 -1px 0 0 var(--ink)}
+.qa-send{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:#FFFFFF;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.2;white-space:nowrap;transition:background .2s}
+.qa-send:hover{background:#000000}
+.qa-thread{padding:0 16px}
+.qa-thread:empty{display:none}
+.qa-q-row{padding:18px 0 14px}
+.qa-who{display:block;font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.qa-q-text{margin-top:4px;font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
+.qa-a-row{padding:16px 0 18px;border-top:1px solid var(--line-soft)}
+.qa-a-text{margin-top:4px;font-family:var(--serif);font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:66ch;overflow-wrap:anywhere}
+.qa-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.qa-wa{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px;border:1px solid var(--ink);background:#FFFFFF;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1.2;color:var(--ink);transition:background .2s,color .2s}
+.qa-wa:hover{background:var(--wash)}
+.qa-wa.is-emph{background:var(--ink);color:#FFFFFF}
+.qa-wa.is-emph:hover{background:#000000}
+.qa-hint{font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.65;color:var(--muted);margin:0;max-width:46ch}
+.qa-note{padding:12px 16px 14px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.65;color:var(--muted)}
+:lang(zh) .qa-q-text,:lang(ja) .qa-q-text{letter-spacing:.03em;line-height:1.45}
+:lang(zh) .qa-a-text,:lang(ja) .qa-a-text{font-size:15.5px;letter-spacing:.02em;line-height:1.95}
+:lang(zh) .qa-chip,:lang(ja) .qa-chip{letter-spacing:.02em}
+:lang(ko) .qa-q-text{line-height:1.4}
+:lang(ko) .qa-a-text{font-size:15.5px;line-height:1.9}
+:lang(zh) .qa-hint,:lang(ja) .qa-hint,:lang(ko) .qa-hint,:lang(zh) .qa-note,:lang(ja) .qa-note,:lang(ko) .qa-note,:lang(zh) .qa-who,:lang(ja) .qa-who,:lang(ko) .qa-who{font-style:normal}
+@media (min-width:900px){
+  .qa-wrap{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,5vw,84px);align-items:start}
+  .qa-head{position:sticky;top:calc(var(--hdr) + 28px)}
+  .qa-card{margin-top:0}
+  .qa-chips{padding:20px 22px 16px}
+  .qa-form{margin:0 22px;padding:16px 0 18px}
+  .qa-thread{padding:0 22px}
+  .qa-note{padding:13px 22px 15px}
+}
 </style>
 <script>
 (function(){
@@ -2056,6 +2124,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rvShowLess: 'Show less',
         formTitle: 'Booking request',
         packageLabel: 'Package',
+        curLabel: 'Currency',
+        curNote: 'Reference estimate · billed in KRW',
         priceFrom: 'From',
         walkK: 'On foot',
         walkBadge: 'All stops within walking distance — every studio and add-on is 0–15 minutes on foot from its subway exit.',
@@ -2173,7 +2243,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqChannel: 'Reply on',
         reqNote: 'Anything to prepare',
         reqTotal: 'Estimated total',
-        reqUsdNote: 'US dollars are approximate, at ₩1,400 = US$1. Nothing is charged on this page.',
+        reqUsdNote: 'Other currencies are reference estimates only — the booking is billed in KRW. Nothing is charged on this page.',
+
         reqSubmit: 'Create my request',
         reqSummaryTitle: 'Your request is ready',
         reqSummarySub: 'Send it to us on {channel}. We hold the slot for 24 hours and reply with a confirmed quote within one business day.',
@@ -2197,7 +2268,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvHead: 'SEOUL GLOW TRIP — Booking summary',
         rsvNote: 'Note',
         rsvMailSubj: 'Booking request — SEOUL GLOW TRIP',
-        rsvUsdNote: 'US dollars are approximate, at ₩1,400 = US$1.',
+        rsvUsdNote: 'Currency guide: reference estimate, billed in KRW.',
+
         rsvCopyFail: 'Copy is blocked here — select the summary above and copy it.',
         rsvFlex: 'Flexible',
         rsvNone: 'None',
@@ -3145,6 +3217,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'Photographs of the studio and its sessions, supplied by DASEEBOM STUDIO for this introduction. Tap any photograph to see it larger.'
       }
       ],
+      qa: {"kicker": "Concierge Q&A · Ask anything", "title": "Ask about your day in Seoul", "lede": "Straight answers from our confirmed studio notes — payments, languages, timing, prep, pickup and more. Tap a question or type your own. Nothing is sent until you choose WhatsApp.", "placeholder": "Type your question — e.g. “How much is airport pickup?”", "ask": "Ask", "you": "You asked", "bot": "Concierge", "wa": "Ask on WhatsApp", "waHint": "Prefer a person? The same question goes to our team on WhatsApp — replies within ~2h.", "fallbackHint": "Send it to our team on WhatsApp — we reply within ~2h.", "fallback": "I don’t have a confirmed answer for that in my notes yet. Send it to our team on WhatsApp and we will reply within about 2 hours.", "note": "Every answer is written from our confirmed studio and policy notes — no guesses, no outside calls.", "chipsAria": "Frequently asked questions — tap to ask", "chips": {"booking": "How does booking & PayPal work?", "language": "Do studios speak English / Japanese / Chinese?", "group": "Can I come alone or with a friend?", "duration": "How long is each package?", "prep": "How should I prep my face and hair?", "cancel": "What if I’m late or need to cancel?", "pickup": "How much is airport pickup?", "luggage": "Can I bring luggage / what if it rains?"}, "answers": {"booking": "Send a booking request with your date, a first and second choice time, your guests, district and any add-ons. Nothing is charged on this page. We check the studio’s slot first, then reply with a confirmed quote within one business day. Once confirmed, the full amount is paid in advance in KRW or USD by card, bank transfer or PayPal (direct PayPal invoice). Your slot is held from that moment, and there is nothing to settle at the studio on the day.", "language": "Our main studios — CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB and EYES'U Studio — work in English, Chinese and Japanese. STICKAROUND (the Signature portrait in Seongsu) offers simple Japanese, with a translator as needed, and handles English and other languages through a translator app, with SEOUL GLOW TRIP assisting if a detailed explanation is needed. PARKJUN BEAUTYLAB also speaks Spanish, SAM STUDIO · Jongno answers in English, and DASEEBOM STUDIO speaks French and basic English with our live translation support.", "group": "Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm.", "duration": "Glow Essential runs 2.5–3 hours, Seoul Glow Signature 4–5 hours, and Seoul Glow VIP Private 6–7 hours. Studios are open 10:00–19:00 and closed on Mondays. First studio slots run from 09:30 to 15:00 — give a first and a backup time in your request and we confirm the exact start.", "prep": "Come with bare skin or light makeup, skip coloured contact lenses if you can, and wear a white or neutral top. Arrive with clean, dry hair — no heavy wax or oil — and a button-down or wide-neck top so your hair & makeup stays intact. VIP guests shoot two concepts, so bring one backup outfit in solid, neutral tones. Arrive 5–10 minutes early and wear comfortable walking shoes.", "cancel": "Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are non-refundable. Arriving more than 15 minutes late shortens that session by the time lost. If a studio or severe weather disrupts the day, choose a full reschedule or a full refund. Message us on WhatsApp, KakaoTalk or email before the 24-hour mark.", "pickup": "Private Airport Pickup is {pickup} per car — one flat rate per car (up to 3 guests, Incheon Airport → your Seoul hotel), never multiplied by guests. Add it on the Package page; final timing and any late-night surcharge are confirmed after you send your flight details.", "luggage": "We don’t arrange luggage storage ourselves — each studio is different, so message us on WhatsApp with your luggage details before booking and we will check that studio for your date. If rain or severe weather makes the day unsafe, you can choose a full reschedule or a full refund.", "price": "The three packages are Glow Essential {p_essential}, Seoul Glow Signature {p_signature} and Seoul Glow VIP Private {p_vip} per person. Add-ons are priced per person, except Private Airport Pickup, which is a flat {pickup} per car. Prices are billed in KRW; the other currencies are reference estimates only.", "district": "One day runs in one district. Myeongdong: CAN BEAUTY (personal colour) and CHUNG STUDIO (portrait). Seongsu: PARKJUN BEAUTYLAB (hair & makeup), STICKAROUND (Signature portrait) and EYES'U STUDIO (VIP portrait). Jongno · Anguk: SAM STUDIO · Jongno (profile portrait, Jonggak Station Exit 11) and DASEEBOM STUDIO (VIP hair & makeup). Stops in a district are a short walk or a 10–15 minute bus or taxi ride apart.", "photo": "Studio portraits are retouched and delivered online; each studio’s delivery schedule is written in your booking confirmation. Signature includes one concept at your district’s partner studio (STICKAROUND in Seongsu); VIP includes the premium upgrade — two concepts, 10 retouched images and all originals. Booking directly on this site adds two extra retouched photos to Signature and VIP. The Lookbook PDF arrives within 24 hours and the 15-second Reel within 48 hours.", "color": "Personal colour is a 60-minute one-to-one session: a consultant drapes the colours that suit your skin, and you keep the printed colour card plus a palette shopping list PDF for Olive Young & CHICOR.", "makeup": "K-beauty hair & makeup is 90 minutes, built around the colour palette you found that morning and set to last the day.", "addons": "Add-ons depend on your district and are priced per person, except Private Airport Pickup — one flat {pickup} per car. Examples: Shopping route ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15-Second Seoul Glow Reel ₩49,000 · Skin Spa Myeongdong facial from ₩132,000 · LEESLE norigae class ₩30,000 · Eorayeon hand-carved seal ₩30,000 · Mano Lab leather class ₩70,000. Everything available is listed on the Package page once you pick a district.", "contact": "WhatsApp or KakaoTalk +82 10-4851-0451 · email abcabcassd@naver.com · Instagram @seoulglowtrip.official. We reply within about 2 hours on WhatsApp, KakaoTalk or email, and every booking is confirmed with the studio before you pay."}},
       policy: {
         "kicker": "Booking policy",
         "title": "Cancellation, refunds & late arrivals",
@@ -3241,6 +3314,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rvShowLess: '收起',
         formTitle: '预约咨询',
         packageLabel: '套餐',
+        curLabel: '货币',
+        curNote: '参考换算 · 以韩元（KRW）结算',
         priceFrom: '起',
         walkK: '步行可达',
         walkBadge: '所有站点都可步行到达——每个工作室与加选体验，从最近的地铁出口步行 0–15 分钟。',
@@ -3358,7 +3433,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqChannel: '回复渠道',
         reqNote: '需要准备的事',
         reqTotal: '预估合计',
-        reqUsdNote: '美元为约数，按 ₩1,400 = US$1 折算。这里不产生任何费用。',
+        reqUsdNote: '其他货币仅为参考换算，最终以韩元（KRW）结算。本页面不收取任何费用。',
+
         reqSubmit: '生成预约请求',
         reqSummaryTitle: '请求卡已生成',
         reqSummarySub: '请通过 {channel} 发给我们。名额保留 24 小时，我们在一个工作日内回复确认报价。',
@@ -3382,7 +3458,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvHead: 'SEOUL GLOW TRIP — 预约摘要',
         rsvNote: '备注',
         rsvMailSubj: '预约申请 — SEOUL GLOW TRIP',
-        rsvUsdNote: '美元为近似值，按 ₩1,400 = US$1 换算。',
+        rsvUsdNote: '货币说明：参考换算，以韩元（KRW）结算。',
+
         rsvCopyFail: '这里无法自动复制——请选中上面的摘要手动复制。',
         rsvFlex: '时间灵活',
         rsvNone: '无',
@@ -4330,6 +4407,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室与其拍摄作品照片由 DASEEBOM STUDIO 提供，仅用于本站介绍。点击照片可放大查看。'
       }
       ],
+      qa: {"kicker": "礼宾问答 · 什么都可以问", "title": "关于你在首尔的一天，直接问", "lede": "答案全部来自已确认的工作室与政策说明——付款、语言、时长、准备、接送等。点一个问题，或直接输入你的问题。在你选择 WhatsApp 之前，不会发送任何内容。", "placeholder": "输入你的问题，例如“机场接送多少钱？”", "ask": "提问", "you": "你的问题", "bot": "礼宾", "wa": "在 WhatsApp 上询问", "waHint": "想找真人？同样的问题会通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallbackHint": "把问题通过 WhatsApp 发给我们的团队，约 2 小时内回复。", "fallback": "我的笔记里还没有这个问题的确认答案。请通过 WhatsApp 发给我们的团队，我们会在约 2 小时内回复。", "note": "所有回答均依据已确认的工作室与政策说明——不猜测，不调用外部服务。", "chipsAria": "常见问题——点击即可提问", "chips": {"booking": "如何预约和用 PayPal 付款？", "language": "工作室会说英语、日语或中文吗？", "group": "可以一个人来，或和朋友一起吗？", "duration": "每个套餐多长时间？", "prep": "脸和头发要怎么准备？", "cancel": "迟到了或要取消怎么办？", "pickup": "机场接送多少钱？", "luggage": "可以带行李吗？下雨怎么办？"}, "answers": {"booking": "在这里提交预约请求：日期、第一和第二希望时间、人数、地区和加购项目。本页面不收取任何费用。我们先向工作室确认名额，并在一个工作日内回复确认报价。确认后，全额需以韩元或美元预付，支持刷卡、银行转账或 PayPal（直接发送 PayPal 账单）。名额自那一刻起为你保留，当天在工作室无需再付款。", "language": "我们的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英语、中文和日语沟通。STICKAROUND（圣水的 Signature 肖像）提供简单日语（必要时使用翻译），英语及其他语言通过翻译 App 沟通，如需详细说明 SEOUL GLOW TRIP 会协助。PARKJUN BEAUTYLAB 还会说西班牙语，SAM STUDIO · 钟路可用英语，DASEEBOM STUDIO 会说法语和基础英语，并配有我们的实时翻译支持。", "group": "非常欢迎一位客人单独前来——工作室都是私密的，一人预约很常见。情侣和朋友可以一起预约；根据当天工作室的容量，可接待两位、三位或更多客人，请告知你们的人数，我们会为你确认。", "duration": "Glow Essential 约 2.5–3 小时，Seoul Glow Signature 约 4–5 小时，Seoul Glow VIP Private 约 6–7 小时。工作室营业时间 10:00–19:00，周一休息。首个工作室时段为 09:30 至 15:00——请在请求中填写第一和备选时间，我们会确认确切开始时间。", "prep": "请素颜或淡妆前来，尽量摘掉彩色隐形眼镜，并穿白色或中性色上衣。头发请洗净吹干——不要抹厚重的发蜡或发油——穿衬衫领或宽领上衣，方便造型后保持发型。VIP 客人拍摄两个概念，请多带一套纯色、中性色备用服装。请提前 5–10 分钟到达，并穿舒适的步行鞋。", "cancel": "首个工作室预约开始前 24 小时以上可免费取消或改期。24 小时内取消或未到场不予退款。迟到超过 15 分钟，该场次会按迟到时间相应缩短。如遇工作室或恶劣天气影响，可选择全额改期或全额退款。请在 24 小时前通过 WhatsApp、KakaoTalk 或邮件联系我们。", "pickup": "私人机场接送为每车 {pickup}——按车计费的固定价格（最多 3 位客人，仁川机场 → 首尔酒店），不按人数乘以倍数。请在套餐页面加购；发送航班信息后，我们会确认最终时间和可能的深夜附加费。", "luggage": "我们不代存行李——每家工作室情况不同，请在预约前通过 WhatsApp 告诉我们行李情况，我们会为你核实当天的工作室。如果下雨或恶劣天气使行程不安全，可选择全额改期或全额退款。", "price": "三个套餐为 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加购按人计价，私人机场接送除外，为每车固定 {pickup}。价格以韩元结算，其他货币仅供参考。", "district": "一天只在一个地区。明洞：CAN BEAUTY（个人色彩）和 CHUNG STUDIO（肖像）。圣水：PARKJUN BEAUTYLAB（发型与化妆）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。钟路 · 安国：SAM STUDIO · 钟路（证件照肖像，钟阁站 11 号出口）和 DASEEBOM STUDIO（VIP 发型与化妆）。同一地区内的各站步行几分钟，或乘公交、出租车 10–15 分钟。", "photo": "工作室肖像会精修后在线交付，各工作室的具体交付时间写在预约确认里。Signature 包含所在地区合作工作室的一个概念（圣水为 STICKAROUND）；VIP 包含高级升级——两个概念、10 张精修图和全部原片。在本站直接预约，Signature 和 VIP 额外加送两张精修照片。Lookbook PDF 在 24 小时内交付，15 秒 Reel 在 48 小时内交付。", "color": "个人色彩是 60 分钟的一对一诊断：顾问用色布找出最适合你肤色的颜色，你会带走打印的色彩卡，以及一份 Olive Young & CHICOR 购物清单 PDF。", "makeup": "韩式发型与化妆约 90 分钟，围绕你上午测出的色彩搭配来打造，并保持一整天。", "addons": "加购项目因地区而异，按人计价，私人机场接送除外——每车固定 {pickup}。例如：购物路线 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部护理 ₩132,000 起 · LEESLE 诺里开体验 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革体验 ₩70,000。选定地区后，套餐页面会列出全部可选项目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 邮箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。通过 WhatsApp、KakaoTalk 或邮件，我们约 2 小时内回复；每个预约都会先与工作室确认后再付款。"}},
       policy: {
         "kicker": "预约政策",
         "title": "取消、退款与迟到规定",
@@ -4426,6 +4504,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rvShowLess: '收起',
         formTitle: '預約諮詢',
         packageLabel: '方案',
+        curLabel: '貨幣',
+        curNote: '參考換算 · 以韓元（KRW）結算',
         priceFrom: '起',
         walkK: '步行可達',
         walkBadge: '所有站點都可步行抵達——每間工作室與加選體驗，從最近的地鐵出口步行 0–15 分鐘。',
@@ -4543,7 +4623,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqChannel: '回覆管道',
         reqNote: '需要準備的事',
         reqTotal: '預估合計',
-        reqUsdNote: '美元為約數，按 ₩1,400 = US$1 折算。這裡不產生任何費用。',
+        reqUsdNote: '其他貨幣僅為參考換算，最終以韓元（KRW）結算。本頁面不收取任何費用。',
+
         reqSubmit: '生成預約請求',
         reqSummaryTitle: '請求卡已生成',
         reqSummarySub: '請透過 {channel} 發給我們。名額保留 24 小時，我們在一個工作日內回覆確認報價。',
@@ -4567,7 +4648,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvHead: 'SEOUL GLOW TRIP — 預約摘要',
         rsvNote: '備註',
         rsvMailSubj: '預約申請 — SEOUL GLOW TRIP',
-        rsvUsdNote: '美元為近似值，按 ₩1,400 = US$1 換算。',
+        rsvUsdNote: '貨幣說明：參考換算，以韓元（KRW）結算。',
+
         rsvCopyFail: '這裡無法自動複製——請選取上面的摘要手動複製。',
         rsvFlex: '時間彈性',
         rsvNone: '無',
@@ -5515,6 +5597,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: '工作室與其拍攝作品照片由 DASEEBOM STUDIO 提供，僅用於本站介紹。點一下照片即可放大查看。'
       }
       ],
+      qa: {"kicker": "禮賓問答 · 什麼都可以問", "title": "關於你在首爾的一天，直接問", "lede": "答案全部來自已確認的工作室與政策說明——付款、語言、時間、準備、接送等。點一個問題，或直接輸入你的問題。在你選擇 WhatsApp 之前，不會發送任何內容。", "placeholder": "輸入你的問題，例如「機場接送多少錢？」", "ask": "提問", "you": "你的問題", "bot": "禮賓", "wa": "在 WhatsApp 上詢問", "waHint": "想找真人？同樣的問題會透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallbackHint": "把問題透過 WhatsApp 發給我們的團隊，約 2 小時內回覆。", "fallback": "我的筆記裡還沒有這個問題的確認答案。請透過 WhatsApp 發給我們的團隊，我們會在約 2 小時內回覆。", "note": "所有回答均依據已確認的工作室與政策說明——不猜測，不呼叫外部服務。", "chipsAria": "常見問題——點擊即可提問", "chips": {"booking": "如何預約和用 PayPal 付款？", "language": "工作室會說英語、日語或中文嗎？", "group": "可以一個人來，或和朋友一起嗎？", "duration": "每個套餐多長時間？", "prep": "臉和頭髮要怎麼準備？", "cancel": "遲到了或要取消怎麼辦？", "pickup": "機場接送多少錢？", "luggage": "可以帶行李嗎？下雨怎麼辦？"}, "answers": {"booking": "在這裡提交預約請求：日期、第一和第二希望時間、人數、地區和加購項目。本頁面不收取任何費用。我們先向工作室確認名額，並在一個工作天內回覆確認報價。確認後，全額需以韓元或美元預付，支援刷卡、銀行轉帳或 PayPal（直接發送 PayPal 帳單）。名額自那一刻起為你保留，當天在工作室無需再付款。", "language": "我們的主要工作室——CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB 和 EYES'U Studio——可用英語、中文和日語溝通。STICKAROUND（聖水的 Signature 肖像）提供簡單日語（必要時使用翻譯），英語及其他語言透過翻譯 App 溝通，如需詳細說明 SEOUL GLOW TRIP 會協助。PARKJUN BEAUTYLAB 還會說西班牙語，SAM STUDIO · 鐘路可用英語，DASEEBOM STUDIO 會說法語和基礎英語，並配有我們的即時翻譯支援。", "group": "非常歡迎一位客人單獨前來——工作室都是私密的，一人預約很常見。情侶和朋友可以一起預約；依當天工作室的容量，可接待兩位、三位或更多客人，請告知你們的人數，我們會為你確認。", "duration": "Glow Essential 約 2.5–3 小時，Seoul Glow Signature 約 4–5 小時，Seoul Glow VIP Private 約 6–7 小時。工作室營業時間 10:00–19:00，週一休息。首個工作室時段為 09:30 至 15:00——請在請求中填寫第一和備選時間，我們會確認確切開始時間。", "prep": "請素顏或淡妝前來，盡量摘掉彩色隱形眼鏡，並穿白色或中性色上衣。頭髮請洗淨吹乾——不要抹厚重的髮蠟或髮油——穿襯衫領或寬領上衣，方便造型後保持髮型。VIP 客人拍攝兩個概念，請多帶一套純色、中性色備用服裝。請提前 5–10 分鐘到達，並穿舒適的步行鞋。", "cancel": "首個工作室預約開始前 24 小時以上可免費取消或改期。24 小時內取消或未到場不予退款。遲到超過 15 分鐘，該場次會按遲到時間相應縮短。如遇工作室或惡劣天氣影響，可選擇全額改期或全額退款。請在 24 小時前透過 WhatsApp、KakaoTalk 或郵件聯絡我們。", "pickup": "私人機場接送為每車 {pickup}——按車計費的固定價格（最多 3 位客人，仁川機場 → 首爾酒店），不按人數乘以倍數。請在方案頁面加購；發送航班資訊後，我們會確認最終時間和可能的深夜附加費。", "luggage": "我們不代存行李——每家工作室情況不同，請在預約前透過 WhatsApp 告訴我們行李情況，我們會為你核實當天的工作室。如果下雨或惡劣天氣使行程不安全，可選擇全額改期或全額退款。", "price": "三個方案為 Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（每人）。加購按人計價，私人機場接送除外，為每車固定 {pickup}。價格以韓元結算，其他貨幣僅供參考。", "district": "一天只在一個地區。明洞：CAN BEAUTY（個人色彩）和 CHUNG STUDIO（肖像）。聖水：PARKJUN BEAUTYLAB（髮型與化妝）、STICKAROUND（Signature 肖像）和 EYES'U STUDIO（VIP 肖像）。鐘路 · 安國：SAM STUDIO · 鐘路（證件照肖像，鐘閣站 11 號出口）和 DASEEBOM STUDIO（VIP 髮型與化妝）。同一地區內的各站步行幾分鐘，或乘公車、計程車 10–15 分鐘。", "photo": "工作室肖像會精修後線上交付，各工作室的具體交付時間寫在預約確認裡。Signature 包含所在地區合作工作室的一個概念（聖水為 STICKAROUND）；VIP 包含高級升級——兩個概念、10 張精修圖和全部原片。在本站直接預約，Signature 和 VIP 額外加送兩張精修照片。Lookbook PDF 在 24 小時內交付，15 秒 Reel 在 48 小時內交付。", "color": "個人色彩是 60 分鐘的一對一診斷：顧問用色布找出最適合你膚色的顏色，你會帶走列印的色彩卡，以及一份 Olive Young & CHICOR 購物清單 PDF。", "makeup": "韓式髮型與化妝約 90 分鐘，圍繞你上午測出的色彩搭配來打造，並保持一整天。", "addons": "加購項目因地區而異，按人計價，私人機場接送除外——每車固定 {pickup}。例如：購物路線 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15 秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa 面部護理 ₩132,000 起 · LEESLE 諾里開體驗 ₩30,000 · Eorayeon 手工刻章 ₩30,000 · Mano Lab 皮革體驗 ₩70,000。選定地區後，方案頁面會列出全部可選項目。", "contact": "WhatsApp 或 KakaoTalk +82 10-4851-0451 · 郵箱 abcabcassd@naver.com · Instagram @seoulglowtrip.official。透過 WhatsApp、KakaoTalk 或郵件，我們約 2 小時內回覆；每個預約都會先與工作室確認後再付款。"}},
       policy: {
         "kicker": "預約政策",
         "title": "取消、退款與遲到規定",
@@ -5611,6 +5694,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rvShowLess: '閉じる',
         formTitle: '予約リ⁠ク⁠エ⁠ス⁠ト',
         packageLabel: 'パ⁠ッ⁠ケ⁠ー⁠ジ',
+        curLabel: '通貨',
+        curNote: '参考目安 · お支払いは韓国ウォン（KRW）',
         priceFrom: '料金',
         walkK: '徒歩圏内',
         walkBadge: 'すべての立ち寄り先は徒歩圏内——各ス⁠タ⁠ジ⁠オ・追加体験は最寄り駅の出口から徒歩0〜15分です。',
@@ -5728,7 +5813,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         reqChannel: '返信方法',
         reqNote: '準備しておくこと',
         reqTotal: '概算合計',
-        reqUsdNote: '米ド⁠ルは概算です（₩1,400 = US$1）。ここでは料金は発生しません。',
+        reqUsdNote: '他の通貨は参考目安で、お支払いは韓国ウォン（KRW）です。このページでは料金は発生しません。',
+
         reqSubmit: 'リ⁠ク⁠エ⁠ス⁠トを作成',
         reqSummaryTitle: 'リ⁠ク⁠エ⁠ス⁠トができました',
         reqSummarySub: '{channel} でお送りください。24時間お席を仮押さえし、一営業日以内に確定見積りをお返しします。',
@@ -5752,7 +5838,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rsvHead: 'SEOUL GLOW TRIP — 予約内容のまとめ',
         rsvNote: 'メ⁠モ',
         rsvMailSubj: 'ご予約リ⁠ク⁠エ⁠ス⁠ト — SEOUL GLOW TRIP',
-        rsvUsdNote: '米ド⁠ルは概算です（₩1,400 = US$1）。',
+        rsvUsdNote: '通貨について：参考目安・お支払いは韓国ウォン（KRW）です。',
+
         rsvCopyFail: 'ここでは自動コ⁠ピ⁠ーが使えません。上のまとめを選んでコ⁠ピ⁠ーしてください。',
         rsvFlex: '指定なし',
         rsvNone: 'なし',
@@ -6700,6 +6787,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         note: 'ス⁠タ⁠ジ⁠オと撮影作品の写真は DASEEBOM STUDIO が本紹介のために提供したものです。写真をタ⁠ッ⁠プすると大きく表示されます。'
       }
       ],
+      qa: {"kicker": "コンシェルジュ Q&A · なんでもご質問ください", "title": "ソウルでの一日について、その場でお答えします", "lede": "確認済みのスタジオ・ポリシー情報だけからお答えします — 支払い、言語、所要時間、準備、送迎など。質問をタップするか、自由に入力してください。WhatsApp を選ぶまで何も送信されません。", "placeholder": "質問を入力 — 例：「空港送迎はいくら？」", "ask": "質問する", "you": "ご質問", "bot": "コンシェルジュ", "wa": "WhatsApp で質問する", "waHint": "担当者と話したい方は、同じ質問が WhatsApp でチームに届きます（約2時間以内に返信）。", "fallbackHint": "WhatsApp でチームにお送りください。約2時間以内に返信します。", "fallback": "この質問の確定した回答をまだ持っていません。WhatsApp でチームにお送りいただければ、約2時間以内にご返信します。", "note": "回答は確認済みのスタジオ・ポリシー情報のみに基づきます — 推測や外部呼び出しはありません。", "chipsAria": "よくある質問 — タップして質問", "chips": {"booking": "予約とPayPalでの支払いは？", "language": "英語・日本語・中国語は通じますか？", "group": "一人でも、友人と一緒でも大丈夫？", "duration": "各パッケージの所要時間は？", "prep": "顔と髪の準備はどうすればいい？", "cancel": "遅刻・キャンセルはどうなる？", "pickup": "空港送迎の料金は？", "luggage": "荷物の持ち込みは？雨の日は？"}, "answers": {"booking": "日付、第1・第2希望の時間、人数、地区、追加オプションを入力して予約リクエストを送ってください。このページでは料金は発生しません。まずスタジオの空きを確認し、1営業日以内に確定見積もりでご返信します。確定後、全額を韓国ウォンまたは米ドルで前払い（カード・銀行振込・PayPal／直接 PayPal 請求書）いただきます。その時点で枠を確保し、当日スタジオでの支払いはありません。", "language": "主要スタジオ — CAN BEAUTY、Chung Studio、PARKJUN BEAUTYLAB、EYES'U Studio — は英語・中国語・日本語に対応しています。STICKAROUND（聖水の Signature ポートレート）は簡単な日本語（必要に応じて翻訳機）で対応し、英語その他の言語は翻訳アプリで対応、詳しい説明が必要な場合は SEOUL GLOW TRIP がサポートします。PARKJUN BEAUTYLAB はスペイン語も可能、SAM STUDIO · 鍾路は英語対応、DASEEBOM STUDIO はフランス語と基本の英語に対応し、ライブ翻訳でサポートします。", "group": "お一人様も大歓迎です — スタジオは貸切制なので、お一人のご予約もよくあります。カップルやご友人同士も一緒に予約できます。2〜3名以上はその日のスタジオの受入人数に応じてご案内できるので、人数をお知らせいただければ確認します。", "duration": "Glow Essential は 2.5〜3時間、Seoul Glow Signature は 4〜5時間、Seoul Glow VIP Private は 6〜7時間です。スタジオは 10:00–19:00（月曜定休）。最初のスタジオ枠は 09:30〜15:00 です — リクエストで第1・第2希望時間を指定してください。正確な開始時間はこちらで確定します。", "prep": "すっぴんか薄化粧でお越しください。できればカラコンは外し、白や中性色のトップスを。髪は洗って乾かした状態で — 重いワックスやオイルはつけずに — 襟のある服や広い襟のトップスだと、ヘアメイク後も崩れにくいです。VIP の方は2コンセプト撮影なので、無地・中性色の着替えを1セットお持ちください。5〜10分前到着、歩きやすい靴でどうぞ。", "cancel": "最初のスタジオ予約の24時間前までは、無料でキャンセル・日程変更ができます。24時間以内のキャンセルや無連絡不参加は返金できません。15分以上の遅刻は、遅れた分だけそのセッションが短くなります。スタジオの都合や悪天候の場合は、全額日程変更または全額返金をお選びいただけます。24時間前までに WhatsApp・KakaoTalk・メールでご連絡ください。", "pickup": "プライベート空港送迎は1台 {pickup} — 1台あたりの定額（最大3名、仁川空港 → ソウルのホテル）で、人数分倍にはなりません。パッケージページで追加できます。フライト情報をお送りいただいた後に、最終的な時間と深夜料金の有無を確認します。", "luggage": "荷物預かりは当社では手配していません — スタジオごとに異なるため、ご予約前に WhatsApp で荷物の内容をお知らせください。その日のスタジオに確認します。雨や悪天候で一日が危険な場合は、全額日程変更または全額返金をお選びいただけます。", "price": "3つのパッケージは Glow Essential {p_essential}、Seoul Glow Signature {p_signature}、Seoul Glow VIP Private {p_vip}（お一人様）。追加オプションはお一人様料金ですが、プライベート空港送迎のみ1台定額 {pickup} です。料金は韓国ウォンでのお支払いとなり、他の通貨は参考目安です。", "district": "一日はひとつの地区で完結します。明洞：CAN BEAUTY（パーソナルカラー）と CHUNG STUDIO（ポートレート）。聖水：PARKJUN BEAUTYLAB（ヘア＆メイク）、STICKAROUND（Signature ポートレート）、EYES'U STUDIO（VIP ポートレート）。鍾路・安国：SAM STUDIO · 鍾路（プロフィールポートレート、鐘閣駅11番出口）と DASEEBOM STUDIO（VIP ヘア＆メイク）。同じ地区内の移動は徒歩か、バス・タクシーで10〜15分です。", "photo": "スタジオのポートレートはレタッチ後オンラインでお届けし、各スタジオのお届け時期は予約確認書に記載します。Signature は各地区の提携スタジオでの1コンセプト（聖水は STICKAROUND）、VIP はプレミアムアップグレード（2コンセプト、レタッチ10枚、オリジナル全データ）が含まれます。このサイトから直接ご予約の Signature と VIP には、レタッチ写真が2枚追加されます。Lookbook PDF は24時間以内、15秒 Reel は48時間以内にお届けします。", "color": "パーソナルカラーは60分のマンツーマン診断。コンサルタントが似合う色をドレープで見つけ、印刷したカラーカードと、Olive Young & CHICOR 用のパレット買い物リスト PDF をお持ち帰りいただけます。", "makeup": "Kビューティーのヘア＆メイクは90分。その朝に見つけたカラーパレットに合わせて仕上げ、一日もつようにセットします。", "addons": "追加オプションは地区によって異なり、お一人様料金です（プライベート空港送迎のみ1台定額 {pickup}）。例：ショッピングルート ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15秒 Seoul Glow Reel ₩49,000 · 明洞 Skin Spa フェイシャル ₩132,000〜 · LEESLE ノリゲ体験 ₩30,000 · Eorayeon 手彫り印鑑 ₩30,000 · Mano Lab レザー体験 ₩70,000。地区を選ぶと、パッケージページにすべてのオプションが表示されます。", "contact": "WhatsApp または KakaoTalk +82 10-4851-0451 · メール abcabcassd@naver.com · Instagram @seoulglowtrip.official。WhatsApp・KakaoTalk・メールで約2時間以内に返信し、ご予約は必ずスタジオに確認してからお支払いいただきます。"}},
       policy: {
         "kicker": "予約ポ⁠リ⁠シ⁠ー",
         "title": "キ⁠ャ⁠ン⁠セ⁠ル・返金・遅刻について",
@@ -6796,6 +6884,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "rvShowLess": "접기",
         "formTitle": "예약 요청",
         "packageLabel": "패키지",
+        "curLabel": "통화",
+        "curNote": "참고 환산 · 결제는 원화(KRW)",
         "priceFrom": "부터",
         "walkK": "도보",
         "walkBadge": "모든 코스가 도보권 — 스튜디오와 추가 체험 모두 지하철 출구에서 도보 0~15분 거리입니다.",
@@ -6913,7 +7003,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "reqChannel": "답변 받을 곳",
         "reqNote": "준비할 사항",
         "reqTotal": "예상 합계",
-        "reqUsdNote": "미달러는 ₩1,400 = US$1 기준의 참고 금액입니다. 이 페이지에서는 어떤 결제도 이루어지지 않습니다.",
+        "reqUsdNote": "다른 통화는 참고 환산이며 결제는 원화(KRW) 기준입니다. 이 페이지에서는 어떤 결제도 이루어지지 않습니다.",
+
         "reqSubmit": "요청서 만들기",
         "reqSummaryTitle": "요청서가 준비되었습니다",
         "reqSummarySub": "{channel}(으)로 보내 주세요. 24시간 동안 자리를 잡아 두고, 영업일 기준 1일 이내에 확정 견적으로 답변드립니다.",
@@ -6937,7 +7028,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "rsvHead": "SEOUL GLOW TRIP — 예약 요약",
         "rsvNote": "메모",
         "rsvMailSubj": "예약 요청 — SEOUL GLOW TRIP",
-        "rsvUsdNote": "미달러는 ₩1,400 = US$1 기준의 참고 금액입니다.",
+        "rsvUsdNote": "통화 안내: 참고 환산이며 결제는 원화(KRW) 기준입니다.",
+
         "rsvCopyFail": "이곳에서는 복사가 차단되어 있습니다 — 위 요약을 선택해 복사해 주세요.",
         "rsvFlex": "협의 가능",
         "rsvNone": "없음",
@@ -8611,6 +8703,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "note": "스튜디오와 세션의 사진으로, 이 소개를 위해 DASEEBOM STUDIO에서 제공했습니다. 사진을 탭하면 크게 볼 수 있습니다."
         }
        ],
+      "qa": {"kicker": "컨시어지 Q&A · 무엇이든 물어보세요", "title": "서울에서의 하루, 바로 물어보세요", "lede": "확정된 스튜디오·정책 안내만으로 즉시 답해 드립니다 — 결제, 언어, 소요 시간, 준비물, 픽업 등. 질문을 누르거나 직접 입력하세요. WhatsApp을 선택하기 전에는 아무것도 전송되지 않습니다.", "placeholder": "질문을 입력하세요 — 예: “공항 픽업은 얼마인가요?”", "ask": "질문하기", "you": "내 질문", "bot": "컨시어지", "wa": "WhatsApp으로 질문하기", "waHint": "사람과 얘기하고 싶다면? 같은 질문이 WhatsApp으로 팀에 전달됩니다 — 약 2시간 내 답장.", "fallbackHint": "WhatsApp으로 팀에 보내 주세요 — 약 2시간 내 답장드립니다.", "fallback": "아직 이 질문에 대한 확정 답변을 제 안내에 가지고 있지 않습니다. WhatsApp으로 팀에 보내 주시면 약 2시간 내에 답장드립니다.", "note": "모든 답변은 확정된 스튜디오·정책 안내만 근거로 합니다 — 추측이나 외부 호출은 없습니다.", "chipsAria": "자주 묻는 질문 — 눌러서 질문하기", "chips": {"booking": "예약과 PayPal 결제는 어떻게 하나요?", "language": "스튜디오에서 영어·일본어·중국어가 되나요?", "group": "혼자 또는 친구와 함께 가도 되나요?", "duration": "패키지 소요 시간은 얼마나 되나요?", "prep": "얼굴과 머리는 어떻게 준비하나요?", "cancel": "늦거나 취소해야 하면 어떻게 되나요?", "pickup": "공항 픽업은 얼마인가요?", "luggage": "짐을 가져가도 되나요? 비 오면요?"}, "answers": {"booking": "날짜, 1·2순위 희망 시간, 인원, 지역, 추가 체험을 골라 예약 요청을 보내 주세요. 이 페이지에서는 어떤 결제도 일어나지 않습니다. 먼저 스튜디오 자리를 확인한 뒤 영업일 기준 1일 이내에 확정 견적으로 답변드립니다. 확정 후에는 전액을 원화 또는 미달러로 미리 결제합니다(카드·계좌이체·PayPal, PayPal 청구서 직접 발송). 그 시점부터 자리를 잡아 두며, 당일 스튜디오에서 결제할 것은 없습니다.", "language": "주요 스튜디오인 CAN BEAUTY, Chung Studio, PARKJUN BEAUTYLAB, EYES'U STUDIO는 영어·중국어·일본어로 소통합니다. STICKAROUND(성수의 Signature 화보)는 간단한 일본어(필요 시 번역기)로 안내하고, 영어 및 기타 언어는 번역 앱으로 소통하며, 자세한 설명이 필요하면 SEOUL GLOW TRIP이 돕습니다. PARKJUN BEAUTYLAB은 스페인어도 가능하고, SAM STUDIO · 종로는 영어로 답하며, DASEEBOM STUDIO는 프랑스어와 기초 영어에 저희 실시간 통역 지원을 더합니다.", "group": "혼자 오셔도 얼마든지 환영합니다 — 스튜디오가 프라이빗이라 1인 예약도 흔합니다. 커플이나 친구끼리도 함께 예약할 수 있고, 2~3명 이상은 그날 스튜디오 수용 인원에 따라 가능하니 인원을 알려 주시면 확인해 드립니다.", "duration": "Glow Essential은 2.5~3시간, Seoul Glow Signature는 4~5시간, Seoul Glow VIP Private은 6~7시간입니다. 스튜디오 운영 시간은 10:00–19:00, 월요일 휴무입니다. 첫 스튜디오 시간대는 09:30~15:00이니 요청서에 1순위와 예비 시간을 골라 주시면 정확한 시작 시간을 확인해 드립니다.", "prep": "민낯이나 옅은 메이크업으로 오시고, 가능하면 컬러 렌즈는 빼 주세요. 흰색이나 중성 톤 상의가 좋습니다. 머리는 감아 말린 상태로(왁스·오일은 최소로) 오시고, 셔츠나 넓은 넥라인 상의면 헤어·메이크업이 유지됩니다. VIP는 두 가지 컨셉을 찍으니 무채색·중성 톤 여벌 옷을 하나 챙겨 주세요. 5~10분 일찍 도착하고 편한 신발을 신으세요.", "cancel": "첫 스튜디오 예약 24시간 전까지는 무료로 취소·일정 변경이 가능합니다. 24시간 이내 취소와 노쇼는 환불되지 않습니다. 15분 이상 늦으면 늦은 시간만큼 해당 세션이 줄어듭니다. 스튜디오 사정이나 악천후로 일정이 어려우면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다. 24시간 전까지 WhatsApp·카카오톡·이메일로 알려 주세요.", "pickup": "프라이빗 공항 픽업은 차량당 {pickup}입니다 — 차량 한 대 기준 정액(최대 3명, 인천공항 → 서울 호텔)으로 인원수로 곱하지 않습니다. 패키지 페이지에서 추가할 수 있고, 항공편 정보를 보내 주시면 최종 시간과 심야 추가 요금 여부를 확인해 드립니다.", "luggage": "짐 보관은 저희가 따로 맡아 드리지 않습니다 — 스튜디오마다 달라서, 예약 전에 WhatsApp으로 짐 내용을 알려 주시면 그날의 스튜디오에 확인해 드립니다. 비나 악천후로 하루가 위험하면 전액 일정 변경 또는 전액 환불 중에 선택할 수 있습니다.", "price": "세 패키지는 Glow Essential {p_essential}, Seoul Glow Signature {p_signature}, Seoul Glow VIP Private {p_vip}(1인 기준)입니다. 추가 체험은 1인당 요금이고, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 결제는 원화(KRW) 기준이며 다른 통화는 참고 환산입니다.", "district": "하루 일정은 한 지역에서 진행됩니다. 명동: CAN BEAUTY(퍼스널컬러)와 CHUNG STUDIO(화보). 성수: PARKJUN BEAUTYLAB(헤어·메이크업), STICKAROUND(Signature 화보), EYES'U STUDIO(VIP 화보). 종로·안국: SAM STUDIO · 종로(프로필 화보, 종각역 11번 출구)와 DASEEBOM STUDIO(VIP 헤어·메이크업). 같은 지역 안의 이동은 도보 또는 버스·택시로 10~15분입니다.", "photo": "스튜디오 화보는 보정 후 온라인으로 전달되고, 스튜디오별 전달 일정은 예약 확정 안내에 적혀 있습니다. Signature는 해당 지역 파트너 스튜디오에서 1콘셉트(성수는 STICKAROUND), VIP는 프리미엄 업그레이드(2콘셉트·보정 10장·원본 전체)가 포함됩니다. 이 사이트에서 직접 예약하면 Signature와 VIP에 보정 사진 2장이 추가됩니다. 룩북 PDF는 24시간, 15초 릴스는 48시간 이내에 전달됩니다.", "color": "퍼스널컬러는 60분 1:1 진단입니다. 컨설턴트가 드레이프로 피부에 맞는 색을 찾아 주고, 출력한 컬러 카드와 Olive Young & CHICOR용 팔레트 쇼핑리스트 PDF를 가져가실 수 있습니다.", "makeup": "K-뷰티 헤어·메이크업은 90분이며, 그날 오전에 찾은 컬러 팔레트에 맞춰 하루 종일 유지되도록 마무리합니다.", "addons": "추가 체험은 지역에 따라 다르고 1인당 요금이며, 프라이빗 공항 픽업만 차량당 정액 {pickup}입니다. 예: 쇼핑 루트 ₩60,000 · Personal Glow Lookbook PDF ₩29,000 · 15초 Seoul Glow Reel ₩49,000 · 명동 Skin Spa 페이셜 ₩132,000부터 · LEESLE 노리개 체험 ₩30,000 · Eorayeon 손조각 도장 ₩30,000 · Mano Lab 가죽 체험 ₩70,000. 지역을 고르면 패키지 페이지에 가능한 모든 항목이 표시됩니다.", "contact": "WhatsApp 또는 카카오톡 +82 10-4851-0451 · 이메일 abcabcassd@naver.com · 인스타그램 @seoulglowtrip.official. WhatsApp·카카오톡·이메일로 약 2시간 내에 답장드리며, 모든 예약은 스튜디오에 확인한 뒤 결제합니다."}},
        "policy": {
          "kicker": "예약 규정",
          "title": "취소·환불·지각 규정",
@@ -8903,6 +8996,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   /* ---------- state ---------- */
   var state = {
     lang: 'en',
+    cur: null,
+    qa: { q: '', id: '' },
     view: 'home',
     filter: 'all',
     pfilter: 'all',
@@ -8983,6 +9078,43 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var v = Math.round((Number(krw) || 0) / USD_RATE);
     v = Math.round(v / 5) * 5;
     return 'US$' + v.toLocaleString('en-US');
+  }
+  /* ---------- reference currency switcher (KRW / USD / JPY / TWD / CNY) ----------
+     The booking is always billed in KRW; the other currencies are reference estimates rounded to a
+     clean step: USD → $5 (₩1,400 = US$1) · JPY → ¥100 (₩9.3) · TWD → NT$50 (₩43) · CNY → ¥10 (₩195). */
+  var K_CUR = 'sgt.cur';
+  var CURRENCIES = ['KRW', 'USD', 'JPY', 'TWD', 'CNY'];
+  var CUR_SYM = { KRW: '₩', USD: 'US$', JPY: '¥', TWD: 'NT$', CNY: '¥' };
+  var CUR_RATE = { KRW: 1, USD: 1400, JPY: 9.3, TWD: 43, CNY: 195 };
+  var CUR_STEP = { KRW: 1, USD: 5, JPY: 100, TWD: 50, CNY: 10 };
+  var CUR_DEFAULT = { en: 'USD', zh: 'CNY', zhtw: 'TWD', ja: 'JPY', ko: 'KRW' };
+  function curCode(){ return state.cur || CUR_DEFAULT[state.lang] || 'KRW'; }
+  function curConvert(krw, code){
+    var k = Math.round(Number(krw) || 0);
+    if (!code || code === 'KRW') return k;
+    var st = CUR_STEP[code] || 1;
+    return Math.round(Math.round(k / CUR_RATE[code]) / st) * st;
+  }
+  function curNum(krw, code){
+    return String(curConvert(krw, code)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtCur(krw, code){ code = code || curCode(); return CUR_SYM[code] + curNum(krw, code); }
+  function fmtCurHTML(krw, code){ code = code || curCode(); return '<span class="won">' + CUR_SYM[code] + '</span>' + curNum(krw, code); }
+  /* the other currency shown as the small secondary figure (KRW → ≈ US$ · USD → ≈ ₩) */
+  function altMoney(krw){ return curCode() === 'KRW' ? fmtCur(krw, 'USD') : fmtMoney(krw); }
+  function refSub(krw, usdLabel){ return curCode() === 'KRW' ? (usdLabel || ('≈ ' + fmtCur(krw, 'USD'))) : '≈ ' + fmtMoney(krw); }
+  function moneyText(krw){ return fmtCur(krw); }
+  function moneyDualText(krw){ return curCode() === 'KRW' ? (fmtMoney(krw) + ' (≈ ' + fmtCur(krw, 'USD') + ')') : (fmtCur(krw) + ' (≈ ' + fmtMoney(krw) + ')'); }
+  function curSwHTML(extra){
+    return '<div class="cur-sw' + (extra ? ' ' + extra : '') + '" role="group" aria-label="' + esc(ui('curLabel')) + '">' +
+      '<span class="cur-sw-lab" aria-hidden="true">' + esc(ui('curLabel')) + '</span>' +
+      CURRENCIES.map(function(c){
+        var on = c === curCode();
+        return '<button type="button" class="cur-btn' + (on ? ' is-on' : '') + '" data-act="cur" data-cur="' + c + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + c + '</button>';
+      }).join('') + '</div>';
+  }
+  function curNoteHTML(){
+    return '<p class="cur-note">' + esc(ui('curNote')) + '</p>';
   }
   function fill(str, obj){
     return String(str).replace(/\{(\w+)\}/g, function(m, k){
@@ -9268,7 +9400,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var lv = L().leave;
     var pk = pkgList();
     var head = '<tr><th scope="col">' + esc(lv.firstCol) + '</th>' + pk.map(function(p){
-      return '<th scope="col"><span class="spec-h">' + esc(PKG_SHORT[p.id] || p.name) + '</span><span class="spec-p">≈ ' + esc(usdFor(PRICE[p.id])) + '</span></th>';
+      return '<th scope="col"><span class="spec-h">' + esc(PKG_SHORT[p.id] || p.name) + '</span><span class="spec-p">≈ ' + esc(altMoney(PRICE[p.id])) + '</span></th>';
     }).join('') + '</tr>';
     var body = lv.rows.map(function(r){
       return '<tr><th scope="row">' + esc(r.k) + '</th>' + r.v.map(function(v){
@@ -9517,8 +9649,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         return '<th scope="col" class="cmp-col' + (sig ? ' is-sig' : '') + '">' +
           '<span class="cmp-tag-slot">' + (sig ? '<span class="cmp-tag">' + esc(cmp.tag) + '</span>' : '') + '</span>' +
           '<span class="cmp-name">' + esc(p.name) + '</span>' +
-          '<span class="cmp-price">' + fmtMoneyHTML(PRICE[p.id]) + '</span>' +
-          '<span class="cmp-usd">' + esc(p.usd) + '</span>' +
+          '<span class="cmp-price">' + fmtCurHTML(PRICE[p.id]) + '</span>' +
+          '<span class="cmp-usd">' + esc(refSub(PRICE[p.id], p.usd)) + '</span>' +
           '<button type="button" class="cmp-pick' + (on ? ' is-on' : '') + '" data-act="pick-pkg" data-pkg="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="cmp-pick-k">' + esc(on ? cmp.picked : cmp.pick) + '</span></button>' +
         '</th>';
       }).join('') + '</tr>';
@@ -9535,12 +9667,13 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     return '<section class="cmp-sec" id="homeCompare">' +
       '<div class="cmp-wrap">' +
         '<header class="cmp-head">' +
-          '<p class="kicker">' + esc(cmp.kicker) + '</p>' +
+          '<div class="cmp-tool"><p class="kicker">' + esc(cmp.kicker) + '</p>' + curSwHTML() + '</div>' +
           '<h2 class="s-title">' + splitTitle(cmp.title) + '</h2>' +
           '<p class="s-lede">' + esc(cmp.lede) + '</p>' +
         '</header>' +
         '<div class="cmp-scroll"><table class="cmp"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
         '<p class="cmp-note">' + esc(cmp.note) + '</p>' +
+        curNoteHTML() +
       '</div>' +
     '</section>';
   }
@@ -9592,6 +9725,142 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         '</div>' +
       '</div>' +
     '</section>';
+  }
+
+  /* ---------- Home · AI Concierge Q&A ----------
+     100% client-side and grounded: every answer lives in the five language data blocks (L().qa),
+     matched by multilingual keyword tokens. No network call, no generative model. User text is
+     only ever written with textContent, and the WhatsApp fallback prefills the exact question. */
+  var QA_CHIPS = ['booking', 'language', 'group', 'duration', 'prep', 'cancel', 'pickup', 'luggage'];
+  var QA_KB = [
+    { id: 'booking', keys: ['book', 'booking', 'reserve', 'reservation', 'pay', 'payment', 'paypal', 'deposit', 'invoice', 'prepay', 'prepayment', 'credit card', 'bank transfer', 'how to book', 'booking request', 'card payment', 'pay in advance', '결제', '예약', '페이팔', '카드', '선결제', '입금', '예약금', '카드결제', '예약 방법', '如何预约', '如何預約', '怎么预约', '怎么預約', '预约', '預約', '预订', '預訂', '支付', '付款', '定金', '如何付款', '予約', '支払い', '支払', '決済', '前払い', '事前決済', '支払方法'] },
+    { id: 'language', keys: ['english', 'japanese', 'chinese', 'language', 'languages', 'translate', 'translator', 'translation', 'interpreter', 'interpretation', 'spanish', 'french', 'speak', 'speaking', '영어', '일본어', '중국어', '일어', '중국말', '통역', '번역', '언어', '영어로', '英语', '日语', '中文', '汉语', '英文', '日文', '翻译', '口译', '会说', '说英语', '英語', '日本語', '中国語', '通訳', '翻訳', '言語', '話せ', '話せる'] },
+    { id: 'group', keys: ['solo', 'alone', 'by myself', 'myself', 'single', 'couple', 'couples', 'friend', 'friends', 'group', 'party', 'family', 'husband', 'wife', 'boyfriend', 'girlfriend', 'two people', '2 people', 'together', 'with my', '혼자', '친구', '커플', '연인', '남자친구', '여자친구', '가족', '일행', '둘', '같이', '함께', '친구랑', '一个人', '一個人', '一人', '单独', '單獨', '朋友', '情侣', '情侶', '一起', '两人', '兩人', '一个人去', '一人去', '友達', 'カップル', 'ふたり', '2人', '二人', '家族', '一緒', 'ひとり', 'グループ', '友人'] },
+    { id: 'duration', keys: ['how long', 'long', 'duration', 'hours', 'hour', 'how many hours', 'start time', 'starts', 'start', 'finish', 'what time', 'end time', 'schedule', 'takes', '소요', '몇 시간', '시간', '언제', '시작', '끝', '오전', '오후', '일정', '소요 시간', '몇시', '时长', '多长时间', '多久', '几小时', '開始', '开始', '几点', '幾點', '所需时间', '所要', '時間', '何時間', '開始', '終了', 'スケジュール', '何時'] },
+    { id: 'prep', keys: ['wear', 'outfit', 'clothes', 'dress code', 'dress', 'prepare', 'preparation', 'prep', 'bare face', 'bare skin', 'contact lens', 'contact lenses', 'coloured lens', 'colored lens', 'no makeup', 'makeup free', 'hair wash', 'wash my hair', 'clean hair', 'dry hair', 'what to bring', 'bring', '오늘 뭐', '옷', '복장', '준비', '노메이크업', '렌즈', '머리 감', '세수', '가져', '무엇을 입', '穿什么', '穿什麼', '服装', '服裝', '准备', '準備', '素颜', '素顏', '隐形眼镜', '隱形眼鏡', '带什么', '帶什麼', '何着て', '準備', 'すっぴん', 'カラコン', 'コンタクト', '持ち物', '髪を洗'] },
+    { id: 'cancel', keys: ['cancel', 'cancellation', 'cancelled', 'reschedule', 'rescheduling', 'refund', 'refunds', 'late', 'no-show', 'no show', 'noshow', '24 hours', '24h', '24 hour', 'change date', 'change the date', '취소', '환불', '변경', '지각', '노쇼', '늦', '늦게', '24시간', '날짜 변경', '取消', '退款', '改期', '迟到', '遲到', '改時間', '改时间', '24小时', '24小時', 'キャンセル', '返金', '変更', '遅刻', '遅れ', 'ノーショー', '日時変更'] },
+    { id: 'pickup', keys: ['airport', 'pickup', 'pick up', 'pick-up', 'pickups', 'transfer', 'private car', 'car', 'taxi', 'incheon', 'icn', 'gimpo', 'driver', '공항', '픽업', '리무진', '택시', '인천', '김포', '차량', '机场', '機場', '接机', '接機', '接送', '接送机', '仁川', '打车', '打車', '空港', '送迎', 'ピックアップ', '空港送迎', '仁川', 'タクシー', '車'] },
+    { id: 'luggage', keys: ['luggage', 'suitcase', 'suitcases', 'bag', 'bags', 'backpack', 'storage', 'locker', 'luggage storage', 'rain', 'raining', 'rainy', 'umbrella', 'weather', 'typhoon', 'snow', 'storm', 'bad weather', '짐', '캐리어', '가방', '보관', '맡길', '비', '우천', '날씨', '태풍', '우산', '눈', '行李', '寄存', '下雨', '雨天', '天气', '天氣', '雨伞', '雨傘', '台风', '颱風', '下雨天', '荷物', 'スーツケース', '預かり', '雨', '傘', '天気', '台風', '荷物預け', '雪'] },
+    { id: 'price', keys: ['price', 'prices', 'cost', 'costs', 'how much', 'expensive', 'cheap', 'fee', 'fees', 'pricing', 'package price', 'total', 'budget', '가격', '얼마', '비용', '요금', '총액', '가격표', '비싸', '价格', '價格', '多少钱', '多少錢', '费用', '費用', '总价', '總價', '便宜', '贵', '貴', '料金', '値段', 'いくら', '価格', '費用', '高い', '安い', '合計'] },
+    { id: 'district', keys: ['where', 'location', 'locations', 'address', 'map', 'myeongdong', 'seongsu', 'jongno', 'anguk', 'insadong', 'dongmyo', 'chungmuro', 'station', 'subway', 'exit', 'get there', 'how to get', 'area', 'district', 'meeting point', '어디', '위치', '주소', '장소', '명동', '성수', '종로', '안국', '인사동', '동묘', '충무로', '지하철', '출구', '만나는', '집합', '어느 동네', '哪里', '哪裡', '在哪', '地址', '明洞', '圣水', '聖水', '钟路', '鍾路', '安国', '安國', '仁寺洞', '地铁', '地鐵', '出口', '集合', 'どこ', '場所', '住所', '明洞', '聖水', '鍾路', '安国', '仁寺洞', '駅', '地下鉄', '出口', '待ち合わせ', 'エリア', '地域'] },
+    { id: 'photo', keys: ['photo', 'photos', 'photograph', 'photography', 'portrait', 'portraits', 'picture', 'pictures', 'shoot', 'shooting', 'retouch', 'retouched', 'retouching', 'concept', 'concepts', 'original', 'originals', 'file', 'files', 'delivery', 'deliver', 'how many photos', '사진', '화보', '인물', '보정', '원본', '컨셉', '포트레이트', '촬영', '몇 장', '사진 몇', '照片', '拍照', '拍摄', '拍攝', '修图', '修圖', '精修', '原片', '张', '寫真', '写真', '撮影', 'レタッチ', '修正', 'データ', '何枚', 'ポートレート'] },
+    { id: 'color', keys: ['color', 'colour', 'personal color', 'personal colour', 'drape', 'draping', 'palette', 'undertone', 'season', 'color analysis', 'colour analysis', '퍼스널컬러', '퍼스널 컬러', '컬러', '퍼컬', '진단', '컬러 진단', '色彩', '肤色', '膚色', '色调', '色調', '颜色', '顏色', '诊断', '診斷', '色診断', 'パーソナルカラー', '似合う色', 'パレット'] },
+    { id: 'makeup', keys: ['makeup', 'make-up', 'make up', 'hair and makeup', 'hair & makeup', 'hairstyle', 'hairstyling', 'hairdo', 'styling', 'hair', '메이크업', '헤어', '머리', '화장', 'ヘアメイク', 'メイク', 'ヘア', '化妆', '化妝', '发型', '髮型', '头发', '頭髮', '造型', '美容'] },
+    { id: 'addons', keys: ['add-on', 'addon', 'add-ons', 'add ons', 'add on', 'addons', 'extra', 'extras', 'option', 'options', 'lookbook', 'reel', 'shopping', 'olive young', 'spa', 'facial', 'skincare', 'skin care', 'norigae', 'maedeup', 'seal', 'stamp', 'engraving', 'dyeing', 'indigo', 'leather', 'wallet', 'hanbok', 'class', 'activity', 'activities', '추가', '애드온', '옵션', '룩북', '릴스', '쇼핑', '올리브영', '스파', '피부', '노리개', '매듭', '도장', '인장', '염색', '쪽', '가죽', '지갑', '체험', '클래스', '加购', '加購', '附加', '额外', '額外', '选项', '選項', '购物', '購物', '韩服', '韓服', '手工艺', '手藝', '印章', '染色', '皮革', '体验', '體驗', '课程', '課程', '追加', 'オプション', 'お買い物', 'ショッピング', 'スパ', 'フェイシャル', 'ノリゲ', 'メドゥプ', '印鑑', '篆刻', '藍染', 'レザー', '財布', '体験', 'クラス'] },
+    { id: 'contact', keys: ['contact', 'whatsapp', 'whats app', 'kakao', 'kakaotalk', 'kakao talk', 'email', 'e-mail', 'mail', 'instagram', 'phone', 'call', 'number', 'reply', 'response', 'inquiry', '연락', '왓츠앱', '카톡', '카카오', '카카오톡', '이메일', '메일', '인스타', '인스타그램', '전화', '번호', '답장', '문의', '상담', '联系', '聯繫', '联系方式', '聯絡方式', '邮箱', '郵箱', '微信', '回复', '回覆', '回覆時間', 'インスタ', '連絡', 'メール', '電話', '番号', '返信', '問い合わせ', '相談'] }
+  ];
+  var QA_COMPILED = null;
+  function qaNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/[\u3000\s]+/g, ' ').trim(); }
+  function qaCompile(){
+    if (QA_COMPILED) return QA_COMPILED;
+    QA_COMPILED = QA_KB.map(function(t){
+      return { id: t.id, items: t.keys.map(function(k){
+        var kk = qaNorm(k);
+        var latin = /^[a-z0-9 '&/-]+$/.test(kk);
+        return {
+          k: kk,
+          w: kk.length >= 8 ? 4 : (kk.length >= 4 ? 3 : 2),
+          re: latin ? new RegExp('(^|[^a-z0-9])' + kk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^a-z0-9])') : null
+        };
+      }) };
+    });
+    return QA_COMPILED;
+  }
+  function qaMatch(text){
+    var q = qaNorm(text);
+    if (!q) return null;
+    var list = qaCompile(), best = null, bestS = 0;
+    for (var i = 0; i < list.length; i++) {
+      var sc = 0, items = list[i].items;
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        if (it.re) { if (it.re.test(q)) sc += it.w; }
+        else if (q.indexOf(it.k) !== -1) sc += it.w;
+      }
+      if (sc > bestS) { bestS = sc; best = list[i].id; }
+    }
+    return bestS >= 2 ? best : null;
+  }
+  function qaFill(text){
+    return String(text == null ? '' : text).replace(/\{(p_essential|p_signature|p_vip|pickup)\}/g, function(m, k){
+      if (k === 'pickup') return moneyDualText(ADDON_PRICE.airport || 110000);
+      return moneyDualText(PRICE[k.slice(2)] || 0);
+    });
+  }
+  function qaHTML(){
+    var qa = L().qa;
+    if (!qa) return '';
+    var chips = qa.chips || {};
+    var ans = qa.answers || {};
+    return '<section class="qa-sec" id="homeQa">' +
+      '<div class="qa-wrap">' +
+        '<header class="qa-head">' +
+          '<p class="kicker">' + esc(qa.kicker) + '</p>' +
+          '<h2 class="s-title">' + splitTitle(qa.title) + '</h2>' +
+          '<p class="s-lede">' + esc(qa.lede) + '</p>' +
+        '</header>' +
+        '<div class="qa-card">' +
+          '<div class="qa-chips" role="group" aria-label="' + esc(qa.chipsAria || qa.title) + '">' +
+            QA_CHIPS.filter(function(id){ return !!ans[id]; }).map(function(id){
+              return '<button type="button" class="qa-chip" data-act="qa-chip" data-id="' + esc(id) + '" aria-pressed="false">' + esc(chips[id] || '') + '</button>';
+            }).join('') +
+          '</div>' +
+          '<form class="qa-form" id="qaForm" autocomplete="off" novalidate>' +
+            '<label class="qa-sr" for="qaInput">' + esc(qa.placeholder || '') + '</label>' +
+            '<input class="qa-input" id="qaInput" name="qa" type="text" maxlength="240" placeholder="' + esc(qa.placeholder || '') + '" enterkeyhint="send">' +
+            '<button type="submit" class="qa-send">' + esc(qa.ask || 'Ask') + '</button>' +
+          '</form>' +
+          '<div class="qa-thread" id="qaThread" aria-live="polite"></div>' +
+          '<p class="qa-note">' + esc(qa.note || '') + '</p>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+  /* The thread is built with DOM nodes + textContent only — a typed question can never become HTML. */
+  function paintQa(){
+    var box = document.getElementById('qaThread');
+    if (!box) return;
+    var qa = L().qa || {};
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var chips = document.querySelectorAll('#homeQa .qa-chip');
+    for (var c = 0; c < chips.length; c++) {
+      var on = !!(state.qa && state.qa.q && chips[c].getAttribute('data-id') === state.qa.id);
+      chips[c].classList.toggle('is-on', on);
+      chips[c].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (!state.qa || !state.qa.q) return;
+    var doc = box.ownerDocument;
+    var matched = !!state.qa.id && !!(qa.answers || {})[state.qa.id];
+    var qRow = doc.createElement('div'); qRow.className = 'qa-q-row';
+    var who = doc.createElement('span'); who.className = 'qa-who'; who.textContent = qa.you || '';
+    var qt = doc.createElement('p'); qt.className = 'qa-q-text'; qt.textContent = state.qa.q;
+    qRow.appendChild(who); qRow.appendChild(qt);
+    var aRow = doc.createElement('div'); aRow.className = 'qa-a-row';
+    var who2 = doc.createElement('span'); who2.className = 'qa-who'; who2.textContent = qa.bot || '';
+    var at = doc.createElement('p'); at.className = 'qa-a-text';
+    at.textContent = matched ? qaFill(qa.answers[state.qa.id]) : (qa.fallback || '');
+    var foot = doc.createElement('div'); foot.className = 'qa-foot';
+    var wa = doc.createElement('a');
+    wa.className = 'qa-wa' + (matched ? '' : ' is-emph');
+    wa.href = 'https://wa.me/821048510451?text=' + encodeURIComponent(state.qa.q);
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.textContent = (qa.wa || 'Ask on WhatsApp') + ' ↗';
+    foot.appendChild(wa);
+    var hint = doc.createElement('p'); hint.className = 'qa-hint';
+    hint.textContent = matched ? (qa.waHint || '') : (qa.fallbackHint || '');
+    foot.appendChild(hint);
+    aRow.appendChild(who2); aRow.appendChild(at); aRow.appendChild(foot);
+    box.appendChild(qRow); box.appendChild(aRow);
+    var inp = document.getElementById('qaInput');
+    if (inp && !inp.value) inp.value = state.qa.q;
+  }
+  function askQa(raw, id){
+    var q = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim().slice(0, 240);
+    if (!q) return;
+    state.qa = { q: q, id: id || '' };
+    var inp = document.getElementById('qaInput');
+    if (inp && inp.value !== q) inp.value = q;
+    paintQa();
   }
 
   function policyHTML(){
@@ -9828,7 +10097,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         '<div class="split-copy">' +
           '<p class="kicker">' + ('0' + (i + 1)) + ' / 0' + pk.length + ' · ' + esc(p.hours) + (best ? '<span class="tag">' + esc(ui('bestBadge')) + '</span>' : '') + '</p>' +
           '<h2 class="s-title">' + esc(p.name) + '</h2>' +
-          '<p class="price"><span class="amt">' + fmtMoneyHTML(PRICE[p.id]) + '</span><span class="sub">' + esc(p.usd) + ' · ' + esc(ui('perPerson')) + '</span></p>' +
+          '<p class="price"><span class="amt">' + fmtCurHTML(PRICE[p.id]) + '</span><span class="sub">' + esc(refSub(PRICE[p.id], p.usd)) + ' · ' + esc(ui('perPerson')) + '</span></p>' +
           '<p class="s-lede">' + esc(p.lede) + '</p>' +
           '<ul class="inc">' + p.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
           '<button type="button" class="u-link" data-act="book-pkg" data-pkg="' + esc(p.id) + '">' + esc(ui('bookPkg')) + ' <span aria-hidden="true">→</span></button>' +
@@ -9863,6 +10132,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     /* 7. FAQ */
     html += faqHTML();
 
+    /* 7a. AI Concierge Q&A — instant answers from the confirmed notes, right before the policy */
+    html += qaHTML();
+
     /* 7b. Booking policy — cancellation, refunds & late arrivals */
     html += policyHTML();
 
@@ -9872,6 +10144,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
     armReveal($('#view-home'));
+    paintQa();
   }
 
   function renderNotice(){
@@ -10523,8 +10796,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     bar.innerHTML = '<div class="qbar-in">' +
       '<button type="button" class="qbar-info" data-act="nav" data-view="booking" aria-label="' + esc(u.barSel) + '">' +
         '<span class="qbar-k">' + esc(u.barSel) + '</span>' +
-        '<span class="qbar-v"><span class="qbar-amt">' + fmtMoneyHTML(t.total) + '</span>' +
-          '<span class="qbar-usd">≈ ' + esc(usdFor(t.total)) + ' · ' + esc(unitLabel(t)) + '</span></span>' +
+        '<span class="qbar-v"><span class="qbar-amt">' + fmtCurHTML(t.total) + '</span>' +
+          '<span class="qbar-usd">≈ ' + esc(altMoney(t.total)) + ' · ' + esc(unitLabel(t)) + '</span></span>' +
         '<span class="qbar-sub">' + esc(currentPkg().name) + (adds.length ? ' · ' + esc(adds.length === 1 ? u.barAddon1 : fill(u.barAddons, { n: adds.length })) : '') + '</span>' +
       '</button>' +
       '<button type="button" class="btn qbar-btn" data-act="open-book">' + esc(u.barBook) + '</button>' +
@@ -10533,9 +10806,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
   /* ---------- booking page quote panel ---------- */
   function qpRowsHTML(){
-    return '<li class="qp-row"><span>' + esc(currentPkg().name) + '</span><em>' + esc(fmtMoney(PRICE[state.pkg])) + '</em></li>' +
+    return '<li class="qp-row"><span>' + esc(currentPkg().name) + '</span><em>' + esc(moneyText(PRICE[state.pkg])) + '</em></li>' +
       checkedAddons().map(function(id){
-        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + (ADDON_FLAT[id] ? ' <small class="qp-flat">' + esc(ui('flatNote')) + '</small>' : '') + '</span><em>' + esc(fmtMoney(ADDON_PRICE[id])) + '</em></li>';
+        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + (ADDON_FLAT[id] ? ' <small class="qp-flat">' + esc(ui('flatNote')) + '</small>' : '') + '</span><em>' + esc(moneyText(ADDON_PRICE[id])) + '</em></li>';
       }).join('');
   }
   function reassureHTML(){
@@ -10564,9 +10837,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var u = L().ui;
     var t = totalFor(draft.guests);
     return '<aside class="qp" id="qp">' +
-      '<p class="label">' + esc(u.barSel) + '</p>' +
+      '<div class="tool-row qp-top"><p class="label">' + esc(u.barSel) + '</p>' + curSwHTML() + '</div>' +
       '<h2 class="qp-name">' + esc(currentPkg().name) + '</h2>' +
-      '<p class="qp-amt">' + fmtMoneyHTML(t.total) + ' <span>≈ ' + esc(usdFor(t.total)) + '</span></p>' +
+      '<p class="qp-amt">' + fmtCurHTML(t.total) + ' <span>≈ ' + esc(altMoney(t.total)) + '</span></p>' +
       '<p class="qp-sub">' + esc(unitLabel(t)) + ' · ' + esc(currentPkg().hours) + '</p>' +
       '<ul class="qp-list" id="qpList">' + qpRowsHTML() + '</ul>' +
       reassureHTML() +
@@ -10676,7 +10949,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var lines = [
       'SEOUL GLOW TRIP — ' + u.reqTitle,
       u.reqRef + ': ' + rec.ref,
-      u.reqPkg + ': ' + pkgById(rec.pkg).name + ' (' + fmtMoney(PRICE[rec.pkg]) + ')',
+      u.reqPkg + ': ' + pkgById(rec.pkg).name + ' (' + moneyDualText(PRICE[rec.pkg]) + ')',
       u.reqDate + ': ' + rec.date,
       u.reqTime1 + ': ' + (rec.time1 || u.rsvFlex)
     ];
@@ -10685,7 +10958,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       u.reqGuests + ': ' + guestLabel(rec.guests),
       u.reqDistrict + ': ' + districtLabel(rec.district),
       u.reqAddons + ': ' + (rec.addons.length ? rec.addons.map(addonName).join(', ') : u.noneSelected),
-      u.reqTotal + ': ' + fmtMoney(rec.total) + ' (≈ ' + usdFor(rec.total) + ')',
+      u.reqTotal + ': ' + moneyDualText(rec.total),
       f.channel + ': ' + rec.channel + ' · ' + rec.contact
     );
     if (rec.note) lines.push(f.note + ': ' + rec.note);
@@ -10709,14 +10982,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           '<p class="req-body">' + esc(fill(u.reqSummarySub, { channel: rec.channel })) + '</p>' +
           '<div class="req-rows">' +
             cRow(u.reqRef, rec.ref, true) +
-            cRow(u.reqPkg, pk.name + ' · ' + fmtMoney(PRICE[rec.pkg])) +
+            cRow(u.reqPkg, pk.name + ' · ' + moneyDualText(PRICE[rec.pkg])) +
             cRow(f.date, fmtDate(rec.date)) +
             cRow(String(u.reqTime1).split(' · ')[0], rec.time1 || u.rsvFlex) +
             (rec.time2 ? cRow(String(u.reqTime2).split(' · ')[0], rec.time2) : '') +
             cRow(f.guests, guestLabel(rec.guests)) +
             cRow(f.district, districtLabel(rec.district)) +
             cRow(u.reqAddons, addonText) +
-            cRow(u.reqTotal, fmtMoney(rec.total) + '  (≈ ' + usdFor(rec.total) + ')') +
+            cRow(u.reqTotal, moneyDualText(rec.total)) +
             (rec.note ? cRow(L().confirm.note, rec.note) : '') +
           '</div>' +
           '<pre class="req-text" id="reqText">' + esc(reqPlainText(rec)) + '</pre>' +
@@ -10797,12 +11070,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var t = totalFor(draft.guests);
     var adds = checkedAddons();
     box.innerHTML =
-      '<div class="req-line"><span>' + esc(u.reqPkg) + '</span><b>' + esc(currentPkg().name) + ' · ' + esc(fmtMoney(PRICE[state.pkg])) + '</b></div>' +
+      '<div class="req-line"><span>' + esc(u.reqPkg) + '</span><b>' + esc(currentPkg().name) + ' · ' + esc(moneyText(PRICE[state.pkg])) + '</b></div>' +
       adds.map(function(id){
-        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(fmtMoney(ADDON_PRICE[id])) + (ADDON_FLAT[id] ? ' · ' + esc(u.flatNote) : '') + '</b></div>';
+        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(moneyText(ADDON_PRICE[id])) + (ADDON_FLAT[id] ? ' · ' + esc(u.flatNote) : '') + '</b></div>';
       }).join('') +
       '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + esc(fmtMoney(t.perPerson)) + ' × ' + esc(guestLabel(t.guests)) + (t.flat ? ' + ' + esc(fmtMoney(t.flat)) + ' ' + esc(u.flatNote) : '') + '</small></span>' +
-        '<strong>' + esc(fmtMoney(t.total)) + '<small>≈ ' + esc(usdFor(t.total)) + '</small></strong></div>';
+        '<strong>' + esc(moneyText(t.total)) + '<small>≈ ' + esc(altMoney(t.total)) + '</small></strong></div>';
     numPop(box.querySelector('.req-total strong'), 'sheet');
   }
 
@@ -10827,7 +11100,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       var nm = qp.querySelector('.qp-name');
       if (nm) nm.textContent = currentPkg().name;
       var am = qp.querySelector('.qp-amt');
-      if (am) am.innerHTML = fmtMoneyHTML(t.total) + ' <span>≈ ' + esc(usdFor(t.total)) + '</span>';
+      if (am) am.innerHTML = fmtCurHTML(t.total) + ' <span>≈ ' + esc(altMoney(t.total)) + '</span>';
       var sub = qp.querySelector('.qp-sub');
       if (sub) sub.textContent = unitLabel(t) + ' · ' + currentPkg().hours;
       var ls = document.getElementById('qpList');
@@ -10939,7 +11212,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
             '<span class="pkg-opt-name">' + esc(p.name) + (best ? '<span class="pkg-opt-tag">' + esc(ui('bestBadge')) + '</span>' : '') + '</span>' +
             '<span class="pkg-opt-sub">' + esc(p.hours) + ' · ' + esc(ui('pkSub' + p.id.charAt(0).toUpperCase() + p.id.slice(1))) + '</span>' +
           '</span>' +
-          '<span class="pkg-opt-price">' + fmtMoneyHTML(PRICE[p.id]) + '<small>' + esc(p.usd) + '</small></span>' +
+          '<span class="pkg-opt-price">' + fmtCurHTML(PRICE[p.id]) + '<small>' + esc(refSub(PRICE[p.id], p.usd)) + '</small></span>' +
         '</button>';
       }).join('') +
     '</div>';
@@ -10962,7 +11235,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       '<button type="button" class="addon-toggle" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
       '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
       '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
-      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtMoneyHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + '</small></span>' +
+      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtCurHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + (ADDON_FLAT[a.id] && a.id !== 'airport' ? ' · ' + esc(ui('flatNote')) : '') + '</small></span>' +
       '</button>' + sample +
       '</div></article>';
   }
@@ -10970,12 +11243,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   function addonPriceText(a){
     var u = L().ui;
     if (!a) return '';
-    return a.from ? fill(u.fromFmt, { p: fmtMoney(ADDON_PRICE[a.id]) }) : fmtMoney(ADDON_PRICE[a.id] || 0);
+    return a.from ? fill(u.fromFmt, { p: fmtCur(ADDON_PRICE[a.id] || 0) }) : fmtCur(ADDON_PRICE[a.id] || 0);
   }
   function addonPriceHTML(a){
     var u = L().ui;
     if (!a) return '';
-    return a.from ? fill(u.fromFmt, { p: fmtMoneyHTML(ADDON_PRICE[a.id]) }) : fmtMoneyHTML(ADDON_PRICE[a.id] || 0);
+    return a.from ? fill(u.fromFmt, { p: fmtCurHTML(ADDON_PRICE[a.id] || 0) }) : fmtCurHTML(ADDON_PRICE[a.id] || 0);
   }
 
   function zoneAddons(zone){
@@ -11202,18 +11475,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var out = [];
     out.push(u.rsvHead || 'SEOUL GLOW TRIP — Booking summary');
     out.push('');
-    out.push(u.reqPkg + ': ' + pk.name + ' · ' + fmtMoney(PRICE[state.pkg]) + ' (≈ ' + usdFor(PRICE[state.pkg]) + ') ' + u.perPerson);
+    out.push(u.reqPkg + ': ' + pk.name + ' · ' + moneyDualText(PRICE[state.pkg]) + ' ' + u.perPerson);
     out.push(u.reqGuests + ': ' + guestLabel(t.guests));
     out.push(u.reqDistrict + ': ' + districtLabel(draft.district));
     out.push(u.reqAddons + ': ' + (adds.length ? adds.map(function(id){
-      return addonName(id) + ' (' + fmtMoney(ADDON_PRICE[id]) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + ')';
+      return addonName(id) + ' (' + moneyText(ADDON_PRICE[id]) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + ')';
     }).join(', ') : u.noneSelected));
     if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date));
     out.push(u.reqTime1 + ': ' + (draft.time1 || u.rsvFlex));
     if (draft.time2) out.push(u.reqTime2 + ': ' + draft.time2);
     if (draft.note) out.push((u.rsvNote || f.note || 'Note') + ': ' + String(draft.note).replace(/\s*\n\s*/g, ' / '));
     out.push('');
-    out.push(u.reqTotal + ': ' + fmtMoney(t.total) + ' (≈ ' + usdFor(t.total) + ')');
+    out.push(u.reqTotal + ': ' + moneyDualText(t.total));
     out.push('· ' + pk.name + ' — ' + fmtMoney(PRICE[state.pkg]) + ' × ' + guestLabel(t.guests) + ' = ' + fmtMoney(PRICE[state.pkg] * t.guests));
     adds.forEach(function(id){
       var price = ADDON_PRICE[id] || 0;
@@ -11235,9 +11508,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var msg = rsvMessage();
     var msgNote = draft.note || '';
     return '<section class="rsv" id="rsvSec">' +
-      '<p class="eyebrow">' + esc(u.rsvKicker) + '</p>' +
+      '<div class="tool-row"><p class="eyebrow">' + esc(u.rsvKicker) + '</p>' + curSwHTML() + '</div>' +
       '<h2 class="sec-title">' + esc(u.rsvTitle) + '</h2>' +
       '<p class="bk-note">' + esc(u.rsvLede) + '</p>' +
+      curNoteHTML() +
       '<div class="rsv-fields">' +
         '<fieldset class="field"><legend class="field-label">' + esc(u.reqGuests) + '</legend>' +
           '<div class="chips">' + [1, 2, 3, 4].map(function(n){
@@ -11338,16 +11612,17 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         '<div class="bk-main">' +
           districtStepHTML() +
           '<section class="step-pkg">' +
-            '<p class="eyebrow">' + esc(u.stepPkgKicker) + '</p>' +
+            '<div class="tool-row"><p class="eyebrow">' + esc(u.stepPkgKicker) + '</p>' + curSwHTML() + '</div>' +
             '<h2 class="sec-title">' + esc(u.pkgSelect) + '</h2>' +
             '<p class="bk-note">' + esc(u.pkgSelectNote) + '</p>' +
             '<p class="bk-note bk-perk">' + esc(u.directPerk) + '</p>' +
             pkgSelectHTML() +
+            curNoteHTML() +
           '</section>' +
           '<article class="pkg-card-detail" style="margin-top:20px">' +
             '<p class="label">' + esc(u.includesTitle) + '</p>' +
-            '<p class="pkg-amount">' + fmtMoneyHTML(PRICE[pk.id]) + '</p>' +
-            '<p class="pkg-sub">' + esc(pk.usd) + ' · ' + esc(u.perPerson) + ' · ' + esc(pk.hours) + '</p>' +
+            '<p class="pkg-amount">' + fmtCurHTML(PRICE[pk.id]) + '</p>' +
+            '<p class="pkg-sub">' + esc(refSub(PRICE[pk.id], pk.usd)) + ' · ' + esc(u.perPerson) + ' · ' + esc(pk.hours) + '</p>' +
             '<p class="pkg-plede">' + esc(pk.lede) + '</p>' +
             '<ul class="pkg-inc">' + pk.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
             '<div id="pkgStudioSlot">' + studioNoteHTML() + '</div>' +
@@ -11448,9 +11723,9 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     });
     var pk = currentPkg();
     var amt = $('.pkg-card-detail .pkg-amount');
-    if (amt) amt.innerHTML = fmtMoneyHTML(PRICE[pk.id]);
+    if (amt) amt.innerHTML = fmtCurHTML(PRICE[pk.id]);
     var sub = $('.pkg-card-detail .pkg-sub');
-    if (sub) sub.textContent = pk.usd + ' · ' + ui('perPerson') + ' · ' + pk.hours;
+    if (sub) sub.textContent = refSub(PRICE[pk.id], pk.usd) + ' · ' + ui('perPerson') + ' · ' + pk.hours;
     var pl = $('.pkg-card-detail .pkg-plede');
     if (pl) pl.textContent = pk.lede;
     var inc = $('.pkg-card-detail .pkg-inc:not(.pkg-leave-list)');
@@ -11892,7 +12167,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     host.innerHTML =
       '<p class="reelm-note">' + esc(u.reelNote || '') + '</p>' +
       '<div class="reelm-buy">' +
-        '<span class="reelm-price">' + fmtMoneyHTML(ADDON_PRICE.reel15) + '<small>' + esc(a.m || '') + '</small></span>' +
+        '<span class="reelm-price">' + fmtCurHTML(ADDON_PRICE.reel15) + '<small>' + esc(a.m || '') + '</small></span>' +
         '<button type="button" class="arow-add reelm-add' + (on ? ' is-on' : '') + '" data-act="reel-add" data-id="reel15" aria-pressed="' + (on ? 'true' : 'false') + '">' + ico + esc(on ? u.addedBtn : u.addBtn) + '</button>' +
       '</div>';
   }
@@ -11952,6 +12227,18 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   }
 
   /* ---------- language ---------- */
+  function setCurrency(code){
+    if (CURRENCIES.indexOf(code) === -1) return;
+    state.cur = code;
+    try { localStorage.setItem(K_CUR, code); } catch (e) {}
+    if (state.sheet && !state.confirm) syncDraft();
+    showView();
+    renderBar();
+    if (state.sheet) renderSheet();
+    if (state.addonDetail) renderAddonDetail();
+    if (state.reel) paintReelFoot();
+    syncProg(); syncTimeline(); scanReveal();
+  }
   function setLang(next){
     if (!C[next] || next === state.lang) return;
     if (rsvCopyT) { clearTimeout(rsvCopyT); rsvCopyT = null; }
@@ -11989,6 +12276,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var act = t.getAttribute('data-act');
 
     if (act === 'lang') { setLang(t.getAttribute('data-lang')); }
+    else if (act === 'cur') { setCurrency(t.getAttribute('data-cur')); }
+    else if (act === 'qa-chip') { askQa((L().qa && L().qa.chips && L().qa.chips[t.getAttribute('data-id')]) || '', t.getAttribute('data-id')); }
     else if (act === 'nav') { go(t.getAttribute('data-view')); }
     else if (act === 'home-logo') { e.preventDefault(); go('home'); }
     else if (act === 'acc') { toggleAcc(t.getAttribute('data-id')); }
@@ -12051,6 +12340,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     }
   });
 
+  document.addEventListener('submit', function(e){
+    var f = e.target;
+    if (!f || f.id !== 'qaForm') return;
+    e.preventDefault();
+    var inp = document.getElementById('qaInput');
+    var q = inp ? String(inp.value || '').trim() : '';
+    if (!q) { if (inp) { try { inp.focus(); } catch (err) {} } return; }
+    askQa(q, qaMatch(q));
+  });
+
   document.addEventListener('change', function(e){
     var el = e.target;
     var name = el && el.name;
@@ -12089,6 +12388,10 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   try {
     var savedLang = sessionStorage.getItem(K_LANG);
     if (savedLang && C[savedLang]) state.lang = savedLang;
+  } catch (e) {}
+  try {
+    var savedCur = localStorage.getItem(K_CUR);
+    if (savedCur && CURRENCIES.indexOf(savedCur) !== -1) state.cur = savedCur;
   } catch (e) {}
   try {
     var savedPkg = sessionStorage.getItem(K_PKG);
