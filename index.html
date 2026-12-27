@@ -2188,8 +2188,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   for (var i = 0; i < a.length && i < 4; i++) { (function(im){ im.addEventListener('error', function(){ im.setAttribute('data-failed', '1'); }); im.src = im.getAttribute('data-src'); })(a[i]); }
   var skip = document.getElementById('sgiSkip');
   if (skip) skip.addEventListener('click', window.__sgtIntroClose);
-  /* Hard fallback: whatever happens to the media or the main script, the intro is gone in ~1.3s. */
-  window.setTimeout(window.__sgtIntroClose, 800);
+  /* Hard fallback: whatever happens to the media or the main script, the intro plays 3.8s, then fades (0.32s) and is gone. */
+  window.setTimeout(window.__sgtIntroClose, 3800);
 })();
 </script>
 
@@ -2586,8 +2586,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           sgiFinish();
         }
       });
-      /* Auto-dismiss the opening film — never an open-ended loop. */
-      window.setTimeout(sgiFinish, 900);
+      /* Auto-dismiss the opening film after 3.8s — never an open-ended loop. Skip stays live from t=0. */
+      window.setTimeout(sgiFinish, 3800);
     })();
   }
 
