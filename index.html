@@ -968,46 +968,22 @@ html.bar-open .qbar{transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening title · drench-style minimal kinetic logo reveal (midnight navy · grain · cream type · 3.8s auto-finish) ---------- */
+/* ---------- opening film · infinite 10-cut bright partner-photo flipbook (500ms per cut, static, no zoom) + top-right fixed SKIP ---------- */
 .sgi{display:none}
 html.intro-play .sgi{display:block}
-.sgi{--sgi-sans:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;position:fixed;inset:0;z-index:200;overflow:hidden;color:#F2EDE3;background:radial-gradient(120% 85% at 50% 44%,#101623 0%,#0C111B 48%,#080B12 100%)}
-.sgi-grain{position:absolute;inset:-80px;z-index:1;pointer-events:none;opacity:.085;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;animation:sgiGrain 1.1s steps(3) infinite}
-@keyframes sgiGrain{0%,100%{transform:translate(0,0)}33%{transform:translate(-46px,28px)}66%{transform:translate(34px,-52px)}}
-.sgi-ripple{position:absolute;inset:0;z-index:2;pointer-events:none}
-.sgi-ripple i{position:absolute;left:50%;top:50%;width:min(76vw,560px);height:min(76vw,560px);border-radius:50%;border:1px solid rgba(242,237,227,.34);opacity:0;transform:translate(-50%,-50%) scale(.16);animation:sgiRipple 1.15s cubic-bezier(.2,.62,.3,1) both}
-.sgi-ripple i:nth-child(1){animation-delay:1.2s}
-.sgi-ripple i:nth-child(2){animation-delay:1.72s}
-.sgi-ripple i:nth-child(3){animation-delay:2.24s}
-@keyframes sgiRipple{0%{opacity:0;transform:translate(-50%,-50%) scale(.16)}16%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
-.sgi-mono{display:block;width:clamp(134px,16vw,204px);height:auto;margin:0 auto clamp(12px,2vw,22px);overflow:visible}
-.sgi-mono rect{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transform:translate(var(--dx),var(--dy)) scale(.45);animation:sgiBlk .42s cubic-bezier(.22,1.25,.36,1) var(--d,0s) both}
-.sgi-mono .b-s{fill:#F2EDE3}
-.sgi-mono .b-g{fill:#C8B38A}
-@keyframes sgiBlk{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.45)}55%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(1)}}
-.sgi-center{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:max-content;max-width:calc(100vw - 32px);text-align:center}
-.sgi-wordwrap{display:block;overflow:hidden;padding:.04em .1em .12em;margin:-.04em -.1em -.12em}
-.sgi-word{display:block;margin:0;font-family:var(--sgi-sans);font-weight:800;font-size:clamp(30px,9vw,100px);line-height:.94;letter-spacing:-.03em;white-space:nowrap;color:#F2EDE3;transform:translateY(114%);animation:sgiWord .85s cubic-bezier(.16,1,.3,1) .55s both}
-@keyframes sgiWord{0%{transform:translateY(114%);letter-spacing:.14em;opacity:0}30%{opacity:1}100%{transform:translateY(0);letter-spacing:-.03em;opacity:1}}
-.sgi-meta{display:flex;flex-direction:column;align-items:flex-start;align-self:stretch;gap:4px;margin-top:clamp(11px,1.5vw,18px);font-family:var(--sgi-sans);font-size:clamp(10px,1vw,12.5px);font-weight:500;letter-spacing:.15em;line-height:1.5;text-transform:uppercase;color:rgba(242,237,227,.84)}
-.sgi-meta span{display:inline-flex;align-items:center;gap:7px;opacity:0;transform:translateY(8px);animation:sgiUp .55s cubic-bezier(.2,.7,.2,1) both}
-.sgi-meta span:nth-child(1){animation-delay:1.05s}
-.sgi-meta span:nth-child(2){animation-delay:1.15s}
-.sgi-meta span:nth-child(3){animation-delay:1.25s}
-@keyframes sgiUp{to{opacity:1;transform:translateY(0)}}
-.sgi-meta svg{display:block;width:15px;height:15px;flex:0 0 auto;opacity:.94}
-.sgi-glow{display:flex;justify-content:center;margin-top:clamp(0px,.5vw,6px);font-family:var(--serif);font-weight:300;font-size:clamp(96px,15.5vw,240px);line-height:.86;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px #F2EDE3}
-.sgi-glow span{display:inline-block;opacity:0;transform:translateY(16px);animation:sgiLetter .64s cubic-bezier(.2,.7,.2,1) both}
-.sgi-glow span:nth-child(1){animation-delay:.95s}
-.sgi-glow span:nth-child(2){animation-delay:1.07s}
-.sgi-glow span:nth-child(3){animation-delay:1.19s}
-.sgi-glow span:nth-child(4){animation-delay:1.31s}
-@keyframes sgiLetter{0%{opacity:0;transform:translateY(18px);-webkit-text-stroke-color:transparent}55%{opacity:.6}100%{opacity:1;transform:translateY(0);-webkit-text-stroke-color:#F2EDE3}}
-.sgi-bar{position:absolute;z-index:4;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:min(44vw,220px);height:1px;transform:translateX(-50%);background:rgba(242,237,227,.16);overflow:hidden}
-.sgi-bar i{display:block;width:100%;height:100%;background:#F2EDE3;transform-origin:0 50%;transform:scaleX(0);animation:sgiBar 3.8s linear both}
-@keyframes sgiBar{to{transform:scaleX(1)}}
+.sgi{position:fixed;inset:0;z-index:200;overflow:hidden;background:#FBF8F3;color:#171410}
+.sgi-stage{position:absolute;inset:0}
+.sgi-frame{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;z-index:1;transition:opacity .11s linear}
+.sgi-frame img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
+.sgi-frame.is-on{opacity:1}
+.sgi-scrim{position:absolute;inset:0;z-index:1000;background:linear-gradient(180deg,rgba(255,253,248,.45) 0%,rgba(255,253,248,0) 14%,rgba(255,253,248,0) 88%,rgba(255,253,248,.42) 100%);pointer-events:none}
+.sgi-center{position:absolute;z-index:1001;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:calc(100vw - 40px);padding:0;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:sgiMark .45s ease both}
+@keyframes sgiMark{from{opacity:0}to{opacity:1}}
+.sgi-mark{display:flex;flex-direction:column;align-items:center;color:#FFFFFF}
+.sgi-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
+.sgi-l2{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(9.5px,1.15vw,13px);letter-spacing:.74em;padding-left:.74em;margin-top:clamp(6px,1vw,11px);line-height:1;text-transform:uppercase;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55),0 1px 14px rgba(0,0,0,.45);transition:color .18s ease,text-shadow .18s ease}
 .sgi-tools{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:1002;display:flex;align-items:center;gap:8px}
-.sgi-skip,.sgi-snd{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:rgba(242,237,227,.04);border:1px solid rgba(242,237,227,.32);color:#F2EDE3;font-family:var(--sgi-sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.sgi-skip,.sgi-snd{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.65);color:#FFFFFF;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
 .sgi-snd{min-width:118px;padding:0 12px;gap:7px}
 .sgi-snd .sgi-ico{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;line-height:0}
 .sgi-snd .sgi-ico svg{display:block;width:15px;height:15px;flex:0 0 auto}
@@ -1016,18 +992,12 @@ html.intro-play .sgi{display:block}
 .sgi-snd[aria-pressed="false"] .sgi-ico .ico-on{display:none}
 .sgi-snd[aria-pressed="false"] .sgi-ico .ico-off{display:block}
 .sgi-skip span{display:inline-flex;align-items:center;gap:8px;line-height:1.2}
-.sgi-skip:hover,.sgi-skip:focus-visible,.sgi-snd:hover,.sgi-snd:focus-visible{background:rgba(242,237,227,.14);border-color:#F2EDE3}
-.sgi-skip:focus-visible,.sgi-snd:focus-visible{outline:1px solid #F2EDE3;outline-offset:3px}
-@keyframes sgiOut{from{opacity:1;visibility:visible;transform:none}to{opacity:0;visibility:hidden;transform:translateY(-14px) scale(1.012)}}
-.sgi.is-leaving{animation:sgiOut .34s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
-@media (prefers-reduced-motion: reduce){
-  .sgi-grain{animation:none}
-  .sgi-ripple{display:none}
-  .sgi-mono rect{animation:none;opacity:1;transform:none}
-  .sgi-word,.sgi-meta span,.sgi-glow span{animation:none;opacity:1;transform:none;-webkit-text-stroke-color:#F2EDE3}
-  .sgi-bar i{animation:none;transform:scaleX(1)}
-  .sgi.is-leaving{animation-duration:.01s}
-}
+.sgi-skip:hover,.sgi-skip:focus-visible,.sgi-snd:hover,.sgi-snd:focus-visible{background:rgba(0,0,0,.55);border-color:#FFFFFF}
+.sgi-skip:focus-visible,.sgi-snd:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
+.sgi-center[data-ink="dark"] .sgi-mark,.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{color:#171410}
+.sgi-center[data-ink="dark"] .sgi-l1,.sgi-center[data-ink="dark"] .sgi-l2{text-shadow:0 0 2px rgba(255,255,255,.98),0 0 5px rgba(255,255,255,.8),0 1px 14px rgba(255,255,255,.5)}
+@keyframes sgiOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+.sgi.is-leaving{animation:sgiOut .32s ease forwards;pointer-events:none}
 
 /* ---------- verified partner ratings & guest reviews (Google Maps) ---------- */
 .rv-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) 0 clamp(60px,7.6vw,110px)}
@@ -1362,6 +1332,7 @@ img.rv.rv-in{opacity:1;transform:scale(1)}
 @keyframes sgtPop{0%{opacity:.25;transform:translateY(4px) scale(.985)}60%{opacity:1}100%{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion: reduce){
+  .sgi{display:none !important}
   .sheet,.sheet-panel{animation:none}
   .qbar{transition:none}
   .g-item img,.cb-cell img,.cb-hero img{transition:none}
@@ -2166,7 +2137,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   try { sessionStorage.setItem('sgt.intro.seen', '1'); } catch (e) {}
   try {
     var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'image'; l.href = 'chung-studio-portrait-4.jpg';
+    l.rel = 'preload'; l.as = 'image'; l.href = 'stickaround-grid-1.jpg';
     l.setAttribute('fetchpriority', 'high');
     document.head.appendChild(l);
   } catch (e) {}
@@ -2180,19 +2151,25 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 <audio id="sgtBgm" loop preload="none" playsinline data-src="intro-bgm.mp3"></audio>
 
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
-  <div class="sgi-grain" aria-hidden="true"></div>
-  <div class="sgi-ripple" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="sgi-center" aria-hidden="true">
-    <svg class="sgi-mono" viewBox="0 0 110 50" aria-hidden="true"><rect class="b-s" x="0.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.0s"/><rect class="b-s" x="0.8" y="10.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-2px;--d:0.014s"/><rect class="b-s" x="10.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:-4px;--d:0.029s"/><rect class="b-s" x="0.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.043s"/><rect class="b-s" x="20.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.057s"/><rect class="b-s" x="10.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:2px;--d:0.071s"/><rect class="b-s" x="0.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:4px;--d:0.086s"/><rect class="b-s" x="20.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.1s"/><rect class="b-s" x="10.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:4px;--d:0.114s"/><rect class="b-s" x="20.8" y="30.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.129s"/><rect class="b-g" x="40.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.143s"/><rect class="b-s" x="20.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:4px;--d:0.157s"/><rect class="b-g" x="40.8" y="10.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-2px;--d:0.171s"/><rect class="b-g" x="50.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:-4px;--d:0.186s"/><rect class="b-g" x="40.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.2s"/><rect class="b-g" x="40.8" y="30.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.214s"/><rect class="b-g" x="60.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.229s"/><rect class="b-g" x="40.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:4px;--d:0.243s"/><rect class="b-g" x="60.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.257s"/><rect class="b-g" x="50.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:4px;--d:0.271s"/><rect class="b-g" x="60.8" y="30.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:2px;--d:0.286s"/><rect class="b-s" x="80.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.3s"/><rect class="b-g" x="60.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:4px;--d:0.314s"/><rect class="b-s" x="90.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:-4px;--d:0.329s"/><rect class="b-s" x="90.8" y="10.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:-2px;--d:0.343s"/><rect class="b-s" x="100.8" y="0.8" width="8.4" height="8.4" rx="1.3" style="--dx:-4px;--dy:-4px;--d:0.357s"/><rect class="b-s" x="90.8" y="20.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:2px;--d:0.371s"/><rect class="b-s" x="90.8" y="30.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:2px;--d:0.386s"/><rect class="b-s" x="90.8" y="40.8" width="8.4" height="8.4" rx="1.3" style="--dx:4px;--dy:4px;--d:0.4s"/></svg>
-    <div class="sgi-wordwrap"><div class="sgi-word">SEOUL GLOW TRIP</div></div>
-    <div class="sgi-meta">
-      <span>SEOUL</span>
-      <span>SGT-2026</span>
-      <span>©2026 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6c.6 5.2 3.8 8.4 9 9.4-5.2 1-8.4 4.2-9 9.4-.6-5.2-3.8-8.4-9-9.4 5.2-1 8.4-4.2 9-9.4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.2h18v11.2H3z"/><circle cx="12" cy="13.8" r="3.5"/><path d="M8.4 8.2 9.5 5.6h5l1.1 2.6"/></svg></span>
-    </div>
-    <div class="sgi-glow" aria-hidden="true"><span>G</span><span>l</span><span>o</span><span>w</span></div>
+  <div class="sgi-stage" aria-hidden="true">
+    <figure class="sgi-frame sgi-f1 is-on"><img data-src="stickaround-grid-1.jpg" alt="" style="object-position:44% 2%" fetchpriority="high" data-lum="9843699877942654888791257468887037765888700374588892227358889731247388872122576575111111216311111111"></figure>
+    <figure class="sgi-frame sgi-f2"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 2%" decoding="async" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
+    <figure class="sgi-frame sgi-f3"><img data-src="stickaround-grid-2.jpg" alt="" style="object-position:56% 2%" decoding="async" data-lum="7655567888754444578841113223572223433216233566741774778793178655678417673268731768962573166899567514"></figure>
+    <figure class="sgi-frame sgi-f4"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 1%" decoding="async" data-lum="9999879999999964599999996459999996455899997555499998656449999995324999999544499999943349999996118999"></figure>
+    <figure class="sgi-frame sgi-f5"><img data-src="stickaround-hero.jpg" alt="" style="object-position:56% 2%" decoding="async" data-lum="4555322444455211115455513431455542665235555176523555367510255656870135565547311456555563135555555521"></figure>
+    <figure class="sgi-frame sgi-f6"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 2%" decoding="async" data-lum="8888877888888876688888862213688886542158888676647888876775888887777788877777777888777777777788888888"></figure>
+    <figure class="sgi-frame sgi-f7"><img data-src="stickaround-work-2.jpg" alt="" style="object-position:44% 2%" decoding="async" data-lum="2257677333225441743222564253322254624322224533763222774466422277676661226777776222576445531377544556"></figure>
+    <figure class="sgi-frame sgi-f8"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async" data-lum="8888736888988854688888883468888882235888883134488886324547887662443788876544388888466646788756666678"></figure>
+    <figure class="sgi-frame sgi-f9"><img data-src="stickaround-work-1.jpg" alt="" style="object-position:44% 2%" decoding="async" data-lum="3332111332333112213234313431434413776343441267414344146544433146666543225665423323455542231244444212"></figure>
+    <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 1%" decoding="async" data-lum="9999879999999955799999998589999985533699995233249997332218999961111999998221189999711116999993110899"></figure>
   </div>
-  <div class="sgi-bar" aria-hidden="true"><i></i></div>
+  <div class="sgi-scrim" aria-hidden="true"></div>
+  <div class="sgi-center" data-ink="dark">
+    <div class="sgi-mark" aria-hidden="true">
+      <span class="sgi-l1">SEOUL GLOW</span>
+      <span class="sgi-l2">TRIP</span>
+    </div>
+  </div>
   <div class="sgi-tools">
     <button type="button" class="sgi-snd" id="sgiSnd" aria-label="Play background music" aria-pressed="false"><span class="sgi-ico" aria-hidden="true"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.6l5 4.8M21 9.6l-5 4.8"/></svg></span><span class="snd-txt">Sound Off</span></button>
     <button type="button" class="sgi-skip" id="sgiSkip" aria-label="Skip intro"><span>Skip →</span></button>
@@ -2217,11 +2194,13 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
       el.hidden = true;
       el.style.display = 'none';
       try { d.classList.remove('intro-play'); } catch (e) {}
-    }, 360);
+    }, 320);
   };
+  var a = document.querySelectorAll('#sgi img[data-src]');
+  for (var i = 0; i < a.length && i < 4; i++) { (function(im){ im.addEventListener('error', function(){ im.setAttribute('data-failed', '1'); }); im.src = im.getAttribute('data-src'); })(a[i]); }
   var skip = document.getElementById('sgiSkip');
   if (skip) skip.addEventListener('click', window.__sgtIntroClose);
-  /* Hard fallback: the opening title plays 3.8s, then fades (0.34s) and is gone. */
+  /* Hard fallback: whatever happens to the media or the main script, the intro plays 3.8s, then fades (0.32s) and is gone. */
   window.setTimeout(window.__sgtIntroClose, 3800);
 })();
 </script>
@@ -2513,11 +2492,88 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     return { setStage: setStage, toggle: toggle };
   })();
 
-  /* ---------- opening title · drench-style kinetic logo reveal (3.8s auto-finish · top-right fixed SKIP) ---------- */
+  /* ---------- opening film (infinite 10-cut loop · 500ms per cut · top-right fixed SKIP) ---------- */
   var sgiEl = document.getElementById('sgi');
   if (sgiEl && document.documentElement.classList.contains('intro-play')) {
     (function(){
-      var sgiDone = false;
+      var frames = Array.prototype.slice.call(sgiEl.querySelectorAll('.sgi-frame'));
+      function primeFrame(i){
+        var fr = frames[i], im = fr ? fr.querySelector('img') : null;
+        if (im && !im.getAttribute('src')) {
+          im.addEventListener('error', function(){ im.setAttribute('data-failed', '1'); });
+          im.src = im.getAttribute('data-src');
+        }
+      }
+      for (var pi = 0; pi < 4 && pi < frames.length; pi++) primeFrame(pi);
+      var CUT = 500, FADE = 110;
+      var sgiDone = false, cur = 0, z = 1, loopTimer = null;
+      /* Transparent centre: no plate behind the type, so the ink follows each photo's brightness under the wordmark.
+         Each frame carries a 10x10 luminance grid (deciles) of its source photo; frameInk() maps the visible crop
+         (object-fit:cover + object-position) to the wordmark rects and picks white ink or deep ink, whichever has
+         the higher contrast against that crop. */
+      var centerEl = sgiEl.querySelector('.sgi-center');
+      var inkParts = centerEl ? Array.prototype.slice.call(centerEl.querySelectorAll('.sgi-l1,.sgi-l2')) : [];
+      function frameInk(fr){
+        var img = fr.querySelector('img');
+        var grid = img ? img.getAttribute('data-lum') : null;
+        if (!img || !grid || grid.length !== 100 || !img.naturalWidth || !img.naturalHeight) return null;
+        var iw = img.naturalWidth, ih = img.naturalHeight, vw = window.innerWidth, vh = window.innerHeight;
+        var s = Math.max(vw / iw, vh / ih), cw = iw * s / 10, ch = ih * s / 10;
+        var pos = (img.style.objectPosition || '50% 50%').split(' ');
+        var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || pos[0]) / 100;
+        if (isNaN(px)) px = 0.5; if (isNaN(py)) py = 0.5;
+        var ox = (vw - iw * s) * px, oy = (vh - ih * s) * py;
+        var rects = inkParts.map(function(el){ return el.getBoundingClientRect(); });
+        var sw = 0, sd = 0, wsum = 0;
+        for (var gy = 0; gy < 10; gy++) for (var gx = 0; gx < 10; gx++) {
+          var x0 = ox + gx * cw, y0 = oy + gy * ch, ov = 0;
+          for (var r = 0; r < rects.length; r++) {
+            var rc = rects[r];
+            var w = Math.min(x0 + cw, rc.right) - Math.max(x0, rc.left);
+            var h = Math.min(y0 + ch, rc.bottom) - Math.max(y0, rc.top);
+            if (w > 0 && h > 0) ov += w * h;
+          }
+          if (ov <= 0) continue;
+          var y = Math.pow((+grid.charAt(gy * 10 + gx)) / 9, 2.2);
+          sw += ov * 1.05 / (y + 0.05);
+          sd += ov * (y + 0.05) / 0.055;
+          wsum += ov;
+        }
+        if (!wsum) return null;
+        return sd >= sw ? 'dark' : 'light';
+      }
+      function applyInk(fr){
+        if (!centerEl) return;
+        var ink = frameInk(fr);
+        if (ink) centerEl.setAttribute('data-ink', ink);
+      }
+      frames.forEach(function(fr){
+        var img = fr.querySelector('img');
+        if (img) img.addEventListener('load', function(){ if (fr === frames[cur] && !sgiDone) applyInk(fr); });
+      });
+      if (frames.length) { frames[0].classList.add('is-on'); applyInk(frames[0]); }
+      window.addEventListener('resize', function(){ if (frames.length && !sgiDone) applyInk(frames[cur]); });
+      function showFrame(i){
+        var next = frames[i], prev = frames[cur];
+        cur = i;
+        primeFrame((i + 3) % frames.length);
+        applyInk(next);
+        next.style.zIndex = String(++z);
+        next.classList.add('is-on');
+        if (prev && prev !== next) {
+          window.setTimeout(function(){ prev.classList.remove('is-on'); }, FADE + 15);
+        }
+      }
+      if (frames.length > 1) {
+        loopTimer = window.setInterval(function(){
+          if (sgiDone || window.__sgtIntroClosed) return;
+          var ni = (cur + 1) % frames.length;
+          var nim = frames[ni] ? frames[ni].querySelector('img') : null;
+          /* Slow connection: hold the current frame until the next one has decoded instead of cutting to a blank. */
+          if (nim && !nim.getAttribute('data-failed') && (!nim.complete || nim.naturalWidth === 0)) return;
+          showFrame(ni);
+        }, CUT);
+      }
       function blockScroll(e){ if (!sgiDone && !window.__sgtIntroClosed) e.preventDefault(); }
       window.addEventListener('wheel', blockScroll, {passive:false});
       window.addEventListener('touchmove', blockScroll, {passive:false});
@@ -2525,11 +2581,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         if (sgiDone) return;
         sgiDone = true;
         bgmCtl.setStage('site');
+        if (loopTimer) window.clearInterval(loopTimer);
         window.removeEventListener('wheel', blockScroll);
         window.removeEventListener('touchmove', blockScroll);
         if (typeof window.__sgtIntroClose === 'function') { window.__sgtIntroClose(); return; }
         sgiEl.classList.add('is-leaving');
-        window.setTimeout(function(){ sgiEl.hidden = true; }, 360);
+        window.setTimeout(function(){ sgiEl.hidden = true; }, 330);
       }
       var sgiSkip = document.getElementById('sgiSkip');
       if (sgiSkip) sgiSkip.addEventListener('click', sgiFinish);
@@ -2541,7 +2598,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           sgiFinish();
         }
       });
-      /* Auto-finish after 3.8s — Skip stays live from t=0. */
+      /* Auto-dismiss the opening film after 3.8s — never an open-ended loop. Skip stays live from t=0. */
       window.setTimeout(sgiFinish, 3800);
     })();
   }
