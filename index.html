@@ -1986,6 +1986,74 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   .up-card + .up-card{border-top:0;border-left:1px solid var(--line)}
 }
 
+/* ---------- home · the experience in motion — 3 short films under the hero (Personal Color · Hair & Makeup · Editorial Portrait) ---------- */
+.vid-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(48px,6vw,88px) var(--pad) clamp(52px,6.4vw,92px)}
+.vid-wrap{max-width:1180px;margin:0 auto}
+.vid-head .kicker{margin:0}
+.vid-head .s-title{margin-top:12px;max-width:26ch}
+.vid-head .s-lede{max-width:62ch;margin-top:14px}
+.vid-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3.2vw,40px);border:1px solid var(--line);background:#FFFFFF}
+.vid-card{display:flex;flex-direction:column;min-width:0}
+.vid-card + .vid-card{border-top:1px solid var(--line)}
+.vid-media{position:relative;margin:0;overflow:hidden;background:#111111;line-height:0}
+.vid-media video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#111111}
+.vid-snd{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.78);background:rgba(26,26,26,.52);color:#FFFFFF;line-height:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,border-color .2s}
+.vid-snd:hover,.vid-snd:focus-visible{background:rgba(26,26,26,.84)}
+.vid-snd[aria-pressed="true"]{border-color:#FFFFFF;background:rgba(26,26,26,.88)}
+.vid-ico{position:relative;display:block;font-family:var(--sans);font-size:15px;line-height:1}
+.vid-snd[aria-pressed="false"] .vid-ico::after{content:"";position:absolute;left:-4px;right:-3px;top:50%;height:1px;background:currentColor;transform:rotate(-42deg)}
+.vid-body{display:flex;flex-direction:column;padding:clamp(16px,1.9vw,24px) clamp(18px,2vw,26px) clamp(20px,2.2vw,28px)}
+.vid-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.vid-no{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.vid-name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1.14;letter-spacing:.005em;color:var(--ink);margin-top:8px;text-wrap:balance}
+.vid-sub{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.65;color:var(--muted);margin-top:6px}
+.vid-notes{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+:lang(zh) .vid-name,:lang(ja) .vid-name{letter-spacing:.02em}
+:lang(zh) .vid-sub,:lang(ja) .vid-sub{letter-spacing:.02em}
+:lang(ko) .vid-name{letter-spacing:-.01em}
+@media (min-width:900px){
+  .vid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vid-card + .vid-card{border-top:0;border-left:1px solid var(--line)}
+}
+/* district mood films — one 5-second film per district, inside the districts section */
+.dv-sec{padding:0 var(--pad) clamp(48px,6vw,88px);background:#FFFFFF;margin-top:calc(-1*clamp(20px,3.2vw,52px))}
+.dv-wrap{max-width:1180px;margin:0 auto}
+.dv-grid{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);background:#FFFFFF}
+.dv-card{display:flex;flex-direction:column;min-width:0}
+.dv-card + .dv-card{border-top:1px solid var(--line)}
+.dv-media{position:relative;margin:0;overflow:hidden;background:#111111;line-height:0}
+.dv-media video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#111111}
+.dv-body{display:flex;flex-direction:column;padding:clamp(14px,1.7vw,22px) clamp(16px,1.8vw,24px) clamp(18px,2vw,24px)}
+.dv-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.dv-no{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.dv-name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1.14;letter-spacing:.005em;color:var(--ink);margin-top:8px;text-wrap:balance}
+.dv-sub{font-family:var(--serif);font-size:15.5px;line-height:1.75;color:var(--muted);margin-top:6px}
+:lang(zh) .dv-name,:lang(ja) .dv-name{letter-spacing:.02em}
+:lang(zh) .dv-sub,:lang(ja) .dv-sub{letter-spacing:.02em;line-height:1.9}
+:lang(ko) .dv-name{letter-spacing:-.01em}
+@media (min-width:900px){
+  .dv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dv-card + .dv-card{border-top:0;border-left:1px solid var(--line)}
+}
+/* before & after spotlight — illustrative transformation preview (labelled honestly) */
+.ba-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(44px,5.4vw,80px) var(--pad) clamp(48px,6vw,88px)}
+.ba-wrap{max-width:1180px;margin:0 auto}
+.ba-grid{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);background:#FFFFFF}
+.ba-media{position:relative;margin:0;overflow:hidden;background:#111111;line-height:0}
+.ba-media video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#111111}
+.ba-tag{position:absolute;left:12px;top:12px;z-index:2;display:inline-block;padding:4px 9px 3px;background:rgba(255,255,255,.94);border:1px solid var(--ink);font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.6}
+.ba-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,2.6vw,38px) clamp(20px,2.4vw,38px) clamp(24px,2.8vw,40px)}
+.ba-copy .kicker{margin:0}
+.ba-copy .s-title{margin-top:10px}
+.ba-copy .s-lede{margin-top:12px}
+.ba-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.7;color:var(--muted)}
+@media (min-width:900px){
+  .ba-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .ba-media{aspect-ratio:auto;min-height:clamp(280px,32vw,420px)}
+  .ba-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ba-copy{border-left:1px solid var(--line)}
+}
+
 /* ---------- audit-fix 2026-12-27: referral code, photo consent, past-date guard, currency note, privacy & terms modal ---------- */
 .cur-block{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:100%}
 .cur-block .cur-note{width:100%;margin:0;padding-top:6px;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.55;letter-spacing:.01em}
@@ -2047,16 +2115,16 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
 <div class="sgi" id="sgi" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgi-stage" aria-hidden="true">
-    <figure class="sgi-frame sgi-f1 is-on"><img data-src="stickaround-grid-1.jpg" alt="" style="object-position:44% 24%" fetchpriority="high" data-lum="9843699877942654888791257468887037765888700374588892227358889731247388872122576575111111216311111111"></figure>
-    <figure class="sgi-frame sgi-f2"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 25%" decoding="async" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
-    <figure class="sgi-frame sgi-f3"><img data-src="stickaround-grid-2.jpg" alt="" style="object-position:56% 47%" decoding="async" data-lum="7655567888754444578841113223572223433216233566741774778793178655678417673268731768962573166899567514"></figure>
-    <figure class="sgi-frame sgi-f4"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 20%" decoding="async" data-lum="9999879999999964599999996459999996455899997555499998656449999995324999999544499999943349999996118999"></figure>
-    <figure class="sgi-frame sgi-f5"><img data-src="stickaround-hero.jpg" alt="" style="object-position:56% 30%" decoding="async" data-lum="4555322444455211115455513431455542665235555176523555367510255656870135565547311456555563135555555521"></figure>
-    <figure class="sgi-frame sgi-f6"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 25%" decoding="async" data-lum="8888877888888876688888862213688886542158888676647888876775888887777788877777777888777777777788888888"></figure>
-    <figure class="sgi-frame sgi-f7"><img data-src="stickaround-work-2.jpg" alt="" style="object-position:44% 12%" decoding="async" data-lum="2257677333225441743222564253322254624322224533763222774466422277676661226777776222576445531377544556"></figure>
+    <figure class="sgi-frame sgi-f1 is-on"><img data-src="stickaround-grid-1.jpg" alt="" style="object-position:44% 2%" fetchpriority="high" data-lum="9843699877942654888791257468887037765888700374588892227358889731247388872122576575111111216311111111"></figure>
+    <figure class="sgi-frame sgi-f2"><img data-src="chung-studio-portrait-4.jpg" alt="" style="object-position:46% 2%" decoding="async" data-lum="9999999999999975799999985628998998766999889886888888987799988899779988889989998888888889888888888888"></figure>
+    <figure class="sgi-frame sgi-f3"><img data-src="stickaround-grid-2.jpg" alt="" style="object-position:56% 2%" decoding="async" data-lum="7655567888754444578841113223572223433216233566741774778793178655678417673268731768962573166899567514"></figure>
+    <figure class="sgi-frame sgi-f4"><img data-src="sam-studio-portrait-6.jpg" alt="" style="object-position:50% 1%" decoding="async" data-lum="9999879999999964599999996459999996455899997555499998656449999995324999999544499999943349999996118999"></figure>
+    <figure class="sgi-frame sgi-f5"><img data-src="stickaround-hero.jpg" alt="" style="object-position:56% 2%" decoding="async" data-lum="4555322444455211115455513431455542665235555176523555367510255656870135565547311456555563135555555521"></figure>
+    <figure class="sgi-frame sgi-f6"><img data-src="parkjun-wedding-makeup.jpg" alt="" style="object-position:47% 2%" decoding="async" data-lum="8888877888888876688888862213688886542158888676647888876775888887777788877777777888777777777788888888"></figure>
+    <figure class="sgi-frame sgi-f7"><img data-src="stickaround-work-2.jpg" alt="" style="object-position:44% 2%" decoding="async" data-lum="2257677333225441743222564253322254624322224533763222774466422277676661226777776222576445531377544556"></figure>
     <figure class="sgi-frame sgi-f8"><img data-src="can-beauty-drape-teal.jpg" alt="" style="object-position:58% 50%" decoding="async" data-lum="8888736888988854688888883468888882235888883134488886324547887662443788876544388888466646788756666678"></figure>
-    <figure class="sgi-frame sgi-f9"><img data-src="stickaround-work-1.jpg" alt="" style="object-position:44% 22%" decoding="async" data-lum="3332111332333112213234313431434413776343441267414344146544433146666543225665423323455542231244444212"></figure>
-    <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 13%" decoding="async" data-lum="9999879999999955799999998589999985533699995233249997332218999961111999998221189999711116999993110899"></figure>
+    <figure class="sgi-frame sgi-f9"><img data-src="stickaround-work-1.jpg" alt="" style="object-position:44% 2%" decoding="async" data-lum="3332111332333112213234313431434413776343441267414344146544433146666543225665423323455542231244444212"></figure>
+    <figure class="sgi-frame sgi-f10"><img data-src="sam-studio-portrait-1.jpg" alt="" style="object-position:50% 1%" decoding="async" data-lum="9999879999999955799999998589999985533699995233249997332218999961111999998221189999711116999993110899"></figure>
   </div>
   <div class="sgi-scrim" aria-hidden="true"></div>
   <div class="sgi-center" data-ink="dark">
@@ -2474,7 +2542,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: 'Where we work',
         districtsNote: 'Three districts in Seoul.'
       },
-      upcoming: {"kicker":"Upcoming · Cheongdam & Apgujeong","title":"Two new main lines, arriving in Cheongdam & Apgujeong.","lede":"Two half-day lines for the Cheongdam & Apgujeong side of Seoul — a K-pop idol makeover for one, and a mini pre-wedding for two. Salons and bridal studios are being finalised right now, so these are not open to book yet: leave an early inquiry and we will contact you first when the first dates open.","note":"Partner studios being finalised · Prices are estimates · Early inquiry is free — no payment now.","refTag":"Style reference","cards":[{"id":"idol","no":"Line 01","meta":"1 guest · Half-day","name":"K-Pop Idol Makeover","place":"Cheongdam / Apgujeong · Hair & Makeup + Concept Portrait","lede":"A half-day styling session built around a K-pop idol concept — hair & makeup first, then a concept portrait while the look is fresh.","includes":["1 guest · half-day session","Hair & makeup — K-pop idol styling","Concept portrait shoot","Cheongdam / Apgujeong studio partner being finalised"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"Style reference: a concept portrait with a pearl-beaded headband, long dark waves and a white lace bodice.","ref":"EYES'U Studio concept portrait · Seongsu","price":459000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 guests · Half-day","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"Cheongdam / Apgujeong · Bridals & Couples","lede":"A half-day bridal and couple session: hair & makeup for both, a mini dress or suit rental, a 1.5-hour editorial shoot, and your digital originals with a retouched set. An acrylic frame or photobook can be added on inquiry.","includes":["2 guests · Hair & makeup for both","Mini dress or suit rental","1.5-hour editorial shoot","Digital originals & retouched set","Optional acrylic frame / photobook — on inquiry"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"Style reference: bridal makeup with a soft low bun and a white off-shoulder dress.","ref":"PARKJUN BEAUTYLAB bridal makeup · Seongsu","price":790000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
+      upcoming: {"kicker":"Upcoming · Cheongdam & Apgujeong","title":"Two new main lines, arriving in Cheongdam & Apgujeong.","lede":"Two half-day lines for the Cheongdam & Apgujeong side of Seoul — a K-pop idol makeover for one, and a mini pre-wedding for two. Salons and bridal studios are being finalised right now, so these are not open to book yet: leave an early inquiry and we will contact you first when the first dates open.","note":"Partner studios being finalised · Prices are estimates · Early inquiry is free — no payment now.","refTag":"Style reference","cards":[{"id":"idol","no":"Line 01","meta":"1 guest · Half-day","name":"K-Pop Idol Makeover","place":"Cheongdam / Apgujeong · Hair & Makeup + Concept Portrait","lede":"A half-day styling session built around a K-pop idol concept — hair & makeup first, then a concept portrait while the look is fresh.","includes":["1 guest · half-day session","Hair & makeup — K-pop idol styling","Concept portrait shoot","Cheongdam / Apgujeong studio partner being finalised"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 3%","imgAlt":"Style reference: a concept portrait with a pearl-beaded headband, long dark waves and a white lace bodice.","ref":"EYES'U Studio concept portrait · Seongsu","price":459000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 guests · Half-day","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"Cheongdam / Apgujeong · Bridals & Couples","lede":"A half-day bridal and couple session: hair & makeup for both, a mini dress or suit rental, a 1.5-hour editorial shoot, and your digital originals with a retouched set. An acrylic frame or photobook can be added on inquiry.","includes":["2 guests · Hair & makeup for both","Mini dress or suit rental","1.5-hour editorial shoot","Digital originals & retouched set","Optional acrylic frame / photobook — on inquiry"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 10%","imgAlt":"Style reference: bridal makeup with a soft low bun and a white off-shoulder dress.","ref":"PARKJUN BEAUTYLAB bridal makeup · Seongsu","price":790000,"priceTpl":"From {p} (est.)","status":"Coming Soon · Early Inquiry Open","cta":"Waitlist / Early Inquiry","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: 'approx. US$205', hours: '2.5–3 hours',
@@ -2635,6 +2703,38 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rows: ['Personal colour card', 'Palette shopping list', 'Hair & makeup', 'Studio portrait', 'Retouched images', 'Every original', 'Shopping route', 'Private cloud link'],
         note: 'Tap a tier to select it — your choice moves straight to the booking bar and the request sheet.'
       },
+      videos: {
+        kicker: 'The experience in motion',
+        title: 'Three rituals, in ten seconds each.',
+        lede: 'Personal colour, hair & makeup and the editorial portrait — three short films, in the order your day runs.',
+        meta: '10 sec',
+        note: 'Short films · Sound off by default — tap \u266a to listen',
+        soundOn: 'Turn sound on',
+        soundOff: 'Turn sound off',
+        items: [
+          { id: 'personal-color', no: '01', name: 'Personal Color', sub: 'Find the colors that make you glow', src: 'assets/videos/personal-color.mp4', poster: 'assets/videos/personal-color-poster.jpg', alt: 'Short film — Personal Color: find the colors that make you glow' },
+          { id: 'hair-makeup', no: '02', name: 'Hair & Makeup', sub: 'A look designed around you', src: 'assets/videos/hair-makeup.mp4', poster: 'assets/videos/hair-makeup-poster.jpg', alt: 'Short film — Hair & Makeup: a look designed around you' },
+          { id: 'editorial-portrait', no: '03', name: 'Editorial Portrait', sub: 'Take home your Seoul glow', src: 'assets/videos/editorial-portrait.mp4', poster: 'assets/videos/editorial-portrait-poster.jpg', alt: 'Short film — Editorial Portrait: take home your Seoul glow' }
+        ],
+        districts: {
+          meta: '5 sec',
+          items: [
+            { id: 'Seongsu', src: 'assets/videos/seongsu.mp4', poster: 'assets/videos/seongsu-poster.jpg', alt: 'Seongsu district mood film — a sunlit brick street of old factories and cafés.' },
+            { id: 'Myeongdong', src: 'assets/videos/myeongdong.mp4', poster: 'assets/videos/myeongdong-poster.jpg', alt: 'Myeongdong district mood film — a glowing shopping street with beauty store windows.' },
+            { id: 'Jongno', src: 'assets/videos/jongno.mp4', poster: 'assets/videos/jongno-poster.jpg', alt: 'Jongno · Anguk district mood film — a quiet hanok alley with tiled roofs.' }
+          ]
+        },
+        beforeAfter: {
+          kicker: 'Before & After · Illustrative preview',
+          title: 'The glow, before and after.',
+          lede: 'A stylised look at the change a SEOUL GLOW TRIP day makes — personal colour, hair & makeup and a studio portrait, start to finish.',
+          tag: 'Illustrative transformation preview',
+          note: 'Illustrative transformation preview — a stylised concept, not a guest photograph. Real guest before-and-after sets will be added after our first shoots.',
+          src: 'assets/videos/before-after.mp4', poster: 'assets/videos/before-after-poster.jpg',
+          alt: 'Illustrative before-and-after preview: a tired grey-top look transforms into a glowing, styled portrait.'
+        }
+
+      },
       timeline: {
         kicker: 'How it works',
         title: 'Your day, step by step',
@@ -2647,7 +2747,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '≈ 45–60 min', t: 'Editorial studio portrait', d: 'A professional studio, soft lighting and guided poses. Your retouched photos are delivered digitally after the session.' },
           { m: 'Optional', t: 'Seoul add-ons', d: 'Round out the day with a hand-carved name seal, a leather craft piece, a skincare spa, a traditional natural-dyeing session, a lookbook PDF or a 15-second reel.' }
         ],
-        preview: { kicker: 'Add-on preview · Jongno / Dongmyo', title: 'Traditional natural indigo dyeing', d: 'A one-hour indigo-dyeing session at Hanulmulbit Traditional Natural Dyeing Lab (하늘물빛), five minutes on foot from Dongmyo Station Exit 2. Tie and dye a scarf or a T-shirt by hand, with Korean and English guidance.', status: 'By inquiry · opening soon', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: 'A hand-dyed indigo scarf with a white resist pattern held up in the sun.', cap: 'Hand-tied and dyed in natural indigo — 하늘물빛 전통천연염색연구소.' }
+        preview: { kicker: 'Add-on preview · Jongno / Dongmyo', title: 'Traditional natural indigo dyeing', d: 'A one-hour indigo-dyeing session at Hanulmulbit Traditional Natural Dyeing Lab (하늘물빛), five minutes on foot from Dongmyo Station Exit 2. Tie and dye a scarf or a T-shirt by hand, with Korean and English guidance.', status: 'By inquiry · opening soon', img: 'hanulmulbit-indigo-tee-cloud.jpg', alt: 'A cloud-pattern tie-dye T-shirt in deep indigo, drying against the brick wall at Hanulmulbit.', cap: 'Hand-tied and dyed in natural indigo — 하늘물빛 전통천연염색연구소.' }
       },
       prep: {
         kicker: 'Before you arrive',
@@ -3716,7 +3816,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: '服务区域',
         districtsNote: '首尔三大街区。'
       },
-      upcoming: {"kicker":"即将推出 · 清潭 & 狎鸥亭","title":"两条全新主线，即将登陆清潭 & 狎鸥亭。","lede":"为清潭与狎鸥亭打造的两条半日主线：一人的 K-Pop 偶像改造，两人的迷你婚纱照。合作美发沙龙与婚纱摄影工作室正在最后确认中，目前暂未开放预约——留下早鸟咨询，首批档期开放时我们会第一时间联系你。","note":"合作工作室确认中 · 价格为预估价 · 早鸟咨询免费，现在无需付款。","refTag":"风格参考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鸥亭 · 发型 & 妆容 + 概念肖像","lede":"半日偶像造型体验：先围绕 K-pop 偶像概念打造发型与妆容，再趁状态最佳拍摄概念肖像。","includes":["1 位客人 · 半日行程","发型 & 妆容 — K-pop 偶像造型","概念肖像拍摄","清潭 / 狎鸥亭工作室合作方确认中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"风格参考：珍珠发箍、黑色长卷发与白色蕾丝礼服的肖像。","ref":"EYES'U Studio 概念肖像 · 圣水","price":459000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鸥亭 · 婚纱 & 情侣","lede":"半日婚纱与情侣拍摄：两人发型 & 妆容、迷你婚纱或西装租赁、1.5 小时杂志风拍摄，以及全部数码原片与精修组。可另外咨询亚克力相框或相册。","includes":["2 位客人 · 两人发型 & 妆容","迷你婚纱或西装租赁","1.5 小时编辑风拍摄","数码原片 & 精修组","可选亚克力相框 / 相册 — 请咨询"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"风格参考：新娘低盘发与白色露肩礼服的妆容。","ref":"PARKJUN BEAUTYLAB 新娘妆容 · 圣水","price":790000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
+      upcoming: {"kicker":"即将推出 · 清潭 & 狎鸥亭","title":"两条全新主线，即将登陆清潭 & 狎鸥亭。","lede":"为清潭与狎鸥亭打造的两条半日主线：一人的 K-Pop 偶像改造，两人的迷你婚纱照。合作美发沙龙与婚纱摄影工作室正在最后确认中，目前暂未开放预约——留下早鸟咨询，首批档期开放时我们会第一时间联系你。","note":"合作工作室确认中 · 价格为预估价 · 早鸟咨询免费，现在无需付款。","refTag":"风格参考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鸥亭 · 发型 & 妆容 + 概念肖像","lede":"半日偶像造型体验：先围绕 K-pop 偶像概念打造发型与妆容，再趁状态最佳拍摄概念肖像。","includes":["1 位客人 · 半日行程","发型 & 妆容 — K-pop 偶像造型","概念肖像拍摄","清潭 / 狎鸥亭工作室合作方确认中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 3%","imgAlt":"风格参考：珍珠发箍、黑色长卷发与白色蕾丝礼服的肖像。","ref":"EYES'U Studio 概念肖像 · 圣水","price":459000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鸥亭 · 婚纱 & 情侣","lede":"半日婚纱与情侣拍摄：两人发型 & 妆容、迷你婚纱或西装租赁、1.5 小时杂志风拍摄，以及全部数码原片与精修组。可另外咨询亚克力相框或相册。","includes":["2 位客人 · 两人发型 & 妆容","迷你婚纱或西装租赁","1.5 小时编辑风拍摄","数码原片 & 精修组","可选亚克力相框 / 相册 — 请咨询"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 10%","imgAlt":"风格参考：新娘低盘发与白色露肩礼服的妆容。","ref":"PARKJUN BEAUTYLAB 新娘妆容 · 圣水","price":790000,"priceTpl":"{p} 起（预估）","status":"即将推出 · 早鸟咨询开放中","cta":"候补 / 早鸟咨询","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '约 US$205', hours: '2.5–3 小时',
@@ -3877,6 +3977,38 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rows: ['个人色彩卡', '配色购物清单', '妆发造型', '棚拍肖像', '精修照片', '全部原片', '购物路线', '私人云端链接'],
         note: '点选套餐即可切换——选择会同步到底部预约栏和预约表。'
       },
+      videos: {
+        kicker: '动态体验',
+        title: '三种仪式，每段十秒。',
+        lede: '个人色彩、发型与妆容、杂志风肖像——三段短片，按你一天的顺序排列。',
+        meta: '10 秒',
+        note: '短片 · 默认静音——点击 \u266a 收听',
+        soundOn: '开启声音',
+        soundOff: '关闭声音',
+        items: [
+          { id: 'personal-color', no: '01', name: '个人色彩', sub: '找到让你发光的颜色', src: 'assets/videos/personal-color.mp4', poster: 'assets/videos/personal-color-poster.jpg', alt: '短片——个人色彩：找到让你发光的颜色' },
+          { id: 'hair-makeup', no: '02', name: '发型 & 妆容', sub: '为你量身打造的造型', src: 'assets/videos/hair-makeup.mp4', poster: 'assets/videos/hair-makeup-poster.jpg', alt: '短片——发型 & 妆容：为你量身打造的造型' },
+          { id: 'editorial-portrait', no: '03', name: '杂志风肖像', sub: '把首尔的光彩带回家', src: 'assets/videos/editorial-portrait.mp4', poster: 'assets/videos/editorial-portrait-poster.jpg', alt: '短片——杂志风肖像：把首尔的光彩带回家' }
+        ],
+        districts: {
+          meta: '5 秒',
+          items: [
+            { id: 'Seongsu', src: 'assets/videos/seongsu.mp4', poster: 'assets/videos/seongsu-poster.jpg', alt: '圣水街区氛围短片——夕阳下的红砖街与旧工厂咖啡店。' },
+            { id: 'Myeongdong', src: 'assets/videos/myeongdong.mp4', poster: 'assets/videos/myeongdong-poster.jpg', alt: '明洞街区氛围短片——灯光明亮的美妆购物街。' },
+            { id: 'Jongno', src: 'assets/videos/jongno.mp4', poster: 'assets/videos/jongno-poster.jpg', alt: '钟路·安国街区氛围短片——安静的传统韩屋小巷。' }
+          ]
+        },
+        beforeAfter: {
+          kicker: '前后对比 · 示意预览',
+          title: '变美的样子，前后对比。',
+          lede: '用风格化的方式呈现 SEOUL GLOW TRIP 一天带来的变化——个人色彩、发型与妆容、工作室肖像，从头到尾。',
+          tag: '示意变身预览',
+          note: '示意变身预览——风格化概念画面，并非真实客照。首批真实顾客的前后对比将在第一次拍摄后加入。',
+          src: 'assets/videos/before-after.mp4', poster: 'assets/videos/before-after-poster.jpg',
+          alt: '示意前后对比预览：穿着灰色上衣的素颜模样变成光彩照人的造型肖像。'
+        }
+
+      },
       timeline: {
         kicker: '流程',
         title: '你的一天，一步步来',
@@ -3889,7 +4021,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '约 45–60 分钟', t: '画报风棚拍', d: '专业影棚、柔和灯光，摄影师全程引导姿势。精修照片在拍摄结束后以数字文件交付。' },
           { m: '可选', t: '首尔加选体验', d: '可加选手工刻制的姓名印章、皮具手作、皮肤护理 SPA、传统天然蓝染体验、Lookbook PDF 或 15 秒短片。' }
         ],
-        preview: { kicker: '加选预览 · 钟路 / 东庙', title: '传统天然蓝染体验', d: '位于东庙前站 2 号出口步行 5 分钟的 Hanulmulbit（하늘물빛）传统天然染色研究所，体验约 1 小时的手工靛蓝染色。可选围巾或 T 恤，现场有韩语和英语指导。', status: '预约咨询 · 即将开放', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '在阳光下展开的一块手染靛蓝围巾，带有白色防染花纹。', cap: '手工扎结、天然靛蓝染色——하늘물빛 전통천연염색연구소。' }
+        preview: { kicker: '加选预览 · 钟路 / 东庙', title: '传统天然蓝染体验', d: '位于东庙前站 2 号出口步行 5 分钟的 Hanulmulbit（하늘물빛）传统天然染色研究所，体验约 1 小时的手工靛蓝染色。可选围巾或 T 恤，现场有韩语和英语指导。', status: '预约咨询 · 即将开放', img: 'hanulmulbit-indigo-tee-cloud.jpg', alt: '云纹扎染的深靛蓝 T 恤，在 Hanulmulbit 的砖墙前晾晒。', cap: '手工扎结、天然靛蓝染色——하늘물빛 전통천연염색연구소。' }
       },
       prep: {
         kicker: '来店之前',
@@ -4958,7 +5090,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: '服務區域',
         districtsNote: '首爾三大街區。'
       },
-      upcoming: {"kicker":"即將推出 · 清潭 & 狎鷗亭","title":"兩條全新主線，即將登陸清潭 & 狎鷗亭。","lede":"為清潭與狎鷗亭打造的兩條半日主線：一人的 K-Pop 偶像改造，兩人的迷你婚紗照。合作美髮沙龍與婚紗攝影工作室正在最後確認中，目前尚未開放預約——留下早鳥諮詢，首批檔期開放時我們會第一時間聯絡你。","note":"合作工作室確認中 · 價格為預估價 · 早鳥諮詢免費，現在無需付款。","refTag":"風格參考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鷗亭 · 髮型 & 妝容 + 概念肖像","lede":"半日偶像造型體驗：先圍繞 K-pop 偶像概念打造髮型與妝容，再趁狀態最佳拍攝概念肖像。","includes":["1 位客人 · 半日行程","髮型 & 妝容 — K-pop 偶像造型","概念肖像拍攝","清潭 / 狎鷗亭工作室合作方確認中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"風格參考：珍珠髮箍、黑色長捲髮與白色蕾絲禮服的肖像。","ref":"EYES'U Studio 概念肖像 · 聖水","price":459000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鷗亭 · 婚紗 & 情侶","lede":"半日婚紗與情侶拍攝：兩人髮型 & 妝容、迷你婚紗或西裝租借、1.5 小時雜誌風拍攝，以及全部數位原檔與精修組。可另外洽詢壓克力相框或相簿。","includes":["2 位客人 · 兩人髮型 & 妝容","迷你婚紗或西裝租借","1.5 小時編輯風拍攝","數位原檔 & 精修組","可選壓克力相框 / 相簿 — 請洽詢"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"風格參考：新娘低盤髮與白色露肩禮服的妝容。","ref":"PARKJUN BEAUTYLAB 新娘妝容 · 聖水","price":790000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
+      upcoming: {"kicker":"即將推出 · 清潭 & 狎鷗亭","title":"兩條全新主線，即將登陸清潭 & 狎鷗亭。","lede":"為清潭與狎鷗亭打造的兩條半日主線：一人的 K-Pop 偶像改造，兩人的迷你婚紗照。合作美髮沙龍與婚紗攝影工作室正在最後確認中，目前尚未開放預約——留下早鳥諮詢，首批檔期開放時我們會第一時間聯絡你。","note":"合作工作室確認中 · 價格為預估價 · 早鳥諮詢免費，現在無需付款。","refTag":"風格參考","cards":[{"id":"idol","no":"Line 01","meta":"1 位客人 · 半日","name":"K-Pop Idol Makeover","place":"清潭 / 狎鷗亭 · 髮型 & 妝容 + 概念肖像","lede":"半日偶像造型體驗：先圍繞 K-pop 偶像概念打造髮型與妝容，再趁狀態最佳拍攝概念肖像。","includes":["1 位客人 · 半日行程","髮型 & 妝容 — K-pop 偶像造型","概念肖像拍攝","清潭 / 狎鷗亭工作室合作方確認中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 3%","imgAlt":"風格參考：珍珠髮箍、黑色長捲髮與白色蕾絲禮服的肖像。","ref":"EYES'U Studio 概念肖像 · 聖水","price":459000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2 位客人 · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清潭 / 狎鷗亭 · 婚紗 & 情侶","lede":"半日婚紗與情侶拍攝：兩人髮型 & 妝容、迷你婚紗或西裝租借、1.5 小時雜誌風拍攝，以及全部數位原檔與精修組。可另外洽詢壓克力相框或相簿。","includes":["2 位客人 · 兩人髮型 & 妝容","迷你婚紗或西裝租借","1.5 小時編輯風拍攝","數位原檔 & 精修組","可選壓克力相框 / 相簿 — 請洽詢"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 10%","imgAlt":"風格參考：新娘低盤髮與白色露肩禮服的妝容。","ref":"PARKJUN BEAUTYLAB 新娘妝容 · 聖水","price":790000,"priceTpl":"{p} 起（預估）","status":"即將推出 · 早鳥諮詢開放中","cta":"候補 / 早鳥諮詢","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '約 US$205', hours: '2.5–3 小時',
@@ -5119,6 +5251,38 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rows: ['個人色彩卡', '配色購物清單', '妝髮造型', '棚拍形象照', '精修照片', '全部原檔', '購物路線', '私人雲端連結'],
         note: '點選方案即可切換——選擇會同步到底部預約列和預約表。'
       },
+      videos: {
+        kicker: '動態體驗',
+        title: '三種儀式，每段十秒。',
+        lede: '個人色彩、髮型與妝容、雜誌風肖像——三段短片，依你一天的順序排列。',
+        meta: '10 秒',
+        note: '短片 · 預設靜音——點擊 \u266a 收聽',
+        soundOn: '開啟聲音',
+        soundOff: '關閉聲音',
+        items: [
+          { id: 'personal-color', no: '01', name: '個人色彩', sub: '找到讓你發光的顏色', src: 'assets/videos/personal-color.mp4', poster: 'assets/videos/personal-color-poster.jpg', alt: '短片——個人色彩：找到讓你發光的顏色' },
+          { id: 'hair-makeup', no: '02', name: '髮型 & 妝容', sub: '為你量身打造的造型', src: 'assets/videos/hair-makeup.mp4', poster: 'assets/videos/hair-makeup-poster.jpg', alt: '短片——髮型 & 妝容：為你量身打造的造型' },
+          { id: 'editorial-portrait', no: '03', name: '雜誌風肖像', sub: '把首爾的光彩帶回家', src: 'assets/videos/editorial-portrait.mp4', poster: 'assets/videos/editorial-portrait-poster.jpg', alt: '短片——雜誌風肖像：把首爾的光彩帶回家' }
+        ],
+        districts: {
+          meta: '5 秒',
+          items: [
+            { id: 'Seongsu', src: 'assets/videos/seongsu.mp4', poster: 'assets/videos/seongsu-poster.jpg', alt: '聖水街區氛圍短片——夕陽下的紅磚街與舊工廠咖啡店。' },
+            { id: 'Myeongdong', src: 'assets/videos/myeongdong.mp4', poster: 'assets/videos/myeongdong-poster.jpg', alt: '明洞街區氛圍短片——燈光明亮的美妝購物街。' },
+            { id: 'Jongno', src: 'assets/videos/jongno.mp4', poster: 'assets/videos/jongno-poster.jpg', alt: '鍾路·安國街區氛圍短片——安靜的傳統韓屋小巷。' }
+          ]
+        },
+        beforeAfter: {
+          kicker: '前後對比 · 示意預覽',
+          title: '變美的樣子，前後對比。',
+          lede: '用風格化的方式呈現 SEOUL GLOW TRIP 一天帶來的變化——個人色彩、髮型與妝容、工作室肖像，從頭到尾。',
+          tag: '示意變身預覽',
+          note: '示意變身預覽——風格化概念畫面，並非真實客照。首批真實顧客的前後對比將在第一次拍攝後加入。',
+          src: 'assets/videos/before-after.mp4', poster: 'assets/videos/before-after-poster.jpg',
+          alt: '示意前後對比預覽：穿著灰色上衣的素顏模樣變成光彩照人的造型肖像。'
+        }
+
+      },
       timeline: {
         kicker: '流程',
         title: '你的一天，一步步來',
@@ -5131,7 +5295,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '約 45–60 分鐘', t: '畫報風棚拍', d: '專業攝影棚、柔和燈光，攝影師全程引導姿勢。精修照片於拍攝結束後以數位檔案交付。' },
           { m: '可選', t: '首爾加選體驗', d: '可加選手刻姓名的印章、皮件手作、肌膚護理 SPA、傳統天然藍染體驗、Lookbook PDF 或 15 秒短片。' }
         ],
-        preview: { kicker: '加選預覽 · 鍾路 / 東廟', title: '傳統天然藍染體驗', d: '位於東廟前站 2 號出口步行 5 分鐘的 Hanulmulbit（하늘물빛）傳統天然染色研究所，體驗約 1 小時的手工靛藍染色。可選圍巾或 T 恤，現場有韓語和英語指導。', status: '預約諮詢 · 即將開放', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '在陽光下展開的一塊手染靛藍圍巾，帶有白色防染花紋。', cap: '手工紮結、天然靛藍染色——하늘물빛 전통천연염색연구소。' }
+        preview: { kicker: '加選預覽 · 鍾路 / 東廟', title: '傳統天然藍染體驗', d: '位於東廟前站 2 號出口步行 5 分鐘的 Hanulmulbit（하늘물빛）傳統天然染色研究所，體驗約 1 小時的手工靛藍染色。可選圍巾或 T 恤，現場有韓語和英語指導。', status: '預約諮詢 · 即將開放', img: 'hanulmulbit-indigo-tee-cloud.jpg', alt: '雲紋紮染的深靛藍 T 恤，在 Hanulmulbit 的磚牆前晾曬。', cap: '手工紮結、天然靛藍染色——하늘물빛 전통천연염색연구소。' }
       },
       prep: {
         kicker: '來店之前',
@@ -6200,7 +6364,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         districtsTitle: 'エ⁠リ⁠ア',
         districtsNote: 'ソ⁠ウ⁠ルの三エ⁠リ⁠ア。'
       },
-      upcoming: {"kicker":"近日登⁠場 · 清⁠潭・狎⁠鴎⁠亭","title":"新しい2つのメ⁠イ⁠ン⁠ラ⁠イ⁠ン、清⁠潭・狎⁠鴎⁠亭にまもなく登⁠場。","lede":"清⁠潭・狎⁠鴎⁠亭⁠エ⁠リ⁠アのための半日プ⁠ラ⁠ンを2つご用意しています。お一人さまの K-Pop ア⁠イ⁠ド⁠ル⁠メ⁠イ⁠ク⁠オ⁠ー⁠バ⁠ーと、お二人さまのミ⁠ニ⁠前⁠撮⁠り。提携サ⁠ロ⁠ン・ブ⁠ラ⁠イ⁠ダ⁠ル⁠ス⁠タ⁠ジ⁠オは現在最⁠終⁠調⁠整⁠中のため、まだご予約はいただけません。早⁠期お問い合わせにご登録いただいた方から順に、最初の枠がオ⁠ー⁠プ⁠ンした際にご連絡します。","note":"提携ス⁠タ⁠ジ⁠オは調⁠整⁠中 · 料金は目安 · 早⁠期お問い合わせは無料、今はお支払い不要です。","refTag":"ス⁠タ⁠イ⁠ル参考","cards":[{"id":"idol","no":"Line 01","meta":"お一人さま · 半日","name":"K-Pop Idol Makeover","place":"清⁠潭 / 狎⁠鴎⁠亭 · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク + コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト","lede":"半日のア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ：K-Pop ア⁠イ⁠ド⁠ル⁠コ⁠ン⁠セ⁠プ⁠トに合わせてヘ⁠ア⁠＆⁠メ⁠イ⁠クを仕上げ、そのままの状態でコ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トを撮影します。","includes":["お一人さま · 半日","ヘ⁠ア⁠＆⁠メ⁠イ⁠ク — K-Pop ア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ","コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト撮影","清⁠潭 / 狎⁠鴎⁠亭の提携ス⁠タ⁠ジ⁠オは調⁠整⁠中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"ス⁠タ⁠イ⁠ル参考：パールのヘ⁠ア⁠バ⁠ン⁠ド、黒のロ⁠ン⁠グ⁠ウ⁠ェ⁠ー⁠ブ、白いレ⁠ー⁠スのボ⁠デ⁠ィ⁠スのポ⁠ー⁠ト⁠レ⁠ー⁠ト。","ref":"EYES'U Studio コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 聖水","price":459000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"お二人さま · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清⁠潭 / 狎⁠鴎⁠亭 · ブ⁠ラ⁠イ⁠ダ⁠ル & カ⁠ッ⁠プ⁠ル","lede":"半日のブ⁠ラ⁠イ⁠ダ⁠ル＆カ⁠ッ⁠プ⁠ル撮影：お二人のヘ⁠ア⁠＆⁠メ⁠イ⁠ク、ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツのレ⁠ン⁠タ⁠ル、1.5時間のエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影、デ⁠ジ⁠タ⁠ル原稿とレ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト付き。ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ムやフ⁠ォ⁠ト⁠ブ⁠ッ⁠クはご相談で追加できます。","includes":["お二人さま · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク込み","ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツ レ⁠ン⁠タ⁠ル","1.5時間 エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影","デ⁠ジ⁠タ⁠ル原稿 & レ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト","ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ム / フ⁠ォ⁠ト⁠ブ⁠ッ⁠ク（任意）— ご相談ください"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"ス⁠タ⁠イ⁠ル参考：ローバンと白いオ⁠フ⁠シ⁠ョ⁠ル⁠ダ⁠ー⁠ド⁠レ⁠スのブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク。","ref":"PARKJUN BEAUTYLAB ブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク · 聖水","price":790000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
+      upcoming: {"kicker":"近日登⁠場 · 清⁠潭・狎⁠鴎⁠亭","title":"新しい2つのメ⁠イ⁠ン⁠ラ⁠イ⁠ン、清⁠潭・狎⁠鴎⁠亭にまもなく登⁠場。","lede":"清⁠潭・狎⁠鴎⁠亭⁠エ⁠リ⁠アのための半日プ⁠ラ⁠ンを2つご用意しています。お一人さまの K-Pop ア⁠イ⁠ド⁠ル⁠メ⁠イ⁠ク⁠オ⁠ー⁠バ⁠ーと、お二人さまのミ⁠ニ⁠前⁠撮⁠り。提携サ⁠ロ⁠ン・ブ⁠ラ⁠イ⁠ダ⁠ル⁠ス⁠タ⁠ジ⁠オは現在最⁠終⁠調⁠整⁠中のため、まだご予約はいただけません。早⁠期お問い合わせにご登録いただいた方から順に、最初の枠がオ⁠ー⁠プ⁠ンした際にご連絡します。","note":"提携ス⁠タ⁠ジ⁠オは調⁠整⁠中 · 料金は目安 · 早⁠期お問い合わせは無料、今はお支払い不要です。","refTag":"ス⁠タ⁠イ⁠ル参考","cards":[{"id":"idol","no":"Line 01","meta":"お一人さま · 半日","name":"K-Pop Idol Makeover","place":"清⁠潭 / 狎⁠鴎⁠亭 · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク + コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト","lede":"半日のア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ：K-Pop ア⁠イ⁠ド⁠ル⁠コ⁠ン⁠セ⁠プ⁠トに合わせてヘ⁠ア⁠＆⁠メ⁠イ⁠クを仕上げ、そのままの状態でコ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠トを撮影します。","includes":["お一人さま · 半日","ヘ⁠ア⁠＆⁠メ⁠イ⁠ク — K-Pop ア⁠イ⁠ド⁠ル⁠ス⁠タ⁠イ⁠リ⁠ン⁠グ","コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト撮影","清⁠潭 / 狎⁠鴎⁠亭の提携ス⁠タ⁠ジ⁠オは調⁠整⁠中"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 3%","imgAlt":"ス⁠タ⁠イ⁠ル参考：パールのヘ⁠ア⁠バ⁠ン⁠ド、黒のロ⁠ン⁠グ⁠ウ⁠ェ⁠ー⁠ブ、白いレ⁠ー⁠スのボ⁠デ⁠ィ⁠スのポ⁠ー⁠ト⁠レ⁠ー⁠ト。","ref":"EYES'U Studio コ⁠ン⁠セ⁠プ⁠ト⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト · 聖水","price":459000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"お二人さま · 半日","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"清⁠潭 / 狎⁠鴎⁠亭 · ブ⁠ラ⁠イ⁠ダ⁠ル & カ⁠ッ⁠プ⁠ル","lede":"半日のブ⁠ラ⁠イ⁠ダ⁠ル＆カ⁠ッ⁠プ⁠ル撮影：お二人のヘ⁠ア⁠＆⁠メ⁠イ⁠ク、ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツのレ⁠ン⁠タ⁠ル、1.5時間のエ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影、デ⁠ジ⁠タ⁠ル原稿とレ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト付き。ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ムやフ⁠ォ⁠ト⁠ブ⁠ッ⁠クはご相談で追加できます。","includes":["お二人さま · ヘ⁠ア⁠＆⁠メ⁠イ⁠ク込み","ミ⁠ニ⁠ド⁠レ⁠スまたはス⁠ー⁠ツ レ⁠ン⁠タ⁠ル","1.5時間 エ⁠デ⁠ィ⁠ト⁠リ⁠ア⁠ル撮影","デ⁠ジ⁠タ⁠ル原稿 & レ⁠タ⁠ッ⁠チ⁠セ⁠ッ⁠ト","ア⁠ク⁠リ⁠ル⁠フ⁠レ⁠ー⁠ム / フ⁠ォ⁠ト⁠ブ⁠ッ⁠ク（任意）— ご相談ください"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 10%","imgAlt":"ス⁠タ⁠イ⁠ル参考：ローバンと白いオ⁠フ⁠シ⁠ョ⁠ル⁠ダ⁠ー⁠ド⁠レ⁠スのブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク。","ref":"PARKJUN BEAUTYLAB ブ⁠ラ⁠イ⁠ダ⁠ル⁠メ⁠イ⁠ク · 聖水","price":790000,"priceTpl":"{p}〜（目安）","status":"近日登⁠場 · 早⁠期お問い合わせ受⁠付⁠中","cta":"ウ⁠ェ⁠イ⁠ト⁠リ⁠ス⁠ト / 早⁠期お問い合わせ","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
       packages: [
         {
           id: 'essential', name: 'Glow Essential', usd: '約 US$205', hours: '2.5〜3時間',
@@ -6361,6 +6525,38 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         rows: ['カ⁠ラ⁠ー⁠カ⁠ー⁠ド', '買い物リ⁠ス⁠ト', 'ヘア＆メ⁠イ⁠ク', 'ス⁠タ⁠ジ⁠オ撮影', 'レ⁠タ⁠ッ⁠チ枚数', '全デ⁠ー⁠タ', '買い物ル⁠ー⁠ト', 'ク⁠ラ⁠ウ⁠ド⁠リ⁠ン⁠ク'],
         note: 'プ⁠ラ⁠ンをタ⁠ッ⁠プして選ぶと、下部の予約バーと予約フ⁠ォ⁠ー⁠ムにすぐ反映されます。'
       },
+      videos: {
+        kicker: '動く体験',
+        title: '3つの儀式、それぞれ10秒。',
+        lede: 'パーソナルカラー、ヘア＆メイク、エディトリアルポートレート——1日の流れの順に並べた3本のショートフィルムです。',
+        meta: '10秒',
+        note: 'ショートフィルム · 初期状態は消音——\u266a をタップして音声を再生',
+        soundOn: '音声をオンにする',
+        soundOff: '音声をオフにする',
+        items: [
+          { id: 'personal-color', no: '01', name: 'パーソナルカラー', sub: 'あなたを輝かせる色を見つける', src: 'assets/videos/personal-color.mp4', poster: 'assets/videos/personal-color-poster.jpg', alt: 'ショートフィルム — パーソナルカラー：あなたを輝かせる色を見つける' },
+          { id: 'hair-makeup', no: '02', name: 'ヘア＆メイク', sub: 'あなたに合わせたルック', src: 'assets/videos/hair-makeup.mp4', poster: 'assets/videos/hair-makeup-poster.jpg', alt: 'ショートフィルム — ヘア＆メイク：あなたに合わせたルック' },
+          { id: 'editorial-portrait', no: '03', name: 'エディトリアルポートレート', sub: 'ソウルの輝きを持ち帰る', src: 'assets/videos/editorial-portrait.mp4', poster: 'assets/videos/editorial-portrait-poster.jpg', alt: 'ショートフィルム — エディトリアルポートレート：ソウルの輝きを持ち帰る' }
+        ],
+        districts: {
+          meta: '5秒',
+          items: [
+            { id: 'Seongsu', src: 'assets/videos/seongsu.mp4', poster: 'assets/videos/seongsu-poster.jpg', alt: '聖水エリアのムード映像 — 夕日に照らされたれんが通りの古い工場とカフェ。' },
+            { id: 'Myeongdong', src: 'assets/videos/myeongdong.mp4', poster: 'assets/videos/myeongdong-poster.jpg', alt: '明洞エリアのムード映像 — コスメショップの灯りがともる夜の買い物通り。' },
+            { id: 'Jongno', src: 'assets/videos/jongno.mp4', poster: 'assets/videos/jongno-poster.jpg', alt: '鍾路・安国のムード映像 — 瓦屋根の静かな韓屋の路地。' }
+          ]
+        },
+        beforeAfter: {
+          kicker: 'ビフォー＆アフター · イメージプレビュー',
+          title: '変わる前と、変わった後。',
+          lede: 'SEOUL GLOW TRIP の一日でどれだけ変わるかを、スタイライズした映像で。パーソナルカラー、ヘア＆メイク、スタジオポートレートまで。',
+          tag: 'イメージ変身プレビュー',
+          note: 'イメージ変身プレビュー — スタイライズされたコンセプト映像で、実際のお客様の写真ではありません。実写のビフォー＆アフターは最初の撮影後に追加します。',
+          src: 'assets/videos/before-after.mp4', poster: 'assets/videos/before-after-poster.jpg',
+          alt: 'イメージのビフォー＆アフタープレビュー：灰色のトップスのすっぴん姿が、輝くスタイルのポートレートに変わります。'
+        }
+
+      },
       timeline: {
         kicker: 'ご利用の流れ',
         title: '一日の流れ、順番に',
@@ -6373,7 +6569,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           { m: '約45〜60分', t: 'ス⁠タ⁠ジ⁠オ⁠ポ⁠ー⁠ト⁠レ⁠ー⁠ト', d: 'プロのス⁠タ⁠ジ⁠オ、やわらかな照明、ポ⁠ー⁠ズのご案内つき。レ⁠タ⁠ッ⁠チ済みの写真は撮影後にデ⁠ジ⁠タ⁠ルでお届けします。' },
           { m: 'オ⁠プ⁠シ⁠ョ⁠ン', t: 'ソ⁠ウ⁠ル 追加体験', d: '手彫りの名前印鑑、レ⁠ザ⁠ー工芸、ス⁠キ⁠ン⁠ケ⁠ア⁠ス⁠パ、伝統的な天然藍染め、ル⁠ッ⁠ク⁠ブ⁠ッ⁠クPDF、15秒リ⁠ー⁠ルを一日に加えられます。' }
         ],
-        preview: { kicker: 'オ⁠プ⁠シ⁠ョ⁠ン プ⁠レ⁠ビ⁠ュ⁠ー · 鐘路 / 東廟', title: '伝統の天然藍染め', d: '東廟前駅2番出口から徒歩5分のHanulmulbit（하늘물빛）伝統天然染色研究所での藍染め体験。ス⁠カ⁠ー⁠フかTシ⁠ャ⁠ツを約1時間で手染めでき、韓国語と英語で案内します。', status: 'お問い合わせ · 近日受付開始', img: 'hanulmulbit-indigo-scarf-swirl.jpg', alt: '陽の光の下で広げた、白い防染模様の入った手染めの藍のス⁠カ⁠ー⁠フ。', cap: '手で絞って染める、天然藍——하늘물빛 전통천연염색연구소。' }
+        preview: { kicker: 'オ⁠プ⁠シ⁠ョ⁠ン プ⁠レ⁠ビ⁠ュ⁠ー · 鐘路 / 東廟', title: '伝統の天然藍染め', d: '東廟前駅2番出口から徒歩5分のHanulmulbit（하늘물빛）伝統天然染色研究所での藍染め体験。ス⁠カ⁠ー⁠フかTシ⁠ャ⁠ツを約1時間で手染めでき、韓国語と英語で案内します。', status: 'お問い合わせ · 近日受付開始', img: 'hanulmulbit-indigo-tee-cloud.jpg', alt: '深い藍で雲のように絞り染めたT⁠シ⁠ャ⁠ツ。Hanulmulbitのれんが壁の前で乾かす。', cap: '手で絞って染める、天然藍——하늘물빛 전통천연염색연구소。' }
       },
       prep: {
         kicker: 'ご来店前に',
@@ -7478,7 +7674,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         "districtsTitle": "작업 지역",
         "districtsNote": "서울의 세 지역."
        },
-       "upcoming":{"kicker":"출시 예정 · 청담 & 압구정","title":"새로운 두 개의 메인 라인, 청담 & 압구정에서 곧 만나요.","lede":"청담·압구정을 위해 준비한 두 개의 반나절 라인입니다. 1인 K-팝 아이돌 메이크오버와 2인 미니 프리웨딩. 파트너 살롱과 브라이덜 스튜디오를 지금 최종 조율 중이라 아직 예약은 열리지 않았습니다. 얼리 인콰이어리를 남겨 주시면 첫 일정이 열릴 때 가장 먼저 연락드립니다.","note":"파트너 스튜디오 조율 중 · 가격은 예상가 · 얼리 인콰이어리는 무료, 지금은 결제 없음.","refTag":"스타일 참고","cards":[{"id":"idol","no":"Line 01","meta":"1인 · 반나절","name":"K-Pop Idol Makeover","place":"청담 / 압구정 · 헤어 & 메이크업 + 콘셉트 화보","lede":"반나절 아이돌 스타일링: K-팝 아이돌 콘셉트에 맞춰 헤어·메이크업을 마친 뒤, 그대로 콘셉트 화보를 촬영합니다.","includes":["1인 · 반나절 세션","헤어 & 메이크업 — K-팝 아이돌 스타일링","콘셉트 화보 촬영","청담 / 압구정 스튜디오 파트너 조율 중"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 14%","imgAlt":"스타일 참고: 진주 헤어밴드와 검은 긴 웨이브, 화이트 레이스 상의의 화보.","ref":"EYES'U Studio 콘셉트 화보 · 성수","price":459000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2인 · 반나절","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"청담 / 압구정 · 브라이덜 & 커플","lede":"반나절 브라이덜·커플 촬영: 두 분 헤어·메이크업, 미니 드레스 또는 수트 대여, 1.5시간 에디토리얼 촬영, 디지털 원본과 보정 세트까지. 아크릴 액자·포토북은 문의 시 추가할 수 있습니다.","includes":["2인 · 두 분 헤어 & 메이크업","미니 드레스 또는 수트 대여","1.5시간 에디토리얼 촬영","디지털 원본 & 보정 세트","아크릴 액자 / 포토북 선택 — 문의"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 16%","imgAlt":"스타일 참고: 낮게 묶은 번헤어와 화이트 오프숄더 드레스의 브라이덜 메이크업.","ref":"PARKJUN BEAUTYLAB 브라이덜 메이크업 · 성수","price":790000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
+       "upcoming":{"kicker":"출시 예정 · 청담 & 압구정","title":"새로운 두 개의 메인 라인, 청담 & 압구정에서 곧 만나요.","lede":"청담·압구정을 위해 준비한 두 개의 반나절 라인입니다. 1인 K-팝 아이돌 메이크오버와 2인 미니 프리웨딩. 파트너 살롱과 브라이덜 스튜디오를 지금 최종 조율 중이라 아직 예약은 열리지 않았습니다. 얼리 인콰이어리를 남겨 주시면 첫 일정이 열릴 때 가장 먼저 연락드립니다.","note":"파트너 스튜디오 조율 중 · 가격은 예상가 · 얼리 인콰이어리는 무료, 지금은 결제 없음.","refTag":"스타일 참고","cards":[{"id":"idol","no":"Line 01","meta":"1인 · 반나절","name":"K-Pop Idol Makeover","place":"청담 / 압구정 · 헤어 & 메이크업 + 콘셉트 화보","lede":"반나절 아이돌 스타일링: K-팝 아이돌 콘셉트에 맞춰 헤어·메이크업을 마친 뒤, 그대로 콘셉트 화보를 촬영합니다.","includes":["1인 · 반나절 세션","헤어 & 메이크업 — K-팝 아이돌 스타일링","콘셉트 화보 촬영","청담 / 압구정 스튜디오 파트너 조율 중"],"img":"eyesu-portrait-pearl.jpg","imgPos":"50% 3%","imgAlt":"스타일 참고: 진주 헤어밴드와 검은 긴 웨이브, 화이트 레이스 상의의 화보.","ref":"EYES'U Studio 콘셉트 화보 · 성수","price":459000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the K-Pop Idol Makeover in Cheongdam / Apgujeong (from ₩459,000). Please let me know when the first dates open. Preferred date: "},{"id":"prewedding","no":"Line 02","meta":"2인 · 반나절","name":"Seoul Mini Pre-Wedding & Remind Wedding","place":"청담 / 압구정 · 브라이덜 & 커플","lede":"반나절 브라이덜·커플 촬영: 두 분 헤어·메이크업, 미니 드레스 또는 수트 대여, 1.5시간 에디토리얼 촬영, 디지털 원본과 보정 세트까지. 아크릴 액자·포토북은 문의 시 추가할 수 있습니다.","includes":["2인 · 두 분 헤어 & 메이크업","미니 드레스 또는 수트 대여","1.5시간 에디토리얼 촬영","디지털 원본 & 보정 세트","아크릴 액자 / 포토북 선택 — 문의"],"img":"parkjun-wedding-makeup.jpg","imgPos":"50% 10%","imgAlt":"스타일 참고: 낮게 묶은 번헤어와 화이트 오프숄더 드레스의 브라이덜 메이크업.","ref":"PARKJUN BEAUTYLAB 브라이덜 메이크업 · 성수","price":790000,"priceTpl":"{p}부터 (예상)","status":"출시 예정 · 얼리 인콰이어리 접수 중","cta":"웨이트리스트 / 얼리 인콰이어리","wa":"Hello SEOUL GLOW TRIP! I'd like to join the early inquiry list for the Seoul Mini Pre-Wedding & Remind Wedding in Cheongdam / Apgujeong (from ₩790,000). Please let me know when the first dates open. Preferred date: "}]},
        "packages": [
         {
          "id": "essential",
@@ -7812,6 +8008,38 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
         ],
         "note": "등급을 탭해 선택하시면 아래 예약 바와 예약 요청서에 바로 반영됩니다."
        },
+       "videos": {
+        "kicker": "움직이는 체험",
+        "title": "세 가지 리추얼, 각 10초.",
+        "lede": "퍼스널컬러, 헤어 & 메이크업, 에디토리얼 화보 — 하루의 순서대로 담은 세 편의 짧은 영상입니다.",
+        "meta": "10초",
+        "note": "짧은 영상 · 기본 음소거 — \u266a 를 눌러 소리를 켜세요",
+        "soundOn": "소리 켜기",
+        "soundOff": "소리 끄기",
+        "items": [
+         { "id": "personal-color", "no": "01", "name": "퍼스널컬러", "sub": "나를 빛나게 하는 색 찾기", "src": "assets/videos/personal-color.mp4", "poster": "assets/videos/personal-color-poster.jpg", "alt": "짧은 영상 — 퍼스널컬러: 나를 빛나게 하는 색 찾기" },
+         { "id": "hair-makeup", "no": "02", "name": "헤어 & 메이크업", "sub": "나에게 맞춰 설계한 룩", "src": "assets/videos/hair-makeup.mp4", "poster": "assets/videos/hair-makeup-poster.jpg", "alt": "짧은 영상 — 헤어 & 메이크업: 나에게 맞춰 설계한 룩" },
+         { "id": "editorial-portrait", "no": "03", "name": "에디토리얼 화보", "sub": "서울의 빛을 집으로", "src": "assets/videos/editorial-portrait.mp4", "poster": "assets/videos/editorial-portrait-poster.jpg", "alt": "짧은 영상 — 에디토리얼 화보: 서울의 빛을 집으로" }
+        ],
+        "districts": {
+         "meta": "5초",
+         "items": [
+          { "id": "Seongsu", "src": "assets/videos/seongsu.mp4", "poster": "assets/videos/seongsu-poster.jpg", "alt": "성수 지역 무드 영상 — 햇살 비치는 붉은 벽돌 거리와 오래된 공장, 카페." },
+          { "id": "Myeongdong", "src": "assets/videos/myeongdong.mp4", "poster": "assets/videos/myeongdong-poster.jpg", "alt": "명동 지역 무드 영상 — 뷰티 매장 불빛이 환한 밤의 쇼핑 거리." },
+          { "id": "Jongno", "src": "assets/videos/jongno.mp4", "poster": "assets/videos/jongno-poster.jpg", "alt": "종로·안국 지역 무드 영상 — 기와지붕이 이어지는 조용한 한옥 골목." }
+         ]
+        },
+        "beforeAfter": {
+         "kicker": "비포 & 애프터 · 예시 미리보기",
+         "title": "빛나기 전과, 빛난 후.",
+         "lede": "SEOUL GLOW TRIP의 하루로 얼마나 달라지는지를 스타일화한 영상으로 담았습니다 — 퍼스널컬러, 헤어 & 메이크업, 스튜디오 화보까지.",
+         "tag": "예시 변신 미리보기",
+         "note": "예시 변신 미리보기 — 스타일화한 콘셉트 영상이며 실제 고객 사진이 아닙니다. 실제 고객 비포·애프터는 첫 촬영 후 추가됩니다.",
+         "src": "assets/videos/before-after.mp4", "poster": "assets/videos/before-after-poster.jpg",
+         "alt": "예시 비포·애프터 미리보기: 회색 상의의 수수한 모습이 빛나는 스타일 화보로 변합니다."
+        }
+
+       },
        "timeline": {
         "kicker": "진행 방식",
         "title": "하루를 단계별로",
@@ -7849,8 +8077,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
          "title": "전통 천연 쪽빛 염색",
          "d": "동묘역 2번 출구에서 도보 5분, 하늘물빛 전통천연염색연구소에서의 1시간 쪽빛 염색 체험. 스카프나 티셔츠를 직접 묶고 염색하며, 한국어와 영어로 안내합니다.",
          "status": "오픈 예정 · 문의 시 안내",
-         "img": "hanulmulbit-indigo-scarf-swirl.jpg",
-         "alt": "햇살 아래 들고 있는, 흰색 홀치기 무늬가 살아 있는 손염색 쪽빛 스카프.",
+         "img": "hanulmulbit-indigo-tee-cloud.jpg",
+         "alt": "짙은 쪽빛의 구름무늬 홀치기 티셔츠, 하늘물빛의 벽돌담 앞에서 말리고 있다.",
          "cap": "손으로 묶어 천연 쪽빛으로 물들인 것 — 하늘물빛 전통천연염색연구소."
         }
        },
@@ -9736,28 +9964,31 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
   }
 
   var HOME_POS = {
-    'parkjun-wedding-makeup.jpg': '50% 16%',
-    'chung-studio-portrait-4.jpg': '50% 18%',
+    'parkjun-wedding-makeup.jpg': '50% 10%',
+    'chung-studio-portrait-4.jpg': '50% 8%',
+    'chung-studio-portrait-2.jpg': '50% 3%',
+    'sam-studio-portrait-3.jpg': '50% 3%',
+    'sam-studio-portrait-6.jpg': '50% 3%',
     'can-beauty-drape-coral.jpg': '54% 42%',
-    'chung-studio-portrait-1.jpg': '50% 14%',
-    'parkjun-balayage.jpg': '50% 16%',
-    'daseebom-exclusive-hanbok.jpg': '50% 18%',
+    'chung-studio-portrait-1.jpg': '50% 2%',
+    'parkjun-balayage.jpg': '50% 1%',
+    'daseebom-exclusive-hanbok.jpg': '50% 4%',
     'parkjun-nana-perm.jpg': '50% 22%',
-    'chung-studio-portrait-5.jpg': '50% 14%',
+    'chung-studio-portrait-5.jpg': '50% 4%',
     'sam-studio-portrait-4.jpg': '50% 20%',
     'can-beauty-drape-teal.jpg': '54% 42%',
-    'chung-studio-portrait-3.jpg': '50% 16%',
-    'parkjun-layered-perm.jpg': '50% 14%',
-    'eyesu-portrait-pearl.jpg': '50% 14%',
-    'sam-studio-portrait-2.jpg': '50% 12%',
+    'chung-studio-portrait-3.jpg': '50% 4%',
+    'parkjun-layered-perm.jpg': '50% 1%',
+    'eyesu-portrait-pearl.jpg': '50% 2%',
+    'sam-studio-portrait-2.jpg': '50% 2%',
     'daseebom-exclusive-group.jpg': '50% 0%',
     'daseebom-portraits.jpg': '50% 20%',
     'daseebom-hero.jpg': '50% 30%',
     'stickaround-hero.jpg': '55% 30%',
-    'stickaround-grid-1.jpg': '45% 22%',
+    'stickaround-grid-1.jpg': '45% 3%',
     'chung-studio-room-2.jpg': '50% 50%',
     'can-beauty-seasons.jpg': '50% 50%',
-    'sam-studio-portrait-7.jpg': '50% 14%',
+    'sam-studio-portrait-7.jpg': '50% 4%',
     'leesle-norigae.jpg': '50% 40%'
   };
 
@@ -10378,7 +10609,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
   /* ---------- Gallery: every real, unique partner photo in the folder (58) — none AI, none duplicated ---------- */
   var GALLERY_MANIFEST = [{"img":"can-beauty-drape-coral.jpg","cat":"color","w":1},{"img":"can-beauty-drape-teal.jpg","cat":"color","w":1},{"img":"can-beauty-salon.jpg","cat":"color","w":1},{"img":"can-beauty-walls.jpg","cat":"color","w":1},{"img":"can-beauty-seasons.jpg","cat":"color","w":1},{"img":"can-beauty-mirror.jpg","cat":"color","w":1},{"img":"can-beauty-logo.jpg","cat":"color","w":1},{"img":"parkjun-wedding-makeup.jpg","cat":"makeup"},{"img":"parkjun-balayage.jpg","cat":"makeup"},{"img":"parkjun-layered-perm.jpg","cat":"makeup"},{"img":"parkjun-nana-perm.jpg","cat":"makeup"},{"img":"parkjun-seongsu-hero.jpg","cat":"makeup","w":1},{"img":"chung-studio-hero.jpg","cat":"studio","w":1},{"img":"chung-studio-portrait-1.jpg","cat":"studio"},{"img":"chung-studio-portrait-2.jpg","cat":"studio"},{"img":"chung-studio-portrait-3.jpg","cat":"studio"},{"img":"chung-studio-portrait-4.jpg","cat":"studio"},{"img":"chung-studio-portrait-5.jpg","cat":"studio"},{"img":"chung-studio-room-2.jpg","cat":"studio","w":1},{"img":"chung-studio-room-3.jpg","cat":"studio","w":1},{"img":"eyesu-portrait-pearl.jpg","cat":"studio"},{"img":"eyesu-studio-hero.jpg","cat":"studio","w":1},{"img":"eyesu-costume-room.jpg","cat":"studio","w":1},{"img":"eyesu-accessories.jpg","cat":"studio","w":1},{"img":"stickaround-hero.jpg","cat":"studio"},{"img":"stickaround-grid-1.jpg","cat":"studio"},{"img":"stickaround-grid-2.jpg","cat":"studio"},{"img":"stickaround-work-1.jpg","cat":"studio"},{"img":"stickaround-work-2.jpg","cat":"studio"},{"img":"stickaround-work-3.jpg","cat":"studio"},{"img":"sam-studio-hero.jpg","cat":"studio","w":1},{"img":"sam-studio-portrait-1.jpg","cat":"studio"},{"img":"sam-studio-portrait-2.jpg","cat":"studio"},{"img":"sam-studio-portrait-3.jpg","cat":"studio"},{"img":"sam-studio-portrait-4.jpg","cat":"studio"},{"img":"sam-studio-portrait-5.jpg","cat":"studio"},{"img":"sam-studio-portrait-6.jpg","cat":"studio"},{"img":"sam-studio-portrait-7.jpg","cat":"studio"},{"img":"sam-studio-portrait-8.jpg","cat":"studio"},{"img":"daseebom-hero.jpg","cat":"studio","w":1},{"img":"daseebom-exclusive-hanbok.jpg","cat":"studio"},{"img":"daseebom-exclusive-group.jpg","cat":"studio"},{"img":"daseebom-portraits.jpg","cat":"studio"},{"img":"daseebom-idphotos.jpg","cat":"studio"},{"img":"leesle-norigae.jpg","cat":"addons"},{"img":"leesle-class.jpg","cat":"addons"},{"img":"leesle-insadong.jpg","cat":"addons","w":1},{"img":"manolab-wallet.jpg","cat":"addons","w":1},{"img":"manolab-threads.jpg","cat":"addons","w":1},{"img":"manolab-craft.jpg","cat":"addons","w":1},{"img":"manolab-class.jpg","cat":"addons","w":1},{"img":"skinspa-reception-wide.jpg","cat":"addons","w":1},{"img":"skinspa-reception.jpg","cat":"addons"},{"img":"skinspa-room.jpg","cat":"addons"},{"img":"skinspa-analyzer.jpg","cat":"addons"},{"img":"eorayeon-experience.jpg","cat":"addons","w":1},{"img":"eorayeon-studio.jpg","cat":"addons","w":1},{"img":"eorayeon-seal.jpg","cat":"addons","w":1},{"img":"hanulmulbit-indigo-tee-rings.jpg","cat":"dye"},{"img":"hanulmulbit-indigo-tee-cloud.jpg","cat":"dye","w":1},{"img":"hanulmulbit-indigo-tee-spiral.jpg","cat":"dye"},{"img":"hanulmulbit-indigo-scarf-rings.jpg","cat":"dye","w":1}];
-  var GALLERY_POS = {"can-beauty-drape-coral.jpg":"54% 42%","can-beauty-drape-teal.jpg":"54% 42%","can-beauty-salon.jpg":"50% 50%","can-beauty-walls.jpg":"50% 45%","can-beauty-seasons.jpg":"50% 50%","can-beauty-mirror.jpg":"50% 45%","can-beauty-logo.jpg":"50% 50%","parkjun-wedding-makeup.jpg":"50% 16%","parkjun-balayage.jpg":"50% 16%","parkjun-layered-perm.jpg":"50% 16%","parkjun-nana-perm.jpg":"50% 22%","parkjun-seongsu-hero.jpg":"50% 50%","chung-studio-hero.jpg":"50% 50%","chung-studio-portrait-1.jpg":"50% 16%","chung-studio-portrait-2.jpg":"50% 16%","chung-studio-portrait-3.jpg":"50% 16%","chung-studio-portrait-4.jpg":"50% 18%","chung-studio-portrait-5.jpg":"50% 14%","chung-studio-room-2.jpg":"50% 50%","chung-studio-room-3.jpg":"50% 50%","eyesu-portrait-pearl.jpg":"50% 14%","eyesu-studio-hero.jpg":"50% 45%","eyesu-costume-room.jpg":"50% 30%","eyesu-accessories.jpg":"50% 50%","stickaround-hero.jpg":"55% 30%","stickaround-grid-1.jpg":"45% 22%","stickaround-grid-2.jpg":"56% 47%","stickaround-work-1.jpg":"44% 22%","stickaround-work-2.jpg":"44% 12%","stickaround-work-3.jpg":"50% 28%","sam-studio-hero.jpg":"50% 50%","sam-studio-portrait-1.jpg":"50% 13%","sam-studio-portrait-2.jpg":"50% 12%","sam-studio-portrait-3.jpg":"50% 14%","sam-studio-portrait-4.jpg":"50% 20%","sam-studio-portrait-5.jpg":"50% 16%","sam-studio-portrait-6.jpg":"50% 20%","sam-studio-portrait-7.jpg":"50% 14%","sam-studio-portrait-8.jpg":"50% 12%","daseebom-hero.jpg":"50% 50%","daseebom-exclusive-hanbok.jpg":"50% 18%","daseebom-exclusive-group.jpg":"50% 0%","daseebom-portraits.jpg":"50% 35%","daseebom-idphotos.jpg":"50% 30%","leesle-norigae.jpg":"50% 40%","leesle-class.jpg":"50% 45%","leesle-insadong.jpg":"50% 45%","manolab-wallet.jpg":"50% 50%","manolab-threads.jpg":"50% 45%","manolab-craft.jpg":"50% 45%","manolab-class.jpg":"50% 50%","skinspa-reception-wide.jpg":"100% 50%","skinspa-reception.jpg":"50% 40%","skinspa-room.jpg":"50% 50%","skinspa-analyzer.jpg":"50% 45%","eorayeon-experience.jpg":"50% 45%","eorayeon-studio.jpg":"50% 45%","eorayeon-seal.jpg":"50% 45%","hanulmulbit-indigo-tee-rings.jpg":"50% 50%","hanulmulbit-indigo-tee-cloud.jpg":"50% 50%","hanulmulbit-indigo-tee-spiral.jpg":"50% 40%","hanulmulbit-indigo-scarf-rings.jpg":"50% 50%"};
+  var GALLERY_POS = {"can-beauty-drape-coral.jpg":"54% 42%","can-beauty-drape-teal.jpg":"54% 42%","can-beauty-salon.jpg":"50% 50%","can-beauty-walls.jpg":"50% 45%","can-beauty-seasons.jpg":"50% 50%","can-beauty-mirror.jpg":"50% 45%","can-beauty-logo.jpg":"50% 50%","parkjun-wedding-makeup.jpg":"50% 16%","parkjun-balayage.jpg":"50% 16%","parkjun-layered-perm.jpg":"50% 16%","parkjun-nana-perm.jpg":"50% 22%","parkjun-seongsu-hero.jpg":"50% 50%","chung-studio-hero.jpg":"50% 50%","chung-studio-portrait-1.jpg":"50% 16%","chung-studio-portrait-2.jpg":"50% 16%","chung-studio-portrait-3.jpg":"50% 16%","chung-studio-portrait-4.jpg":"50% 18%","chung-studio-portrait-5.jpg":"50% 14%","chung-studio-room-2.jpg":"50% 50%","chung-studio-room-3.jpg":"50% 50%","eyesu-portrait-pearl.jpg":"50% 14%","eyesu-studio-hero.jpg":"50% 45%","eyesu-costume-room.jpg":"50% 30%","eyesu-accessories.jpg":"50% 50%","stickaround-hero.jpg":"55% 30%","stickaround-grid-1.jpg":"45% 22%","stickaround-grid-2.jpg":"56% 47%","stickaround-work-1.jpg":"44% 22%","stickaround-work-2.jpg":"44% 12%","stickaround-work-3.jpg":"50% 28%","sam-studio-hero.jpg":"50% 50%","sam-studio-portrait-1.jpg":"50% 13%","sam-studio-portrait-2.jpg":"50% 12%","sam-studio-portrait-3.jpg":"50% 14%","sam-studio-portrait-4.jpg":"50% 20%","sam-studio-portrait-5.jpg":"50% 16%","sam-studio-portrait-6.jpg":"50% 20%","sam-studio-portrait-7.jpg":"50% 14%","sam-studio-portrait-8.jpg":"50% 12%","daseebom-hero.jpg":"50% 30%","daseebom-exclusive-hanbok.jpg":"50% 18%","daseebom-exclusive-group.jpg":"50% 0%","daseebom-portraits.jpg":"50% 35%","daseebom-idphotos.jpg":"50% 30%","leesle-norigae.jpg":"50% 40%","leesle-class.jpg":"50% 20%","leesle-insadong.jpg":"50% 45%","manolab-wallet.jpg":"50% 50%","manolab-threads.jpg":"50% 45%","manolab-craft.jpg":"50% 45%","manolab-class.jpg":"50% 50%","skinspa-reception-wide.jpg":"100% 50%","skinspa-reception.jpg":"50% 40%","skinspa-room.jpg":"50% 50%","skinspa-analyzer.jpg":"50% 45%","eorayeon-experience.jpg":"50% 45%","eorayeon-studio.jpg":"50% 45%","eorayeon-seal.jpg":"50% 45%","hanulmulbit-indigo-tee-rings.jpg":"50% 50%","hanulmulbit-indigo-tee-cloud.jpg":"50% 50%","hanulmulbit-indigo-tee-spiral.jpg":"50% 40%","hanulmulbit-indigo-scarf-rings.jpg":"50% 50%"};
   var GALLERY_T = {"leesle-norigae.jpg":{"en":"A finished norigae","zh":"完成的诺里开","zhtw":"完成的諾里開","ja":"完成したノリゲ","ko":"완성한 노리개"},"leesle-class.jpg":{"en":"The class table","zh":"体验桌","zhtw":"體驗桌","ja":"体験テーブル","ko":"체험 테이블"},"leesle-insadong.jpg":{"en":"The Insadong shopfront","zh":"仁寺洞的店面","zhtw":"仁寺洞的店面","ja":"仁寺洞の店構え","ko":"인사동 매장 외관"},"manolab-wallet.jpg":{"en":"Four leather designs","zh":"四款皮革作品","zhtw":"四款皮革作品","ja":"4種類のレザー作品","ko":"가죽 디자인 네 가지"},"manolab-threads.jpg":{"en":"Choosing the leather","zh":"挑选皮革","zhtw":"挑選皮革","ja":"レザーを選ぶ","ko":"가죽 고르기"},"manolab-craft.jpg":{"en":"At the workbench","zh":"工作台前","zhtw":"工作台前","ja":"作業台にて","ko":"작업대에서"},"manolab-class.jpg":{"en":"Finishing the edges","zh":"打磨边缘","zhtw":"打磨邊緣","ja":"コバ磨き","ko":"가장자리 마감"},"skinspa-reception-wide.jpg":{"en":"The reception counter","zh":"接待前台","zhtw":"接待櫃檯","ja":"受付カウンター","ko":"리셉션 카운터"},"skinspa-reception.jpg":{"en":"The white reception desk","zh":"白色前台","zhtw":"白色櫃檯","ja":"白い受付","ko":"흰색 리셉션 데스크"},"skinspa-room.jpg":{"en":"A treatment room","zh":"护理室","zhtw":"護理室","ja":"施術ルーム","ko":"시술실"},"skinspa-analyzer.jpg":{"en":"The skin analyzer","zh":"肌肤检测仪","zhtw":"肌膚檢測儀","ja":"肌診断タブレット","ko":"피부 진단기"},"eorayeon-experience.jpg":{"en":"Carving a seal by hand","zh":"手工刻印章","zhtw":"手工刻印章","ja":"印鑑を手彫り","ko":"도장 손 조각"},"eorayeon-studio.jpg":{"en":"Inside the atelier","zh":"工作室内部","zhtw":"工作室內部","ja":"アトリエの中","ko":"아틀리에 내부"},"eorayeon-seal.jpg":{"en":"The finished seal","zh":"刻好的印章","zhtw":"刻好的印章","ja":"完成した印鑑","ko":"완성된 도장"}};
   var REVIEW_ROWS = [
     { id: 'can-beauty', name: 'CAN BEAUTY', short: 'CAN BEAUTY', kind: 'color', place: 'Myeongdong', rating: 5.0, count: 14, url: 'https://maps.google.com/?cid=3688616342974746090' },
@@ -10509,6 +10740,93 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     return html;
   }
 
+  /* ---------- The experience in motion — 3 short films under the hero (Personal Color · Hair & Makeup · Editorial Portrait).
+     Muted loop playsinline, preload=metadata, no autoplay attribute: armVideos() plays each film only while it is on screen. ---------- */
+  function videosHTML(){
+    var v = L().videos;
+    if (!v || !v.items || !v.items.length) return '';
+    var cards = v.items.map(function(it, i){
+      return '<article class="vid-card" data-reveal style="--rd:' + (i * 80) + 'ms">' +
+        '<figure class="vid-media">' +
+          '<video class="vid-el" muted loop playsinline preload="metadata" width="1280" height="720" poster="' + esc(it.poster) + '" aria-label="' + esc(it.alt || it.name) + '">' +
+            '<source src="' + esc(it.src) + '" type="video/mp4">' +
+          '</video>' +
+          '<button type="button" class="vid-snd" data-act="vid-snd" data-id="' + esc(it.id) + '" aria-pressed="false" aria-label="' + esc(v.soundOn) + '" title="' + esc(v.soundOn) + '"><span class="vid-ico" aria-hidden="true">♪&#xFE0E;</span></button>' +
+        '</figure>' +
+        '<div class="vid-body">' +
+          '<p class="vid-meta"><span class="vid-no">' + esc(it.no) + '</span><span>' + esc(v.meta || '') + '</span></p>' +
+          '<h3 class="vid-name">' + esc(it.name) + '</h3>' +
+          '<p class="vid-sub">' + esc(it.sub) + '</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    return '<section class="vid-sec" id="homeVideos" aria-labelledby="vidTitle">' +
+      '<div class="vid-wrap">' +
+        '<header class="vid-head" data-reveal>' +
+          '<p class="kicker">' + esc(v.kicker) + '</p>' +
+          '<h2 class="s-title" id="vidTitle">' + splitTitle(v.title) + '</h2>' +
+          '<p class="s-lede">' + esc(v.lede) + '</p>' +
+        '</header>' +
+        '<div class="vid-grid">' + cards + '</div>' +
+        '<p class="vid-notes">' + esc(v.note) + '</p>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function districtVideosHTML(){
+    var v = L().videos;
+    var dv = v && v.districts;
+    if (!dv || !dv.items || !dv.items.length) return '';
+    var locs = L().locations || [];
+    var cards = dv.items.map(function(it, i){
+      var loc = null;
+      for (var j = 0; j < locs.length; j++) if (locs[j].id === it.id) { loc = locs[j]; break; }
+      var nm = (loc && loc.name) || it.name || it.id;
+      var mood = (loc && loc.mood) || it.sub || '';
+      return '<article class="dv-card" data-reveal style="--rd:' + (i * 70) + 'ms">' +
+        '<figure class="dv-media">' +
+          '<video class="vid-el" muted loop playsinline preload="metadata" width="1280" height="720" poster="' + esc(it.poster) + '" aria-label="' + esc(it.alt || nm) + '">' +
+            '<source src="' + esc(it.src) + '" type="video/mp4">' +
+          '</video>' +
+          '<button type="button" class="vid-snd" data-act="vid-snd" data-id="' + esc(it.id) + '" aria-pressed="false" aria-label="' + esc(v.soundOn) + '" title="' + esc(v.soundOn) + '"><span class="vid-ico" aria-hidden="true">\u266a&#xFE0E;</span></button>' +
+        '</figure>' +
+        '<div class="dv-body">' +
+          '<p class="dv-meta"><span class="dv-no">' + ('0' + (i + 1)) + '</span><span>' + esc(dv.meta || '') + '</span></p>' +
+          '<h3 class="dv-name">' + esc(nm) + '</h3>' +
+          '<p class="dv-sub">' + esc(mood) + '</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    return '<div class="dv-sec" id="homeDistrictFilms">' +
+      '<div class="dv-wrap"><div class="dv-grid">' + cards + '</div></div>' +
+    '</div>';
+  }
+
+  function beforeAfterHTML(){
+    var v = L().videos;
+    var ba = v && v.beforeAfter;
+    if (!ba || !ba.src) return '';
+    return '<section class="ba-sec" id="homeBeforeAfter" aria-labelledby="baTitle">' +
+      '<div class="ba-wrap">' +
+        '<div class="ba-grid">' +
+          '<figure class="ba-media">' +
+            '<video class="vid-el" muted loop playsinline preload="metadata" width="1280" height="720" poster="' + esc(ba.poster) + '" aria-label="' + esc(ba.alt) + '">' +
+              '<source src="' + esc(ba.src) + '" type="video/mp4">' +
+            '</video>' +
+            '<span class="ba-tag">' + esc(ba.tag) + '</span>' +
+            '<button type="button" class="vid-snd" data-act="vid-snd" data-id="before-after" aria-pressed="false" aria-label="' + esc(v.soundOn) + '" title="' + esc(v.soundOn) + '"><span class="vid-ico" aria-hidden="true">\u266a&#xFE0E;</span></button>' +
+          '</figure>' +
+          '<div class="ba-copy" data-reveal>' +
+            '<p class="kicker">' + esc(ba.kicker) + '</p>' +
+            '<h2 class="s-title" id="baTitle">' + splitTitle(ba.title) + '</h2>' +
+            '<p class="s-lede">' + esc(ba.lede) + '</p>' +
+            '<p class="ba-note">' + esc(ba.note) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
   function renderHome(){
     var h = L().home;
     var u = L().ui;
@@ -10518,14 +10836,14 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     var pk = pkgList();
     var locs = L().locations || [];
     var partners = partnerList();
-    var pkgImgs = ['parkjun-nana-perm.jpg', 'chung-studio-portrait-5.jpg', 'sam-studio-portrait-4.jpg'];
-    var zoneImgs = { Myeongdong: 'chung-studio-portrait-1.jpg', Seongsu: 'parkjun-balayage.jpg', Jongno: 'daseebom-portraits.jpg' };
+    var pkgImgs = ['sam-studio-portrait-3.jpg', 'chung-studio-portrait-5.jpg', 'daseebom-exclusive-hanbok.jpg'];
+    var zoneImgs = { Myeongdong: 'chung-studio-portrait-1.jpg', Seongsu: 'parkjun-balayage.jpg', Jongno: 'sam-studio-portrait-6.jpg' };
     var partnerCta = st.cta || u.navPartners;
     var html = '';
 
     /* 1. Hero — portrait left / editorial copy right */
     html += '<section class="split hero is-photo-left" id="homeHero">' +
-      splitMedia('stickaround-hero.jpg', altFor('stickaround-hero.jpg'), true) +
+      splitMedia('chung-studio-portrait-4.jpg', altFor('chung-studio-portrait-4.jpg'), true) +
       '<div class="split-copy">' +
         '<p class="kicker">' + esc(h.label) + ' · ' + esc(u.issue || '') + '</p>' +
         '<h1 class="hero-title">' + splitTitle(h.title) + '</h1>' +
@@ -10545,6 +10863,12 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
     html += '<div class="wrap home-walk">' + walkBadgeHTML() + '</div>';
 
+    /* 1c. The experience in motion — 3 short films (Personal Color · Hair & Makeup · Editorial Portrait) */
+    html += videosHTML();
+
+    /* 1d. Before & After spotlight — illustrative transformation preview (honestly labelled) */
+    html += beforeAfterHTML();
+
     /* 2. Story — text left / portrait right */
     html += '<section class="split is-text-left" id="homeStory">' +
       '<div class="split-copy">' +
@@ -10559,7 +10883,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
           '</li>';
         }).join('') + '</ol>' +
       '</div>' +
-      splitMedia('chung-studio-portrait-4.jpg', altFor('chung-studio-portrait-4.jpg')) +
+      splitMedia('chung-studio-portrait-2.jpg', altFor('chung-studio-portrait-2.jpg')) +
     '</section>';
 
     /* 3. The rituals — portrait left / text right */
@@ -10584,6 +10908,8 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
     /* 4. Three districts */
     html += openerHTML(u.navLocations, h.districtsTitle, h.districtsNote);
+    /* 4a. District mood films — one 5-second film per district (Seongsu · Myeongdong · Jongno · Anguk) */
+    html += districtVideosHTML();
     locs.forEach(function(loc, i){
       var img = zoneImgs[loc.id] || loc.img;
       var side = (i % 2 === 0) ? 'is-text-left' : 'is-photo-left';
@@ -10660,6 +10986,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
 
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
+    armVideos($('#view-home'));
     armReveal($('#view-home'));
     paintQa();
   }
@@ -12554,6 +12881,58 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     }
   }
 
+  /* ---------- short films: play only while on screen (IntersectionObserver), solo sound toggle ---------- */
+  var vidIO = null;
+  function armVideos(root){
+    if (!root) return;
+    if (vidIO) { try { vidIO.disconnect(); } catch (e) {} vidIO = null; }
+    var vids = $$('video.vid-el', root);
+    if (!vids.length) return;
+    var reduce = prefersReduced();
+    for (var i = 0; i < vids.length; i++) {
+      var vv = vids[i];
+      vv.muted = true;
+      vv.addEventListener('click', function(){
+        if (this.paused) { try { var cp = this.play(); if (cp && cp.catch) cp.catch(function(){}); } catch (e) {} }
+        else { try { this.pause(); } catch (e) {} }
+      });
+    }
+    if (!('IntersectionObserver' in window)) {
+      if (!reduce) for (var k = 0; k < vids.length; k++) { try { var pk = vids[k].play(); if (pk && pk.catch) pk.catch(function(){}); } catch (e) {} }
+      return;
+    }
+    vidIO = new IntersectionObserver(function(entries){
+      for (var j = 0; j < entries.length; j++) {
+        var el = entries[j].target;
+        if (entries[j].isIntersecting) {
+          if (!reduce && el.paused) { try { var pp = el.play(); if (pp && pp.catch) pp.catch(function(){}); } catch (e) {} }
+        } else if (!el.paused) { try { el.pause(); } catch (e) {} }
+      }
+    }, { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.35 });
+    for (var m = 0; m < vids.length; m++) vidIO.observe(vids[m]);
+  }
+  function toggleVideoSound(btn){
+    var view = document.getElementById('view-home');
+    if (!view || !btn) return;
+    var v = L().videos || {};
+    var vids = $$('video.vid-el', view);
+    var on = btn.getAttribute('aria-pressed') === 'true';
+    for (var i = 0; i < vids.length; i++) {
+      var vid = vids[i];
+      var fig = vid.parentNode;
+      var b = fig ? fig.querySelector('.vid-snd') : null;
+      if (b === btn && !on) {
+        vid.muted = false;
+        try { vid.volume = 0.85; } catch (e) {}
+        if (vid.paused) { try { var p1 = vid.play(); if (p1 && p1.catch) p1.catch(function(){}); } catch (e) {} }
+        if (b) { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', v.soundOff || 'Turn sound off'); b.setAttribute('title', v.soundOff || 'Turn sound off'); }
+      } else {
+        vid.muted = true;
+        if (b) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', v.soundOn || 'Turn sound on'); b.setAttribute('title', v.soundOn || 'Turn sound on'); }
+      }
+    }
+  }
+
   /* tactile price pop + press snap */
   function numPop(el, key){
     if (!el) return;
@@ -12985,6 +13364,7 @@ button.vp-shot:hover img,button.vp-shot:focus-visible img{transform:scale(1.04)}
     else if (act === 'addon-view') { openAddonLb(t.getAttribute('data-id')); }
     else if (act === 'venue-photo') { openVenueLb(t); }
     else if (act === 'reel-play') { openReel(); }
+    else if (act === 'vid-snd') { toggleVideoSound(t); }
     else if (act === 'reel-close') { closeReel(); }
     else if (act === 'reel-add') { toggleAddon(t.getAttribute('data-id')); }
     else if (act === 'ad-close') { closeAddonDetail(); }
