@@ -2383,6 +2383,11 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 .sheet .more-wrap .field{margin-top:18px}
 .sheet .more-wrap .field + .field{margin-top:18px}
 
+/* reviews view · long EN counter line wraps on a 390px phone (was 444px wide) */
+@media (max-width:639.98px){
+  .gv-bar .gv-shown{white-space:normal;max-width:100%;text-align:right;line-height:1.45;padding:4px 0}
+}
+
 /* footer sitemap (Partners · Notice live here now that the top nav is 4 items + CTA) */
 .ftr-nav{display:flex;flex-wrap:wrap;gap:0 18px;padding-top:14px;border-top:1px solid var(--line-soft);grid-column:1 / -1}
 .ftr-nav-btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
