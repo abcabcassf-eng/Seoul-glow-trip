@@ -6039,7 +6039,7 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
       '<p class="rsv-warn" id="rsvWarn" role="alert" hidden></p>' +
       '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
       '<p class="rsv-hint" id="rsvPayNote">' + esc(u.rsvPayNote) + '</p>' +
-      '<p class="rsv-paypal"><a class="u-link" href="' + esc(paypalLinkHref(rsvTotal)) + '" target="_blank" rel="noopener">' + esc(fill(u.paypalPayFmt || 'Pay {amt} with PayPal', { amt: paypalAmtLabel(rsvTotal) })) + ' <span aria-hidden="true">→</span></a><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></p>' +
+      '<p class="rsv-paypal"><a class="u-link" id="rsvPaypalLink" href="' + esc(paypalLinkHref(rsvTotal)) + '" target="_blank" rel="noopener">' + esc(fill(u.paypalPayFmt || 'Pay {amt} with PayPal', { amt: paypalAmtLabel(rsvTotal) })) + ' <span aria-hidden="true">→</span></a><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></p>' +
       '<p class="rsv-policy"><button type="button" class="u-link" id="rsvPolicy" data-act="policy-go">' + esc((L().policy || {}).linkLabel || '') + ' <span aria-hidden="true">→</span></button></p>' +
       '<div class="rsv-acts">' +
         '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
@@ -6101,6 +6101,13 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     if (!pre) return;
     var msg = rsvMessage();
     pre.textContent = msg;
+    /* keep the PayPal.Me amount prefill in step with the live total (promo code, guests, add-ons) */
+    var pp = document.getElementById('rsvPaypalLink');
+    if (pp) {
+      var ptot = totalFor(draft.guests).total;
+      pp.setAttribute('href', paypalLinkHref(ptot));
+      pp.innerHTML = esc(fill(u.paypalPayFmt || 'Pay {amt} with PayPal', { amt: paypalAmtLabel(ptot) })) + ' <span aria-hidden="true">→</span>';
+    }
     var wa = document.getElementById('rsvWa');
     if (wa) {
       if (blocked) { wa.removeAttribute('href'); wa.classList.add('is-off'); wa.setAttribute('aria-disabled', 'true'); }
