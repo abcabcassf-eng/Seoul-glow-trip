@@ -976,16 +976,24 @@ html.bar-open .qbar{transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening curtain · editorial photo cuts (4 real partner portraits crossfade + gentle zoom, dark scrim,
-   white serif wordmark, 1px rule, Skip) · ~1.9s, no BGM · first visit per tab session (?intro=1 replays) ---------- */
+/* ---------- opening curtain · 8-cut flash lookbook (Seoul landmarks ↔ partner portraits, hard flash-cuts
+   every 0.30s with a 0.08s in and micro zoom, Namsan full-moon finale holds through the lift, dark scrim,
+   white serif wordmark, 1px rule, Skip) · 8 × 0.30s = 2.4s + 0.46s lift ≈ 2.9s, no BGM · ?intro=1 replays ---------- */
 .sgc{display:none}
 html.sgc-on .sgc{display:block}
 html.sgc-on,html.sgc-on body{overflow:hidden}
 .sgc{position:fixed;inset:0;z-index:220;background:#0E0F12;color:#FFFFFF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .sgc-shots{position:absolute;inset:0}
-.sgc-shot{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0;animation:sgcCut .42s linear both;animation-delay:var(--d,0s)}
-.sgc-shot img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.035);animation:sgcZoom 1.9s linear both;animation-delay:var(--d,0s);will-change:transform}
-.sgc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,14,.5) 0%,rgba(10,11,14,.34) 46%,rgba(10,11,14,.62) 100%)}
+.sgc-shot{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0;animation:sgcCut .30s linear both;animation-delay:var(--d,0s)}
+.sgc-shot.is-last{animation-name:sgcCutHold}
+.sgc-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.028);animation:sgcZoom .30s linear both,sgcExpo .30s ease-out both;animation-delay:var(--d,0s),var(--d,0s);will-change:transform}
+.sgc-shot.is-last img{animation-duration:.62s,.62s}
+/* wide screens: the 0.56 portrait finale cannot show moon + tower in a cover crop, so it sits whole (contain) over a blurred bleed of itself */
+@media (min-aspect-ratio:5/4){
+  .sgc-shot.is-last::before{content:"";position:absolute;inset:-40px;background:url(assets/seoul-namsan-night.jpg) center/cover no-repeat;filter:blur(26px) brightness(.6) saturate(.9);transform:scale(1.1)}
+  .sgc-shot.is-last img{position:relative;z-index:1;object-fit:contain;object-position:50% 50%}
+}
+.sgc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,14,.58) 0%,rgba(10,11,14,.44) 46%,rgba(10,11,14,.68) 100%)}
 .sgc-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(86vw,560px);pointer-events:none}
 .sgc-mark{display:flex;flex-direction:column;align-items:center;animation:sgcIn .34s cubic-bezier(.22,.61,.36,1) both}
 .sgc-l1{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,9vw,60px);letter-spacing:.22em;padding-left:.22em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#FFFFFF;text-shadow:0 1px 26px rgba(0,0,0,.42)}
@@ -999,8 +1007,10 @@ html.sgc-on,html.sgc-on body{overflow:hidden}
 .sgc-skip:focus-visible{outline:1px solid #FFFFFF;outline-offset:3px}
 @keyframes sgcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes sgcRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes sgcCut{from{opacity:0}to{opacity:1}}
-@keyframes sgcZoom{from{transform:scale(1.035)}to{transform:scale(1.09)}}
+@keyframes sgcCut{0%{opacity:0}27%{opacity:1}99%{opacity:1}100%{opacity:0}}
+@keyframes sgcCutHold{0%{opacity:0}27%{opacity:1}100%{opacity:1}}
+@keyframes sgcZoom{from{transform:scale(1.028)}to{transform:scale(1.062)}}
+@keyframes sgcExpo{0%{filter:brightness(1.16)}55%{filter:brightness(1)}100%{filter:brightness(1)}}
 .sgc.is-leaving{transform:translateY(-100%);transition:transform .46s cubic-bezier(.76,0,.24,1);pointer-events:none}
 .sgc.is-leaving.is-fast{transition-duration:.25s;transition-timing-function:cubic-bezier(.22,.61,.36,1)}
 
@@ -2464,6 +2474,11 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     if (seen && !force) return;
     try { sessionStorage.setItem('sgt.intro.seen', '1'); } catch (e) {}
     d.classList.add('sgc-on');
+    /* the first two cuts are preloaded in <head>; line up the other six only when the curtain is about to play */
+    var pre = ['assets/seoul-hanok-snow-night.jpg','sam-studio-portrait-5.jpg','assets/seoul-seongsu-crowd.jpg','chung-studio-portrait-3.jpg','assets/seoul-skyline-day.jpg','assets/seoul-namsan-night.jpg'];
+    for (var i = 0; i < pre.length; i++) {
+      var lk = document.createElement('link'); lk.rel = 'preload'; lk.as = 'image'; lk.href = pre[i]; document.head.appendChild(lk);
+    }
   } catch (e) {}
 })();
 </script>
@@ -2476,10 +2491,14 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 
 <div class="sgc" id="sgc" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgc-shots" aria-hidden="true">
-    <figure class="sgc-shot" style="--d:0s"><img src="chung-studio-portrait-4.jpg" alt="" fetchpriority="high" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:.34s"><img src="sam-studio-portrait-5.jpg" alt="" loading="lazy" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:.68s"><img src="chung-studio-portrait-3.jpg" alt="" loading="lazy" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:1.02s"><img src="sam-studio-portrait-7.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:0s"><img src="assets/seoul-namsan-day.jpg" alt="" fetchpriority="high" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.3s"><img src="chung-studio-portrait-4.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.6s"><img src="assets/seoul-hanok-snow-night.jpg" alt="" style="--pos:50% 45%" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.9s"><img src="sam-studio-portrait-5.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.2s"><img src="assets/seoul-seongsu-crowd.jpg" alt="" style="--pos:50% 62%" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.5s"><img src="chung-studio-portrait-3.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.8s"><img src="assets/seoul-skyline-day.jpg" alt="" style="--pos:50% 55%" decoding="async"></figure>
+    <figure class="sgc-shot is-last" style="--d:2.1s"><img src="assets/seoul-namsan-night.jpg" alt="" decoding="async"></figure>
   </div>
   <span class="sgc-scrim" aria-hidden="true"></span>
   <div class="sgc-in">
@@ -2523,10 +2542,13 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
       close(true);
     }
   }, true);
-  /* Auto: four photo cuts crossfade over ~1.45s, then the curtain lifts (0.46s) — gone in about 1.9s; no BGM. */
-  autoTimer = window.setTimeout(function(){ close(false); }, 1450);
-  /* Hard fallback: the curtain is gone before 3s whatever happens. */
-  window.setTimeout(function(){ if (!done) finish(); }, 3000);
+  /* Auto: eight flash cuts, 0.30s each = 2.4s (Namsan full moon holds), then the curtain lifts (0.46s) — gone in about 2.9s; no BGM.
+     The lift starts on the finale cut's own animationend (exactly 2.4s after the first frame painted); the timers are safety nets. */
+  var lastShot = el.querySelector('.sgc-shot.is-last');
+  if (lastShot) lastShot.addEventListener('animationend', function(e){ if (e.target === lastShot) close(false); });
+  autoTimer = window.setTimeout(function(){ close(false); }, 2700);
+  /* Hard fallback: the curtain is gone before 3.4s whatever happens. */
+  window.setTimeout(function(){ if (!done) finish(); }, 3400);
 })();
 </script>
 
