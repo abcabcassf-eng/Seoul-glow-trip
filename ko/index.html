@@ -1,11 +1,38 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<script>window.SGT_PAGE_LANG='ko';</script>
+<script>
+/* legacy ?lang= links: /?lang=ja → /ja/ (keeps ?ref= / utm_ / code= and the hash) · a language path always wins */
+(function(){try{
+  var m=/[?&]lang=([^&#]*)/.exec(location.search||""); if(!m) return;
+  var v=decodeURIComponent(m[1].replace(/\+/g," ")).trim().toLowerCase().replace(/_/g,"-"), p="";
+  if(v==="ja"||v==="jp"||v.indexOf("ja-")===0) p="/ja/";
+  else if(v==="ko"||v==="kr"||v.indexOf("ko-")===0) p="/ko/";
+  else if(v==="tw"||v==="zhtw"||v==="zh-hant"||v==="zh-tw"||v==="zh-hk"||v==="zh-mo"||v.indexOf("zh-hant")===0||v.indexOf("zh-tw")===0||v.indexOf("zh-hk")===0||v.indexOf("zh-mo")===0) p="/zh-hant/";
+  else if(v==="cn"||v==="zh"||v==="zh-hans"||v==="zh-cn"||v==="zh-sg"||v.indexOf("zh-")===0) p="/zh/";
+  if(!p) return;
+  if(/^\/(zh|zh-hant|ja|ko)\//.test(location.pathname||"")) return;
+  var q=(location.search||"").replace(/^\?/,"").split("&").filter(function(x){return x && !/^lang=/.test(x);});
+  var u=p+(q.length?"?"+q.join("&"):"")+(location.hash||"");
+  if((location.pathname||"/")===p && window.history && window.history.replaceState){ window.history.replaceState(null,"",u); return; }
+  location.replace(u);
+}catch(e){}})();
+</script>
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <title>SEOUL GLOW TRIP — 서울 K-뷰티 하루 체험 | 퍼스널컬러·헤어&amp;메이크업·스튜디오 화보 | ₩289,000부터</title>
 <meta name="description" content="서울 K-뷰티 하루 코스 — 1:1 퍼스널컬러, 헤어&amp;메이크업, 스튜디오 화보. 명동·성수·종로·강남 청담. 에센셜 ₩289,000 · 시그니처 ₩429,000 · VIP ₩599,000 · 프리웨딩 ₩2,390,000. 결제 전 확정, 24시간 전 무료 취소.">
-<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://seoulglowtrip.com/ko/">
 <link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/">
 <link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/">
@@ -13,37 +40,326 @@
 <link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/">
 <link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/">
 <link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SEOUL GLOW TRIP">
 <meta property="og:title" content="SEOUL GLOW TRIP — 서울 K-뷰티 하루 체험 | 퍼스널컬러·헤어&amp;메이크업·스튜디오 화보 | ₩289,000부터">
 <meta property="og:description" content="서울 K-뷰티 하루 코스 — 1:1 퍼스널컬러, 헤어&amp;메이크업, 스튜디오 화보. 명동·성수·종로·강남 청담. 에센셜 ₩289,000 · 시그니처 ₩429,000 · VIP ₩599,000 · 프리웨딩 ₩2,390,000. 결제 전 확정, 24시간 전 무료 취소.">
+<meta property="og:image" content="https://seoulglowtrip.com/og-cover-ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SEOUL GLOW TRIP — 서울 K-뷰티 하루 체험: 퍼스널컬러·헤어&amp;메이크업·스튜디오 화보">
 <meta property="og:url" content="https://seoulglowtrip.com/ko/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:image" content="https://seoulglowtrip.com/og-cover-ko.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SEOUL GLOW TRIP — 서울 K-뷰티 하루 체험: 퍼스널컬러·헤어&amp;메이크업·스튜디오 화보">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SEOUL GLOW TRIP — 서울 K-뷰티 하루 체험 | 퍼스널컬러·헤어&amp;메이크업·스튜디오 화보 | ₩289,000부터">
 <meta name="twitter:description" content="서울 K-뷰티 하루 코스 — 1:1 퍼스널컬러, 헤어&amp;메이크업, 스튜디오 화보. 명동·성수·종로·강남 청담. 에센셜 ₩289,000 · 시그니처 ₩429,000 · VIP ₩599,000 · 프리웨딩 ₩2,390,000. 결제 전 확정, 24시간 전 무료 취소.">
 <meta name="twitter:image" content="https://seoulglowtrip.com/og-cover-ko.jpg">
-<meta http-equiv="refresh" content="0; url=/?lang=ko">
-<script>try{var q=location.search.replace(/^\?/,'').split('&').filter(function(x){return x&&!/^lang=/.test(x);});q.unshift('lang=ko');location.replace('/?'+q.join('&')+location.hash);}catch(e){location.replace('/?lang=ko');}</script>
-<style>html,body{margin:0;height:100%;background:#fff;color:#16171A;font-family:Georgia,"Times New Roman",serif}body{display:flex;align-items:center;justify-content:center;text-align:center}.w{padding:24px}.b{font-size:15px;letter-spacing:.42em;padding-left:.42em}.n{margin-top:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;letter-spacing:.06em;color:#757370}a{color:#16171A}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://seoulglowtrip.com/#business","name":"SEOUL GLOW TRIP","alternateName":"서울글로우트립","description":"One-day K-beauty experiences in Seoul: personal colour, hair & makeup and a studio portrait, with confirmed partner studios in Myeongdong, Seongsu, Jongno and Gangnam · Cheongdam; remaining slots are confirmed before payment.","url":"https://seoulglowtrip.com/","image":"https://seoulglowtrip.com/og-cover.jpg","telephone":"+82-10-4851-0451","email":"hello@seoulglowtrip.com","taxID":"208-26-13604","priceRange":"₩289,000–₩2,390,000","currenciesAccepted":"KRW, USD","paymentAccepted":"PayPal (USD invoice after confirmation)","address":{"@type":"PostalAddress","streetAddress":"603, 6F, JS Building, 2-11 Yeokmal-ro 9ga-gil, Eunpyeong-gu","addressLocality":"Seoul","postalCode":"03389","addressCountry":"KR"},"areaServed":[{"@type":"Place","name":"Myeongdong, Seoul"},{"@type":"Place","name":"Seongsu, Seoul"},{"@type":"Place","name":"Jongno, Seoul"},{"@type":"Place","name":"Gangnam · Cheongdam, Seoul"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],"sameAs":["https://www.instagram.com/seoulglowtrip.official/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"SEOUL GLOW TRIP packages","itemListElement":[{"@type":"Offer","name":"Glow Essential","price":"289000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Seoul Glow Signature","price":"429000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Seoul Glow VIP Private","price":"599000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Pre-Wedding","price":"2390000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"}]}},{"@type":"TouristTrip","@id":"https://seoulglowtrip.com/#tour","name":"SEOUL GLOW TRIP — one-day K-beauty experience in Seoul","description":"A one-day K-beauty experience in Seoul: 1:1 personal colour, hair & makeup and an editorial studio portrait, with optional add-ons — Myeongdong, Seongsu, Jongno and Gangnam · Cheongdam.","url":"https://seoulglowtrip.com/","image":"https://seoulglowtrip.com/og-cover.jpg","provider":{"@id":"https://seoulglowtrip.com/#business"},"itinerary":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Personal colour analysis"},{"@type":"ListItem","position":2,"name":"Hair & makeup"},{"@type":"ListItem","position":3,"name":"Editorial studio portrait"},{"@type":"ListItem","position":4,"name":"Gangnam · Cheongdam — V9 Hair & Makeup (Pre-Wedding · Seoul Forest)"}]},"offers":[{"@type":"Offer","name":"Glow Essential","price":"289000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Seoul Glow Signature","price":"429000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Seoul Glow VIP Private","price":"599000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"},{"@type":"Offer","name":"Pre-Wedding","price":"2390000","priceCurrency":"KRW","url":"https://seoulglowtrip.com/"}]},{"@type":"Product","@id":"https://seoulglowtrip.com/#product-essential","name":"Glow Essential","description":"Glow Essential — 1:1 personal colour analysis (50–60 min), K-beauty hair & makeup (90 min), printed colour card and palette shopping list, in Myeongdong, Seongsu or Jongno.","image":"https://seoulglowtrip.com/og-cover.jpg","brand":{"@type":"Brand","name":"SEOUL GLOW TRIP"},"category":"K-Beauty Experience · Myeongdong · Seongsu · Jongno","offers":{"@type":"Offer","url":"https://seoulglowtrip.com/","price":"289000","priceCurrency":"KRW","availability":"https://schema.org/InStock"}},{"@type":"Product","@id":"https://seoulglowtrip.com/#product-signature","name":"Seoul Glow Signature","description":"Seoul Glow Signature — personal colour, K-beauty hair & makeup and a one-concept studio portrait at a confirmed partner studio in Myeongdong, Seongsu or Jongno.","image":"https://seoulglowtrip.com/og-cover.jpg","brand":{"@type":"Brand","name":"SEOUL GLOW TRIP"},"category":"K-Beauty Experience · Myeongdong · Seongsu · Jongno","offers":{"@type":"Offer","url":"https://seoulglowtrip.com/","price":"429000","priceCurrency":"KRW","availability":"https://schema.org/InStock"}},{"@type":"Product","@id":"https://seoulglowtrip.com/#product-vip","name":"Seoul Glow VIP Private","description":"Seoul Glow VIP Private — the full day: personal colour, hair & makeup, a private studio portrait with 2–4 retouched portraits and a 2-hour K-beauty shopping route.","image":"https://seoulglowtrip.com/og-cover.jpg","brand":{"@type":"Brand","name":"SEOUL GLOW TRIP"},"category":"K-Beauty Experience · Myeongdong · Seongsu · Jongno","offers":{"@type":"Offer","url":"https://seoulglowtrip.com/","price":"599000","priceCurrency":"KRW","availability":"https://schema.org/InStock"}},{"@type":"Product","@id":"https://seoulglowtrip.com/#product-prewedding","name":"Pre-Wedding","description":"Pre-Wedding at V9 Hair & Makeup, Cheongdam (Gangnam) and Seoul Forest — celebrity-grade hair & makeup for bride and groom, one wedding dress from a Cheongdam pre-wedding boutique, a professional helper on site, and a 2-hour outdoor wedding & snap shoot with Leejane Photography (Seoul Forest).","image":"https://seoulglowtrip.com/og-cover.jpg","brand":{"@type":"Brand","name":"SEOUL GLOW TRIP"},"category":"Pre-Wedding · Gangnam · Cheongdam · Seoul Forest","offers":{"@type":"Offer","url":"https://seoulglowtrip.com/","price":"2390000","priceCurrency":"KRW","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://seoulglowtrip.com/#faq","url":"https://seoulglowtrip.com/","mainEntity":[{"@type":"Question","name":"Where do we meet, and how do I get between stops?","acceptedAnswer":{"@type":"Answer","text":"Your booking is confirmed with the exact meeting point and a map pin for every stop. Each day stays inside one district — Myeongdong, Seongsu or Jongno — and the stops are about 14 min on foot between BRANME and the Jonggak studios (1–2 min between them) in Jongno, 20–26 min on foot or a 5–8 min taxi in Seongsu, and a 10–16 min taxi in Myeongdong. Your confirmation message lists the route in order, with the nearest subway exit."}},{"@type":"Question","name":"What language will my session be in?","acceptedAnswer":{"@type":"Answer","text":"We coordinate in English, Chinese and Japanese, and confirm the exact interpreter support for your date when you book — some studios have their own staff in those languages, and for others our team joins or provides live translation. Aftercare notes and your receipt come in your language."}},{"@type":"Question","name":"How do I pay, and in which currency?","acceptedAnswer":{"@type":"Answer","text":"Prices are shown in KRW with a clear US dollar guide at ₩1,400 = US$1. Nothing is charged on this page. We first confirm studio availability for your date; once confirmed, we send your PayPal invoice in USD (payment link) — paid via PayPal in USD, and your slot is held from that moment. KRW and local currency amounts shown are reference only. There is nothing to settle at the studio on the day. If the studio cannot confirm your date, there is nothing to pay. Our Booking Confirmation Guarantee: Fixed total (no hidden fees) · Confirmed within 2 hours of payment (09:00–22:00 KST) · Automatic full refund if not confirmed within 2 hours · Comparable studio replacement or full refund if a partner cancels."}},{"@type":"Question","name":"What is the cancellation and no-show policy?","acceptedAnswer":{"@type":"Answer","text":"Free cancellation or reschedule up to 24 hours before your first studio appointment. Within 24 hours, same-day cancellations and no-shows are charged 100% of the booking. Arriving more than 15 minutes late shortens the session by the time lost. If a partner studio cancels, we move you to a comparable studio or refund you in full. If severe weather disrupts the day, choose a full reschedule or a full refund. If your flight changes or you fall ill, tell us as early as you can and we will help where we can."}},{"@type":"Question","name":"Can couples, friends or solo guests book?","acceptedAnswer":{"@type":"Answer","text":"Solo guests are very welcome — the studios are private, so a booking for one is common. Couples and friends can book together; two to three or more guests can be accommodated depending on the studio’s capacity for your date, so tell us your group size and we will confirm."}},{"@type":"Question","name":"When do I receive my retouched photos and digital add-ons?","acceptedAnswer":{"@type":"Answer","text":"Original photos, where your package includes them, are sent digitally within 24 hours (same day to next day) via Google Drive or email — VIP includes every original; Signature extras are confirmed with the studio (extra originals at STICKAROUND are an optional add-on, paid on-site). Retouched portraits arrive by Google Drive or email on the studio's timeline — same or next day at STICKAROUND & EYES'U, within 3 days at SAM STUDIO, within 7–14 days at Chung Studio & DASEEBOM. Exact count by district: Signature 1 at STICKAROUND (Seongsu, same or next day) · 2 at Chung Studio (Myeongdong) · 3 at SAM STUDIO (Jongno, within 3 days); VIP 2 at EYES'U (Seongsu, same day, with all originals) · 2 at Chung Studio (Myeongdong) · 3 profile cuts + 1 ID photo at DASEEBOM (Jongno). Need prints or express retouching? Ask on WhatsApp. The Lookbook PDF is delivered within 24 hours of your session and the 15-second Reel within 48 hours."}},{"@type":"Question","name":"Can a companion come along or wait during my session? Can minors book?","acceptedAnswer":{"@type":"Answer","text":"Each studio is private, so a companion can usually sit in the waiting area — some sessions allow one guest to watch or join, and others ask companions to wait outside, so we confirm this with the studio for your date when you book. Guests under 18 need a parent or guardian’s consent and, depending on the studio, a guardian present; tell us the age in your booking request and we confirm before you pay."}},{"@type":"Question","name":"Will my photos be used on your website or social media?","acceptedAnswer":{"@type":"Answer","text":"Only if you say yes. Promotional or social-media use of your photos is optional and off by default — leave the “Allow optional promotional photo use” box unticked in Step 4 and your photos are used only to deliver your session. If you tick it, we may share selected photos with credit, and you can withdraw that consent at any time by WhatsApp or email."}},{"@type":"Question","name":"How do refunds work, and are there card or PayPal fees?","acceptedAnswer":{"@type":"Answer","text":"If we cannot confirm your date, you pay nothing — and anything already paid is refunded in full automatically if your booking is not confirmed within 2 hours (09:00–22:00 KST). If a partner studio cancels, you get a comparable studio replacement or a full refund. Cancelling more than 24 hours before your first studio appointment gives a full refund to your original payment method. We submit approved refunds within 2 business days; PayPal or your card issuer usually takes 5–10 business days to post the money, and we send the refund confirmation by email or WhatsApp. Your PayPal invoice shows the exact amount before you pay; any fee set by PayPal or your card issuer (for example a currency-conversion fee) is theirs, and we do not add a hidden surcharge."}},{"@type":"Question","name":"I have sensitive skin or allergies — and what about contact lenses and bare skin?","acceptedAnswer":{"@type":"Answer","text":"Tell us in the “Anything to prepare” box when you send your request — product allergies (fragrance, preservatives, latex, metals), sensitive skin, pregnancy or recent treatments — and we check with the studio before you pay. Artists can skip or swap products where possible, or you can bring your own; whether a patch test is available depends on the studio and is confirmed at booking. For personal colour, come bare-faced or with light makeup and take out coloured contact lenses if you can — the drape test reads your natural skin tone, and hair & makeup follows straight after."}}]}]}</script>
+<link rel="preload" href="/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/seoul-hero-loop-poster.jpg" as="image">
+<!-- Google tag (gtag.js) · GA4 SEOUL GLOW TRIP · G-T7E960H315 — page_view is sent by gaPageView() once language/ref/UTM are resolved -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T7E960H315"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T7E960H315', { send_page_view: false });
+</script>
+<link rel="preload" href="/assets/seoul-editorial/02-namsan-bluehour.jpg" as="image">
+<link rel="preload" href="/assets/albums/stickaround/stickaround-clean-1.jpg" as="image">
+<link rel="stylesheet" href="/assets/site.css?v=20270101">
+<script>
+/* opening curtain: first visit per tab session only · ?intro=1 replays · prefers-reduced-motion never shows */
+(function(){
+  try {
+    var d = document.documentElement;
+    var force = /[?&]intro=1(?:&|$)/.test(window.location.search || '');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var seen = false;
+    try { seen = sessionStorage.getItem('sgt.intro.seen') === '1'; } catch (e) {}
+    if (seen && !force) return;
+    try { sessionStorage.setItem('sgt.intro.seen', '1'); } catch (e) {}
+    d.classList.add('sgc-on');
+    /* the first two cuts are preloaded in <head>; line up the other twelve only when the curtain is about to play */
+    var pre = ["assets/seoul-editorial/01-gyeongbokgung-eaves.jpg", "chung-studio-portrait-4.jpg", "assets/seoul-editorial/03-seongsu-alley.jpg", "assets/albums/stickaround/stickaround-clean-2.jpg", "assets/seoul-editorial/04-hanriver-dusk.jpg", "daseebom-exclusive-hanbok.jpg", "assets/seoul-editorial/05-bukchon-morning.jpg", "assets/albums/stickaround/stickaround-clean-3.jpg", "assets/seoul-editorial/06-ikseondong-night.jpg", "sam-studio-portrait-5.jpg", "assets/seoul-editorial/07-myeongdong-dusk.jpg", "assets/seoul-namsan-day.jpg"];
+    for (var i = 0; i < pre.length; i++) {
+      var lk = document.createElement('link'); lk.rel = 'preload'; lk.as = 'image'; lk.href = pre[i]; document.head.appendChild(lk);
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
-<div class="w">
-  <p class="b">SEOUL GLOW TRIP</p>
-  <p class="n">한국어 페이지로 이동합니다… <a href="/?lang=ko">한국어 페이지 열기</a></p>
+
+<div class="sprog" aria-hidden="true"><i id="sprogBar"></i></div>
+
+<audio id="sgtBgm" src="assets/arirang-piano.mp3" preload="none" loop playsinline></audio>
+
+<div class="sgc" id="sgc" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
+  <div class="sgc-shots" aria-hidden="true">
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/02-namsan-bluehour.jpg" alt="Namsan Seoul Tower above misty hills at blue hour" fetchpriority="high" style="--pos:31% 50%" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/albums/stickaround/stickaround-clean-1.jpg" alt="STICKAROUND studio portrait — close-up editorial beauty shot" style="--pos:50% 60%" data-credit="STICKAROUND" data-keep-pos="1" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/01-gyeongbokgung-eaves.jpg" alt="Gyeongbokgung Palace tiled eaves at sunrise" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="chung-studio-portrait-4.jpg" alt="Chung Studio portrait of a smiling guest in a white blazer" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/03-seongsu-alley.jpg" alt="Seongsu-dong café alley in afternoon light" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/albums/stickaround/stickaround-clean-2.jpg" alt="STICKAROUND studio portrait — natural beauty look with white headphones" style="--pos:50% 28%" data-credit="STICKAROUND" data-keep-pos="1" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/04-hanriver-dusk.jpg" alt="Han River skyline at dusk" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="daseebom-exclusive-hanbok.jpg" alt="DASEEBOM hanbok portrait with a black collar" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/05-bukchon-morning.jpg" alt="Bukchon Hanok Village alley in the morning" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/albums/stickaround/stickaround-clean-3.jpg" alt="STICKAROUND studio portrait — braided hair look in a grey top" style="--pos:50% 38%" data-credit="STICKAROUND" data-keep-pos="1" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/06-ikseondong-night.jpg" alt="Ikseondong hanok alley lit up at night" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="sam-studio-portrait-5.jpg" alt="SAM STUDIO black-and-white profile portrait" decoding="async"></figure>
+    <figure class="sgc-shot"><img src="assets/seoul-editorial/07-myeongdong-dusk.jpg" alt="Myeongdong shopping street at dusk" decoding="async"></figure>
+    <figure class="sgc-shot is-finale"><img src="assets/seoul-namsan-day.jpg" alt="Namsan Seoul Tower and green hill under a blue sky" style="--pos:50% 50%" decoding="async"></figure>
+  </div>
+  <span class="sgc-scrim" aria-hidden="true"></span>
+  <p class="sgc-credit" id="sgcCredit" aria-hidden="true"></p>
+  <div class="sgc-in">
+    <div class="sgc-mark" aria-hidden="true">
+      <span class="sgc-l1">SEOUL GLOW</span>
+      <span class="sgc-l2">TRIP</span>
+    </div>
+    <span class="sgc-rule" aria-hidden="true"></span>
+    <span class="sgc-tag" aria-hidden="true">Personal colour · Hair &amp; makeup · Studio</span>
+  </div>
+  <button type="button" class="sgc-snd" id="sgcSnd" aria-pressed="false" aria-label="Play background music"><span aria-hidden="true"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.6l5 4.8M21 9.6l-5 4.8"/></svg></span><span class="sgc-snd-txt">Sound On</span></button>
+  <button type="button" class="sgc-skip" id="sgcSkip" aria-label="Skip intro"><span>Skip →</span></button>
 </div>
+<script>
+(function(){
+  var d = document.documentElement;
+  var el = document.getElementById('sgc');
+  if (!el || !d.classList.contains('sgc-on')) return;
+  var done = false, autoTimer = null, hardTimer = null, raf = 0;
+  /* Silent opening — 14 hard cuts (8 Seoul editorial frames — Namsan blue-hour opener + Namsan-by-day finale — + 3 STICKAROUND clean originals + 3 clean partner portraits), 3.80s.
+     The three STICKAROUND frames hold 0.40s and carry the small bottom-left credit; cut 1 and cut 14 bookend the same Namsan tower.
+     Hard cut only: exactly one frame is on at a time (no crossfade, zero double exposure). */
+  var DURS = [0.30, 0.40, 0.22, 0.22, 0.22, 0.40, 0.22, 0.22, 0.22, 0.40, 0.22, 0.22, 0.22, 0.32];
+  var STARTS = [], tt = 0;
+  for (var k = 0; k < DURS.length; k++) { STARTS.push(tt); tt += DURS[k]; }
+  var END = tt;
+  var shots = Array.prototype.slice.call(el.querySelectorAll('.sgc-shot'));
+  for (var si = 0; si < shots.length; si++) {
+    shots[si].style.setProperty('--dur', (DURS[si] || 0.26).toFixed(2) + 's');
+  }
+  var creditEl = el.querySelector('.sgc-credit');
+  var active = -1;
+  function show(i){
+    if (i === active) return;
+    if (active >= 0 && shots[active]) shots[active].classList.remove('is-on');
+    active = i;
+    if (shots[i]) shots[i].classList.add('is-on');
+    /* quiet credit line — only while a STICKAROUND clean frame is on screen */
+    if (creditEl) {
+      var cimg = shots[i] ? shots[i].querySelector('[data-credit]') : null;
+      var cr = cimg ? cimg.getAttribute('data-credit') : '';
+      if (cr) { if (creditEl.textContent !== cr) creditEl.textContent = cr; creditEl.classList.add('is-on'); }
+      else { creditEl.classList.remove('is-on'); }
+    }
+  }
+  function idxAt(t){
+    if (t < STARTS[0]) return 0;
+    for (var i = STARTS.length - 1; i >= 0; i--) if (t >= STARTS[i]) return i;
+    return 0;
+  }
+  function stopTimers(){
+    if (autoTimer) { window.clearTimeout(autoTimer); autoTimer = null; }
+    if (hardTimer) { window.clearTimeout(hardTimer); hardTimer = null; }
+    if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+  }
+  function finish(){
+    if (done) return;
+    done = true;
+    stopTimers();
+    el.hidden = true;
+    try { d.classList.remove('sgc-on'); } catch (e) {}
+  }
+  function close(fast){
+    if (done) return;
+    stopTimers();
+    if (fast) el.classList.add('is-fast');
+    el.classList.add('is-leaving');
+    el.style.pointerEvents = 'none';
+    window.setTimeout(finish, fast ? 210 : 480);
+  }
+  /* Any tap / click closes at once (≤0.22s) — except the SOUND ON/OFF toggle. */
+  el.addEventListener('click', function(e){
+    var tg = e && e.target;
+    if (tg && tg.closest && tg.closest('#sgcSnd')) return;
+    if (e && e.preventDefault) e.preventDefault();
+    close(true);
+  });
+  document.addEventListener('keydown', function(e){
+    if (done) return;
+    var k = e.key;
+    var tg = e && e.target;
+    if (tg && tg.closest && tg.closest('#sgcSnd') && (k === 'Enter' || k === ' ' || k === 'Spacebar')) return;
+    if (k === 'Enter' || k === 'Escape' || k === ' ' || k === 'Spacebar') {
+      if (k === ' ' || k === 'Spacebar') e.preventDefault();
+      close(true);
+    }
+  }, true);
+
+  var t0 = performance.now();
+  function tick(){
+    if (done) return;
+    var t = (performance.now() - t0) / 1000;
+    if (t >= END) { show(STARTS.length - 1); close(false); return; }
+    show(idxAt(t));
+    raf = window.requestAnimationFrame(tick);
+  }
+  show(0);
+  raf = window.requestAnimationFrame(tick);
+  autoTimer = window.setTimeout(function(){ close(false); }, Math.round(END * 1000));
+  /* Hard fallback: the curtain is gone before 4.6s whatever happens. */
+  hardTimer = window.setTimeout(function(){ if (!done) finish(); }, 4600);
+})();
+</script>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-inner">
+    <nav class="nav" id="nav" aria-label="Main menu"></nav>
+    <a class="brand" href="#" data-act="home-logo" aria-label="SEOUL GLOW TRIP"><span class="brand-l1">SEOUL GLOW</span><span class="brand-l2">TRIP</span></a>
+    <button type="button" class="hdr-snd" id="hdrSnd" aria-label="Play background music" aria-pressed="false"><span class="hdr-ico" aria-hidden="true"><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.6l5 4.8M21 9.6l-5 4.8"/></svg></span></button>
+    <div class="lang lang-set" id="hdrLang"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="view-home"></section>
+  <section class="view" id="view-partners" hidden></section>
+  <section class="view" id="view-notice" hidden></section>
+  <section class="view" id="view-gallery" hidden></section>
+  <section class="view" id="view-reviews" hidden></section>
+  <section class="view" id="view-locations" hidden></section>
+  <section class="view" id="view-booking" hidden></section>
+</main>
+
+<div class="trust" id="ftrTrust"></div>
+
+<footer class="ftr" id="ftr">
+  <div class="ftr-inner">
+    <div class="ftr-brand">
+      <p class="brand-l1">SEOUL GLOW</p>
+      <p class="brand-l2">TRIP</p>
+      <p class="ftr-desc" id="ftrDesc"></p>
+    </div>
+    <div class="ftr-col">
+      <h3 id="ftrContactTitle"></h3>
+      <a class="ftr-link" href="https://wa.me/821048510451" target="_blank" rel="noopener">WhatsApp · +82 10-4851-0451</a>
+      <a class="ftr-link ftr-mail" href="mailto:hello@seoulglowtrip.com">hello@seoulglowtrip.com</a>
+      <a class="ftr-link" href="https://www.instagram.com/seoulglowtrip.official/" target="_blank" rel="noopener">Instagram · @seoulglowtrip.official</a>
+      <div class="ftr-msg" id="ftrMsg"></div>
+    </div>
+    <div class="ftr-col"><h3 id="ftrHoursTitle"></h3><p id="ftrHours"></p><p id="ftrHoursNote"></p></div>
+    <div class="ftr-col"><h3 id="ftrDistrictsTitle"></h3><p id="ftrDistricts"></p></div>
+    <nav class="ftr-nav" id="ftrNav" aria-label="Main menu"></nav>
+    <div class="ftr-bottom">
+      <p id="ftrBottom"></p>
+      <p class="ftr-music" id="ftrMusic"></p>
+      <p class="ftr-policy"><button type="button" class="ftr-link" id="ftrPolicy" data-act="policy-go"></button><span class="ftr-dot" aria-hidden="true">·</span><button type="button" class="ftr-link" id="ftrPrivacy" data-act="legal-open" data-kind="privacy"></button><span class="ftr-dot" aria-hidden="true">·</span><button type="button" class="ftr-link" id="ftrTerms" data-act="legal-open" data-kind="terms"></button></p>
+      <div class="ftr-legal" id="ftrLegal">
+        <h3 id="ftrBizTitle"></h3>
+        <dl class="ftr-biz">
+          <div class="biz-item biz-name"><dt id="ftrBizNameL"></dt><dd id="ftrBizName"></dd></div>
+          <div class="biz-item biz-rep"><dt id="ftrBizRepL"></dt><dd id="ftrBizRep"></dd></div>
+          <div class="biz-item biz-reg"><dt id="ftrBizRegL"></dt><dd id="ftrBizReg"></dd></div>
+          <div class="biz-item biz-addr"><dt id="ftrBizAddrL"></dt><dd id="ftrBizAddr"></dd></div>
+          <div class="biz-item biz-tel"><dt id="ftrBizTelL"></dt><dd id="ftrBizTel"></dd></div>
+          <div class="biz-item biz-email"><dt id="ftrBizEmailL"></dt><dd id="ftrBizEmail"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="fab-wa" id="fabWa" href="https://wa.me/821048510451" target="_blank" rel="noopener" aria-label="Chat on WhatsApp · +82 10-4851-0451"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2.2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.7 9.8c.5 2.2 2.3 4 4.5 4.5"/></svg><span class="fab-wa-t">WhatsApp</span></a>
+
+<div class="qbar" id="qbar" aria-label="Booking summary"></div>
+
+<div id="sendHome" hidden>
+  <div class="req-send" id="reqSend" hidden>
+    <a class="send-link" data-ch="WhatsApp" href="https://wa.me/821048510451" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="send-link" data-ch="Email" href="mailto:hello@seoulglowtrip.com">Email</a>
+    <a class="send-link" data-ch="Instagram" href="https://www.instagram.com/seoulglowtrip.official/" target="_blank" rel="noopener">Instagram</a>
+    <button type="button" class="send-link send-kakao" data-ch="KakaoTalk" data-act="copy-kakao">KakaoTalk · copy +82 10-4851-0451</button>
+  </div>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<div class="sheet" id="sheet" hidden></div>
+
+<div class="adetail" id="addonDetail" hidden></div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+  <div class="lb-bar">
+    <span id="lbCount"></span>
+    <button type="button" class="lb-close" id="lbClose" data-act="lb-close">✕</button>
+  </div>
+  <div class="lb-stage"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="SEOUL GLOW TRIP photo"></div>
+  <div class="lb-foot">
+    <button type="button" class="lb-nav" id="lbPrev" data-act="lb-prev">←</button>
+    <p class="lb-cap" id="lbCap"></p>
+    <button type="button" class="lb-nav" id="lbNext" data-act="lb-next">→</button>
+  </div>
+</div>
+
+<div class="reelm" id="reelModal" hidden role="dialog" aria-modal="true" aria-labelledby="reelTitle">
+  <div class="reelm-panel" role="document" tabindex="-1">
+    <div class="reelm-top">
+      <div class="reelm-head">
+        <p class="reelm-kicker" id="reelKicker"></p>
+        <h2 class="reelm-title" id="reelTitle"></h2>
+      </div>
+      <button type="button" class="sheet-x" data-act="reel-close" aria-label="Close">✕</button>
+    </div>
+    <div class="reelm-stage" id="reelStage"></div>
+    <p class="reelm-fb" id="reelFallback" hidden><span id="reelFallbackText"></span> <a id="reelFallbackLink" href="https://seoulglowtrip.com/index.html" target="_blank" rel="noopener"></a></p>
+    <div class="reelm-foot" id="reelFoot"></div>
+  </div>
+</div>
+
+<div class="legalm" id="legalModal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legalm-panel" role="document" tabindex="-1">
+    <div class="legalm-top">
+      <div>
+        <p class="legalm-kicker" id="legalKicker"></p>
+        <h2 class="legalm-title" id="legalTitle"></h2>
+      </div>
+      <button type="button" class="sheet-x" data-act="legal-close" aria-label="Close">✕</button>
+    </div>
+    <p class="legalm-updated" id="legalUpdated"></p>
+    <div class="legalm-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="legalm msgm" id="msgModal" hidden role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+  <div class="legalm-panel msgm-panel" role="document" tabindex="-1">
+    <div class="legalm-top">
+      <div>
+        <p class="legalm-kicker" id="msgKicker"></p>
+        <h2 class="legalm-title" id="msgTitle"></h2>
+      </div>
+      <button type="button" class="sheet-x" data-act="msg-close" aria-label="Close">✕</button>
+    </div>
+    <div class="legalm-body msgm-body">
+      <p class="msgm-id" id="msgId"></p>
+      <button type="button" class="btn btn-full" id="msgCopy" data-act="msg-copy"></button>
+      <a class="btn-outline btn-full" id="msgOpenLink" href="#" target="_blank" rel="noopener" hidden></a>
+      <p class="msgm-how" id="msgHow"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/i18n-ko.js?v=20270101"></script>
+<script src="/assets/gv-reviews.js?v=20270101"></script>
+<script src="/assets/app.js?v=20270101"></script>
 </body>
 </html>
