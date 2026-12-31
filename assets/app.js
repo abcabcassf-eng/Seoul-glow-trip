@@ -1990,7 +1990,7 @@
     { no: '04', slug: 'hangang',        view: 'reviews',   pos: '50% 46%' },
     { no: '05', slug: 'cheonggyecheon', view: 'partners',  pos: '50% 52%' }
   ];
-  var CHAPTER_V = '20270106';
+  var CHAPTER_V = '20270107';
   function tabHeroHTML(view){
     var i = -1;
     for (var k = 0; k < CHAPTER_MEDIA.length; k++) if (CHAPTER_MEDIA[k].view === view) { i = k; break; }
@@ -2014,6 +2014,33 @@
         '</video>' +
       '</figure>' +
       '<p class="chp-cap">' + esc(c.c) + '</p>' +
+    '</section>';
+  }
+
+  /* ---------- 2027-01-01 · HOME EXPERIENCE FILM — 11s horizontal (16:9) film directly below the Home hero ----------
+     One muted loop — 1280×720, 24 fps, 10.96 s, ~1.9 MB, faststart H.264 — that walks through one Seoul day:
+     personal colour draping → hair & makeup → studio portrait → a walk through the hanok streets. Pure white
+     canvas, 1px ink hairline frame, Cormorant serif heading + italic accent, zero text over the footage.
+     The still poster JPG shows at once (loading=lazy); the <video> carries no <source> and no poster attribute
+     until armHomeFilm() (IntersectionObserver) sees the frame on screen — then it attaches the clip, plays while
+     the frame is in view and pauses when scrolled away. prefers-reduced-motion, Save-Data or 2G keep the still
+     poster and never fetch the clip (0 video bytes). The night Namsan hero loop above is untouched. */
+  var FILM_V = '20270107';
+  function homeFilmHTML(){
+    var f = L().home && L().home.film;
+    if (!f) return '';
+    var poster = 'assets/sgt-experience-film-11s-poster.jpg?v=' + FILM_V;
+    var src = 'assets/sgt-experience-film-11s.mp4?v=' + FILM_V;
+    return '<section class="film" id="homeFilm" aria-labelledby="homeFilmT">' +
+      '<div class="film-head">' +
+        '<p class="film-k">' + esc(f.k) + '</p>' +
+        '<h2 class="film-title" id="homeFilmT">' + splitTitle(f.t) + '</h2>' +
+      '</div>' +
+      '<figure class="film-frame">' +
+        '<img class="film-poster" src="' + poster + '" width="1280" height="720" alt="' + esc(f.a || '') + '" loading="lazy" decoding="async">' +
+        '<video class="film-vid" muted loop playsinline webkit-playsinline preload="none" tabindex="-1" aria-hidden="true" data-film-poster="' + poster + '" data-film-src="' + src + '"></video>' +
+      '</figure>' +
+      '<p class="film-cap">' + esc(f.c) + '</p>' +
     '</section>';
   }
 
@@ -2090,8 +2117,8 @@
     try { var hc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; heroSlow = !!(hc && (hc.saveData || /(^|-)2g$/.test(String(hc.effectiveType || '')))); } catch (e) {}
     if (heroSlow) heroAuto = '';
     html += '<section class="hero-vid" id="homeHero">' +
-      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270106" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
-        '<source src="assets/seoul-hero-loop.mp4?v=20270106" type="video/mp4">' +
+      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270107" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
+        '<source src="assets/seoul-hero-loop.mp4?v=20270107" type="video/mp4">' +
       '</video>' +
       '<span class="hero-vid-scrim" aria-hidden="true"></span>' +
       '<div class="hero-vid-in">' +
@@ -2109,6 +2136,9 @@
         '</div>' +
       '</div>' +
     '</section>';
+
+    /* 1. Film — the 11s horizontal experience film, directly under the night Namsan hero (user's pick, 2027-01-01) */
+    html += homeFilmHTML();
 
     /* 1a. Three reasons to choose us — the first thing under the hero (8 rules · #1) */
     html += reasonsHTML();
@@ -2158,6 +2188,7 @@
     armImages($('#view-home'));
     armVideos($('#view-home'));
     armHeroVideo();
+    armHomeFilm();
     armReveal($('#view-home'));
     paintQa();
     applyFaceFrames($('#view-home'));
@@ -4630,6 +4661,7 @@
     for (var j = 0; j < imgs.length; j++) {
       var img = imgs[j];
       if (img.getAttribute('data-rv') === '1' || img.classList.contains('rv')) continue;
+      if (img.classList.contains('film-poster')) continue; /* home experience film poster stays steady (no settle zoom) */
       if (img.closest('[hidden]')) continue;
       var r = img.getBoundingClientRect();
       if (r.height < 2) continue;
@@ -4662,6 +4694,52 @@
       }
     }, { root: null, threshold: 0.05 });
     hvIO.observe(v);
+  }
+
+  /* ---------- home experience film: poster first, clip only while the 16:9 frame is on screen ----------
+     No <source> exists in the HTML, so nothing of the clip is requested on load. The first time the frame
+     intersects the viewport armHomeFilm() adds the <source>, copies the same cached poster JPG onto the
+     <video> (no flash), calls play() and keeps it looping while visible; scrolling it away pauses it.
+     prefers-reduced-motion, Save-Data or 2G return before anything is attached — the still poster stays. */
+  var filmIO = null;
+  function pauseHomeFilm(){
+    if (filmIO) { try { filmIO.disconnect(); } catch (e) {} filmIO = null; }
+    var fv = document.querySelector('#homeFilm video.film-vid');
+    if (fv && !fv.paused) { try { fv.pause(); } catch (e) {} }
+  }
+  function armHomeFilm(){
+    if (filmIO) { try { filmIO.disconnect(); } catch (e) {} filmIO = null; }
+    var v = document.querySelector('#homeFilm video.film-vid');
+    if (!v) return;
+    if (prefersReduced() || !('IntersectionObserver' in window)) return;
+    var slow = false;
+    try { var fc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; slow = !!(fc && (fc.saveData || /(^|-)2g$/.test(String(fc.effectiveType || '')))); } catch (e) {}
+    if (slow) return;
+    var attached = false;
+    var kick = function(){
+      if (!attached) {
+        var srcAttr = v.getAttribute('data-film-src');
+        if (!srcAttr) return;
+        var s = document.createElement('source');
+        s.type = 'video/mp4';
+        s.src = srcAttr;
+        v.appendChild(s);
+        var pp = v.getAttribute('data-film-poster');
+        if (pp) v.setAttribute('poster', pp);
+        attached = true;
+        try { v.load(); } catch (e) {}
+      }
+      try { v.muted = true; } catch (e) {}
+      if (v.paused) { try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+    };
+    filmIO = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) {
+        var el = entries[i].target;
+        if (entries[i].isIntersecting) kick();
+        else if (!el.paused) { try { el.pause(); } catch (e) {} }
+      }
+    }, { root: null, rootMargin: '0px', threshold: 0.15 });
+    filmIO.observe(v);
   }
 
   /* ---------- tab hero reels: poster first, clip only while the opened tab's plate is on screen ----------
@@ -4780,6 +4858,7 @@
     var de = document.documentElement;
     if (de) de.classList.toggle('view-booking', state.view === 'booking');
     pauseTabHeroes(); /* leaving a tab pauses its hero clip; the render below arms the newly opened tab */
+    pauseHomeFilm(); /* leaving Home pauses the 11s experience film; renderHome() arms it again */
     ['home', 'partners', 'notice', 'gallery', 'reviews', 'locations', 'booking'].forEach(function(v){
       var el = document.getElementById('view-' + v);
       if (el) el.hidden = (v !== state.view);

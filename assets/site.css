@@ -2310,8 +2310,8 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 /* ---------- video Hero (2026-12-31): the 6s Namsan cinematic loop sits behind the clean hero copy ----------
    muted autoplay loop playsinline, preload=metadata, poster frame = video's first frame so autoplay-blocked
    or Low Power Mode shows the still immediately. A thin dark gradient scrim keeps the white copy legible. */
-.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270106") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
-.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270106") center/cover no-repeat}
+.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270107") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
+.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270107") center/cover no-repeat}
 .hero-vid-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.24) 10%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.26) 30%,rgba(8,10,14,.46) 36%,rgba(8,10,14,.60) 44%,rgba(8,10,14,.72) 54%,rgba(8,10,14,.85) 70%,rgba(8,10,14,.93) 86%,rgba(8,10,14,.96) 100%)}
 .hero-vid-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--wrap);margin:0 auto;padding:24px var(--pad) calc(132px + env(safe-area-inset-bottom))}
 .hero-vid .split-copy{order:0;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:560px;padding:0;min-width:0}
@@ -2636,3 +2636,33 @@ html.msg-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 :lang(zh) .chp-title em,:lang(ja) .chp-title em,:lang(ko) .chp-title em{font-style:normal;font-weight:400}
 :lang(zh) .chp-cap,:lang(ja) .chp-cap{font-style:normal;letter-spacing:.02em;line-height:1.85}
 :lang(ko) .chp-cap{font-style:normal;letter-spacing:-.003em;line-height:1.7}
+
+
+/* ============================================================
+   2027-01-01 · HOME EXPERIENCE FILM — the 11s horizontal (16:9) film directly below the night Namsan hero
+   pure white canvas · 1px ink hairline frame · Cormorant serif heading + italic accent · zero text over the footage
+   phone: full-bleed 16:9 frame (hairlines top & bottom) · desktop: centred wide plate with a 1px ink frame
+   poster <img> shows at once; the clip plays only while the frame is on screen (app.js armHomeFilm)
+   prefers-reduced-motion / Save-Data / 2G keep the still poster — 0 video bytes
+   ============================================================ */
+.film{position:relative;border-top:1px solid var(--line);background:#FFFFFF}
+.film-head{max-width:var(--wrap);margin:0 auto;padding:clamp(28px,3.6vw,52px) var(--pad) 0;text-align:center}
+.film-k{margin:0;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.film-title{margin-top:8px;font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.5vw,38px);line-height:1.12;letter-spacing:.005em;color:var(--ink);text-wrap:balance}
+.film-title em{font-style:italic;font-weight:300}
+.film-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:clamp(16px,1.9vw,26px) 0 0;overflow:hidden;background:#0E0F12;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.film-poster,.film-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.film-poster{background:#0E0F12}
+.film-vid{z-index:1;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.film-vid[poster]{opacity:1}
+@media (prefers-reduced-motion: reduce){.film-vid{transition:none}}
+.film-cap{display:block;max-width:64ch;margin:0 auto;padding:clamp(13px,1.5vw,18px) var(--pad) clamp(30px,3.6vw,48px);font-family:var(--serif);font-style:italic;font-size:clamp(14.5px,1.06vw,16.5px);line-height:1.7;color:var(--muted);text-align:center}
+@media (min-width:760px){
+  .film-frame{width:clamp(640px,72vw,1040px);max-width:calc(100% - 2*var(--pad));margin:clamp(20px,2.2vw,30px) auto 0;border:1px solid var(--line)}
+}
+:lang(zh) .film-k,:lang(ja) .film-k,:lang(ko) .film-k{letter-spacing:.16em;font-weight:400}
+:lang(zh) .film-title,:lang(ja) .film-title{font-size:clamp(23px,2.2vw,34px);line-height:1.32;letter-spacing:.04em}
+:lang(ko) .film-title{letter-spacing:-.01em;line-height:1.28}
+:lang(zh) .film-title em,:lang(ja) .film-title em,:lang(ko) .film-title em{font-style:normal;font-weight:400}
+:lang(zh) .film-cap,:lang(ja) .film-cap{font-style:normal;letter-spacing:.02em;line-height:1.85}
+:lang(ko) .film-cap{font-style:normal;letter-spacing:-.003em;line-height:1.7}
