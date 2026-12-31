@@ -1972,6 +1972,45 @@
     '</div></section>';
   }
 
+  /* ---------- 2027-01-01 · CHAPTER REELS — five Seoul ambient plates down the home story ----------
+     Five 6s muted faststart H.264 loops (720×1280, 24 fps, ~5.5 MB together) placed at five chapter boundaries of
+     the home page in one day's order: 01 Gyeongbokgung morning → 02 Seongsu midday → 03 Myeongdong dusk →
+     04 Hangang sunset → 05 Cheonggyecheon night.
+     Zero bytes of video on initial load: each plate is a lazy still poster <img> plus <video muted loop playsinline
+     preload="none"> with its <source> but no poster attribute yet. armChapterReels() (IntersectionObserver, 320 px
+     margin) puts the poster on the video, starts playback only while the plate is near/on screen and pauses it as
+     soon as it leaves. prefers-reduced-motion / Save-Data / 2G keep the still poster and never fetch the clip. */
+  var CHAPTER_MEDIA = [
+    { no: '01', slug: 'gyeongbokgung',  pos: '50% 62%' },
+    { no: '02', slug: 'seongsu',        pos: '50% 55%' },
+    { no: '03', slug: 'myeongdong',     pos: '50% 58%' },
+    { no: '04', slug: 'hangang',        pos: '50% 46%' },
+    { no: '05', slug: 'cheonggyecheon', pos: '50% 52%' }
+  ];
+  var CHAPTER_V = '20270105';
+  function chapterHTML(i){
+    var m = CHAPTER_MEDIA[i];
+    var list = (L().home && L().home.chapters) || [];
+    var c = list[i];
+    if (!m || !c) return '';
+    var base = 'assets/chapters/ch' + parseInt(m.no, 10) + '-' + m.slug;
+    var poster = base + '-poster.jpg?v=' + CHAPTER_V;
+    var src = base + '.mp4?v=' + CHAPTER_V;
+    return '<section class="chp" id="chapter-' + m.no + '" aria-labelledby="chpT' + m.no + '">' +
+      '<div class="chp-head">' +
+        '<p class="chp-k">' + esc(c.k) + '</p>' +
+        '<h2 class="chp-title" id="chpT' + m.no + '">' + splitTitle(c.t) + '</h2>' +
+      '</div>' +
+      '<figure class="chp-reel" style="--chp-pos:' + m.pos + '">' +
+        '<img class="chp-poster" src="' + poster + '" alt="" loading="lazy" decoding="async">' +
+        '<video class="chp-vid" muted loop playsinline webkit-playsinline preload="none" tabindex="-1" aria-hidden="true" data-chp-poster="' + poster + '">' +
+          '<source src="' + src + '" type="video/mp4">' +
+        '</video>' +
+      '</figure>' +
+      '<p class="chp-cap">' + esc(c.c) + '</p>' +
+    '</section>';
+  }
+
   /* The messenger action inside the Pre-Wedding box follows the visitor's language:
      Chinese → WeChat (ID pop-up) · Japanese → LINE · English / Korean → WhatsApp. */
   function pwPayMsgActHTML(waHref){
@@ -2045,8 +2084,8 @@
     try { var hc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; heroSlow = !!(hc && (hc.saveData || /(^|-)2g$/.test(String(hc.effectiveType || '')))); } catch (e) {}
     if (heroSlow) heroAuto = '';
     html += '<section class="hero-vid" id="homeHero">' +
-      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270104" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
-        '<source src="assets/seoul-hero-loop.mp4?v=20270104" type="video/mp4">' +
+      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270105" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
+        '<source src="assets/seoul-hero-loop.mp4?v=20270105" type="video/mp4">' +
       '</video>' +
       '<span class="hero-vid-scrim" aria-hidden="true"></span>' +
       '<div class="hero-vid-in">' +
@@ -2070,6 +2109,9 @@
 
     /* 1b. Numbers strip — verified figures only (8 rules · #7) */
     html += trustStripHTML();
+
+    /* 1c. Chapter 01 — Gyeongbokgung, morning */
+    html += chapterHTML(0);
 
     /* 2. Three packages — prices immediately after the hero */
     html += openerHTML(u.navBooking, u.pkTitle, u.pkLede, '<p class="opener-perk">' + esc(u.directPerk) + '</p>');
@@ -2095,11 +2137,20 @@
     /* 2c. Booking Confirmation Guarantee — four plain promises, same wording as the invoice step, FAQ and Terms */
     html += guaranteeHTML();
 
+    /* 2d. Chapter 02 — Seongsu, midday */
+    html += chapterHTML(1);
+
     /* 3. Confirmed partner studios — compact cards */
     html += homePartnersHTML();
 
+    /* 3b. Chapter 03 — Myeongdong, dusk */
+    html += chapterHTML(2);
+
     /* 4. Verified partner ratings & reviews (real Google reviews) */
     html += reviewsHTML();
+
+    /* 4b. Chapter 04 — Hangang, sunset */
+    html += chapterHTML(3);
 
     /* 5. Three districts — compact cards */
     html += homeDistrictsHTML();
@@ -2107,12 +2158,16 @@
     /* 6. FAQ · concierge Q&A · policy */
     html += faqHTML();
     html += qaHTML();
+
+    /* 6b. Chapter 05 — Cheonggyecheon, night */
+    html += chapterHTML(4);
     html += policyHTML();
 
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
     armVideos($('#view-home'));
     armHeroVideo();
+    armChapterReels($('#view-home'));
     armReveal($('#view-home'));
     paintQa();
     applyFaceFrames($('#view-home'));
@@ -4612,6 +4667,36 @@
       }
     }, { root: null, threshold: 0.05 });
     hvIO.observe(v);
+  }
+
+  /* ---------- chapter reels: poster first, clip only near the viewport (IntersectionObserver 320px), pause on exit ----------
+     Initial load fetches 0 bytes of chapter video. When a plate comes within 320px of the viewport the observer
+     puts its poster on the <video> (same URL as the still <img>, already cached), calls play() and lets the 6s loop
+     run while the plate is visible; scrolling it away pauses it. prefers-reduced-motion, Save-Data or 2G leave the
+     still poster <img> untouched — the clip is never requested. */
+  var chpIO = null;
+  function armChapterReels(root){
+    if (chpIO) { try { chpIO.disconnect(); } catch (e) {} chpIO = null; }
+    if (!root) return;
+    var vids = $$('video.chp-vid', root);
+    if (!vids.length) return;
+    if (prefersReduced() || !('IntersectionObserver' in window)) return;
+    var slow = false;
+    try { var cc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; slow = !!(cc && (cc.saveData || /(^|-)2g$/.test(String(cc.effectiveType || '')))); } catch (e) {}
+    if (slow) return;
+    var kick = function(v){
+      if (!v.getAttribute('poster')) { var pp = v.getAttribute('data-chp-poster'); if (pp) v.setAttribute('poster', pp); }
+      try { v.muted = true; } catch (e) {}
+      if (v.paused) { try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+    };
+    chpIO = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) {
+        var el = entries[i].target;
+        if (entries[i].isIntersecting) kick(el);
+        else if (!el.paused) { try { el.pause(); } catch (e) {} }
+      }
+    }, { root: null, rootMargin: '320px 0px 320px 0px', threshold: 0.01 });
+    for (var m = 0; m < vids.length; m++) chpIO.observe(vids[m]);
   }
 
   /* ---------- short films: play only while on screen (IntersectionObserver), solo sound toggle ---------- */
