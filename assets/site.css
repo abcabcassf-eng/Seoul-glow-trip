@@ -2310,8 +2310,8 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 /* ---------- video Hero (2026-12-31): the 6s Namsan cinematic loop sits behind the clean hero copy ----------
    muted autoplay loop playsinline, preload=metadata, poster frame = video's first frame so autoplay-blocked
    or Low Power Mode shows the still immediately. A thin dark gradient scrim keeps the white copy legible. */
-.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270105") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
-.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270105") center/cover no-repeat}
+.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270106") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
+.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270106") center/cover no-repeat}
 .hero-vid-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.24) 10%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.26) 30%,rgba(8,10,14,.46) 36%,rgba(8,10,14,.60) 44%,rgba(8,10,14,.72) 54%,rgba(8,10,14,.85) 70%,rgba(8,10,14,.93) 86%,rgba(8,10,14,.96) 100%)}
 .hero-vid-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--wrap);margin:0 auto;padding:24px var(--pad) calc(132px + env(safe-area-inset-bottom))}
 .hero-vid .split-copy{order:0;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:560px;padding:0;min-width:0}
@@ -2608,13 +2608,14 @@ html.msg-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
 
 /* ============================================================
-   2027-01-01 · CHAPTER REELS — five Seoul ambient plates between the home chapters
+   2027-01-01 · TAB HERO REELS — one Seoul ambient plate at the top of each main nav tab
+   (Package · Locations · Gallery · Reviews · Partners); Home keeps its night Namsan hero loop
    pure white canvas · 1px ink hairline · Cormorant editorial caption · zero text over the footage
    phone: full-bleed 4:5 crop · desktop: centred portrait plate (4:5) with generous white
-   poster <img> shows at once; the clip plays only while the plate is near the viewport (app.js armChapterReels)
+   poster <img> shows at once; the clip plays only while the opened tab's plate is on screen (app.js armTabHero)
    ============================================================ */
 .chp{position:relative;border-top:1px solid var(--line);background:#FFFFFF}
-.trust-strip + .chp{border-top:0}
+.chp-tab{border-top:0}
 .chp-head{max-width:var(--wrap);margin:0 auto;padding:clamp(28px,3.6vw,52px) var(--pad) 0;text-align:center}
 .chp-k{margin:0;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);line-height:1.7}
 .chp-title{margin-top:8px;font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.5vw,38px);line-height:1.12;letter-spacing:.005em;color:var(--ink);text-wrap:balance}

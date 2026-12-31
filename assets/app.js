@@ -1066,7 +1066,7 @@
     var cur = state.pfilter || 'all';
     var offsets = partnerPhotoOffsets();
     var details = L().addonDetails || [];
-    var html = pageHead(pg.label, pg.title, pg.lede) + '<div class="wrap">';
+    var html = tabHeroHTML('partners') + pageHead(pg.label, pg.title, pg.lede) + '<div class="wrap">';
     html += '<div class="pch-bar" role="group" aria-label="' + esc(u.pnBarLabel || '') + '">' +
       [['all', u.pnBarAll], ['color', u.pnCatColor], ['hair', u.pnCatHair], ['photo', u.pnCatPhoto], ['addons', u.pnCatAddons]].map(function(c){
         var on = cur === c[0];
@@ -1093,6 +1093,7 @@
     html += '</div>';
     $('#view-partners').innerHTML = html;
     armImages($('#view-partners'));
+    armTabHero($('#view-partners'));
     applyFaceFrames($('#view-partners'));
   }
 
@@ -1972,34 +1973,39 @@
     '</div></section>';
   }
 
-  /* ---------- 2027-01-01 · CHAPTER REELS — five Seoul ambient plates down the home story ----------
-     Five 6s muted faststart H.264 loops (720×1280, 24 fps, ~5.5 MB together) placed at five chapter boundaries of
-     the home page in one day's order: 01 Gyeongbokgung morning → 02 Seongsu midday → 03 Myeongdong dusk →
-     04 Hangang sunset → 05 Cheonggyecheon night.
-     Zero bytes of video on initial load: each plate is a lazy still poster <img> plus <video muted loop playsinline
-     preload="none"> with its <source> but no poster attribute yet. armChapterReels() (IntersectionObserver, 320 px
-     margin) puts the poster on the video, starts playback only while the plate is near/on screen and pauses it as
-     soon as it leaves. prefers-reduced-motion / Save-Data / 2G keep the still poster and never fetch the clip. */
+  /* ---------- 2027-01-01 · TAB HERO REELS — five Seoul ambient films, one at the top of each nav tab ----------
+     Five 6s muted faststart H.264 loops (720×1280, 24 fps, ~5.5 MB together), one per main navigation tab in one
+     day's order: Package 01 Gyeongbokgung morning → Locations 02 Seongsu midday → Gallery 03 Myeongdong dusk →
+     Reviews 04 Hangang sunset → Partners 05 Cheonggyecheon night. Home keeps its night Namsan hero loop and the
+     14-cut opening curtain; none of the chapter films sit on Home.
+     Zero bytes of chapter video on initial load: each tab hero is a lazy still poster <img> plus <video muted loop
+     playsinline preload="none"> with its <source> but no poster attribute yet. armTabHero() (IntersectionObserver)
+     runs only for the tab that has just been opened: it puts the poster on the video, starts playback only while
+     the plate is on screen and pauses it as soon as the tab is left or the plate scrolls away.
+     prefers-reduced-motion / Save-Data / 2G keep the still poster and never fetch the clip. */
   var CHAPTER_MEDIA = [
-    { no: '01', slug: 'gyeongbokgung',  pos: '50% 62%' },
-    { no: '02', slug: 'seongsu',        pos: '50% 55%' },
-    { no: '03', slug: 'myeongdong',     pos: '50% 58%' },
-    { no: '04', slug: 'hangang',        pos: '50% 46%' },
-    { no: '05', slug: 'cheonggyecheon', pos: '50% 52%' }
+    { no: '01', slug: 'gyeongbokgung',  view: 'booking',   pos: '50% 62%' },
+    { no: '02', slug: 'seongsu',        view: 'locations', pos: '50% 55%' },
+    { no: '03', slug: 'myeongdong',     view: 'gallery',   pos: '50% 58%' },
+    { no: '04', slug: 'hangang',        view: 'reviews',   pos: '50% 46%' },
+    { no: '05', slug: 'cheonggyecheon', view: 'partners',  pos: '50% 52%' }
   ];
-  var CHAPTER_V = '20270105';
-  function chapterHTML(i){
+  var CHAPTER_V = '20270106';
+  function tabHeroHTML(view){
+    var i = -1;
+    for (var k = 0; k < CHAPTER_MEDIA.length; k++) if (CHAPTER_MEDIA[k].view === view) { i = k; break; }
+    if (i < 0) return '';
     var m = CHAPTER_MEDIA[i];
-    var list = (L().home && L().home.chapters) || [];
+    var list = (L().home && L().home.chapters) || [];   /* five-language kicker / title / caption (home.chapters) */
     var c = list[i];
-    if (!m || !c) return '';
+    if (!c) return '';
     var base = 'assets/chapters/ch' + parseInt(m.no, 10) + '-' + m.slug;
     var poster = base + '-poster.jpg?v=' + CHAPTER_V;
     var src = base + '.mp4?v=' + CHAPTER_V;
-    return '<section class="chp" id="chapter-' + m.no + '" aria-labelledby="chpT' + m.no + '">' +
+    return '<section class="chp chp-tab" id="tabHero-' + view + '" aria-labelledby="tabHeroT-' + view + '">' +
       '<div class="chp-head">' +
         '<p class="chp-k">' + esc(c.k) + '</p>' +
-        '<h2 class="chp-title" id="chpT' + m.no + '">' + splitTitle(c.t) + '</h2>' +
+        '<h2 class="chp-title" id="tabHeroT-' + view + '">' + splitTitle(c.t) + '</h2>' +
       '</div>' +
       '<figure class="chp-reel" style="--chp-pos:' + m.pos + '">' +
         '<img class="chp-poster" src="' + poster + '" alt="" loading="lazy" decoding="async">' +
@@ -2084,8 +2090,8 @@
     try { var hc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; heroSlow = !!(hc && (hc.saveData || /(^|-)2g$/.test(String(hc.effectiveType || '')))); } catch (e) {}
     if (heroSlow) heroAuto = '';
     html += '<section class="hero-vid" id="homeHero">' +
-      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270105" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
-        '<source src="assets/seoul-hero-loop.mp4?v=20270105" type="video/mp4">' +
+      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270106" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
+        '<source src="assets/seoul-hero-loop.mp4?v=20270106" type="video/mp4">' +
       '</video>' +
       '<span class="hero-vid-scrim" aria-hidden="true"></span>' +
       '<div class="hero-vid-in">' +
@@ -2109,9 +2115,6 @@
 
     /* 1b. Numbers strip — verified figures only (8 rules · #7) */
     html += trustStripHTML();
-
-    /* 1c. Chapter 01 — Gyeongbokgung, morning */
-    html += chapterHTML(0);
 
     /* 2. Three packages — prices immediately after the hero */
     html += openerHTML(u.navBooking, u.pkTitle, u.pkLede, '<p class="opener-perk">' + esc(u.directPerk) + '</p>');
@@ -2137,20 +2140,11 @@
     /* 2c. Booking Confirmation Guarantee — four plain promises, same wording as the invoice step, FAQ and Terms */
     html += guaranteeHTML();
 
-    /* 2d. Chapter 02 — Seongsu, midday */
-    html += chapterHTML(1);
-
     /* 3. Confirmed partner studios — compact cards */
     html += homePartnersHTML();
 
-    /* 3b. Chapter 03 — Myeongdong, dusk */
-    html += chapterHTML(2);
-
     /* 4. Verified partner ratings & reviews (real Google reviews) */
     html += reviewsHTML();
-
-    /* 4b. Chapter 04 — Hangang, sunset */
-    html += chapterHTML(3);
 
     /* 5. Three districts — compact cards */
     html += homeDistrictsHTML();
@@ -2158,16 +2152,12 @@
     /* 6. FAQ · concierge Q&A · policy */
     html += faqHTML();
     html += qaHTML();
-
-    /* 6b. Chapter 05 — Cheonggyecheon, night */
-    html += chapterHTML(4);
     html += policyHTML();
 
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
     armVideos($('#view-home'));
     armHeroVideo();
-    armChapterReels($('#view-home'));
     armReveal($('#view-home'));
     paintQa();
     applyFaceFrames($('#view-home'));
@@ -2228,7 +2218,7 @@
     var u = L().ui;
     var cats = [['all', 'pnBarAll'], ['color', 'pnCatColor'], ['makeup', 'pnCatHair'], ['studio', 'pnCatPhoto'], ['addons', 'pnCatAddons'], ['dye', 'pnCatDye']];
     var list = filteredGallery();
-    var html = pageHead(p.label, p.title, p.lede) +
+    var html = tabHeroHTML('gallery') + pageHead(p.label, p.title, p.lede) +
       '<div class="wrap">' +
         '<div class="filters" role="group">' +
           cats.map(function(c){
@@ -2250,6 +2240,7 @@
       '</div>';
     $('#view-gallery').innerHTML = html;
     armImages($('#view-gallery'));
+    armTabHero($('#view-gallery'));
     armReveal($('#view-gallery'));
     applyFaceFrames($('#view-gallery'));
   }
@@ -2375,6 +2366,7 @@
       return '<button type="button" class="pch-chip' + (on ? ' is-on' : '') + '" data-act="rvfilter" data-cat="' + esc(c[0]) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
     }).join('');
     var html =
+      tabHeroHTML('reviews') +
       '<div class="wrap gv-page">' +
         '<header class="gv-intro">' +
           '<div class="gv-intro-row">' +
@@ -2402,6 +2394,7 @@
         '</div>' +
       '</div>';
     $('#view-reviews').innerHTML = html;
+    armTabHero($('#view-reviews'));
     syncReviewClamps();
   }
   function reviewCardNode(id){
@@ -2893,7 +2886,7 @@
   function renderLocations(){
     var p = L().pages.locations;
     var u = L().ui;
-    var html = pageHead(p.label, p.title, p.lede) + '<div class="wrap">' +
+    var html = tabHeroHTML('locations') + pageHead(p.label, p.title, p.lede) + '<div class="wrap">' +
       dayHTML() +
       venueDetailHTML(state.dayTab, 'locations') +
       L().locations.map(function(loc, i){
@@ -2915,6 +2908,7 @@
       '<p class="hours-line">' + esc(u.hours) + '</p>' +
     '</div>';
     $('#view-locations').innerHTML = html;
+    armTabHero($('#view-locations'));
     applyFaceFrames($('#view-locations'));
   }
   function transitOf(loc){ return loc.transit || ''; }
@@ -4211,7 +4205,7 @@
     var u = L().ui;
     var pk = currentPkg();
     var gnLine = isGangnamPkg(state.pkg);
-    var html = pageHead(p.label, p.title, p.lede) +
+    var html = tabHeroHTML('booking') + pageHead(p.label, p.title, p.lede) +
       '<div class="wrap">' + bookingFlowHTML() + '</div>' +
       '<div class="wrap">' + districtStepHTML() + '</div>' +
       '<div class="wrap">' +
@@ -4255,6 +4249,7 @@
     $('#view-booking').innerHTML = html;
     var rsvD = document.getElementById('rsvDate');
     if (rsvD) { rsvD.min = todayIso(); rsvD.max = latestIso(); }
+    armTabHero($('#view-booking'));
     applyFaceFrames($('#view-booking'));
   }
 
@@ -4669,15 +4664,24 @@
     hvIO.observe(v);
   }
 
-  /* ---------- chapter reels: poster first, clip only near the viewport (IntersectionObserver 320px), pause on exit ----------
-     Initial load fetches 0 bytes of chapter video. When a plate comes within 320px of the viewport the observer
-     puts its poster on the <video> (same URL as the still <img>, already cached), calls play() and lets the 6s loop
-     run while the plate is visible; scrolling it away pauses it. prefers-reduced-motion, Save-Data or 2G leave the
-     still poster <img> untouched — the clip is never requested. */
-  var chpIO = null;
-  function armChapterReels(root){
-    if (chpIO) { try { chpIO.disconnect(); } catch (e) {} chpIO = null; }
-    if (!root) return;
+  /* ---------- tab hero reels: poster first, clip only while the opened tab's plate is on screen ----------
+     No chapter video sits on Home; each main nav tab (Package · Locations · Gallery · Reviews · Partners) carries
+     one plate at its very top. armTabHero() runs only for the view that has just been rendered and is visible: an
+     IntersectionObserver puts the poster on the <video> (same URL as the still <img>, already cached), calls play()
+     while the plate is on screen and pauses it when the plate is scrolled away. pauseTabHeroes() runs on every view
+     switch so leaving a tab pauses its clip. prefers-reduced-motion, Save-Data or 2G leave the still poster <img>
+     untouched — the clip is never requested. */
+  var tabHeroIO = null;
+  function pauseTabHeroes(){
+    if (tabHeroIO) { try { tabHeroIO.disconnect(); } catch (e) {} tabHeroIO = null; }
+    var vids = $$('video.chp-vid');
+    for (var i = 0; i < vids.length; i++) {
+      if (!vids[i].paused) { try { vids[i].pause(); } catch (e) {} }
+    }
+  }
+  function armTabHero(root){
+    if (tabHeroIO) { try { tabHeroIO.disconnect(); } catch (e) {} tabHeroIO = null; }
+    if (!root || root.hidden) return;
     var vids = $$('video.chp-vid', root);
     if (!vids.length) return;
     if (prefersReduced() || !('IntersectionObserver' in window)) return;
@@ -4689,14 +4693,14 @@
       try { v.muted = true; } catch (e) {}
       if (v.paused) { try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
     };
-    chpIO = new IntersectionObserver(function(entries){
+    tabHeroIO = new IntersectionObserver(function(entries){
       for (var i = 0; i < entries.length; i++) {
         var el = entries[i].target;
         if (entries[i].isIntersecting) kick(el);
         else if (!el.paused) { try { el.pause(); } catch (e) {} }
       }
-    }, { root: null, rootMargin: '320px 0px 320px 0px', threshold: 0.01 });
-    for (var m = 0; m < vids.length; m++) chpIO.observe(vids[m]);
+    }, { root: null, threshold: 0.01 });
+    for (var m = 0; m < vids.length; m++) tabHeroIO.observe(vids[m]);
   }
 
   /* ---------- short films: play only while on screen (IntersectionObserver), solo sound toggle ---------- */
@@ -4775,6 +4779,7 @@
   function showView(){
     var de = document.documentElement;
     if (de) de.classList.toggle('view-booking', state.view === 'booking');
+    pauseTabHeroes(); /* leaving a tab pauses its hero clip; the render below arms the newly opened tab */
     ['home', 'partners', 'notice', 'gallery', 'reviews', 'locations', 'booking'].forEach(function(v){
       var el = document.getElementById('view-' + v);
       if (el) el.hidden = (v !== state.view);
