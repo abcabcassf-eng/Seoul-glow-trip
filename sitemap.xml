@@ -7,22 +7,58 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/?lang=zh-Hans"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/?lang=zh-Hant"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/"/>
   </url>
   <url>
-    <loc>https://seoulglowtrip.com/index.html</loc>
+    <loc>https://seoulglowtrip.com/zh/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/?lang=zh-Hans"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/?lang=zh-Hant"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/?lang=ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/"/>
+  </url>
+  <url>
+    <loc>https://seoulglowtrip.com/zh-hant/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/"/>
+  </url>
+  <url>
+    <loc>https://seoulglowtrip.com/ja/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/"/>
+  </url>
+  <url>
+    <loc>https://seoulglowtrip.com/ko/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seoulglowtrip.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://seoulglowtrip.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://seoulglowtrip.com/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://seoulglowtrip.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://seoulglowtrip.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seoulglowtrip.com/"/>
   </url>
 </urlset>
