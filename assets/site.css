@@ -1002,11 +1002,11 @@ html.reduced-motion .alb{transition:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening curtain · silent 14-cut lookbook (8 Seoul editorial frames — Namsan blue-hour opener ↔ Namsan-by-day finale — + 3 STICKAROUND clean originals + 3 clean partner portraits)
+/* ---------- opening curtain · silent 14-cut lookbook (8 Seoul editorial frames — Namsan-by-day opener ↔ Namsan blue-hour finale — + 3 STICKAROUND clean originals + 3 clean partner portraits)
    hard cuts only — one frame on at a time (zero double exposure / no crossfade) · 14 cuts ≈ 3.8s · no audio,
    no sound controls · dark scrim, white serif wordmark, 1px rule, Skip (tap anywhere closes in ≤0.22s) · ?intro=1 replays
    each STICKAROUND clean frame (cuts 2·6·10) carries a quiet small-caps credit line at bottom-left: STICKAROUND
-   cut 1 = assets/seoul-editorial/02-namsan-bluehour.jpg (--pos:31% 50%) · cut 14 finale = assets/seoul-namsan-day.jpg (--pos:50% 50%) — Namsan tête-bêche ---------- */
+   cut 1 = assets/seoul-namsan-day.jpg (--pos:50% 50%) · cut 14 finale = assets/seoul-editorial/02-namsan-bluehour.jpg (--pos:31% 50%) — Namsan day → blue hour ---------- */
 .sgc{display:none}
 html.sgc-on .sgc{display:block}
 html.sgc-on,html.sgc-on body{overflow:hidden}
@@ -2310,8 +2310,8 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 /* ---------- video Hero (2026-12-31): the 6s Namsan cinematic loop sits behind the clean hero copy ----------
    muted autoplay loop playsinline, preload=metadata, poster frame = video's first frame so autoplay-blocked
    or Low Power Mode shows the still immediately. A thin dark gradient scrim keeps the white copy legible. */
-.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
-.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg") center/cover no-repeat}
+.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270104") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
+.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270104") center/cover no-repeat}
 .hero-vid-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.24) 10%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.26) 30%,rgba(8,10,14,.46) 36%,rgba(8,10,14,.60) 44%,rgba(8,10,14,.72) 54%,rgba(8,10,14,.85) 70%,rgba(8,10,14,.93) 86%,rgba(8,10,14,.96) 100%)}
 .hero-vid-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--wrap);margin:0 auto;padding:24px var(--pad) calc(132px + env(safe-area-inset-bottom))}
 .hero-vid .split-copy{order:0;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:560px;padding:0;min-width:0}
@@ -2494,12 +2494,6 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 .rv-guestnote{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft);font-family:var(--serif);font-size:14px;line-height:1.7;color:var(--muted);max-width:60ch}
 @media (max-width:639.98px){.rv-guestnote{font-size:13px}}
 
-/* opening curtain finale (Namsan day) on a portrait phone: the 9:16 frame fills 390x844 edge to edge, so lift
-   the frame to 145% height anchored to the bottom — tower + hill sit above the centred wordmark */
-@media (max-width:639.98px) and (orientation:portrait){
-  .sgc-shot.is-finale img{position:absolute;left:0;bottom:0;width:100%;height:145%}
-}
-
 /* ---------- 2026-12-31 · Booking Confirmation Guarantee (booking step · quote sheet · home) ---------- */
 .guar{border:1px solid var(--line);background:#FFFFFF}
 .guar-k{margin:0;padding:10px 14px 9px;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);line-height:1.6}
@@ -2612,19 +2606,3 @@ html.msg-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
   .da-panel,.da-body,.da-rail,.da-credit,.da-img{transition:none !important}
 }
 
-/* ============================================================
-   2027-01-01 · gentle 3D depth — hero scroll parallax + editorial 50:50 frames
-   transforms are written by JS (rAF · passive scroll · IntersectionObserver);
-   every frame keeps its face-safe object-position, scale(1.09) keeps edges covered.
-   ============================================================ */
-.hero-vid-in{perspective:1100px}
-.hero-vid.is-depth-on .hero-vid-media{will-change:transform}
-.hero-vid.is-depth-on .hero-vid-in{will-change:transform}
-.hero-vid.is-depth-on .split-copy{transform-style:preserve-3d;will-change:transform}
-.split-media{perspective:1100px}
-.split-media img{transform-origin:50% 50%;backface-visibility:hidden}
-.split-media img[data-plx]{transition:opacity .6s cubic-bezier(.22,.61,.36,1)}
-.split-media img.is-plx-vis{will-change:transform}
-@media (prefers-reduced-motion: reduce){
-  .hero-vid-media,.hero-vid-in,.hero-vid .split-copy,.split-media img{transform:none !important;will-change:auto !important}
-}
