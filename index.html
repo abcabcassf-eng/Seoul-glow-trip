@@ -975,17 +975,17 @@ html.bar-open .qbar{transform:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 html.sheet-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 
-/* ---------- opening curtain · 8-cut flash lookbook (Seoul landmarks ↔ partner portraits, hard flash-cuts
-   every 0.30s with a 0.08s in and micro zoom, Namsan full-moon finale holds through the lift, dark scrim,
-   white serif wordmark, 1px rule, Skip) · 8 × 0.30s = 2.4s + 0.46s lift ≈ 2.9s, no BGM · ?intro=1 replays ---------- */
+/* ---------- opening curtain · 13-cut flash lookbook (Seoul landmarks ↔ approved partner portraits, hard flash-cuts
+   every 0.25s with a 0.07s in and micro zoom, Namsan full-moon finale holds through the lift, dark scrim,
+   white serif wordmark, 1px rule, Skip) · 13 × 0.25s = 3.25s + 0.46s lift ≈ 3.7s, no BGM · ?intro=1 replays ---------- */
 .sgc{display:none}
 html.sgc-on .sgc{display:block}
 html.sgc-on,html.sgc-on body{overflow:hidden}
 .sgc{position:fixed;inset:0;z-index:220;background:#0E0F12;color:#FFFFFF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .sgc-shots{position:absolute;inset:0}
-.sgc-shot{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0;animation:sgcCut .30s linear both;animation-delay:var(--d,0s)}
+.sgc-shot{position:absolute;inset:0;margin:0;overflow:hidden;opacity:0;animation:sgcCut .25s linear both;animation-delay:var(--d,0s)}
 .sgc-shot.is-last{animation-name:sgcCutHold}
-.sgc-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.028);animation:sgcZoom .30s linear both,sgcExpo .30s ease-out both;animation-delay:var(--d,0s),var(--d,0s);will-change:transform}
+.sgc-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.028);animation:sgcZoom .25s linear both,sgcExpo .25s ease-out both;animation-delay:var(--d,0s),var(--d,0s);will-change:transform}
 .sgc-shot.is-last img{animation-duration:.62s,.62s}
 /* wide screens: the 0.56 portrait finale cannot show moon + tower in a cover crop, so it sits whole (contain) over a blurred bleed of itself */
 @media (min-aspect-ratio:5/4){
@@ -1011,7 +1011,7 @@ html.sgc-on,html.sgc-on body{overflow:hidden}
 @keyframes sgcZoom{from{transform:scale(1.028)}to{transform:scale(1.062)}}
 @keyframes sgcExpo{0%{filter:brightness(1.16)}55%{filter:brightness(1)}100%{filter:brightness(1)}}
 .sgc.is-leaving{transform:translateY(-100%);transition:transform .46s cubic-bezier(.76,0,.24,1);pointer-events:none}
-.sgc.is-leaving.is-fast{transition-duration:.25s;transition-timing-function:cubic-bezier(.22,.61,.36,1)}
+.sgc.is-leaving.is-fast{transition-duration:.2s;transition-timing-function:cubic-bezier(.22,.61,.36,1)}
 
 /* ---------- verified partner ratings & guest reviews (Google Maps) ---------- */
 .rv-sec{border-top:1px solid var(--line);background:#FFFFFF;padding:clamp(56px,7vw,104px) 0 clamp(60px,7.6vw,110px)}
@@ -2269,6 +2269,39 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 .hero-cta .hero-wa{width:100%;min-height:46px;margin-top:0;font-size:10.5px;letter-spacing:.14em}
 .hero-trust{margin:12px 0 0;font-family:var(--sans);font-size:10.5px;line-height:1.65;letter-spacing:.03em;color:var(--muted);max-width:60ch}
 
+/* ---------- video Hero (2026-12-31): the 6s Namsan cinematic loop sits behind the clean hero copy ----------
+   muted autoplay loop playsinline, preload=metadata, poster frame = video's first frame so autoplay-blocked
+   or Low Power Mode shows the still immediately. A thin dark gradient scrim keeps the white copy legible. */
+.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("assets/seoul-hero-loop-poster.jpg") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
+.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("assets/seoul-hero-loop-poster.jpg") center/cover no-repeat}
+.hero-vid-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.24) 10%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.26) 30%,rgba(8,10,14,.46) 36%,rgba(8,10,14,.60) 44%,rgba(8,10,14,.72) 54%,rgba(8,10,14,.85) 70%,rgba(8,10,14,.93) 86%,rgba(8,10,14,.96) 100%)}
+.hero-vid-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--wrap);margin:0 auto;padding:24px var(--pad) calc(132px + env(safe-area-inset-bottom))}
+.hero-vid .split-copy{order:0;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:560px;padding:0;min-width:0}
+.hero-wordmark{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(14px,1.2vw,17px);letter-spacing:.42em;padding-left:.42em;line-height:1;text-transform:uppercase;color:#FFFFFF;opacity:.95;text-shadow:0 1px 18px rgba(0,0,0,.5)}
+.hero-vid .kicker{margin-top:12px;color:rgba(255,255,255,.82);font-size:10px;letter-spacing:.26em;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero-vid .hero-title{margin-top:8px;font-size:clamp(30px,6.9vw,32px);line-height:1.14;color:#FFFFFF;text-shadow:0 2px 26px rgba(0,0,0,.45)}
+.hero-vid .hero-price{margin:12px 0 0;font-size:clamp(30px,7.6vw,44px);line-height:1.05;color:#FFFFFF;text-shadow:0 1px 20px rgba(0,0,0,.42)}
+.hero-vid .hero-price-alt{color:rgba(255,255,255,.84)}
+.hero-vid .hero-lede{margin-top:10px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.85);text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.hero-vid .hero-cta{margin-top:16px}
+.hero-vid .hero-trust{margin-top:11px;font-size:10.5px;line-height:1.62;color:rgba(255,255,255,.82);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero-vid .hero-cta .hero-book{background:#FFFFFF;border-color:#FFFFFF;color:#16171A}
+.hero-vid .hero-cta .hero-book:hover{background:#E9E4DA;border-color:#E9E4DA;color:#16171A}
+.hero-vid .hero-cta .hero-wa{background:transparent;border-color:rgba(255,255,255,.7);color:#FFFFFF}
+.hero-vid .hero-cta .hero-wa:hover{background:#FFFFFF;border-color:#FFFFFF;color:#16171A}
+@media (min-width:900px){
+  .hero-vid-media{object-position:50% 50%}
+  .hero-vid-scrim{background:linear-gradient(90deg,rgba(8,10,14,.80) 0%,rgba(8,10,14,.58) 24%,rgba(8,10,14,.24) 42%,rgba(8,10,14,.04) 58%,rgba(8,10,14,.12) 100%),linear-gradient(180deg,rgba(8,10,14,.38) 0%,rgba(8,10,14,.03) 22%,rgba(8,10,14,.04) 58%,rgba(8,10,14,.55) 100%)}
+  .hero-vid-in{padding:44px var(--pad) 96px}
+  .hero-vid .split-copy{max-width:520px}
+  .hero-vid .hero-title{font-size:clamp(40px,4vw,58px);line-height:1.06;margin-top:10px}
+  .hero-vid .hero-price{font-size:clamp(34px,3.4vw,46px);margin-top:14px}
+  .hero-vid .hero-lede{font-size:clamp(16.5px,1.3vw,19px);line-height:1.72;margin-top:14px}
+  .hero-vid .hero-cta{margin-top:22px}
+  .hero-vid .hero-trust{margin-top:12px}
+}
+@media (prefers-reduced-motion: reduce){.hero-vid-media{display:none}}
+
 /* partner studio portrait duo keeps its portrait ratio so the close-up faces are never cropped */
 @media (min-width:760px){#partner-stickaround .cb-grid.duo .cb-cell{aspect-ratio:4/5}}
 /* trust strip under the hero */
@@ -2419,8 +2452,8 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     if (seen && !force) return;
     try { sessionStorage.setItem('sgt.intro.seen', '1'); } catch (e) {}
     d.classList.add('sgc-on');
-    /* the first two cuts are preloaded in <head>; line up the other six only when the curtain is about to play */
-    var pre = ['assets/seoul-hanok-snow-night.jpg','sam-studio-portrait-5.jpg','assets/seoul-seongsu-crowd.jpg','chung-studio-portrait-3.jpg','assets/seoul-skyline-day.jpg','assets/seoul-namsan-night.jpg'];
+    /* the first two cuts are preloaded in <head>; line up the other eleven only when the curtain is about to play */
+    var pre = ['assets/seoul-hanok-snow-night.jpg','daseebom-exclusive-hanbok.jpg','assets/seoul-seongsu-crowd.jpg','parkjun-wedding-makeup.jpg','sam-studio-portrait-5.jpg','assets/seoul-skyline-day.jpg','branme-drape.jpg','stickaround-work-1.jpg','leesle-class.jpg','chung-studio-portrait-3.jpg','assets/seoul-namsan-night.jpg'];
     for (var i = 0; i < pre.length; i++) {
       var lk = document.createElement('link'); lk.rel = 'preload'; lk.as = 'image'; lk.href = pre[i]; document.head.appendChild(lk);
     }
@@ -2437,13 +2470,18 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 <div class="sgc" id="sgc" role="dialog" aria-modal="true" aria-label="SEOUL GLOW TRIP">
   <div class="sgc-shots" aria-hidden="true">
     <figure class="sgc-shot" style="--d:0s"><img src="assets/seoul-namsan-day.jpg" alt="" fetchpriority="high" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:.3s"><img src="chung-studio-portrait-4.jpg" alt="" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:.6s"><img src="assets/seoul-hanok-snow-night.jpg" alt="" style="--pos:50% 45%" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:.9s"><img src="sam-studio-portrait-5.jpg" alt="" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:1.2s"><img src="assets/seoul-seongsu-crowd.jpg" alt="" style="--pos:50% 62%" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:1.5s"><img src="chung-studio-portrait-3.jpg" alt="" decoding="async"></figure>
-    <figure class="sgc-shot" style="--d:1.8s"><img src="assets/seoul-skyline-day.jpg" alt="" style="--pos:50% 55%" decoding="async"></figure>
-    <figure class="sgc-shot is-last" style="--d:2.1s"><img src="assets/seoul-namsan-night.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.25s"><img src="chung-studio-portrait-4.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.5s"><img src="assets/seoul-hanok-snow-night.jpg" alt="" style="--pos:50% 45%" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:.75s"><img src="daseebom-exclusive-hanbok.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1s"><img src="assets/seoul-seongsu-crowd.jpg" alt="" style="--pos:50% 62%" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.25s"><img src="parkjun-wedding-makeup.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.5s"><img src="sam-studio-portrait-5.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:1.75s"><img src="assets/seoul-skyline-day.jpg" alt="" style="--pos:50% 55%" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:2s"><img src="branme-drape.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:2.25s"><img src="stickaround-work-1.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:2.5s"><img src="leesle-class.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot" style="--d:2.75s"><img src="chung-studio-portrait-3.jpg" alt="" decoding="async"></figure>
+    <figure class="sgc-shot is-last" style="--d:3s"><img src="assets/seoul-namsan-night.jpg" alt="" decoding="async"></figure>
   </div>
   <span class="sgc-scrim" aria-hidden="true"></span>
   <div class="sgc-in">
@@ -2475,9 +2513,9 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     if (fast) el.classList.add('is-fast');
     el.classList.add('is-leaving');
     el.style.pointerEvents = 'none';
-    window.setTimeout(finish, fast ? 270 : 480);
+    window.setTimeout(finish, fast ? 210 : 480);
   }
-  /* Any tap / click (including the Skip button) or Enter / Esc closes at once (0.25s). */
+  /* Any tap / click (including the Skip button) or Enter / Esc closes at once (<= 0.25s). */
   el.addEventListener('click', function(e){ if (e && e.preventDefault) e.preventDefault(); close(true); });
   document.addEventListener('keydown', function(e){
     if (done) return;
@@ -2487,13 +2525,13 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
       close(true);
     }
   }, true);
-  /* Auto: eight flash cuts, 0.30s each = 2.4s (Namsan full moon holds), then the curtain lifts (0.46s) — gone in about 2.9s; no BGM.
-     The lift starts on the finale cut's own animationend (exactly 2.4s after the first frame painted); the timers are safety nets. */
+  /* Auto: thirteen flash cuts, 0.25s each = 3.25s (Namsan full moon holds), then the curtain lifts (0.46s) — gone in about 3.7s; no BGM.
+     The lift starts on the finale cut's own animationend (exactly 3.25s after the first frame painted); the timers are safety nets. */
   var lastShot = el.querySelector('.sgc-shot.is-last');
   if (lastShot) lastShot.addEventListener('animationend', function(e){ if (e.target === lastShot) close(false); });
-  autoTimer = window.setTimeout(function(){ close(false); }, 2700);
-  /* Hard fallback: the curtain is gone before 3.4s whatever happens. */
-  window.setTimeout(function(){ if (!done) finish(); }, 3400);
+  autoTimer = window.setTimeout(function(){ close(false); }, 3550);
+  /* Hard fallback: the curtain is gone before 4.3s whatever happens. */
+  window.setTimeout(function(){ if (!done) finish(); }, 4300);
 })();
 </script>
 
@@ -4390,22 +4428,31 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     var pkgImgs = ['sam-studio-portrait-3.jpg', 'chung-studio-portrait-5.jpg', 'daseebom-exclusive-hanbok.jpg'];
     var html = '';
 
-    /* 1. Hero — on mobile the copy (title · price · CTA · trust) comes first and the photo below */
+    /* 1. Hero — full-bleed Namsan 6s cinematic loop behind the clean hero copy.
+       muted + autoplay + loop + playsinline, poster = the video's first frame; if autoplay is blocked (Low Power Mode)
+       the poster stays on screen. Under prefers-reduced-motion the autoplay attribute is left out and the still poster shows. */
     var pParts = String(h.heroFrom || '{p}').split('{p}');
     var priceHTML = esc(pParts[0]) + fmtMoneyHTML(PRICE.essential) + esc(pParts[1] || '');
     var priceAlt = '≈ ' + usdFor(PRICE.essential);
-    html += '<section class="split hero is-photo-left" id="homeHero">' +
-      splitMedia('chung-studio-portrait-4.jpg', altFor('chung-studio-portrait-4.jpg'), true) +
-      '<div class="split-copy">' +
-        '<p class="kicker">' + esc(h.label) + '</p>' +
-        '<h1 class="hero-title">' + splitTitle(h.title) + '</h1>' +
-        '<p class="hero-price"><span class="amt">' + priceHTML + '</span><span class="hero-price-alt">' + esc(priceAlt) + '</span></p>' +
-        '<p class="hero-lede">' + esc(h.lede) + '</p>' +
-        '<div class="hero-cta">' +
-          '<button type="button" class="btn hero-book" data-act="book-start">' + esc(u.heroBook) + ' <span aria-hidden="true">→</span></button>' +
-          '<a class="btn-outline hero-wa" href="https://wa.me/821048510451?text=' + encodeURIComponent(u.waFabMsg || '') + '" target="_blank" rel="noopener">' + esc(u.waCta) + '</a>' +
+    var heroAuto = prefersReduced() ? '' : ' autoplay';
+    html += '<section class="hero-vid" id="homeHero">' +
+      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="metadata" poster="assets/seoul-hero-loop-poster.jpg" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
+        '<source src="assets/seoul-hero-loop.mp4" type="video/mp4">' +
+      '</video>' +
+      '<span class="hero-vid-scrim" aria-hidden="true"></span>' +
+      '<div class="hero-vid-in">' +
+        '<div class="split-copy">' +
+          '<p class="hero-wordmark">SEOUL GLOW TRIP</p>' +
+          '<p class="kicker">' + esc(h.label) + '</p>' +
+          '<h1 class="hero-title">' + splitTitle(h.title) + '</h1>' +
+          '<p class="hero-price"><span class="amt">' + priceHTML + '</span><span class="hero-price-alt">' + esc(priceAlt) + '</span></p>' +
+          '<p class="hero-lede">' + esc(h.lede) + '</p>' +
+          '<div class="hero-cta">' +
+            '<button type="button" class="btn hero-book" data-act="book-start">' + esc(u.heroBook) + ' <span aria-hidden="true">→</span></button>' +
+            '<a class="btn-outline hero-wa" href="https://wa.me/821048510451?text=' + encodeURIComponent(u.waFabMsg || '') + '" target="_blank" rel="noopener">' + esc(u.waCta) + '</a>' +
+          '</div>' +
+          '<p class="hero-trust">' + esc(u.heroTrust) + '</p>' +
         '</div>' +
-        '<p class="hero-trust">' + esc(u.heroTrust) + '</p>' +
       '</div>' +
     '</section>';
 
@@ -4452,6 +4499,7 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
     $('#view-home').innerHTML = html;
     armImages($('#view-home'));
     armVideos($('#view-home'));
+    armHeroVideo();
     armReveal($('#view-home'));
     paintQa();
     applyFaceFrames($('#view-home'));
@@ -6818,6 +6866,29 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
       img.classList.add('rv');
       rvIO.observe(img);
     }
+  }
+
+  /* ---------- hero loop video: play only while the hero is on screen; autoplay-blocked leaves the poster ---------- */
+  var hvIO = null;
+  function armHeroVideo(){
+    if (hvIO) { try { hvIO.disconnect(); } catch (e) {} hvIO = null; }
+    var v = document.querySelector('#homeHero .hero-vid-media');
+    if (!v) return;
+    if (prefersReduced()) { try { v.pause(); } catch (e) {} return; }
+    var kick = function(){
+      if (v.paused) { try { var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+    };
+    kick();
+    v.addEventListener('canplay', kick, { once: true });
+    if (!('IntersectionObserver' in window)) return;
+    hvIO = new IntersectionObserver(function(entries){
+      for (var i = 0; i < entries.length; i++) {
+        var el = entries[i].target;
+        if (entries[i].isIntersecting) kick();
+        else if (!el.paused) { try { el.pause(); } catch (e) {} }
+      }
+    }, { root: null, threshold: 0.05 });
+    hvIO.observe(v);
   }
 
   /* ---------- short films: play only while on screen (IntersectionObserver), solo sound toggle ---------- */
