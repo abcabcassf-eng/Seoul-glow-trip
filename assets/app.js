@@ -12,6 +12,8 @@
   /* language pages: / (EN) · /zh/ · /zh-hant/ · /ja/ · /ko/ — each loads its own dictionary; the others load on demand */
   var LANG_PATH = { en: '/', zh: '/zh/', zhtw: '/zh-hant/', ja: '/ja/', ko: '/ko/' };
   var LANG_FILE = { en: '/assets/i18n-en.js', zh: '/assets/i18n-zh.js', zhtw: '/assets/i18n-zhtw.js', ja: '/assets/i18n-ja.js', ko: '/assets/i18n-ko.js' };
+  /* footer sitemap · one guide link per language (SEO guide pages published 2027-01-01) */
+  var FTR_GUIDES = { en: ['/guides/', 'Guides'], ko: ['/guides/', '가이드'], ja: ['/ja/guides/seoul-personal-color-hairmake-studio-1day/', 'ガイド'], zhtw: ['/zh-hant/guides/seoul-personal-color-makeup-shoot-1day-booking/', '指南'], zh: ['/zh-hant/guides/seoul-personal-color-makeup-shoot-1day-booking/', '指南'] };
   var langPending = {};
   var K_REF = 'sgt.ref';
   var K_UTM = 'sgt.utm';
@@ -738,9 +740,10 @@
     var fn = document.getElementById('ftrNav');
     if (fn) {
       fn.setAttribute('aria-label', u.mainMenu || 'Main menu');
+      var fg = FTR_GUIDES[state.lang] || FTR_GUIDES.en;
       fn.innerHTML = [['home', 'navHome'], ['booking', 'navBooking'], ['locations', 'navLocations'], ['gallery', 'navGallery'], ['reviews', 'navReviews'], ['partners', 'navPartners'], ['notice', 'navNotice']].map(function(it){
         return '<button type="button" class="ftr-nav-btn" data-act="nav" data-view="' + it[0] + '">' + esc(ui(it[1])) + '</button>';
-      }).join('');
+      }).join('') + '<a class="ftr-nav-btn ftr-nav-guides" href="' + esc(fg[0]) + '">' + esc(fg[1]) + '</a>';
     }
     var fmsg = document.getElementById('ftrMsg');
     if (fmsg) fmsg.innerHTML = messengerFooterHTML();
