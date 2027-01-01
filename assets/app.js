@@ -1646,29 +1646,22 @@
       img.style.objectPosition = px.toFixed(1) + '% ' + py.toFixed(1) + '%';
     }
   }
+  /* 2027-01-02 · ordered by Google review count, highest first (463 → 1), so the strongest listings lead the table and the review-filter chips. */
   var REVIEW_ROWS = [
-    { id: 'can-beauty', name: 'CAN BEAUTY', short: 'CAN BEAUTY', kind: 'color', place: 'Myeongdong', rating: 5.0, count: 14, url: 'https://maps.google.com/?cid=3688616342974746090' },
-    { id: 'branme', name: 'BRANME Gwanghwamun', short: 'BRANME', kind: 'color', place: 'Jongno', rating: 5.0, count: 96, url: 'https://maps.google.com/?cid=3663042282230683553' },
-    { id: 'chung-studio', name: 'CHUNG STUDIO', short: 'CHUNG STUDIO', kind: 'studio', place: 'Myeongdong', rating: 5.0, count: 1, url: 'https://maps.google.com/?cid=1791274627320178491' },
-    { id: 'parkjun-seongsu-perfume', name: 'PARKJUN BEAUTYLAB', short: 'PARKJUN', kind: 'hair', place: 'Seongsu', rating: 5.0, count: 354, url: 'https://maps.google.com/?cid=9064706031473903940' },
-    { id: 'eyesu-studio', name: "EYES'U STUDIO", short: "EYES'U", kind: 'vip', place: 'Seongsu', rating: 5.0, count: 126, url: 'https://maps.google.com/?cid=16206331130730822168' },
-    { id: 'stickaround', name: 'STICKAROUND', short: 'STICKAROUND', kind: 'signature', place: 'Seongsu', rating: 5.0, count: 6, url: 'https://maps.google.com/?cid=1336695346191452578' },
-    { id: 'sam-studio', name: 'SAM STUDIO', short: 'SAM STUDIO', kind: 'profile', place: 'Jongno', rating: 4.6, count: 74, url: 'https://maps.google.com/?cid=6860326294434908903' },
-    { id: 'daseebom', name: 'DASEEBOM STUDIO', short: 'DASEEBOM', kind: 'vipHair', place: 'Jongno', rating: 5.0, count: 8, url: 'https://maps.google.com/?cid=11602505469021259500' },
-    { id: 'skinspa', name: 'Skin Spa Myeongdong', short: 'Skin Spa', kind: 'spa', place: 'Myeongdong', rating: 4.9, count: 233, url: 'https://maps.google.com/?cid=8135706688561355489' },
     { id: 'leesle', name: 'LEESLE Insadong', short: 'LEESLE', kind: 'knot', place: 'Insadong', rating: 5.0, count: 463, url: 'https://maps.google.com/?cid=14247564368818980594' },
-    { id: 'eorayeon', name: 'Eorayeon Seal Engraving Studio', short: 'Eorayeon', kind: 'seal', place: 'Insadong', rating: 4.8, count: 36, url: 'https://maps.google.com/?cid=16871618608433199717' }
+    { id: 'parkjun-seongsu-perfume', name: 'PARKJUN BEAUTYLAB', short: 'PARKJUN', kind: 'hair', place: 'Seongsu', rating: 5.0, count: 354, url: 'https://maps.google.com/?cid=9064706031473903940' },
+    { id: 'skinspa', name: 'Skin Spa Myeongdong', short: 'Skin Spa', kind: 'spa', place: 'Myeongdong', rating: 4.9, count: 233, url: 'https://maps.google.com/?cid=8135706688561355489' },
+    { id: 'eyesu-studio', name: "EYES'U STUDIO", short: "EYES'U", kind: 'vip', place: 'Seongsu', rating: 5.0, count: 126, url: 'https://maps.google.com/?cid=16206331130730822168' },
+    { id: 'branme', name: 'BRANME Gwanghwamun', short: 'BRANME', kind: 'color', place: 'Jongno', rating: 5.0, count: 96, url: 'https://maps.google.com/?cid=3663042282230683553' },
+    { id: 'sam-studio', name: 'SAM STUDIO', short: 'SAM STUDIO', kind: 'profile', place: 'Jongno', rating: 4.6, count: 74, url: 'https://maps.google.com/?cid=6860326294434908903' },
+    { id: 'eorayeon', name: 'Eorayeon Seal Engraving Studio', short: 'Eorayeon', kind: 'seal', place: 'Insadong', rating: 4.8, count: 36, url: 'https://maps.google.com/?cid=16871618608433199717' },
+    { id: 'can-beauty', name: 'CAN BEAUTY', short: 'CAN BEAUTY', kind: 'color', place: 'Myeongdong', rating: 5.0, count: 14, url: 'https://maps.google.com/?cid=3688616342974746090' },
+    { id: 'daseebom', name: 'DASEEBOM STUDIO', short: 'DASEEBOM', kind: 'vipHair', place: 'Jongno', rating: 5.0, count: 8, url: 'https://maps.google.com/?cid=11602505469021259500' },
+    { id: 'stickaround', name: 'STICKAROUND', short: 'STICKAROUND', kind: 'signature', place: 'Seongsu', rating: 5.0, count: 6, url: 'https://maps.google.com/?cid=1336695346191452578' },
+    { id: 'chung-studio', name: 'CHUNG STUDIO', short: 'CHUNG STUDIO', kind: 'studio', place: 'Myeongdong', rating: 5.0, count: 1, url: 'https://maps.google.com/?cid=1791274627320178491' }
   ];
-  /* Confirmed partner studio cards rendered on the page (8): the add-on ateliers are listed as add-ons, not partner studios.
-     Review counts use this number so every mention of the partner count matches the rendered cards. */
-  function confirmedPartnerCount(){
-    var list = partnerList();
-    var rows = {};
-    for (var i = 0; i < REVIEW_ROWS.length; i++) rows[REVIEW_ROWS[i].id] = 1;
-    var n = 0;
-    for (var j = 0; j < list.length; j++) { if (list[j] && list[j].id && rows[list[j].id]) n++; }
-    return n;
-  }
+  /* every review table row is one listed studio / atelier — the count the review labels quote (11) */
+  function reviewPlaceCount(){ return REVIEW_ROWS.length; }
   function fmtInt(n){
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
@@ -1711,7 +1704,7 @@
           '</div>' +
           '<div class="rv-stat">' +
             '<span class="rv-stat-num">' + esc(fmtInt(total)) + '</span>' +
-            '<span class="rv-stat-lab">' + esc(fill(rv.statLabel, { n: confirmedPartnerCount() })) + '</span>' +
+            '<span class="rv-stat-lab">' + esc(fill(rv.statLabel, { n: reviewPlaceCount() })) + '</span>' +
           '</div>' +
         '</header>' +
         '<div class="rv-list" role="list">' +
@@ -1721,7 +1714,6 @@
         '<p class="rv-source">' + esc(rv.source) + '</p>' +
         (rv.disclosure ? '<p class="rv-disclosure">' + esc(fill(rv.disclosure, { shown: GV_REVIEWS.length, total: fmtInt(total) })) + '</p>' : '') +
         '<p class="rv-more"><button type="button" class="u-link" data-act="nav" data-view="reviews">' + esc(u.rvReadAll) + ' <span aria-hidden="true">→</span></button></p>' +
-        '<p class="rv-guestnote" id="homeGuestReviews">' + esc(rv.slotNote) + '</p>' +
       '</div>' +
     '</section>';
   }
@@ -2129,7 +2121,10 @@
     var h = L().home;
     var u = L().ui;
     var pk = pkgList();
-    var pkgImgs = ['sam-studio-portrait-3.jpg', 'chung-studio-portrait-5.jpg', 'daseebom-exclusive-hanbok.jpg'];
+    /* 2027-01-02 · package cards show what each package actually opens with:
+       Essential = personal colour draping at CAN BEAUTY (no shoot included) · Signature = studio portrait (CHUNG STUDIO) · VIP = DASEEBOM editorial (VIP hair & makeup + portrait, Jongno).
+       All three are approved partner photos, none repeats another home-page image. */
+    var pkgImgs = ['can-beauty-drape-coral.jpg', 'chung-studio-portrait-5.jpg', 'daseebom-exclusive-hanbok.jpg'];
     var html = '';
 
     /* 1. Hero — full-bleed Namsan 6s cinematic loop behind the clean hero copy.
@@ -2417,7 +2412,7 @@
     REVIEW_ROWS.forEach(function(r){ if (!plIds[r.id]) atelierN++; });
     var sumTpl = rvT.countIn || '{total} Google reviews · {n} partners';
     var sumParts = String(sumTpl).split('{total}');
-    var sumHTML = esc(sumParts[0]) + '<b>' + esc(totalStr) + '</b>' + esc(fill(sumParts.slice(1).join('{total}'), { n: confirmedPartnerCount(), a: atelierN, total: totalStr }));
+    var sumHTML = esc(sumParts[0]) + '<b>' + esc(totalStr) + '</b>' + esc(fill(sumParts.slice(1).join('{total}'), { n: reviewPlaceCount(), a: atelierN, total: totalStr }));
     /* every confirmed partner & add-on atelier with a Google rating row gets a chip (BRANME · 96 reviews included) */
     var chips = [['all', ui('rvAllChip')]].concat(REVIEW_ROWS.map(function(r){ return [r.id, r.short || r.name]; })).map(function(c){
       var on = cur === c[0];
@@ -2448,7 +2443,7 @@
         '<div class="gv-notes">' +
           (rvT.disclosure ? '<p class="gv-note gv-disclosure">' + esc(fill(rvT.disclosure, { shown: GV_REVIEWS.length, total: totalStr })) + '</p>' : '') +
           (rvT.note ? '<p class="gv-note">' + esc(rvT.note) + '</p>' : '') +
-          (rvT.noteMore ? '<p class="gv-note">' + esc(fill(rvT.noteMore, { n: confirmedPartnerCount(), total: totalStr, shown: GV_REVIEWS.length })) + '</p>' : '') +
+          (rvT.noteMore ? '<p class="gv-note">' + esc(fill(rvT.noteMore, { n: reviewPlaceCount(), total: totalStr, shown: GV_REVIEWS.length })) + '</p>' : '') +
         '</div>' +
       '</div>';
     $('#view-reviews').innerHTML = html;
@@ -3340,10 +3335,10 @@
           '<div class="paystep"><p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
           (isGangnamPkg(rec.pkg)
             ? '<p class="req-paypal-note" id="reqPrePayNote">' + esc(u.preweddingPayNote || '') + '</p>' + pwPayBoxHTML({ kind: 'card', id: 'pwBoxCard', quote: false })
-            : '<p class="req-paypal"><a class="u-link" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a></p>' +
+            : '<div class="req-paypal"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="req-paypal-link"><a class="u-link" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a></p>' +
               (ppl.official ? '<p class="req-paypal-note">' + esc(u.paypalOfficialNote || '') + '</p>' : '') +
               '<p class="req-paypal-note">' + esc(u.paypalRefNote || '') + '</p>' +
-              '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p>') +
+              '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p></div>') +
           '</div>' +
           '<p class="req-interp">' + esc(u.interpNote || '') + '</p>' +
           '<button type="button" class="btn btn-full" data-act="req-edit">' + esc(u.reqEdit) + '</button>' +
@@ -4079,7 +4074,7 @@
       '<div class="paystep"><p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
       '<p class="rsv-hint" id="rsvPayNote">' + esc(rsvPre ? (u.preweddingPayNote || '') : u.rsvPayNote) + '</p>' +
       (rsvPre ? pwPayBoxHTML({ kind: 'rsv', id: 'pwBoxRsv', quote: false }) : '') +
-      (rsvPre ? '' : '<p class="rsv-paypal"><a class="u-link" id="rsvPaypalLink" href="' + esc(rsvPP.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(rsvPP)) + ' <span aria-hidden="true">→</span></a><span class="rsv-paypal-note" id="rsvPaypalOfficialNote"' + (rsvPP.official ? '' : ' hidden') + '>' + esc(u.paypalOfficialNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></p>') +
+      (rsvPre ? '' : '<div class="rsv-paypal" id="rsvPaypalBox"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="rsv-paypal-link"><a class="u-link" id="rsvPaypalLink" href="' + esc(rsvPP.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(rsvPP)) + ' <span aria-hidden="true">→</span></a></p><span class="rsv-paypal-note" id="rsvPaypalOfficialNote"' + (rsvPP.official ? '' : ' hidden') + '>' + esc(u.paypalOfficialNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></div>') +
       '</div>' +
       '<p class="rsv-interp">' + esc(u.interpNote || '') + '</p>' +
       '<p class="rsv-policy"><button type="button" class="u-link" id="rsvPolicy" data-act="policy-go">' + esc((L().policy || {}).linkLabel || '') + ' <span aria-hidden="true">→</span></button></p>' +

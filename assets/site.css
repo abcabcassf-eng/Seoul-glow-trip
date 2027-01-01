@@ -2540,6 +2540,11 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 .pw-box-act:hover,.pw-box-act:focus-visible{color:var(--muted);border-color:var(--muted)}
 .gn-mini .pw-box{margin-top:16px}
 .paystep .pw-box,.req-card .pw-box{margin-top:10px;padding:12px 0 0;border:0;border-top:1px solid var(--line-soft)}
+/* 2027-01-02 · Step 4 PayPal gate — the "only after slot confirmation" badge sits directly above the invoice link,
+   so the link is never read as "pay now" while the note below explains when to use it. */
+.paygate{margin:0;padding:0}
+.paygate + .rsv-paypal-link,.paygate + .req-paypal-link{margin:7px 0 0}
+.paygate-badge{display:inline-block;padding:2px 8px 1px;border:1px solid var(--ink);background:#FFFFFF;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.16em;line-height:1.8;text-transform:uppercase;color:var(--ink)}
 .more-btn-stack{margin-top:-1px}
 .qp-msg{margin-top:-6px}
 .fab-wa.fab-msg{bottom:calc(122px + env(safe-area-inset-bottom))}
