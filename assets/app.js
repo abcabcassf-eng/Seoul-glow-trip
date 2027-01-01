@@ -1990,7 +1990,7 @@
     { no: '04', slug: 'hangang',        view: 'reviews',   pos: '50% 46%' },
     { no: '05', slug: 'cheonggyecheon', view: 'partners',  pos: '50% 52%' }
   ];
-  var CHAPTER_V = '20270107';
+  var CHAPTER_V = '20270108';
   function tabHeroHTML(view){
     var i = -1;
     for (var k = 0; k < CHAPTER_MEDIA.length; k++) if (CHAPTER_MEDIA[k].view === view) { i = k; break; }
@@ -2018,14 +2018,15 @@
   }
 
   /* ---------- 2027-01-01 · HOME EXPERIENCE FILM — 11s horizontal (16:9) film directly below the Home hero ----------
-     One muted loop — 1280×720, 24 fps, 10.96 s, ~1.9 MB, faststart H.264 — that walks through one Seoul day:
-     personal colour draping → hair & makeup → studio portrait → a walk through the hanok streets. Pure white
+     One muted loop — 1280×720, 24 fps, 10.67 s, ~1.3 MB, faststart H.264 — that walks through one Seoul day:
+     personal colour draping → hair & makeup → studio portrait → a walk through the hanok streets, closing on the
+     SEOUL GLOW TRIP brand end card (mark · personal color · hair & makeup · studio photo · seoulglowtrip.com). Pure white
      canvas, 1px ink hairline frame, Cormorant serif heading + italic accent, zero text over the footage.
      The still poster JPG shows at once (loading=lazy); the <video> carries no <source> and no poster attribute
      until armHomeFilm() (IntersectionObserver) sees the frame on screen — then it attaches the clip, plays while
      the frame is in view and pauses when scrolled away. prefers-reduced-motion, Save-Data or 2G keep the still
      poster and never fetch the clip (0 video bytes). The night Namsan hero loop above is untouched. */
-  var FILM_V = '20270107';
+  var FILM_V = '20270108';
   function homeFilmHTML(){
     var f = L().home && L().home.film;
     if (!f) return '';
@@ -2117,8 +2118,8 @@
     try { var hc = navigator.connection || navigator.mozConnection || navigator.webkitConnection; heroSlow = !!(hc && (hc.saveData || /(^|-)2g$/.test(String(hc.effectiveType || '')))); } catch (e) {}
     if (heroSlow) heroAuto = '';
     html += '<section class="hero-vid" id="homeHero">' +
-      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270107" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
-        '<source src="assets/seoul-hero-loop.mp4?v=20270107" type="video/mp4">' +
+      '<video class="hero-vid-media" muted loop playsinline webkit-playsinline preload="' + (heroSlow ? 'none' : 'metadata') + '" poster="assets/seoul-hero-loop-poster.jpg?v=20270108" aria-hidden="true" tabindex="-1"' + heroAuto + '>' +
+        '<source src="assets/seoul-hero-loop.mp4?v=20270108" type="video/mp4">' +
       '</video>' +
       '<span class="hero-vid-scrim" aria-hidden="true"></span>' +
       '<div class="hero-vid-in">' +

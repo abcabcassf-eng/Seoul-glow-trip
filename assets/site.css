@@ -2310,8 +2310,8 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 /* ---------- video Hero (2026-12-31): the 6s Namsan cinematic loop sits behind the clean hero copy ----------
    muted autoplay loop playsinline, preload=metadata, poster frame = video's first frame so autoplay-blocked
    or Low Power Mode shows the still immediately. A thin dark gradient scrim keeps the white copy legible. */
-.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270107") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
-.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270107") center/cover no-repeat}
+.hero-vid{position:relative;overflow:hidden;display:flex;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270108") center/cover no-repeat;color:#FFFFFF;min-height:calc(100vh - var(--hdr));min-height:calc(100svh - var(--hdr))}
+.hero-vid-media{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:#0E0F12 url("/assets/seoul-hero-loop-poster.jpg?v=20270108") center/cover no-repeat}
 .hero-vid-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,14,.52) 0%,rgba(8,10,14,.24) 10%,rgba(8,10,14,.06) 22%,rgba(8,10,14,.26) 30%,rgba(8,10,14,.46) 36%,rgba(8,10,14,.60) 44%,rgba(8,10,14,.72) 54%,rgba(8,10,14,.85) 70%,rgba(8,10,14,.93) 86%,rgba(8,10,14,.96) 100%)}
 .hero-vid-in{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:var(--wrap);margin:0 auto;padding:24px var(--pad) calc(132px + env(safe-area-inset-bottom))}
 .hero-vid .split-copy{order:0;display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:560px;padding:0;min-width:0}
