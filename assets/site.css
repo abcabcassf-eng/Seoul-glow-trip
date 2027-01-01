@@ -2396,6 +2396,17 @@ html.view-booking .fab-wa,html.sheet-open .fab-wa,html.lb-open .fab-wa,html.adet
 .gn-mini-p{font-family:var(--serif);font-size:17px}
 .gn-mini-note{margin:12px 0 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--muted)}
 @media (min-width:760px){.gn-mini-grid{grid-template-columns:minmax(0,1fr)}}
+/* Pre-Wedding dress partner · La Bonheur Nana — two lookbook photos on the Gangnam mini block (home) */
+.gn-dress{margin-top:18px;max-width:520px}
+.gn-dress-k{margin:0;font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.6}
+.gn-dress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.gn-dress-cell{position:relative;display:block;width:100%;padding:0;border:0;background:var(--wash);aspect-ratio:4/5;overflow:hidden;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.gn-dress-cell img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gn-dress-cell:hover img,.gn-dress-cell:focus-visible img{transform:scale(1.03)}
+.gn-dress-cell:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.gn-dress-n{margin:8px 0 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--muted)}
+:lang(ko) .gn-dress-n,:lang(ko) .gn-dress-k{letter-spacing:-.003em}
+:lang(ko) .gn-dress-k{letter-spacing:.1em}
 /* CREATE REQUEST result: "not sent yet" notice + send buttons */
 .notsent{padding:14px 15px;border:1px solid #1A1A1A;background:#FFFFFF;margin:0 0 6px}
 .notsent-t{margin:0;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.03em;line-height:1.45;color:#1A1A1A}
