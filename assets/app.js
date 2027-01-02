@@ -5,6 +5,7 @@
   var K_ADD = 'sgt.addons';
   var K_PKG = 'sgt.pkg';
   var K_DIST = 'sgt.district';
+  var K_PC = 'sgt.pc';
   var LANGS = ['en', 'zh', 'zhtw', 'ja', 'ko'];
   var LANG_LABEL = { en: ['EN', 'EN'], zh: ['简中', '簡'], zhtw: ['繁中', '繁'], ja: ['日本語', '日'], ko: ['한국어', '한'] };
   var LANG_NAME = { en: 'English', zh: '简体中文', zhtw: '繁體中文', ja: '日本語', ko: '한국어' };
@@ -252,6 +253,7 @@
     open: {},
     pkg: 'signature',
     chosen: false,
+    pcChoice: 'lroom',
     gangbukPkg: 'signature',
     gangbukDist: 'Jongno',
     addons: [],
@@ -1660,7 +1662,8 @@
     { id: 'stickaround', name: 'STICKAROUND', short: 'STICKAROUND', kind: 'signature', place: 'Seongsu', rating: 5.0, count: 6, url: 'https://maps.google.com/?cid=1336695346191452578' },
     { id: 'chung-studio', name: 'CHUNG STUDIO', short: 'CHUNG STUDIO', kind: 'studio', place: 'Myeongdong', rating: 5.0, count: 1, url: 'https://maps.google.com/?cid=1791274627320178491' }
   ];
-  /* every review table row is one listed studio / atelier — the count the review labels quote (11) */
+  /* every review table row is one studio / atelier with a verified Google Maps listing —
+     the review labels do not quote a place total, so they never clash with the 12 confirmed partners */
   function reviewPlaceCount(){ return REVIEW_ROWS.length; }
   function fmtInt(n){
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -2534,14 +2537,46 @@
        (Jongno VIP portrait at DASEEBOM reuses its VIP hair & makeup photo) */
     var slots = (d && d.slots) || [];
     for (var i = 0; i < slots.length; i++) {
-      var ents = slots[i].state === 'tiers' ? (slots[i].entries || []) : [slots[i]];
+      var ents = slots[i].state === 'tiers' ? (slots[i].entries || []) : (slots[i].state === 'choice' ? (slots[i].options || []) : [slots[i]]);
       for (var j = 0; j < ents.length; j++) {
         if (ents[j].name === en.name && ents[j].img) return ents[j].img;
       }
     }
     return '';
   }
+  /* Seongsu personal colour is a CHOICE between two confirmed studios (L-ROOM · 분칠하는 고양이).
+     The guest picks one in Booking Step 1; the pick is carried to the summary, request sheet and language note. */
+  function pcChoiceSlot(){
+    var vd = L().venueDetail;
+    var d = vd && vd.districts && vd.districts.Seongsu;
+    var slots = (d && d.slots) || [];
+    for (var i = 0; i < slots.length; i++) if (slots[i].state === 'choice' && slots[i].options && slots[i].options.length) return slots[i];
+    return null;
+  }
+  function pcChoiceOption(sl){
+    var opts = (sl && sl.options) || [];
+    var want = state.pcChoice;
+    for (var i = 0; i < opts.length; i++) if (opts[i].id === want) return opts[i];
+    for (var j = 0; j < opts.length; j++) if (opts[j].id === sl.default) return opts[j];
+    return opts[0] || null;
+  }
+  function pcStudioName(district){
+    if (district !== 'Seongsu') return '';
+    var sl = pcChoiceSlot();
+    var o = sl && pcChoiceOption(sl);
+    return o ? o.name : '';
+  }
+  function pcStudioNameById(id){
+    var sl = pcChoiceSlot();
+    var opts = (sl && sl.options) || [];
+    for (var i = 0; i < opts.length; i++) if (opts[i].id === id) return opts[i].name;
+    return pcStudioName('Seongsu');
+  }
   function venuePreviewPick(sl, tier){
+    if (sl.state === 'choice') {
+      var co = pcChoiceOption(sl) || { state: 'open' };
+      return { en: co, tier: '', other: null, choice: true, options: sl.options || [], pickId: co.id || '' };
+    }
     if (sl.state !== 'tiers') return { en: sl, tier: '', other: null };
     var ents = sl.entries || [];
     var t = tier === 'vip' ? 'vip' : 'signature';
@@ -2632,6 +2667,22 @@
         alt = '<p class="vp-alt"><span class="vp-alt-k">' + esc(ot) + '</span> ' + esc(on) + '</p>';
       }
       var top = '<div class="vp-top"><span class="vp-no" aria-hidden="true">' + no + '</span><span class="vp-role">' + esc(role) + '</span>' + tierTag + '</div>';
+      var choiceHTML = '';
+      if (p.choice) {
+        choiceHTML = '<div class="vp-choice" role="group" aria-label="' + esc(vd.choiceK || '') + '">' +
+          '<p class="vp-choice-k">' + esc(vd.choiceK || '') + '</p>' +
+          '<div class="vp-choice-opts">' +
+            (p.options || []).map(function(o){
+              var on = o.id === p.pickId;
+              return '<button type="button" class="vp-choice-btn' + (on ? ' is-on' : '') + '" data-act="pick-pc" data-id="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+                '<span class="vp-choice-n">' + esc(o.name) + '</span>' +
+                (o.place ? '<span class="vp-choice-p">' + esc(o.place) + '</span>' : '') +
+              '</button>';
+            }).join('') +
+          '</div>' +
+          (vd.choiceNote ? '<p class="vp-choice-note">' + esc(vd.choiceNote) + '</p>' : '') +
+        '</div>';
+      }
       if (isOpen) {
         return '<article class="vp-card is-open" data-slot="' + no + '" data-state="open">' + top +
           '<div class="vp-body">' +
@@ -2648,11 +2699,13 @@
       var shot = img
         ? '<button type="button" class="vp-shot" data-act="venue-photo" data-img="' + esc(img) + '" data-name="' + esc(en.name) + '" aria-label="' + esc(fill(ui('viewPhoto'), { t: en.name })) + '"><img src="' + esc(imgSrc(img)) + '" alt="' + esc(altFor(img, en.name)) + '" decoding="async"></button>'
         : '<div class="vp-shot is-empty" aria-hidden="true"></div>';
-      return '<article class="vp-card" data-slot="' + no + '" data-state="confirmed">' + top +
+      return '<article class="vp-card' + (p.choice ? ' is-choice' : '') + '" data-slot="' + no + '" data-state="confirmed">' + top + choiceHTML +
         '<div class="vp-body">' + shot +
           '<div class="vp-info">' +
             '<p class="vp-name">' + esc(en.name) + '</p>' +
+            (p.choice && en.place ? '<p class="vp-place">' + esc(en.place) + '</p>' : '') +
             (en.subway ? '<p class="vp-sub"><span class="vp-sub-k">' + esc(vd.subwayK) + '</span> ' + esc(en.subway) + '</p>' : '') +
+            (p.choice && en.session ? '<p class="vp-session">' + esc(en.session) + '</p>' : '') +
             (en.excl ? '<p class="vd-excl">' + esc(en.excl) + '</p>' : '') +
             (en.map ? '<a class="vp-map" href="' + esc(en.map) + '" target="_blank" rel="noopener" aria-label="' + esc(en.name + ' — ' + vd.mapCta) + '">' + esc(vd.mapCta) + ' <span aria-hidden="true">↗</span></a>' : '') +
             (en.note ? '<p class="vp-note">' + esc(en.note) + '</p>' : '') +
@@ -2680,10 +2733,11 @@
     }).join('');
     var cards = (d.slots || []).map(function(sl, si){
       var no = '0' + (si + 1);
-      var entries = sl.state === 'tiers' ? (sl.entries || []) : [sl];
+      var entries = sl.state === 'tiers' ? (sl.entries || []) : (sl.state === 'choice' ? (sl.options || []) : [sl]);
       var role = (vd.slots && vd.slots[sl.role]) || '';
       return '<article class="vd-card" data-slot="' + no + '">' +
         '<header class="vd-top"><span class="vd-no" aria-hidden="true">' + no + '</span><h3 class="vd-role">' + esc(role) + '</h3></header>' +
+        (sl.state === 'choice' ? '<p class="vd-choice-note">' + esc(vd.choiceK || '') + (vd.choiceNote ? ' — ' + esc(vd.choiceNote) : '') + '</p>' : '') +
         entries.map(function(en){ return venueEntryHTML(vd, id, en); }).join('') +
       '</article>';
     }).join('');
@@ -2916,6 +2970,19 @@
     var slotEl = document.getElementById('pkgVenuePreviewSlot');
     if (slotEl) { slotEl.innerHTML = venuePreviewHTML(draft.district); applyFaceFrames(slotEl); }
   }
+  function setPcStudio(id){
+    var sl = pcChoiceSlot();
+    if (!sl) return;
+    var ok = false;
+    for (var i = 0; i < (sl.options || []).length; i++) if (sl.options[i].id === id) ok = true;
+    if (!ok) return;
+    state.pcChoice = id;
+    try { sessionStorage.setItem(K_PC, id); } catch (e) {}
+    refreshVenueUI();
+    if (state.view === 'locations') renderLocations();
+    syncQuoteAll();
+    snapPress(document.querySelector('#pkgVenuePreview .vp-choice-btn.is-on'));
+  }
   function venueScroll(){
     var el = document.getElementById('venueDetail');
     if (!el) return;
@@ -3119,7 +3186,7 @@
     var names = [];
     for (var i = 0; i < d.slots.length; i++) {
       var sl = d.slots[i];
-      var ents = sl.state === 'tiers' ? (sl.entries || []) : [sl];
+      var ents = sl.state === 'tiers' ? (sl.entries || []) : (sl.state === 'choice' ? (sl.options || []) : [sl]);
       var hasOpen = false;
       for (var j = 0; j < ents.length; j++) { if (ents[j] && ents[j].state === 'open') hasOpen = true; }
       if (hasOpen) {
@@ -3269,7 +3336,10 @@
     if (rec.time2) lines.push(u.reqTime2 + ': ' + rec.time2);
     lines.push(
       u.reqGuests + ': ' + guestLabel(rec.guests),
-      u.reqDistrict + ': ' + districtLabel(rec.district),
+      u.reqDistrict + ': ' + districtLabel(rec.district)
+    );
+    if (rec.pc) lines.push((((L().venueDetail || {}).choiceShort) || 'Personal colour studio') + ': ' + pcStudioNameById(rec.pc));
+    lines.push(
       u.reqAddons + ': ' + (rec.addons.length ? rec.addons.map(addonName).join(', ') : u.noneSelected)
     );
     if (rec.promo && (rec.discount || 0) > 0) lines.push(promoLineText({ code: rec.promo, discount: rec.discount || 0 }, rec));
@@ -3322,6 +3392,7 @@
             (rec.time2 ? cRow(String(u.reqTime2).split(' · ')[0], rec.time2) : '') +
             cRow(f.guests, guestLabel(rec.guests)) +
             cRow(f.district, districtLabel(rec.district)) +
+            (rec.pc ? cRow((((L().venueDetail || {}).choiceShort) || 'Personal colour studio'), pcStudioNameById(rec.pc)) : '') +
             cRow(u.reqAddons, addonText) +
             (rec.refCode && !rec.promo ? cRow(u.rsvRefLine, rec.refCode, true) : '') +
             (rec.promo ? cRow((rec.discount || 0) > 0 ? u.promoRowLabel : u.rsvRefLine, rec.promo + ((rec.discount || 0) > 0 ? ' · ' + fmtDiscount(rec.discount, rec) : ''), true) : '') +
@@ -3465,9 +3536,12 @@
     var u = L().ui;
     var t = totalFor(draft.guests);
     var adds = checkedAddons();
+    var pcn = pcStudioName(draft.district);
+    var pcLabel = ((L().venueDetail || {}).choiceShort) || 'Personal colour studio';
     box.innerHTML =
       '<div class="req-line"><span>' + esc(u.reqPkg) + '</span><b>' + esc(currentPkg().name) + ' · ' + esc(t.flatPkg ? pkgPriceText(state.pkg) : moneyText(PRICE[state.pkg])) + '</b></div>' +
       '<div class="req-line"><span>' + esc(u.reqDistrict) + '</span><b>' + esc(districtLabel(draft.district)) + '</b></div>' +
+      (pcn ? '<div class="req-line req-line-pc"><span>' + esc(pcLabel) + '</span><b>' + esc(pcn) + '</b></div>' : '') +
       adds.map(function(id){
         var fu = ADDON_FLAT[id] ? flatUnitsFor(id, draft.guests) : 1;
         return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(moneyText(ADDON_PRICE[id] * fu)) + (ADDON_FLAT[id] ? ' · ' + esc(u.flatNote) + (fu > 1 ? ' × ' + fu : '') : '') + '</b></div>';
@@ -3615,6 +3689,7 @@
       time1: draft.time1,
       time2: draft.time2,
       district: draft.district,
+      pc: draft.district === 'Seongsu' ? (state.pcChoice || '') : '',
       guests: draft.guests,
       channel: draft.channel,
       contact: draft.contact,
@@ -3980,6 +4055,8 @@
     out.push(u.reqPkg + ': ' + pk.name + ' · ' + (t.flatPkg ? (((String(pk.priceTpl || '{p}').split('{p}')[0] || '') + moneyDualText(PRICE[state.pkg]) + (String(pk.priceTpl || '{p}').split('{p}')[1] || ''))) + ' (' + u.pkgFlatUnit + ')' : moneyDualText(PRICE[state.pkg]) + ' ' + u.perPerson));
     out.push(u.reqGuests + ': ' + guestLabel(t.guests));
     out.push(u.reqDistrict + ': ' + districtLabel(draft.district));
+    var pcn = pcStudioName(draft.district);
+    if (pcn) out.push((((L().venueDetail || {}).choiceShort) || 'Personal colour studio') + ': ' + pcn);
     var sln = studioLangNote(draft.district, state.pkg);
     if (sln) out.push((u.rsvLangLine || 'Studio language') + ': ' + sln);
     out.push(u.reqAddons + ': ' + (adds.length ? adds.map(function(id){
@@ -5600,6 +5677,7 @@
     else if (act === 'rv-orig') { toggleReviewOrig(t.getAttribute('data-id')); }
     else if (act === 'rv-more') { toggleReviewMore(t.getAttribute('data-id')); }
     else if (act === 'pick-district') { setDistrict(t.getAttribute('data-district')); }
+    else if (act === 'pick-pc') { setPcStudio(t.getAttribute('data-id')); }
     else if (act === 'gn-book') { bookGangnam(t.getAttribute('data-pkg')); }
     else if (act === 'photo') { openLb(parseInt(t.getAttribute('data-i'), 10)); }
     else if (act === 'pphoto') { openPartnerLb(parseInt(t.getAttribute('data-i'), 10)); }
@@ -5806,6 +5884,10 @@
   try {
     var savedDist = sessionStorage.getItem(K_DIST);
     if (savedDist === 'Seongsu' || savedDist === 'Myeongdong' || savedDist === 'Jongno' || savedDist === 'Gangnam') { draft.district = savedDist; state.chosen = true; }
+  } catch (e) {}
+  try {
+    var savedPc = sessionStorage.getItem(K_PC);
+    if (savedPc === 'lroom' || savedPc === 'bunchilcat') state.pcChoice = savedPc;
   } catch (e) {}
   /* keep the package line and district in step (Gangnam · Cheongdam courses run only in Gangnam) */
   if (isGangnamPkg(state.pkg)) { draft.district = 'Gangnam'; draft.guests = PKG_GUESTS[state.pkg] || '1'; }
