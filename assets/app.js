@@ -89,6 +89,7 @@
   /* Creator codes — case-insensitive, recorded with the booking as the creator attribution.
      2026-12-31 · eight creator codes confirmed as tracking-only (discount: 0 → no discount wording, PayPal official NCP link stays).
      2027-01-02 · CHERRY (Chxrry.glowy, TikTok · Instagram) added as the ninth creator code — tracking-only, ₩40,000 per booking settled separately.
+     2027-01-02 · IRENE (Irene Azartash, @irekofitness) added as the tenth creator code — tracking-only, ₩40,000 per booking settled separately.
      A code with discount > 0 would work as a normal flat discount; discount 0 only records the referral. */
   var PROMO_CODES = {
     KAO: { code: 'KAO', discount: 0 },
@@ -99,7 +100,8 @@
     NORA: { code: 'NORA', discount: 0 },
     BLACK: { code: 'BLACK', discount: 0 },
     XINXIN: { code: 'XINXIN', discount: 0 },
-    CHERRY: { code: 'CHERRY', discount: 0 }
+    CHERRY: { code: 'CHERRY', discount: 0 },
+    IRENE: { code: 'IRENE', discount: 0 }
   };
   function normCode(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
   function promoFor(v){ var c = normCode(v); return (c && PROMO_CODES[c]) ? PROMO_CODES[c] : null; }
