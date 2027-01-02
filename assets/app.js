@@ -470,12 +470,15 @@
     return usd > 0 ? ('https://paypal.me/seoulglowtrip/' + usd + 'USD') : 'https://paypal.me/seoulglowtrip';
   }
   function paypalAmtLabel(krw){ return fmtCur(krw, 'USD'); }
-  /* PayPal official payment links (NCP, created 2026-12-30) — fixed price per person in USD, quantity 1–10, Note field required.
-     Used for the three main packages when there is no add-on and no promo discount; everything else keeps the paypal.me amount prefill. */
+  /* PayPal official payment links (NCP: Essential/Signature/VIP created 2026-12-30 · Pre-Wedding added 2027-01-02) — fixed price in USD,
+     quantity 1–10, Note field required. Essential/Signature/VIP are per person (price × guests); Pre-Wedding is one flat price per couple
+     (flat: true → charged once, quantity 1). Used for every package when there is no add-on and no promo discount; everything else keeps
+     the paypal.me amount prefill. */
   var PAYPAL_OFFICIAL = {
     essential: { url: 'https://www.paypal.com/ncp/payment/8W4G372GMQHJE', usd: 205 },
     signature: { url: 'https://www.paypal.com/ncp/payment/BAKS4XBWFD3D8', usd: 305 },
-    vip: { url: 'https://www.paypal.com/ncp/payment/ZN52T7U2Z996W', usd: 430 }
+    vip: { url: 'https://www.paypal.com/ncp/payment/ZN52T7U2Z996W', usd: 430 },
+    prewedding: { url: 'https://www.paypal.com/ncp/payment/AZQ6EG33DYDX6', usd: 1705, flat: true }
   };
   function paypalOfficialFor(pkgId, addons, promo, discount){
     var o = PAYPAL_OFFICIAL[pkgId];
@@ -486,7 +489,8 @@
     return o;
   }
   function paypalOfficialAmt(o, guests){
-    var g = Math.max(1, parseInt(guests, 10) || 1);
+    /* flat packages (Pre-Wedding, one couple) are charged once — never × guests */
+    var g = o.flat ? 1 : Math.max(1, parseInt(guests, 10) || 1);
     return CUR_SYM.USD + String(o.usd * g).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   /* one source of truth for the PayPal link + label: official NCP link for a standard package booking, paypal.me prefill otherwise */
@@ -499,6 +503,12 @@
     var u = L().ui;
     var fmt = info.official ? (u.paypalPayOfficialFmt || 'Pay {amt} (PayPal · Card · Apple Pay)') : (u.paypalPayFmt || 'Pay {amt} with PayPal');
     return fill(fmt, { amt: info.amt });
+  }
+  /* PayPal checkout note under the official link: per-person packages ask for the guest count as quantity,
+     Pre-Wedding is one couple at a fixed price so the quantity stays 1. */
+  function paypalOfficialNoteText(pkgId){
+    var u = L().ui;
+    return isGangnamPkg(pkgId) ? (u.paypalOfficialNotePre || u.paypalOfficialNote || '') : (u.paypalOfficialNote || '');
   }
   function priceTplText(tpl, krw){
     var t = String(tpl || '{p}').split('{p}');
@@ -3435,7 +3445,9 @@
     var waHref = rsvWaHref(msg);
     var mailHref = rsvMailHref(msg, u.payMailSubj);
     var ppl = paypalCheckoutInfo(rec.pkg, rec.total, rec.guests, rec.addons, rec.promo, rec.discount);
-    var pre = isGangnamPkg(rec.pkg);
+    /* 2027-01-02 · Pre-Wedding now runs the same direct-checkout flow as Essential/Signature/VIP:
+       one PayPal button (official NCP link AZQ6EG33DYDX6, US$1,705 per couple · paypal.me prefill when add-ons change the total),
+       then the post-payment WhatsApp confirmation screen (state.paid → reqPaidHTML). */
     return '<div class="sheet-top">' +
         '<div class="sheet-head">' +
           '<p class="label">' + esc(u.reqTitle) + '</p>' +
@@ -3446,29 +3458,25 @@
       '<div class="sheet-body">' +
         reqQuoteCardHTML(rec) +
         '<div class="paystep paystep-main">' +
-          (pre ? '' : '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>') +
-          (pre
-            ? '<p class="req-paypal-note" id="reqPrePayNote">' + esc(u.preweddingPayNote || '') + '</p>' + pwPayBoxHTML({ kind: 'card', id: 'pwBoxCard', quote: false, waMsg: plain })
-            : '<p class="paystep-lead">' + esc(u.payStep1Note || '') + '</p>' +
-              '<a class="btn btn-full req-pay-btn" id="reqPay" data-act="pay-go" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a>' +
-              (ppl.official ? '<p class="req-paypal-note">' + esc(u.paypalOfficialNote || '') + '</p>' : '') +
-              '<p class="req-paypal-note">' + esc(u.paypalRefNote || '') + '</p>' +
-              '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p>') +
+          '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>' +
+          '<p class="paystep-lead">' + esc(u.payStep1Note || '') + '</p>' +
+          '<a class="btn btn-full req-pay-btn" id="reqPay" data-act="pay-go" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a>' +
+          (ppl.official ? '<p class="req-paypal-note">' + esc(paypalOfficialNoteText(rec.pkg)) + '</p>' : '') +
+          '<p class="req-paypal-note">' + esc(u.paypalRefNote || '') + '</p>' +
+          '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p>' +
         '</div>' +
-        (pre ? ''
-          : '<div class="paystep paystep-next">' +
-            '<p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
-            '<p class="paystep-lead">' + esc(u.payStep2Note || '') + '</p>' +
-            '<a class="rsv-btn rsv-wa req-send-wa" id="reqSendWa" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(u.payWaBtn) + ' <span aria-hidden="true">↗</span></a>' +
-            '<a class="btn-outline btn-full req-send-mail" id="reqSendMail" href="' + esc(mailHref) + '">' + esc(u.sendMail) + '</a>' +
-            '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' +
-          '</div>') +
+        '<div class="paystep paystep-next">' +
+          '<p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
+          '<p class="paystep-lead">' + esc(u.payStep2Note || '') + '</p>' +
+          '<a class="rsv-btn rsv-wa req-send-wa" id="reqSendWa" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(u.payWaBtn) + ' <span aria-hidden="true">↗</span></a>' +
+          '<a class="btn-outline btn-full req-send-mail" id="reqSendMail" href="' + esc(mailHref) + '">' + esc(u.sendMail) + '</a>' +
+          '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' +
+        '</div>' +
         guaranteeInlineHTML('guarCard') +
         '<div class="req-card">' +
           reqRowsHTML(rec) +
           '<pre class="req-text" id="reqText">' + esc(plain) + '</pre>' +
           '<p class="req-copyhint">' + esc(u.reqCopyHint) + '</p>' +
-          (pre ? '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' : '') +
           (rec.channel === 'KakaoTalk' ? '<p class="req-kakao-hint">' + esc(u.kakaoHint || '') + '</p>' : '') +
           '<button type="button" class="btn btn-full" data-act="req-edit">' + esc(u.reqEdit) + '</button>' +
         '</div>' +
@@ -4222,7 +4230,6 @@
     var u = L().ui;
     var f = L().form || {};
     var msg = rsvMessage();
-    var rsvPre = isGangnamPkg(state.pkg);
     var rsvTot = totalFor(draft.guests);
     var rsvTotal = rsvTot.total;
     var rsvPP = paypalCheckoutInfo(state.pkg, rsvTotal, draft.guests, checkedAddons(), rsvTot.promo ? rsvTot.promo.code : '', rsvTot.discount);
@@ -4271,19 +4278,19 @@
       '<p class="rsv-warn" id="rsvWarn" role="alert" hidden></p>' +
       '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
       guaranteeInlineHTML('guarBook') +
-      '<div class="paystep paystep-main">' + (rsvPre ? '' : '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>') +
-      '<p class="rsv-hint" id="rsvPayNote">' + esc(rsvPre ? (u.preweddingPayNote || '') : u.rsvPayNote) + '</p>' +
-      (rsvPre ? pwPayBoxHTML({ kind: 'rsv', id: 'pwBoxRsv', quote: false }) : '') +
-      (rsvPre ? '' : '<div class="rsv-paypal" id="rsvPaypalBox"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="rsv-paypal-link"><a class="u-link" id="rsvPaypalLink" href="' + esc(rsvPP.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(rsvPP)) + ' <span aria-hidden="true">→</span></a></p><span class="rsv-paypal-note" id="rsvPaypalOfficialNote"' + (rsvPP.official ? '' : ' hidden') + '>' + esc(u.paypalOfficialNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></div>') +
+      '<div class="paystep paystep-main">' +
+      '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>' +
+      '<p class="rsv-hint" id="rsvPayNote">' + esc(u.rsvPayNote) + '</p>' +
+      '<div class="rsv-paypal" id="rsvPaypalBox"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="rsv-paypal-link"><a class="u-link" id="rsvPaypalLink" href="' + esc(rsvPP.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(rsvPP)) + ' <span aria-hidden="true">→</span></a></p><span class="rsv-paypal-note" id="rsvPaypalOfficialNote"' + (rsvPP.official ? '' : ' hidden') + '>' + esc(paypalOfficialNoteText(state.pkg)) + '</span><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></div>' +
       '</div>' +
-      '<div class="paystep paystep-next"><p class="paystep-k">' + esc(rsvPre ? (u.pwStep2 || u.payStep2 || '') : (u.payStep2 || '')) + '</p>' +
-      (rsvPre ? '' : '<p class="rsv-hint">' + esc(u.payStep2Note || '') + '</p>') +
+      '<div class="paystep paystep-next"><p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
+      '<p class="rsv-hint">' + esc(u.payStep2Note || '') + '</p>' +
       '<div class="rsv-acts">' +
-        '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(rsvPre ? (u.rsvWaPre || u.rsvWa) : u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
+        '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
         '<a class="rsv-btn rsv-mail" id="rsvMail" href="' + esc(rsvMailHref(msg)) + '">' + esc(u.rsvMail) + ' <span aria-hidden="true">↗</span></a>' +
         '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
       '</div>' +
-      (rsvPre ? '' : '<p class="rsv-hint">' + esc(u.payDoneHint || '') + '</p>') + '</div>' +
+      '<p class="rsv-hint">' + esc(u.payDoneHint || '') + '</p></div>' +
       '<p class="rsv-interp">' + esc(u.interpNote || '') + '</p>' +
       '<p class="rsv-policy"><button type="button" class="u-link" id="rsvPolicy" data-act="policy-go">' + esc((L().policy || {}).linkLabel || '') + ' <span aria-hidden="true">→</span></button></p>' +
     '</section>';
@@ -4362,7 +4369,7 @@
       else { pp.setAttribute('href', pinfo.href); pp.removeAttribute('tabindex'); pp.removeAttribute('aria-disabled'); pp.classList.remove('is-off'); }
       pp.innerHTML = esc(paypalCheckoutLabel(pinfo)) + ' <span aria-hidden="true">→</span>';
       var pon = document.getElementById('rsvPaypalOfficialNote');
-      if (pon) pon.hidden = !pinfo.official;
+      if (pon) { pon.hidden = !pinfo.official; pon.textContent = paypalOfficialNoteText(state.pkg); }
     }
     var wa = document.getElementById('rsvWa');
     if (wa) {
