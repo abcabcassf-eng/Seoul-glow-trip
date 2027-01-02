@@ -17,6 +17,8 @@
   var FTR_GUIDES = { en: ['/guides/', 'Guides'], ko: ['/guides/', '가이드'], ja: ['/ja/guides/seoul-personal-color-hairmake-studio-1day/', 'ガイド'], zhtw: ['/zh-hant/guides/seoul-personal-color-makeup-shoot-1day-booking/', '指南'], zh: ['/zh-hant/guides/seoul-personal-color-makeup-shoot-1day-booking/', '指南'] };
   var langPending = {};
   var K_REF = 'sgt.ref';
+  var K_REF_EXP = 'sgt.ref.exp';
+  var REF_TTL_MS = 30 * 24 * 60 * 60 * 1000; /* 30 days */
   var K_UTM = 'sgt.utm';
 
   /* ---------- Chinese / Japanese contact messengers · WeChat · LINE (2026-12-31) ----------
@@ -86,6 +88,7 @@
   var ADDON_FLAT = { airport: true, dress2: true, guest1: true };
   /* Creator codes — case-insensitive, recorded with the booking as the creator attribution.
      2026-12-31 · eight creator codes confirmed as tracking-only (discount: 0 → no discount wording, PayPal official NCP link stays).
+     2027-01-02 · CHERRY (Chxrry.glowy, TikTok · Instagram) added as the ninth creator code — tracking-only, ₩40,000 per booking settled separately.
      A code with discount > 0 would work as a normal flat discount; discount 0 only records the referral. */
   var PROMO_CODES = {
     KAO: { code: 'KAO', discount: 0 },
@@ -95,10 +98,34 @@
     MIKA: { code: 'MIKA', discount: 0 },
     NORA: { code: 'NORA', discount: 0 },
     BLACK: { code: 'BLACK', discount: 0 },
-    XINXIN: { code: 'XINXIN', discount: 0 }
+    XINXIN: { code: 'XINXIN', discount: 0 },
+    CHERRY: { code: 'CHERRY', discount: 0 }
   };
   function normCode(v){ return String(v == null ? '' : v).trim().toUpperCase(); }
   function promoFor(v){ var c = normCode(v); return (c && PROMO_CODES[c]) ? PROMO_CODES[c] : null; }
+  /* Creator link ?ref=CODE / ?code=CODE — case-insensitive, letters / digits / _ / - only.
+     Kept for the tab session (sessionStorage) and 30 days (localStorage) so a language switch, a detour through
+     the guide pages or a return visit on the same device still carries the code into the booking and WhatsApp message. */
+  function cleanRef(v){ return String(v == null ? '' : v).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32); }
+  function saveRef(v){
+    var c = cleanRef(v);
+    try { if (c) sessionStorage.setItem(K_REF, c); else sessionStorage.removeItem(K_REF); } catch (e) {}
+    try {
+      if (c) { localStorage.setItem(K_REF, c); localStorage.setItem(K_REF_EXP, String(Date.now() + REF_TTL_MS)); }
+      else { localStorage.removeItem(K_REF); localStorage.removeItem(K_REF_EXP); }
+    } catch (e) {}
+    return c;
+  }
+  function loadRef(){
+    try { var s = cleanRef(sessionStorage.getItem(K_REF)); if (s) return s; } catch (e) {}
+    try {
+      var c = cleanRef(localStorage.getItem(K_REF));
+      var exp = parseInt(localStorage.getItem(K_REF_EXP), 10) || 0;
+      if (c && exp > Date.now()) return c;
+      if (c || exp) { localStorage.removeItem(K_REF); localStorage.removeItem(K_REF_EXP); }
+    } catch (e) {}
+    return '';
+  }
   /* Discount in the display currency = displayed pre-discount total (unit price × guests + flat) minus displayed total,
      so the discount shown always equals the drop in the total. */
   function fmtCurUnits(units, code){
@@ -4246,6 +4273,9 @@
     out.push(u.payWaHead || 'Hello SEOUL GLOW TRIP! I have just paid for my booking.');
     out.push('');
     out.push(u.reqRef + ': ' + rec.ref);
+    /* creator / referral code — kept in the post-payment WhatsApp confirmation so the attribution is never lost */
+    if (rec.promo && (rec.discount || 0) > 0) out.push(promoLineText({ code: rec.promo, discount: rec.discount || 0 }, rec));
+    else if (rec.promo || rec.refCode) out.push(u.rsvRefLine + ': ' + (rec.promo || rec.refCode));
     out.push(u.reqPkg + ': ' + pk.name + ' · ' + moneyDualText(rec.total));
     out.push(u.reqDistrict + ': ' + districtLabel(rec.district));
     if (rec.pc) out.push((((L().venueDetail || {}).choiceShort) || 'Personal colour studio') + ': ' + pcStudioNameById(rec.pc));
@@ -6014,7 +6044,7 @@
     else if (name === 'rsvName') { draft.name = el.value; syncNameInputs(); syncRsvUI(); }
     else if (name === 'date' || name === 'rsvDate') { draft.date = el.value; syncRsvUI(); }
     else if (name === 'rsvNote') { draft.note = el.value; syncRsvUI(); }
-    else if (name === 'refCode') { state.ref = String(el.value || '').trim().slice(0, 40); try { sessionStorage.setItem(K_REF, state.ref); } catch (err) {} syncQuoteAll(); gaRefCode(true); }
+    else if (name === 'refCode') { state.ref = cleanRef(el.value); saveRef(state.ref); syncQuoteAll(); gaRefCode(true); }
   });
 
   document.addEventListener('keydown', function(e){
@@ -6063,16 +6093,18 @@
     try { sessionStorage.setItem(K_LANG, state.lang); } catch (e) {}
     /* keep the address in its language path (/zh/index.html → /zh/) and drop a leftover ?lang= */
     if (pathLang || qLangCode) syncLangUrl(state.lang);
-    /* referral / promo code + UTM — read from the link you arrived on, kept lightly in sessionStorage */
-    var qRef = (qsParam('ref') || qsParam('code') || '').trim().slice(0, 40);
+    /* referral / promo code + UTM — the link you arrived on (?ref= / ?code=, e.g. CHERRY) is sanitised, normalised
+       to upper case, saved for the session and 30 days (localStorage sgt.ref + sgt.ref.exp) and reused by language
+       switches, guide ↔ home moves and return visits; UTM stays lightly in sessionStorage */
+    var qRef = cleanRef(qsParam('ref') || qsParam('code') || '');
     var qPromo = promoFor(qRef);
     if (qPromo) qRef = qPromo.code;
     var qUs = qsParam('utm_source').slice(0, 80);
     var qUc = qsParam('utm_campaign').slice(0, 80);
     try {
-      if (qRef) sessionStorage.setItem(K_REF, qRef);
+      if (qRef) saveRef(qRef);
       if (qUs || qUc) sessionStorage.setItem(K_UTM, JSON.stringify({ source: qUs, campaign: qUc }));
-      state.ref = String(sessionStorage.getItem(K_REF) || '').slice(0, 40);
+      state.ref = (qRef || loadRef()).slice(0, 32);
       var su = JSON.parse(sessionStorage.getItem(K_UTM) || 'null');
       if (su && typeof su === 'object') state.utm = { source: String(su.source || '').slice(0, 80), campaign: String(su.campaign || '').slice(0, 80) };
     } catch (e) {}

@@ -37,6 +37,15 @@
   gtag('js', new Date());
   gtag('config', 'G-T7E960H315');
 </script>
+<script>
+/* creator link ?ref=CODE on a guide page — kept in the same store as the home app (sgt.ref, 30 days) so moving to Home keeps the attribution */
+(function(){try{
+  var m=/[?&](?:ref|code)=([^&#]*)/.exec(location.search||""); if(!m) return;
+  var c=decodeURIComponent(m[1].replace(/\+/g," ")).toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32); if(!c) return;
+  try{ localStorage.setItem("sgt.ref",c); localStorage.setItem("sgt.ref.exp",String(Date.now()+2592000000)); }catch(e){}
+  try{ sessionStorage.setItem("sgt.ref",c); }catch(e){}
+}catch(e){}})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
