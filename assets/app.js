@@ -2716,17 +2716,10 @@
             '</div>' +
           '</div>' +
         '</article>';
-    var helperCard = bs ? '' : ('<article class="vp-card" data-state="confirmed">' +
-          '<div class="vp-top"><span class="vp-no" aria-hidden="true">03</span><span class="vp-role">' + esc(gn.roleHelper || '') + '</span></div>' +
-          '<div class="vp-body" style="grid-template-columns:minmax(0,1fr)">' +
-            '<div class="vp-info">' +
-              '<p class="vp-name">' + esc(gn.helperName || '') + '</p>' +
-              '<p class="vp-note">' + esc(gn.helperNote || '') + '</p>' +
-            '</div>' +
-          '</div>' +
-        '</article>');
+    /* 2027-01-03 · Pre-Wedding is three steps (01 V9 · 02 La Bonheur Nana · 03 Leejane)
+       The helper is no longer a standalone step — it sits inside the 02 dress description. */
     var snapCard = '<article class="vp-card" data-state="confirmed">' +
-          '<div class="vp-top"><span class="vp-no" aria-hidden="true">' + (bs ? '03' : '04') + '</span><span class="vp-role">' + esc(gn.roleSnap || '') + '</span></div>' +
+          '<div class="vp-top"><span class="vp-no" aria-hidden="true">03</span><span class="vp-role">' + esc(gn.roleSnap || '') + '</span></div>' +
           '<div class="vp-body">' +
             '<button type="button" class="vp-shot" data-act="venue-photo" data-img="leejane-hero.jpg" data-name="' + esc(snap) + '" aria-label="' + esc(fill(ui('viewPhoto'), { t: snap })) + '"><img src="leejane-hero.jpg" alt="' + esc(altFor('leejane-hero.jpg', snap)) + '" decoding="async"></button>' +
             '<div class="vp-info">' +
@@ -2737,7 +2730,7 @@
         '</article>';
     return '<div class="vp" id="pkgVenuePreview" data-district="Gangnam">' +
       '<div class="vp-head"><span class="vp-head-k">' + esc(vd.tlWhere || '') + '</span><span class="vp-head-d">' + esc(districtLabel('Gangnam')) + '</span></div>' +
-      '<div class="vp-grid' + (bs ? '' : ' vp-grid-4') + '">' + hmCard + dressCard + helperCard + snapCard + '</div>' +
+      '<div class="vp-grid">' + hmCard + dressCard + snapCard + '</div>' +
     '</div>';
   }
   function venuePreviewHTML(district){
