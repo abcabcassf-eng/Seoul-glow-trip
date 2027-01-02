@@ -261,6 +261,7 @@
     lbPartner: false,
     lbSingle: null,
     confirm: null,
+    paid: false,
     dayTab: 'Jongno',
     dayAcc: 0,
     jumpVenue: false,
@@ -574,12 +575,18 @@
       return now.toISOString().slice(0, 10);
     }
   }
-  function latestIso(){
-    var t = todayIso();
-    var d = new Date(t + 'T00:00:00Z');
-    d.setUTCDate(d.getUTCDate() + 14);
+  /* 2027-01-02 · payment-first booking: the guest pays online at checkout.
+     Bookings need at least 2 days' notice (Asia/Seoul / KST) — today (D+0) and tomorrow (D+1) cannot be checked out.
+     Earliest bookable date is D+2; the window runs 14 days ahead. */
+  var LEAD_DAYS = 2;
+  var BOOK_WINDOW_DAYS = 14;
+  function isoAdd(iso, days){
+    var d = new Date(iso + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + days);
     return d.toISOString().slice(0, 10);
   }
+  function earliestIso(){ return isoAdd(todayIso(), LEAD_DAYS); }
+  function latestIso(){ return isoAdd(todayIso(), BOOK_WINDOW_DAYS); }
   function daysAhead(iso){
     if (!iso) return null;
     var t = todayIso();
@@ -592,6 +599,24 @@
     var d = daysAhead(iso);
     return d !== null && d >= 0 && d < 14;
   }
+  /* one test for the date picker, the inline warning and the checkout gate: '' = bookable, otherwise the reason. */
+  function dateLeadState(iso){
+    if (!iso) return 'empty';
+    var d = daysAhead(iso);
+    if (d === null || isNaN(d)) return 'empty';
+    if (d < 0) return 'past';
+    if (d < LEAD_DAYS) return 'lead';
+    if (d > BOOK_WINDOW_DAYS) return 'far';
+    return '';
+  }
+  function dateWarnText(iso){
+    var st = dateLeadState(iso);
+    if (st === 'past') return L().ui.pastDateWarn || '';
+    if (st === 'lead') return fill(L().ui.leadDateWarn || '', { date: fmtDate(earliestIso()) });
+    if (st === 'far') return L().ui.farDateWarn || '';
+    return '';
+  }
+  function leadNoteText(){ return fill(L().ui.leadNote || '', { date: fmtDate(earliestIso()) }); }
   function latestNotice(){
     var items = L().notices.items;
     return items.length ? items[0] : null;
@@ -2064,7 +2089,7 @@
   function pwPayBoxHTML(opts){
     opts = opts || {};
     var u = L().ui;
-    var waMsg = u.pwPayWaMsg || '';
+    var waMsg = opts.waMsg || u.pwPayWaMsg || '';
     var waHref = 'https://wa.me/' + RSV_WA + (waMsg ? '?text=' + encodeURIComponent(waMsg) : '');
     var mailHref = 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(u.pwPayMailSubj || 'Pre-Wedding payment options — SEOUL GLOW TRIP');
     var quoteBtn = opts.quote === false ? '' :
@@ -3060,8 +3085,10 @@
     var u = L().ui;
     var t = totalFor(draft.guests);
     var adds = checkedAddons();
-    /* 2026-12-31 · before the guest picks anything, show a neutral 'from' state — never a package already locked in. */
-    if (!state.chosen) {
+    /* 2026-12-31 · before the guest picks anything, show a neutral 'from' state — never a package already locked in.
+       2027-01-02 · except on the booking page itself: there the default district & package already sit selected on screen,
+       so the bar mirrors them and its BOOK & PAY button opens checkout instead of being a no-op on the same page. */
+    if (!state.chosen && state.view !== 'booking') {
       var fTpl = String((L().home && L().home.heroFrom) || u.homeFrom || 'From {p}').split('{p}');
       var fHTML = esc(fTpl[0]) + fmtCurHTML(PRICE.essential) + esc(fTpl[1] || '');
       bar.innerHTML = '<div class="qbar-in">' +
@@ -3244,6 +3271,7 @@
           '<div class="field">' +
             '<label class="field-label" for="fDate">' + esc(u.reqDate) + '</label>' +
             '<input type="date" id="fDate" name="date" value="' + esc(draft.date) + '">' +
+            '<p class="field-hint" id="fLeadNote">' + esc(leadNoteText()) + '</p>' +
             '<p class="field-error" id="errDate" hidden></p>' +
             '<p class="field-hint" id="fDateWarn" hidden></p>' +
           '</div>' +
@@ -3360,58 +3388,120 @@
     return lines.join('\n');
   }
 
-  function reqCardHTML(rec){
+  /* 2027-01-02 · payment-first checkout (the sheet's checkout screen).
+     The guest has paid nothing before this screen: it holds the real PayPal link (official NCP payment page for a
+     standard package · paypal.me amount prefill for add-ons or a promo code). Tapping it opens the PayPal page in a
+     new tab and switches the sheet to the post-payment screen (reqPaidHTML) — WhatsApp, pre-filled with the booking
+     summary, the reference and a placeholder for the PayPal receipt number. */
+  function reqRowsHTML(rec){
     var u = L().ui;
     var f = L().form;
     var pk = pkgById(rec.pkg);
     var addonText = rec.addons.length ? rec.addons.map(addonName).join(' · ') : u.noneSelected;
+    return '<div class="req-rows">' +
+      cRow(u.reqRef, rec.ref, true) +
+      cRow(u.reqName, rec.name || '—') +
+      cRow(u.reqPkg, pk.name + ' · ' + moneyDualText(PRICE[rec.pkg])) +
+      cRow(f.date, rec.date ? fmtDate(rec.date) : u.rsvFlex) +
+      cRow(String(u.reqTime1).split(' · ')[0], rec.time1 || u.rsvFlex) +
+      (rec.time2 ? cRow(String(u.reqTime2).split(' · ')[0], rec.time2) : '') +
+      cRow(f.guests, guestLabel(rec.guests)) +
+      cRow(f.district, districtLabel(rec.district)) +
+      (rec.pc ? cRow((((L().venueDetail || {}).choiceShort) || 'Personal colour studio'), pcStudioNameById(rec.pc)) : '') +
+      cRow(u.reqAddons, addonText) +
+      (rec.refCode && !rec.promo ? cRow(u.rsvRefLine, rec.refCode, true) : '') +
+      (rec.promo ? cRow((rec.discount || 0) > 0 ? u.promoRowLabel : u.rsvRefLine, rec.promo + ((rec.discount || 0) > 0 ? ' · ' + fmtDiscount(rec.discount, rec) : ''), true) : '') +
+      cRow(u.reqTotal, moneyDualText(rec.total)) +
+      (rec.note ? cRow(L().confirm.note, rec.note) : '') +
+    '</div>';
+  }
+  function reqQuoteCardHTML(rec){
+    var u = L().ui;
+    var pk = pkgById(rec.pkg);
+    return '<div class="req-quote req-quote-pay">' +
+      '<div class="req-line"><span>' + esc(u.reqPkg) + '</span><b>' + esc(pk.name) + '</b></div>' +
+      '<div class="req-line"><span>' + esc(u.reqDistrict) + '</span><b>' + esc(districtLabel(rec.district)) + '</b></div>' +
+      (rec.pc ? '<div class="req-line req-line-pc"><span>' + esc((((L().venueDetail || {}).choiceShort) || 'Personal colour studio')) + '</span><b>' + esc(pcStudioNameById(rec.pc)) + '</b></div>' : '') +
+      '<div class="req-line"><span>' + esc(u.reqDate) + '</span><b>' + esc(rec.date ? fmtDate(rec.date) : u.rsvFlex) + '</b></div>' +
+      '<div class="req-line"><span>' + esc(u.reqGuests) + '</span><b>' + esc(guestLabel(rec.guests)) + '</b></div>' +
+      '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + esc(u.reqRef) + ' ' + esc(rec.ref) + '</small></span>' +
+        '<strong>' + esc(moneyText(rec.total)) + '<small>≈ ' + esc(altMoney(rec.total)) + '</small></strong></div>' +
+    '</div>';
+  }
+  function reqCardHTML(rec){
+    var u = L().ui;
     var plain = reqPlainText(rec);
-    var waHref = 'https://wa.me/' + RSV_WA + '?text=' + encodeURIComponent(plain);
-    var mailHref = rsvMailHref(plain);
+    var msg = postPayMessage(rec);
+    var waHref = rsvWaHref(msg);
+    var mailHref = rsvMailHref(msg, u.payMailSubj);
     var ppl = paypalCheckoutInfo(rec.pkg, rec.total, rec.guests, rec.addons, rec.promo, rec.discount);
+    var pre = isGangnamPkg(rec.pkg);
     return '<div class="sheet-top">' +
         '<div class="sheet-head">' +
           '<p class="label">' + esc(u.reqTitle) + '</p>' +
-          '<h2 class="sheet-title" id="sheetTitle">' + esc(u.reqSummaryTitle) + '</h2>' +
+          '<h2 class="sheet-title" id="sheetTitle">' + esc(u.checkoutTitle) + '</h2>' +
         '</div>' +
         '<button type="button" class="sheet-x" data-act="close-sheet" aria-label="' + esc(u.reqClose) + '">✕</button>' +
       '</div>' +
       '<div class="sheet-body">' +
-        '<p class="paystep-k paystep-k1">' + esc(u.payStep1 || '') + '</p>' +
-        '<div class="notsent" role="alert"><p class="notsent-t">' + esc(u.notSentTitle) + '</p><p class="notsent-b">' + esc(u.notSentBody) + '</p></div>' +
-        '<a class="btn btn-full req-send-wa" id="reqSendWa" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(u.sendWa) + '</a>' +
-        '<a class="btn-outline btn-full req-send-mail" id="reqSendMail" href="' + esc(mailHref) + '">' + esc(u.sendMail) + '</a>' +
-        '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' +
-        '<div class="req-card">' +
-          '<div class="req-rows">' +
-            cRow(u.reqRef, rec.ref, true) +
-            cRow(u.reqName, rec.name || '—') +
-            cRow(u.reqPkg, pk.name + ' · ' + moneyDualText(PRICE[rec.pkg])) +
-            cRow(f.date, rec.date ? fmtDate(rec.date) : u.rsvFlex) +
-            cRow(String(u.reqTime1).split(' · ')[0], rec.time1 || u.rsvFlex) +
-            (rec.time2 ? cRow(String(u.reqTime2).split(' · ')[0], rec.time2) : '') +
-            cRow(f.guests, guestLabel(rec.guests)) +
-            cRow(f.district, districtLabel(rec.district)) +
-            (rec.pc ? cRow((((L().venueDetail || {}).choiceShort) || 'Personal colour studio'), pcStudioNameById(rec.pc)) : '') +
-            cRow(u.reqAddons, addonText) +
-            (rec.refCode && !rec.promo ? cRow(u.rsvRefLine, rec.refCode, true) : '') +
-            (rec.promo ? cRow((rec.discount || 0) > 0 ? u.promoRowLabel : u.rsvRefLine, rec.promo + ((rec.discount || 0) > 0 ? ' · ' + fmtDiscount(rec.discount, rec) : ''), true) : '') +
-            cRow(u.reqTotal, moneyDualText(rec.total)) +
-            (rec.note ? cRow(L().confirm.note, rec.note) : '') +
-          '</div>' +
-          '<pre class="req-text" id="reqText">' + esc(plain) + '</pre>' +
-          '<p class="req-copyhint">' + esc(u.reqCopyHint) + '</p>' +
-          (rec.channel === 'KakaoTalk' ? '<p class="req-kakao-hint">' + esc(u.kakaoHint || '') + '</p>' : '') +
-          guaranteeInlineHTML('guarCard') +
-          '<div class="paystep"><p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
-          (isGangnamPkg(rec.pkg)
-            ? '<p class="req-paypal-note" id="reqPrePayNote">' + esc(u.preweddingPayNote || '') + '</p>' + pwPayBoxHTML({ kind: 'card', id: 'pwBoxCard', quote: false })
-            : '<div class="req-paypal"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="req-paypal-link"><a class="u-link" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a></p>' +
+        reqQuoteCardHTML(rec) +
+        '<div class="paystep paystep-main">' +
+          (pre ? '' : '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>') +
+          (pre
+            ? '<p class="req-paypal-note" id="reqPrePayNote">' + esc(u.preweddingPayNote || '') + '</p>' + pwPayBoxHTML({ kind: 'card', id: 'pwBoxCard', quote: false, waMsg: plain })
+            : '<p class="paystep-lead">' + esc(u.payStep1Note || '') + '</p>' +
+              '<a class="btn btn-full req-pay-btn" id="reqPay" data-act="pay-go" href="' + esc(ppl.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(ppl)) + ' <span aria-hidden="true">→</span></a>' +
               (ppl.official ? '<p class="req-paypal-note">' + esc(u.paypalOfficialNote || '') + '</p>' : '') +
               '<p class="req-paypal-note">' + esc(u.paypalRefNote || '') + '</p>' +
-              '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p></div>') +
-          '</div>' +
-          '<p class="req-interp">' + esc(u.interpNote || '') + '</p>' +
+              '<p class="req-paypal-note">' + esc(u.paypalNote || '') + '</p>') +
+        '</div>' +
+        (pre ? ''
+          : '<div class="paystep paystep-next">' +
+            '<p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
+            '<p class="paystep-lead">' + esc(u.payStep2Note || '') + '</p>' +
+            '<a class="rsv-btn rsv-wa req-send-wa" id="reqSendWa" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(u.payWaBtn) + ' <span aria-hidden="true">↗</span></a>' +
+            '<a class="btn-outline btn-full req-send-mail" id="reqSendMail" href="' + esc(mailHref) + '">' + esc(u.sendMail) + '</a>' +
+            '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' +
+          '</div>') +
+        guaranteeInlineHTML('guarCard') +
+        '<div class="req-card">' +
+          reqRowsHTML(rec) +
+          '<pre class="req-text" id="reqText">' + esc(plain) + '</pre>' +
+          '<p class="req-copyhint">' + esc(u.reqCopyHint) + '</p>' +
+          (pre ? '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' : '') +
+          (rec.channel === 'KakaoTalk' ? '<p class="req-kakao-hint">' + esc(u.kakaoHint || '') + '</p>' : '') +
+          '<button type="button" class="btn btn-full" data-act="req-edit">' + esc(u.reqEdit) + '</button>' +
+        '</div>' +
+        '<div class="sheet-contact"><p class="note">' + esc(u.reqContactNote) + '</p></div>' +
+      '</div>';
+  }
+
+  /* Post-payment next-step screen: shown the moment the guest taps the PayPal button.
+     One big WhatsApp button (pre-filled summary + reference + PayPal receipt placeholder), email and copy as fallbacks. */
+  function reqPaidHTML(rec){
+    var u = L().ui;
+    var msg = postPayMessage(rec);
+    var waHref = rsvWaHref(msg);
+    var mailHref = rsvMailHref(msg, u.payMailSubj);
+    return '<div class="sheet-top">' +
+        '<div class="sheet-head">' +
+          '<p class="label">' + esc(u.paidKicker || '') + '</p>' +
+          '<h2 class="sheet-title" id="sheetTitle">' + esc(u.paidTitle || '') + '</h2>' +
+        '</div>' +
+        '<button type="button" class="sheet-x" data-act="close-sheet" aria-label="' + esc(u.reqClose) + '">✕</button>' +
+      '</div>' +
+      '<div class="sheet-body">' +
+        '<p class="paystep-lead paid-lead">' + esc(u.paidNote || '') + '</p>' +
+        '<a class="rsv-btn rsv-wa req-send-wa" id="reqSendWa" href="' + esc(waHref) + '" target="_blank" rel="noopener">' + esc(u.payWaBtn) + ' <span aria-hidden="true">↗</span></a>' +
+        '<a class="btn-outline btn-full req-send-mail" id="reqSendMail" href="' + esc(mailHref) + '">' + esc(u.sendMail) + '</a>' +
+        '<button type="button" class="btn-outline btn-full req-copy-btn" data-act="req-copy">' + esc(u.copySummary) + '</button>' +
+        '<p class="req-copyhint">' + esc(u.payDoneHint || '') + '</p>' +
+        guaranteeInlineHTML('guarCard') +
+        '<div class="req-card">' +
+          reqRowsHTML(rec) +
+          '<pre class="req-text" id="reqText">' + esc(msg) + '</pre>' +
+          (rec.channel === 'KakaoTalk' ? '<p class="req-kakao-hint">' + esc(u.kakaoHint || '') + '</p>' : '') +
+          '<button type="button" class="btn-outline btn-full" data-act="paid-back">' + esc(u.paidBack || '') + '</button>' +
           '<button type="button" class="btn btn-full" data-act="req-edit">' + esc(u.reqEdit) + '</button>' +
         '</div>' +
         '<div class="sheet-contact"><p class="note">' + esc(u.reqContactNote) + '</p></div>' +
@@ -3420,7 +3510,7 @@
 
   function reqCopy(){
     if (!state.confirm) return;
-    var txt = reqPlainText(state.confirm);
+    var txt = state.paid ? postPayMessage(state.confirm) : reqPlainText(state.confirm);
     copyPlain(txt, function(){
       toast(L().ui.reqCopied || 'Copied to the clipboard.');
       var b = document.querySelector('.req-copy-btn');
@@ -3441,7 +3531,7 @@
     stashSend();
     var prevPanel = host.querySelector('.sheet-panel');
     var prevTop = prevPanel ? prevPanel.scrollTop : 0;
-    var inner = state.confirm ? reqCardHTML(state.confirm) : reqFormHTML();
+    var inner = state.confirm ? (state.paid ? reqPaidHTML(state.confirm) : reqCardHTML(state.confirm)) : reqFormHTML();
     host.innerHTML = '<div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">' +
       '<div class="sheet-grab" aria-hidden="true"></div>' + inner + '</div>';
     applyFaceFrames(host);
@@ -3449,7 +3539,7 @@
     if (newPanel && prevTop) newPanel.scrollTop = prevTop;
     if (!state.confirm) {
       var d = document.getElementById('fDate');
-      if (d) { d.min = todayIso(); d.max = latestIso(); }
+      if (d) { d.min = earliestIso(); d.max = latestIso(); }
       updateSheetQuote();
       syncRsvUI();
     } else {
@@ -3483,6 +3573,7 @@
     if (opts.district) draft.district = opts.district;
     if (opts.pkg || opts.district) state.chosen = true;
     state.confirm = null;
+    state.paid = false;
     state.sheet = true;
     lastFocus = document.activeElement;
     renderSheet();
@@ -3630,10 +3721,14 @@
   }
   function checkDate(){
     var f = L().form || {};
+    var u = L().ui;
     syncDraft();
+    var st = dateLeadState(draft.date);
     var msg = '';
-    if (draft.date && draft.date < todayIso()) msg = f.errDatePast;
-    else if (draft.date && draft.date > latestIso()) msg = (L().ui.farDateWarn || f.errDate);
+    if (st === 'empty') msg = f.errDate || 'Please choose your preferred date.';
+    else if (st === 'past') msg = u.pastDateWarn || f.errDatePast || '';
+    else if (st === 'lead') msg = fill(u.leadDateWarn || '', { date: fmtDate(earliestIso()) });
+    else if (st === 'far') msg = u.farDateWarn || f.errDate || '';
     return setFieldError('fDate', 'errDate', msg);
   }
   function checkContact(){
@@ -3702,6 +3797,7 @@
     };
 
     state.confirm = rec;
+    state.paid = false;
     gaEvent('booking_request', {
       package_id: rec.pkg,
       package_name: (pkgById(rec.pkg) || {}).name || rec.pkg,
@@ -3711,7 +3807,8 @@
       currency: 'KRW',
       value: rec.total,
       discount: rec.discount,
-      addons: (rec.addons || []).join(',') || null
+      addons: (rec.addons || []).join(',') || null,
+      personal_colour_studio: rec.pc ? (pcStudioNameById(rec.pc) || rec.pc) : null
     });
     try { localStorage.setItem('sgt.lastRequest', JSON.stringify(rec)); } catch (e) {}
     draft = { name: '', date: '', time1: '', time2: '', guests: rec.guests, district: rec.district, channel: rec.channel, contact: '', note: '', photoOk: false };
@@ -4088,13 +4185,38 @@
     });
     if (t.discount) out.push('· ' + (t.promo ? t.promo.code : 'Promo') + ' — ' + fmtDiscount(t.discount, t));
     out.push('');
+    out.push((u.payRefLine || 'Payment reference') + ': ' + (u.payRefPh || ''));
     out.push(u.rsvUsdNote || '');
     return out.join('\n');
   }
   function rsvWaHref(msg){ return 'https://wa.me/' + RSV_WA + '?text=' + encodeURIComponent(msg); }
-  function rsvMailHref(msg){
+  function rsvMailHref(msg, subj){
     var u = L().ui;
-    return 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(u.rsvMailSubj || 'Booking request — SEOUL GLOW TRIP') + '&body=' + encodeURIComponent(msg);
+    return 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(subj || u.rsvMailSubj || 'Booking request — SEOUL GLOW TRIP') + '&body=' + encodeURIComponent(msg);
+  }
+  /* 2027-01-02 · post-payment WhatsApp message: the guest taps WhatsApp right after paying;
+     the text carries the full booking summary (package · district · studio incl. 분칠하는 고양이 when chosen · date · guests · total)
+     plus the booking reference and a placeholder for the PayPal receipt number. */
+  function postPayMessage(rec){
+    var u = L().ui;
+    var pk = pkgById(rec.pkg);
+    var out = [];
+    out.push(u.payWaHead || 'Hello SEOUL GLOW TRIP! I have just paid for my booking.');
+    out.push('');
+    out.push(u.reqRef + ': ' + rec.ref);
+    out.push(u.reqPkg + ': ' + pk.name + ' · ' + moneyDualText(rec.total));
+    out.push(u.reqDistrict + ': ' + districtLabel(rec.district));
+    if (rec.pc) out.push((((L().venueDetail || {}).choiceShort) || 'Personal colour studio') + ': ' + pcStudioNameById(rec.pc));
+    out.push(u.reqDate + ': ' + (rec.date ? fmtDate(rec.date) : u.rsvFlex));
+    out.push(u.reqTime1 + ': ' + (rec.time1 || u.rsvFlex));
+    if (rec.time2) out.push(u.reqTime2 + ': ' + rec.time2);
+    out.push(u.reqGuests + ': ' + guestLabel(rec.guests));
+    if (rec.addons && rec.addons.length) out.push(u.reqAddons + ': ' + rec.addons.map(addonName).join(', '));
+    out.push(u.reqTotal + ': ' + moneyDualText(rec.total));
+    out.push('');
+    out.push((u.payRefLine || 'Payment reference') + ': ' + (u.payRefPh || ''));
+    out.push(u.payWaAsk || '');
+    return out.join('\n');
   }
   function rsvHTML(){
     var u = L().ui;
@@ -4119,7 +4241,8 @@
         '<div class="field"><label class="field-label" for="rsvContact">' + esc(u.reqContact) + '</label>' +
           '<input type="text" id="rsvContact" name="rsvContact" inputmode="email" autocomplete="off" maxlength="80" value="' + esc(draft.contact) + '" placeholder="' + esc(u.contactPh) + '"></div>' +
         '<div class="field"><label class="field-label" for="rsvDate">' + esc(u.reqDate) + '</label>' +
-          '<input type="date" id="rsvDate" name="rsvDate" value="' + esc(draft.date) + '"></div>' +
+          '<input type="date" id="rsvDate" name="rsvDate" value="' + esc(draft.date) + '">' +
+          '<p class="field-hint" id="rsvLeadNote">' + esc(leadNoteText()) + '</p></div>' +
         '<div class="time-pair">' +
           '<div class="field"><label class="field-label" for="rsvTime1">' + esc(u.reqTime1) + '</label>' +
             '<select class="time-select" id="rsvTime1" name="rsvTime1">' + timeOptionsHTML(draft.time1, u.rsvFlex) + '</select></div>' +
@@ -4148,18 +4271,21 @@
       '<p class="rsv-warn" id="rsvWarn" role="alert" hidden></p>' +
       '<div class="rsv-card"><pre class="rsv-text" id="rsvText">' + esc(msg) + '</pre></div>' +
       guaranteeInlineHTML('guarBook') +
-      '<div class="paystep"><p class="paystep-k">' + esc(u.payStep2 || '') + '</p>' +
+      '<div class="paystep paystep-main">' + (rsvPre ? '' : '<p class="paystep-k">' + esc(u.payStep1 || '') + '</p>') +
       '<p class="rsv-hint" id="rsvPayNote">' + esc(rsvPre ? (u.preweddingPayNote || '') : u.rsvPayNote) + '</p>' +
       (rsvPre ? pwPayBoxHTML({ kind: 'rsv', id: 'pwBoxRsv', quote: false }) : '') +
       (rsvPre ? '' : '<div class="rsv-paypal" id="rsvPaypalBox"><p class="paygate"><span class="paygate-badge">' + esc(u.paypalGate || '') + '</span></p><p class="rsv-paypal-link"><a class="u-link" id="rsvPaypalLink" href="' + esc(rsvPP.href) + '" target="_blank" rel="noopener">' + esc(paypalCheckoutLabel(rsvPP)) + ' <span aria-hidden="true">→</span></a></p><span class="rsv-paypal-note" id="rsvPaypalOfficialNote"' + (rsvPP.official ? '' : ' hidden') + '>' + esc(u.paypalOfficialNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalRefNote || '') + '</span><span class="rsv-paypal-note">' + esc(u.paypalNote || '') + '</span></div>') +
       '</div>' +
+      '<div class="paystep paystep-next"><p class="paystep-k">' + esc(rsvPre ? (u.pwStep2 || u.payStep2 || '') : (u.payStep2 || '')) + '</p>' +
+      (rsvPre ? '' : '<p class="rsv-hint">' + esc(u.payStep2Note || '') + '</p>') +
+      '<div class="rsv-acts">' +
+        '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(rsvPre ? (u.rsvWaPre || u.rsvWa) : u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
+        '<a class="rsv-btn rsv-mail" id="rsvMail" href="' + esc(rsvMailHref(msg)) + '">' + esc(u.rsvMail) + ' <span aria-hidden="true">↗</span></a>' +
+        '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
+      '</div>' +
+      (rsvPre ? '' : '<p class="rsv-hint">' + esc(u.payDoneHint || '') + '</p>') + '</div>' +
       '<p class="rsv-interp">' + esc(u.interpNote || '') + '</p>' +
       '<p class="rsv-policy"><button type="button" class="u-link" id="rsvPolicy" data-act="policy-go">' + esc((L().policy || {}).linkLabel || '') + ' <span aria-hidden="true">→</span></button></p>' +
-      '<div class="rsv-acts">' +
-        '<button type="button" class="rsv-btn rsv-copy" id="rsvCopy" data-act="rsv-copy" aria-label="' + esc(u.rsvCopy) + '">' + esc(u.rsvCopy) + '</button>' +
-        '<a class="rsv-btn rsv-wa" id="rsvWa" href="' + esc(rsvWaHref(msg)) + '" target="_blank" rel="noopener">' + esc(u.rsvWa) + ' <span aria-hidden="true">↗</span></a>' +
-        '<a class="rsv-btn rsv-mail" id="rsvMail" href="' + esc(rsvMailHref(msg)) + '">' + esc(u.rsvMail) + ' <span aria-hidden="true">↗</span></a>' +
-      '</div>' +
     '</section>';
   }
   function syncRsvInputs(){
@@ -4213,14 +4339,15 @@
   function syncRsvUI(){
     var u = L().ui;
     syncPromoUI();
-    var bad = !!draft.date && draft.date < todayIso();
-    var far = !bad && !!draft.date && draft.date > latestIso();
-    var near = !bad && !far && isNearDate(draft.date);
-    var blocked = bad || far;
+    /* 2027-01-02 · payment-first: checkout needs a date at least 2 days ahead (KST).
+       Empty, past, today/tomorrow (D+0/D+1) and beyond-14-days dates all block the payment link. */
+    var st = dateLeadState(draft.date);
+    var blocked = st !== '';
+    var wt = dateWarnText(draft.date);
     var warn = document.getElementById('rsvWarn');
-    if (warn) { warn.hidden = !(bad || near || far); warn.textContent = bad ? (u.pastDateWarn || '') : (far ? (u.farDateWarn || '') : (near ? (u.nearDateWarn || '') : '')); }
+    if (warn) { warn.hidden = !wt; warn.textContent = wt; }
     var fw = document.getElementById('fDateWarn');
-    if (fw) { fw.hidden = !(near || far); fw.textContent = far ? (u.farDateWarn || '') : (near ? (u.nearDateWarn || '') : ''); }
+    if (fw) { fw.hidden = !wt; fw.textContent = wt; }
     var pre = document.getElementById('rsvText');
     if (!pre) return;
     var msg = rsvMessage();
@@ -4231,7 +4358,8 @@
     if (pp) {
       var pt = totalFor(draft.guests);
       var pinfo = paypalCheckoutInfo(state.pkg, pt.total, draft.guests, checkedAddons(), pt.promo ? pt.promo.code : '', pt.discount);
-      pp.setAttribute('href', pinfo.href);
+      if (blocked) { pp.removeAttribute('href'); pp.setAttribute('tabindex', '-1'); pp.setAttribute('aria-disabled', 'true'); pp.classList.add('is-off'); }
+      else { pp.setAttribute('href', pinfo.href); pp.removeAttribute('tabindex'); pp.removeAttribute('aria-disabled'); pp.classList.remove('is-off'); }
       pp.innerHTML = esc(paypalCheckoutLabel(pinfo)) + ' <span aria-hidden="true">→</span>';
       var pon = document.getElementById('rsvPaypalOfficialNote');
       if (pon) pon.hidden = !pinfo.official;
@@ -4292,7 +4420,7 @@
     copyPlain('+82 10-4851-0451', function(){ toast(L().ui.rsvCopied || 'Copied ✓'); });
   }
   function rsvCopy(){
-    if (draft.date && draft.date < todayIso()) { toast(L().ui.pastDateWarn || ''); return; }
+    if (dateLeadState(draft.date) !== '') { toast(dateWarnText(draft.date) || (L().form || {}).errDate || ''); return; }
     var msg = rsvMessage();
     var fallback = function(){
       var ok = false;
@@ -4382,7 +4510,7 @@
     '</div>';
     $('#view-booking').innerHTML = html;
     var rsvD = document.getElementById('rsvDate');
-    if (rsvD) { rsvD.min = todayIso(); rsvD.max = latestIso(); }
+    if (rsvD) { rsvD.min = earliestIso(); rsvD.max = latestIso(); }
     armTabHero($('#view-booking'));
     applyFaceFrames($('#view-booking'));
   }
@@ -5750,10 +5878,43 @@
     else if (act === 'msg-close') { closeMsgModal(); }
     else if (act === 'msg-copy') { msgCopyId(); }
     else if (act === 'req-copy') { reqCopy(); }
+    else if (act === 'pay-go') {
+      /* the PayPal anchor opens in a new tab; once tapped, the sheet switches to the post-payment WhatsApp screen */
+      if (state.confirm) {
+        var recPG = state.confirm;
+        recPG.payOpenedAt = new Date().toISOString();
+        try { localStorage.setItem('sgt.lastRequest', JSON.stringify(recPG)); } catch (errPG) {}
+        gaEvent('checkout_pay_open', {
+          package_id: recPG.pkg,
+          package_name: (pkgById(recPG.pkg) || {}).name || recPG.pkg,
+          guests: parseInt(recPG.guests, 10) || 1,
+          district: recPG.district,
+          currency: 'KRW',
+          value: recPG.total,
+          personal_colour_studio: recPG.pc ? (pcStudioNameById(recPG.pc) || recPG.pc) : null
+        });
+        window.setTimeout(function(){
+          if (state.confirm !== recPG) return;
+          state.paid = true;
+          renderSheet();
+          var hostPG = document.getElementById('sheet');
+          var panelPG = hostPG ? hostPG.querySelector('.sheet-panel') : null;
+          if (panelPG) panelPG.scrollTop = 0;
+        }, 60);
+      }
+    }
+    else if (act === 'paid-back') {
+      state.paid = false;
+      renderSheet();
+      var hostPB = document.getElementById('sheet');
+      var panelPB = hostPB ? hostPB.querySelector('.sheet-panel') : null;
+      if (panelPB) panelPB.scrollTop = 0;
+    }
     else if (act === 'req-edit') {
       var prev = state.confirm;
       if (prev) draft = { name: prev.name || '', date: prev.date, time1: prev.time1 || '', time2: prev.time2 || '', guests: prev.guests, district: prev.district, channel: prev.channel, contact: prev.contact, note: prev.note || '', photoOk: !!prev.photoOk };
       state.confirm = null;
+      state.paid = false;
       renderSheet();
     }
   });
