@@ -2719,3 +2719,5 @@ html.msg-open .toast{bottom:auto;top:calc(18px + env(safe-area-inset-top))}
 .sheet .btn-outline.req-send-mail,.sheet .btn-outline.req-copy-btn{margin-top:10px}
 .u-link.is-off{opacity:.38;pointer-events:none;text-decoration:none}
 .rsv-lead-hint{margin-top:8px}
+/* 2027-01-02 · long unbroken strings (PayPal links) in package notes wrap inside the column on 390px */
+.pkg-inc li{overflow-wrap:anywhere}

@@ -77,13 +77,13 @@
     try { return decodeURIComponent(m[1].replace(/\+/g, ' ')).trim(); } catch (e) { return ''; }
   }
 
-  var PRICE = { essential: 289000, signature: 429000, vip: 599000, prewedding: 2390000 };
-  var GANGNAM_PKGS = { prewedding: true };
-  var PKG_GUESTS = { prewedding: '2' };
-  var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, airport: 110000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, skinlounge: 350000, eorayeon: 30000 };
+  var PRICE = { essential: 289000, signature: 429000, vip: 599000, prewedding: 2390000, bridalshower: 2090000 };
+  var GANGNAM_PKGS = { prewedding: true, bridalshower: true };
+  var PKG_GUESTS = { prewedding: '2', bridalshower: '2' };
+  var ADDON_PRICE = { shopping: 60000, lookbook: 29000, reel15: 49000, airport: 110000, premium: 90000, leesle: 30000, manolab: 70000, skinspa: 132000, skinlounge: 350000, eorayeon: 30000, dress2: 250000, guest1: 550000 };
   var ADDON_INCLUDED = { shopping: 'vip', premium: 'vip' };
-  /* Charged once per booking (flat vehicle rate), not multiplied by guests. */
-  var ADDON_FLAT = { airport: true };
+  /* Charged once per booking (flat vehicle rate / once-only option), not multiplied by guests. */
+  var ADDON_FLAT = { airport: true, dress2: true, guest1: true };
   /* Creator codes — case-insensitive, recorded with the booking as the creator attribution.
      2026-12-31 · eight creator codes confirmed as tracking-only (discount: 0 → no discount wording, PayPal official NCP link stays).
      A code with discount > 0 would work as a normal flat discount; discount 0 only records the referral. */
@@ -478,7 +478,8 @@
     essential: { url: 'https://www.paypal.com/ncp/payment/8W4G372GMQHJE', usd: 205 },
     signature: { url: 'https://www.paypal.com/ncp/payment/BAKS4XBWFD3D8', usd: 305 },
     vip: { url: 'https://www.paypal.com/ncp/payment/ZN52T7U2Z996W', usd: 430 },
-    prewedding: { url: 'https://www.paypal.com/ncp/payment/AZQ6EG33DYDX6', usd: 1705, flat: true }
+    prewedding: { url: 'https://www.paypal.com/ncp/payment/AZQ6EG33DYDX6', usd: 1705, flat: true },
+    bridalshower: { url: 'https://www.paypal.com/ncp/payment/LLDQZ5GYQQMLE', usd: 1495, flat: true }
   };
   function paypalOfficialFor(pkgId, addons, promo, discount){
     var o = PAYPAL_OFFICIAL[pkgId];
@@ -508,7 +509,13 @@
      Pre-Wedding is one couple at a fixed price so the quantity stays 1. */
   function paypalOfficialNoteText(pkgId){
     var u = L().ui;
+    if (pkgId === 'bridalshower') return (u.paypalOfficialNoteBs || u.paypalOfficialNotePre || u.paypalOfficialNote || '');
     return isGangnamPkg(pkgId) ? (u.paypalOfficialNotePre || u.paypalOfficialNote || '') : (u.paypalOfficialNote || '');
+  }
+  /* Gangnam · Cheongdam district note: package-specific for the booking flow (Pre-Wedding vs Bridal Shower),
+     combined `gnDistrictNote` on the home section. */
+  function gnNoteFor(pkgId){
+    return (pkgId === 'bridalshower') ? (ui('bsDistrictNote') || ui('gnDistrictNote')) : ui('gnDistrictNote');
   }
   function priceTplText(tpl, krw){
     var t = String(tpl || '{p}').split('{p}');
@@ -632,8 +639,10 @@
     return items.length ? items[0] : null;
   }
   function addonAllowed(a){
-    /* 2026-12-31 · unified add-ons: every visible add-on can be picked in every district (the card carries its district badge). */
-    return !!a;
+    /* 2026-12-31 · unified add-ons: every visible add-on can be picked in every district (the card carries its district badge).
+       2027-01-02 · package-specific add-ons: 2nd dress (Pre-Wedding) and +1 guest (Bridal Shower) show only with their package. */
+    if (!a) return false;
+    return !a.pkg || a.pkg === state.pkg;
   }
   function checkedAddons(){
     return state.addons.filter(function(id){
@@ -2096,17 +2105,37 @@
   /* ---------- Pre-Wedding (₩2,390,000) · 20% deposit / invoice · split-payment note ----------
      One short box wherever Pre-Wedding is offered (home card · booking package detail · Step 4 · request card).
      Its links are the real WhatsApp number, the site mailbox and the quote request sheet. */
+  /* Payment box copy is package-specific: Pre-Wedding (ui.pwPay*) or Bridal Shower (ui.bsPay*). */
+  function pwPayBoxTexts(pkgId){
+    var u = L().ui;
+    if (pkgId === 'bridalshower') return {
+      kicker: u.bsPayKicker || u.pwPayKicker || '',
+      text: u.bsPayText || u.pwPayText || '',
+      quote: u.bsPayQuote || u.pwPayQuote || u.barBook,
+      waMsg: u.bsPayWaMsg || u.pwPayWaMsg || '',
+      mailSubj: u.bsPayMailSubj || u.pwPayMailSubj || 'Bridal Shower payment options — SEOUL GLOW TRIP'
+    };
+    return {
+      kicker: u.pwPayKicker || '',
+      text: u.pwPayText || '',
+      quote: u.pwPayQuote || u.barBook,
+      waMsg: u.pwPayWaMsg || '',
+      mailSubj: u.pwPayMailSubj || 'Pre-Wedding payment options — SEOUL GLOW TRIP'
+    };
+  }
   function pwPayBoxHTML(opts){
     opts = opts || {};
     var u = L().ui;
-    var waMsg = opts.waMsg || u.pwPayWaMsg || '';
+    var pid = opts.pkg || (isGangnamPkg(state.pkg) ? state.pkg : 'prewedding');
+    var t = pwPayBoxTexts(pid);
+    var waMsg = opts.waMsg || t.waMsg || '';
     var waHref = 'https://wa.me/' + RSV_WA + (waMsg ? '?text=' + encodeURIComponent(waMsg) : '');
-    var mailHref = 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(u.pwPayMailSubj || 'Pre-Wedding payment options — SEOUL GLOW TRIP');
+    var mailHref = 'mailto:' + RSV_MAIL + '?subject=' + encodeURIComponent(t.mailSubj || '');
     var quoteBtn = opts.quote === false ? '' :
-      '<button type="button" class="pw-box-act" data-act="' + esc(opts.act || 'gn-book') + '"' + (opts.act === 'open-book' ? '' : ' data-pkg="prewedding"') + '>' + esc(u.pwPayQuote || u.barBook) + ' <span aria-hidden="true">→</span></button>';
+      '<button type="button" class="pw-box-act" data-act="' + esc(opts.act || 'gn-book') + '"' + (opts.act === 'open-book' ? '' : ' data-pkg="' + esc(pid) + '"') + '>' + esc(t.quote) + ' <span aria-hidden="true">→</span></button>';
     return '<div class="pw-box' + (opts.kind ? ' pw-box-' + opts.kind : '') + '"' + (opts.id ? ' id="' + esc(opts.id) + '"' : '') + ' role="note">' +
-      '<p class="pw-box-k">' + esc(u.pwPayKicker || '') + '</p>' +
-      '<p class="pw-box-t">' + esc(u.pwPayText || '') + '</p>' +
+      '<p class="pw-box-k">' + esc(t.kicker) + '</p>' +
+      '<p class="pw-box-t">' + esc(t.text) + '</p>' +
       '<div class="pw-box-acts">' +
         pwPayMsgActHTML(waHref) +
         '<a class="pw-box-act" href="' + esc(mailHref) + '">' + esc(u.pwPayMail || u.sendMail) + ' <span aria-hidden="true">↗</span></a>' +
@@ -2150,7 +2179,9 @@
       '<h2 class="gn-mini-t">' + esc(up.title || '') + '</h2>' +
       '<div class="gn-mini-grid">' + cards + '</div>' +
       dressLookHTML() +
-      pwPayBoxHTML({ kind: 'home', id: 'pwBoxHome' }) +
+      (ui('bsPhotoNote') ? '<p class="gn-dress-n gn-photo-note">' + esc(ui('bsPhotoNote')) + '</p>' : '') +
+      pwPayBoxHTML({ kind: 'home', id: 'pwBoxHome', pkg: 'prewedding' }) +
+      pwPayBoxHTML({ kind: 'home', id: 'pwBoxHomeBs', pkg: 'bridalshower' }) +
       '<p class="gn-mini-note">' + esc(u.gnDistrictNote || '') + '</p>' +
     '</div></section>';
   }
@@ -2625,15 +2656,13 @@
   function gangnamVenuePreviewHTML(){
     var vd = L().venueDetail || {};
     var gn = (L().upcoming && L().upcoming.venue) || {};
+    var bs = state.pkg === 'bridalshower';
     var nm = (L().upcoming && L().upcoming.partnerName) || 'V9 Hair & Makeup';
     var snap = gn.snapName || 'Leejane Photography';
     var dressP = albumPartner('la-bonheur-nana') || {};
     var dressImg = (dressP.hero && dressP.hero.img) || 'la-bonheur-nana-1.jpg';
     var dressAlt = (dressP.hero && dressP.hero.t) || gn.dressName || '';
-    return '<div class="vp" id="pkgVenuePreview" data-district="Gangnam">' +
-      '<div class="vp-head"><span class="vp-head-k">' + esc(vd.tlWhere || '') + '</span><span class="vp-head-d">' + esc(districtLabel('Gangnam')) + '</span></div>' +
-      '<div class="vp-grid vp-grid-4">' +
-        '<article class="vp-card" data-state="confirmed">' +
+    var hmCard = '<article class="vp-card" data-state="confirmed">' +
           '<div class="vp-top"><span class="vp-no" aria-hidden="true">01</span><span class="vp-role">' + esc(gn.roleHm || '') + '</span></div>' +
           '<div class="vp-body">' +
             '<button type="button" class="vp-shot vp-shot-hm" data-act="album-open" data-id="v9-hairmakeup" data-img="v9-sheet.jpg" data-name="' + esc(nm) + '" aria-label="' + esc(fill(ui('albumLookbook'), { n: albumCount('v9-hairmakeup') })) + '"><span class="vp-crop"><img src="v9-sheet.jpg" alt="' + esc(gn.photoAlt || nm) + '" decoding="async"></span></button>' +
@@ -2641,23 +2670,24 @@
               '<p class="vp-name">' + esc(nm) + '</p>' +
               '<p class="vp-sub"><span class="vp-sub-k">' + esc(vd.addressK || '') + '</span>' + esc(gn.address || '') + '</p>' +
               '<p class="vp-note">' + esc(gn.hours || '') + '</p>' +
+              (bs && gn.bsHmNote ? '<p class="vp-note">' + esc(gn.bsHmNote) + '</p>' : '') +
               '<p class="vp-note">' + esc(gn.note || '') + '</p>' +
             '</div>' +
           '</div>' +
-        '</article>' +
-        '<article class="vp-card vp-card-dress" data-state="confirmed">' +
-          '<div class="vp-top"><span class="vp-no" aria-hidden="true">02</span><span class="vp-role">' + esc(gn.roleDress || '') + '</span></div>' +
+        '</article>';
+    var dressCard = '<article class="vp-card vp-card-dress" data-state="confirmed">' +
+          '<div class="vp-top"><span class="vp-no" aria-hidden="true">02</span><span class="vp-role">' + esc(bs ? (gn.bsRoleDress || gn.roleDress || '') : (gn.roleDress || '')) + '</span></div>' +
           '<div class="vp-body">' +
             '<button type="button" class="vp-shot" data-act="album-open" data-id="la-bonheur-nana" data-i="0" aria-label="' + esc(fill(ui('albumLookbook'), { n: albumCount('la-bonheur-nana') })) + '"><img src="' + esc(imgSrc(dressImg)) + '" alt="' + esc(dressAlt) + '" decoding="async"></button>' +
             '<div class="vp-info">' +
               '<p class="vp-name">' + esc(gn.dressName || '') + '</p>' +
               (gn.dressAddr ? '<p class="vp-sub"><span class="vp-sub-k">' + esc(vd.addressK || '') + '</span>' + esc(gn.dressAddr) + '</p>' : '') +
-              '<p class="vp-note">' + esc(gn.dressNote || '') + '</p>' +
+              '<p class="vp-note">' + esc(bs ? (gn.bsDressNote || gn.dressNote || '') : (gn.dressNote || '')) + '</p>' +
               (gn.dressTransit ? '<p class="vp-note">' + esc(gn.dressTransit) + '</p>' : '') +
             '</div>' +
           '</div>' +
-        '</article>' +
-        '<article class="vp-card" data-state="confirmed">' +
+        '</article>';
+    var helperCard = bs ? '' : ('<article class="vp-card" data-state="confirmed">' +
           '<div class="vp-top"><span class="vp-no" aria-hidden="true">03</span><span class="vp-role">' + esc(gn.roleHelper || '') + '</span></div>' +
           '<div class="vp-body" style="grid-template-columns:minmax(0,1fr)">' +
             '<div class="vp-info">' +
@@ -2665,18 +2695,20 @@
               '<p class="vp-note">' + esc(gn.helperNote || '') + '</p>' +
             '</div>' +
           '</div>' +
-        '</article>' +
-        '<article class="vp-card" data-state="confirmed">' +
-          '<div class="vp-top"><span class="vp-no" aria-hidden="true">04</span><span class="vp-role">' + esc(gn.roleSnap || '') + '</span></div>' +
+        '</article>');
+    var snapCard = '<article class="vp-card" data-state="confirmed">' +
+          '<div class="vp-top"><span class="vp-no" aria-hidden="true">' + (bs ? '03' : '04') + '</span><span class="vp-role">' + esc(gn.roleSnap || '') + '</span></div>' +
           '<div class="vp-body">' +
             '<button type="button" class="vp-shot" data-act="venue-photo" data-img="leejane-hero.jpg" data-name="' + esc(snap) + '" aria-label="' + esc(fill(ui('viewPhoto'), { t: snap })) + '"><img src="leejane-hero.jpg" alt="' + esc(altFor('leejane-hero.jpg', snap)) + '" decoding="async"></button>' +
             '<div class="vp-info">' +
               '<p class="vp-name">' + esc(snap) + '</p>' +
-              '<p class="vp-note">' + esc(gn.snapNote || '') + '</p>' +
+              '<p class="vp-note">' + esc(bs ? (gn.bsSnapNote || gn.snapNote || '') : (gn.snapNote || '')) + '</p>' +
             '</div>' +
           '</div>' +
-        '</article>' +
-      '</div>' +
+        '</article>';
+    return '<div class="vp" id="pkgVenuePreview" data-district="Gangnam">' +
+      '<div class="vp-head"><span class="vp-head-k">' + esc(vd.tlWhere || '') + '</span><span class="vp-head-d">' + esc(districtLabel('Gangnam')) + '</span></div>' +
+      '<div class="vp-grid' + (bs ? '' : ' vp-grid-4') + '">' + hmCard + dressCard + helperCard + snapCard + '</div>' +
     '</div>';
   }
   function venuePreviewHTML(district){
@@ -3129,7 +3161,7 @@
     return '<li class="qp-row"><span>' + esc(currentPkg().name) + '</span><em>' + esc(pkgPriceText(state.pkg)) + '</em></li>' +
       checkedAddons().map(function(id){
         var fu = ADDON_FLAT[id] ? flatUnitsFor(id, draft.guests) : 1;
-        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + (ADDON_FLAT[id] ? ' <small class="qp-flat">' + esc(ui('flatNote')) + (fu > 1 ? ' × ' + fu : '') + '</small>' : '') + '</span><em>' + esc(moneyText(ADDON_PRICE[id] * fu)) + '</em></li>';
+        return '<li class="qp-row"><span>+ ' + esc(addonName(id)) + (ADDON_FLAT[id] && id === 'airport' ? ' <small class="qp-flat">' + esc(ui('flatNote')) + (fu > 1 ? ' × ' + fu : '') + '</small>' : '') + '</span><em>' + esc(moneyText(ADDON_PRICE[id] * fu)) + '</em></li>';
       }).join('') +
       (t.promo && t.discount > 0 ? '<li class="qp-row qp-row-promo"><span>' + esc(ui('promoRowLabel')) + ' · ' + esc(t.promo.code) + '</span><em>' + esc(fmtDiscount(t.discount, t)) + '</em></li>' : '');
   }
@@ -3169,8 +3201,10 @@
   function studioNoteHTML(){
     if (isGangnamPkg(state.pkg)) {
       var gv = (L().upcoming && L().upcoming.venue) || {};
-      if (!gv.studioNote) return '';
-      return '<p class="pkg-studio" id="pkgStudio"><span class="label">' + esc(gv.studioLabel || '') + '</span><span class="pkg-studio-v">' + esc(gv.studioNote) + '</span></p>';
+      var bsV = state.pkg === 'bridalshower';
+      var gNote = bsV ? (gv.studioNoteBs || gv.studioNote) : gv.studioNote;
+      if (!gNote) return '';
+      return '<p class="pkg-studio" id="pkgStudio"><span class="label">' + esc((bsV ? (gv.studioLabelBs || gv.studioLabel) : gv.studioLabel) || '') + '</span><span class="pkg-studio-v">' + esc(gNote) + '</span></p>';
     }
     var sn = L().studioNote;
     if (!sn) return '';
@@ -3252,7 +3286,7 @@
     var channels = ['WhatsApp', 'Instagram', 'Email', 'KakaoTalk'];
     var gnPkg = isGangnamPkg(state.pkg);
     var districts = [['Jongno', u.locJongno], ['Myeongdong', u.locMyeongdong], ['Seongsu', u.locSeongsu], ['Gangnam', u.locGangnam]];
-    var distNote = gnPkg ? u.gnDistrictNote : openSlotNoteText(draft.district);
+    var distNote = gnPkg ? gnNoteFor(state.pkg) : openSlotNoteText(draft.district);
     var moreOpen = !!state.reqMore;
     var noteOpen = !!state.reqNoteMore;
     /* 2026-12-31 · conversion pass — the five required fields (name · contact · date · times · guests) stay up top;
@@ -3643,10 +3677,10 @@
       (pcn ? '<div class="req-line req-line-pc"><span>' + esc(pcLabel) + '</span><b>' + esc(pcn) + '</b></div>' : '') +
       adds.map(function(id){
         var fu = ADDON_FLAT[id] ? flatUnitsFor(id, draft.guests) : 1;
-        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(moneyText(ADDON_PRICE[id] * fu)) + (ADDON_FLAT[id] ? ' · ' + esc(u.flatNote) + (fu > 1 ? ' × ' + fu : '') : '') + '</b></div>';
+        return '<div class="req-line"><span>+</span><b>' + esc(addonName(id)) + ' · ' + esc(moneyText(ADDON_PRICE[id] * fu)) + (ADDON_FLAT[id] && id === 'airport' ? ' · ' + esc(u.flatNote) + (fu > 1 ? ' × ' + fu : '') : '') + '</b></div>';
       }).join('') +
       (t.promo && t.discount > 0 ? '<div class="req-line req-line-promo"><span>' + esc(u.promoRowLabel) + ' · ' + esc(t.promo.code) + '</span><b>' + esc(fmtDiscount(t.discount, t)) + '</b></div>' : '') +
-      '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + (t.flatPkg ? esc(u.pkgFlatNote) : esc(fmtMoney(t.perPerson)) + ' × ' + esc(guestLabel(t.guests))) + (t.flat ? ' + ' + esc(fmtMoney(t.flat)) + ' ' + esc(u.flatNote) : '') + '</small></span>' +
+      '<div class="req-total"><span>' + esc(u.reqTotal) + '<small>' + (t.flatPkg ? esc(u.pkgFlatNote) : esc(fmtMoney(t.perPerson)) + ' × ' + esc(guestLabel(t.guests))) + (t.flat ? ' + ' + esc(fmtMoney(t.flat)) + (checkedAddons().indexOf('airport') !== -1 ? ' ' + esc(u.flatNote) : '') : '') + '</small></span>' +
         '<strong>' + esc(moneyText(t.total)) + '<small>≈ ' + esc(altMoney(t.total)) + '</small></strong></div>';
     numPop(box.querySelector('.req-total strong'), 'sheet');
   }
@@ -3871,7 +3905,7 @@
       '<button type="button" class="addon-toggle" data-act="' + (compact ? 'sheet-addon' : 'addon') + '" data-id="' + esc(a.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (inc ? ' aria-disabled="true"' : '') + '>' +
       '<span class="addon-box" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.4l2.8 2.8L10.5 3"/></svg></span>' +
       '<span class="addon-text"><span class="addon-name">' + esc(a.t) + (inc ? '<span class="addon-pill">' + esc(ui('includedPill')) + '</span>' : '') + '</span><span class="addon-desc">' + esc(a.d) + '</span></span>' +
-      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtCurHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + (ADDON_FLAT[a.id] && a.id !== 'airport' ? ' · ' + esc(ui('flatNote')) : '') + '</small></span>' +
+      '<span class="addon-meta">' + (inc ? esc(ui('includedPill')) : (ADDON_PRICE[a.id] !== undefined ? fmtCurHTML(ADDON_PRICE[a.id]) : '')) + '<small>' + esc(a.m) + (ADDON_FLAT[a.id] && a.id === 'airport' ? ' · ' + esc(ui('flatNote')) : '') + '</small></span>' +
       '</button>' + sample +
       '</div></article>';
   }
@@ -3937,11 +3971,11 @@
 
   function pkgAddonsHTML(){
     /* 2026-12-31 · unified list — all 9 visible add-ons in every district (premium stays hidden:true). */
-    return addonList().map(function(a){ return arowHTML(a, false); }).join('');
+    return addonList().filter(addonAllowed).map(function(a){ return arowHTML(a, false); }).join('');
   }
 
   function sheetAddonsHTML(){
-    return addonList().map(function(a){ return arowHTML(a, true); }).join('');
+    return addonList().filter(addonAllowed).map(function(a){ return arowHTML(a, true); }).join('');
   }
 
   function addonDetailById(id){
@@ -4100,7 +4134,7 @@
       '</div>' +
       '<div class="gn-info-body">' +
         '<div class="gn-info-main">' +
-          (u.gnDistrictNote ? '<p class="gn-info-note">' + esc(u.gnDistrictNote) + '</p>' : '') +
+          ((u.gnDistrictNote || u.bsDistrictNote) ? '<p class="gn-info-note">' + esc(gnNoteFor(state.pkg)) + '</p>' : '') +
           (facts ? '<dl class="gn-facts">' + facts + '</dl>' : '') +
         '</div>' +
         (perk.text ? '<div class="gn-perk' + (perk.caption ? ' gn-perk-pic' : '') + '" role="note">' + gnPerkPicHTML() + '<div class="gn-perk-body"><p class="gn-perk-k">' + esc(perk.kicker || '') + '</p><p class="gn-perk-t">' + esc(perk.text) + '</p>' + (perk.note ? '<p class="gn-perk-n">' + esc(perk.note) + '</p>' : '') + '</div></div>' : '') +
@@ -4166,7 +4200,7 @@
     if (sln) out.push((u.rsvLangLine || 'Studio language') + ': ' + sln);
     out.push(u.reqAddons + ': ' + (adds.length ? adds.map(function(id){
       var fu = ADDON_FLAT[id] ? flatUnitsFor(id, t.guests) : 1;
-      return addonName(id) + ' (' + moneyText(ADDON_PRICE[id] * fu) + ' ' + (ADDON_FLAT[id] ? u.flatNote : u.perPerson) + (fu > 1 ? ' × ' + fu : '') + ')';
+      return addonName(id) + ' (' + moneyText(ADDON_PRICE[id] * fu) + (ADDON_FLAT[id] ? (id === 'airport' ? ' ' + u.flatNote : '') : ' ' + u.perPerson) + (fu > 1 ? ' × ' + fu : '') + ')';
     }).join(', ') : u.noneSelected));
     if (draft.date) out.push(u.reqDate + ': ' + fmtDate(draft.date) + (draft.date < todayIso() ? ' — ' + u.pastDateWarn : (isNearDate(draft.date) ? ' — ' + (u.nearDateWarn || '') : '')));
     out.push(u.reqTime1 + ': ' + (draft.time1 || u.rsvFlex));
@@ -4187,7 +4221,7 @@
       var price = ADDON_PRICE[id] || 0;
       if (ADDON_FLAT[id]) {
         var fu = flatUnitsFor(id, t.guests);
-        out.push('· ' + addonName(id) + ' — ' + fmtMoney(price) + (fu > 1 ? ' × ' + fu + ' = ' + fmtMoney(price * fu) : ' ' + u.flatNote));
+        out.push('· ' + addonName(id) + ' — ' + fmtMoney(price) + (fu > 1 ? ' × ' + fu + ' = ' + fmtMoney(price * fu) : (id === 'airport' ? ' ' + u.flatNote : '')));
       }
       else out.push('· ' + addonName(id) + ' — ' + fmtMoney(price) + ' × ' + guestLabel(t.guests) + ' = ' + fmtMoney(price * t.guests));
     });
@@ -4491,11 +4525,12 @@
             '<p class="label">' + esc(u.includesTitle) + '</p>' +
             '<p class="pkg-amount">' + pkgPriceHTML(pk.id) + '</p>' +
             '<p class="pkg-sub">' + esc(refSub(PRICE[pk.id], pk.usd)) + ' · ' + esc(gnLine ? u.pkgFlatUnit : u.perPerson) + ' · ' + esc(pk.hours) + '</p>' +
-            (gnLine ? pwPayBoxHTML({ kind: 'pkg', id: 'pwBoxPkg', act: 'open-book' }) : '') +
+            (gnLine ? pwPayBoxHTML({ kind: 'pkg', id: 'pwBoxPkg', act: 'open-book', pkg: state.pkg }) : '') +
             '<p class="pkg-plede">' + esc(pk.lede) + '</p>' +
             (pk.retouched ? '<p class="pkg-retouched">' + esc(pk.retouched) + '</p>' : '') +
             '<ul class="pkg-inc">' + pk.includes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
             ((pk.notes && pk.notes.length) ? '<ul class="pkg-inc is-notes">' + pk.notes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+            (pk.photoNote ? '<p class="gn-dress-n pkg-photo-note">' + esc(pk.photoNote) + '</p>' : '') +
             '<div id="pkgStudioSlot">' + studioNoteHTML() + '</div>' +
             '<div class="pkg-leave" id="pkgLeave">' + leaveDetailHTML(pk) + '</div>' +
           '</article>' +
@@ -4554,7 +4589,7 @@
     var note = openSlotNoteText(draft.district);
     var fdo = document.getElementById('fDistOpen');
     if (fdo) {
-      var fNote = isGangnamPkg(state.pkg) ? ui('gnDistrictNote') : note;
+      var fNote = isGangnamPkg(state.pkg) ? gnNoteFor(state.pkg) : note;
       fdo.textContent = fNote;
       fdo.hidden = !fNote;
     }
@@ -4650,12 +4685,13 @@
       if (lineChanged) draft.guests = '1';
     }
     state.pkg = id;
-    state.addons = state.addons.filter(function(a){ return !isIncluded(a) && !!addonById(a); });
+    state.addons = state.addons.filter(function(a){ return !isIncluded(a) && !!addonById(a) && addonAllowed(addonById(a)); });
     try { sessionStorage.setItem(K_PKG, id); sessionStorage.setItem(K_ADD, JSON.stringify(state.addons)); } catch (e) {}
-    if (lineChanged) {
+    if (lineChanged || (wasGn && nowGn)) {
       renderBooking();
       renderBar();
       syncQuoteAll();
+      syncDistrictUI();
       snapPress(document.querySelector('.pkg-opt.is-on'));
       return;
     }
